@@ -55,6 +55,7 @@
 #define TEXT_TYPING_ONE "%s is typing"
 #define TEXT_TYPING_TWO "%s and %s are typing"
 #define TEXT_TYPING_MANY "%u people are typing"
+#define TEXT_REPEATED_EVENT "%s x %u"
 #define TEXT_MEMBERS_TITLE "Members"
 #define TEXT_MEMBERS_TOOLTIP "Members"
 #define TEXT_ROLE_OWNER "Owner"

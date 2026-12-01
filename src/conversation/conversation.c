@@ -294,13 +294,34 @@ static gboolean ends_group_at(RoomView *view, guint position, CrimsonMessage *me
 }
 
 
-/* The first event of a run gathers the events below it, one per line, and what the newest of them offers to do */
+static void append_note(GString *notes, const char *line, guint count) {
+	if (notes->len)
+		g_string_append_c(notes, '\n');
+	if (count > 1)
+		g_string_append_printf(notes, TEXT_REPEATED_EVENT, line, count);
+	else
+		g_string_append(notes, line);
+}
+
+
+/* The first event of a run gathers the events below it, one per line with repeats counted on one line, and what
+ * the newest of them offers to do */
 static char *gather_notes(RoomView *view, guint position, CrimsonMessage *message, const char **action) {
 	GString *notes = g_string_new(NULL);
+	g_autofree char *line = NULL;
+	guint count = 0;
 	CrimsonMessage *current = message;
 	for (guint index = position;; index++) {
 		g_autofree char *plain = strip_irc_formatting(current->text);
-		g_string_append_printf(notes, "%s%s", notes->len ? "\n" : "", plain);
+		if (line && g_str_equal(line, plain)) {
+			count++;
+		} else {
+			if (line)
+				append_note(notes, line, count);
+			g_free(line);
+			line = g_steal_pointer(&plain);
+			count = 1;
+		}
 		if (current->action)
 			*action = current->action;
 		CrimsonMessage *next = get_message_at(view, index + 1);
@@ -308,6 +329,7 @@ static char *gather_notes(RoomView *view, guint position, CrimsonMessage *messag
 			break;
 		current = next;
 	}
+	append_note(notes, line, count);
 	return g_string_free(notes, FALSE);
 }
 

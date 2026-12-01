@@ -488,7 +488,7 @@ static void deliver_membership(CrimsonNetwork *network, const IrcMessage *messag
 		if (room && is_self && !load)
 			handle_own_join(network, room);
 		else if (room)
-			add_event(room, message, g_strdup_printf(TEXT_JOINED, sender), TRUE, NULL);
+			add_event(room, message, g_strdup_printf(TEXT_JOINED, sender), !is_self, NULL);
 	} else if (g_str_equal(command, "PART") && room) {
 		const char *reason = get_irc_parameter(message, 1);
 		stop_typing(room, sender);
