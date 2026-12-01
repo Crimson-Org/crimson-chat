@@ -11,6 +11,8 @@
 #define RPL_LIST 322
 #define RPL_LISTEND 323
 #define RPL_CHANNELMODEIS 324
+/* Not in that list, but sent by Atheme services, which Libera.Chat runs, for a room's link when joining */
+#define RPL_CHANNEL_URL 328
 #define RPL_WHOISACCOUNT 330
 #define RPL_TOPIC 332
 #define RPL_ENDOFINVEXLIST 347

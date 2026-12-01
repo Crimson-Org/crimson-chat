@@ -261,13 +261,32 @@ static gboolean is_from_ignored(CrimsonNetwork *network, const IrcMessage *messa
 }
 
 
+/* A service such as Atheme's ChanServ sends a room's welcome to the one joining, named by the room at its start as in
+ * "[#room] Welcome", so it shows in that room without the name, as WeeChat does */
+static CrimsonRoom *find_welcomed_room(CrimsonNetwork *network, CrimsonRoom *room, CrimsonMessage *line) {
+	if (room != network->server_room || !is_service_nick(line->sender) || !line->text || *line->text != '[')
+		return room;
+	const char *end = strstr(line->text, "] ");
+	if (!end)
+		return room;
+	g_autofree char *name = g_strndup(line->text + 1, end - line->text - 1);
+	CrimsonRoom *welcomed = find_room(network, name);
+	if (!welcomed || welcomed->kind != ROOM_CHANNEL)
+		return room;
+	char *text = g_strdup(end + strlen("] "));
+	g_free(line->text);
+	line->text = text;
+	return welcomed;
+}
+
+
 static void deliver_text(CrimsonNetwork *network, const IrcMessage *message, HistoryLoad *load) {
 	if (is_from_ignored(network, message))
 		return;
 	g_autoptr(CrimsonMessage) line = read_text_message(network, message, load != NULL);
 	if (!line)
 		return;
-	CrimsonRoom *room = load ? load->room : find_conversation(network, message);
+	CrimsonRoom *room = find_welcomed_room(network, load ? load->room : find_conversation(network, message), line);
 	if (line->is_own && !load && confirm_own_message(network, room, line, message))
 		return;
 	/* The server's own messages, such as a service naming the user's last login, are never a mention */
@@ -959,6 +978,11 @@ static void deliver_numeric(CrimsonNetwork *network, const IrcMessage *message) 
 			room->topic = g_strdup(get_last_irc_parameter(message));
 			announce_room_change(room);
 		}
+		return;
+	}
+	if (number == RPL_CHANNEL_URL) {
+		CrimsonRoom *room = find_room(network, get_irc_parameter(message, 1));
+		add_status(room ? room : network->server_room, message, get_last_irc_parameter(message));
 		return;
 	}
 	if (number == RPL_ENDOFNAMES) {
