@@ -62,10 +62,9 @@ void fill_room_avatar(AdwAvatar *avatar, CrimsonRoom *room, int size) {
 		gtk_widget_remove_css_class(GTK_WIDGET(avatar), "room-avatar");
 	else
 		gtk_widget_add_css_class(GTK_WIDGET(avatar), "room-avatar");
-	const char *own = room->kind == ROOM_CHANNEL ? find_own_picture(room->network, PICTURE_ROOM, room->name)
-		: room->kind == ROOM_PRIVATE ? find_own_picture(room->network, PICTURE_PERSON, room->name) : NULL;
+	const char *own = room->kind == ROOM_PRIVATE ? find_own_picture(room->network, PICTURE_PERSON, room->name) : NULL;
 	const char *url = room->kind == ROOM_SERVER ? pick_network_picture(room->network)
-		: own ? own : find_metadata(room, NULL, "avatar");
+		: room->kind == ROOM_CHANNEL ? pick_room_picture(room) : own ? own : find_metadata(room, NULL, "avatar");
 	g_autofree char *sized = fill_image_size(url, size * SHARP_SCREEN_SCALE);
 	show_avatar_image(avatar, sized);
 }

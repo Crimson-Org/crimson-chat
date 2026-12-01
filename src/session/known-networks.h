@@ -13,17 +13,23 @@ typedef enum {
 	KNOWN_LEGACY,
 } KnownNetworkGroup;
 
+/* A well known room, with the picture built into the app that shows when the server offers none */
+typedef struct {
+	const char *name, *picture;
+} KnownRoom;
+
 /* A well known network the server guide offers, with the logo built into the app and the rooms its room picker
- * leads with */
+ * leads with, ending with an empty room */
 typedef struct {
 	const char *name, *host, *about, *picture;
 	KnownNetworkGroup group;
 	int port;
 	gboolean uses_tls;
-	const char *const *default_rooms;
+	const KnownRoom *default_rooms;
 } KnownNetwork;
 
 extern const KnownNetwork KNOWN_NETWORKS[];
 extern const guint KNOWN_NETWORK_COUNT;
 
 const KnownNetwork *find_known_network(CrimsonNetwork *network);
+const KnownRoom *find_known_room(CrimsonNetwork *network, const char *name);

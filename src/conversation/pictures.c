@@ -160,6 +160,22 @@ static const char *find_shared_room_picture(CrimsonNetwork *network, const char 
 }
 
 
+/* The picture the server offers for everyone, or the one built into the app for a well known room */
+static const char *find_offered_room_picture(CrimsonNetwork *network, const char *name) {
+	const char *shared = find_shared_room_picture(network, name);
+	if (shared && *shared)
+		return shared;
+	const KnownRoom *known = find_known_room(network, name);
+	return known ? known->picture : NULL;
+}
+
+
+const char *pick_room_picture(CrimsonRoom *room) {
+	const char *own = find_own_picture(room->network, PICTURE_ROOM, room->name);
+	return own ? own : find_offered_room_picture(room->network, room->name);
+}
+
+
 /* The user's own picture as the form shows it, with a choice waiting for Save in place of the kept one */
 static const char *find_choice_own_picture(CrimsonNetwork *network, PictureChoice *choice) {
 	if (choice->has_pending)
@@ -176,7 +192,7 @@ static const char *pick_choice_picture(CrimsonNetwork *network, PictureChoice *c
 		return find_offered_network_picture(network);
 	if (choice->kind == PICTURE_PERSON)
 		return find_metadata(network->server_room, choice->name, "avatar");
-	return find_shared_room_picture(network, choice->name);
+	return find_offered_room_picture(network, choice->name);
 }
 
 

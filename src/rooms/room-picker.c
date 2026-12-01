@@ -233,12 +233,13 @@ static void show_rooms(GPtrArray *rooms, gpointer data) {
 		return;
 	}
 	const KnownNetwork *known = find_known_network(picker->network);
-	for (const char *const *name = known ? known->default_rooms : NULL; name && *name; name++) {
-		ListedRoom *room = find_listed_room(rooms, *name);
-		ListedRoom unlisted = {(char *)*name, NULL, 0};
+	for (const KnownRoom *known_room = known ? known->default_rooms : NULL; known_room && known_room->name;
+		known_room++) {
+		ListedRoom *room = find_listed_room(rooms, known_room->name);
+		ListedRoom unlisted = {(char *)known_room->name, NULL, 0};
 		add_room(picker, room ? room : &unlisted);
 		/* A ticked default room follows the server's own spelling of its name */
-		if (room && g_hash_table_remove(picker->chosen, *name))
+		if (room && g_hash_table_remove(picker->chosen, known_room->name))
 			g_hash_table_add(picker->chosen, g_strdup(room->name));
 	}
 	guint shown = MIN(rooms->len, ROOMS_SHOWN);
@@ -340,9 +341,10 @@ static GtkWidget *create_rooms_page(Picker *picker) {
 
 static void tick_default_rooms(Picker *picker) {
 	const KnownNetwork *known = find_known_network(picker->network);
-	for (const char *const *name = known ? known->default_rooms : NULL; name && *name; name++)
-		if (!is_joined(picker, *name))
-			g_hash_table_add(picker->chosen, g_strdup(*name));
+	for (const KnownRoom *known_room = known ? known->default_rooms : NULL; known_room && known_room->name;
+		known_room++)
+		if (!is_joined(picker, known_room->name))
+			g_hash_table_add(picker->chosen, g_strdup(known_room->name));
 }
 
 

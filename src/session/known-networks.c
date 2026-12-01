@@ -1,7 +1,8 @@
 #include "lang/en.h"
 #include "session/known-networks.h"
+#include "session/model.h"
 
-static const char *const LIBERA_ROOMS[] = {"#crimson", NULL};
+static const KnownRoom LIBERA_ROOMS[] = {{"#crimson", "icon:room-crimson"}, {NULL, NULL}};
 
 /* Modern networks are those the ircv3.net network table shows with broad IRCv3 support, legacy ones are the largest
  * of the rest, and both groups go from most to fewest users on netsplit.de */
@@ -37,4 +38,16 @@ const KnownNetwork *find_known_network(CrimsonNetwork *network) {
 	if (network->bouncer_id)
 		return find_known_host(g_hash_table_lookup(network->attributes, "host"));
 	return find_known_host(network->session ? network->session->record->host : NULL);
+}
+
+
+/* A well known room of the network the server is, matched by the server's own rules for names */
+const KnownRoom *find_known_room(CrimsonNetwork *network, const char *name) {
+	const KnownNetwork *known = find_known_network(network);
+	IrcState *state = get_network_state(network);
+	IrcCasemap casemap = state ? state->casemap : CASEMAP_RFC1459;
+	for (const KnownRoom *room = known ? known->default_rooms : NULL; room && room->name; room++)
+		if (name && are_irc_names_equal(casemap, room->name, name))
+			return room;
+	return NULL;
 }

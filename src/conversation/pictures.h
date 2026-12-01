@@ -15,6 +15,7 @@ const char *find_own_picture(CrimsonNetwork *network, PictureKind kind, const ch
 /* The picture to show: the user's own, or else the one the server offers */
 const char *pick_network_picture(CrimsonNetwork *network);
 const char *pick_person_picture(CrimsonRoom *room, const char *nick);
+const char *pick_room_picture(CrimsonRoom *room);
 /* Clicking the avatar calls change with data, and its corner button calls change, or remove once
  * show_picture_removable says a picture is set; returns the widget to place where the avatar would go */
 GtkWidget *offer_picture_change(GtkWidget *avatar, GCallback change, GCallback remove, gpointer data);
