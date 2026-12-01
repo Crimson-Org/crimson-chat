@@ -907,6 +907,7 @@ GtkWidget *create_message_row(void) {
 	parts->day_pill = create_pill(NULL, "day-pill");
 	parts->read_line = create_read_line();
 	parts->event_pill = create_pill(NULL, "event-pill");
+	ask_before_label_links(parts->event_pill);
 	GtkGesture *click = gtk_gesture_click_new();
 	g_signal_connect(click, "released", G_CALLBACK(click_note), parts);
 	gtk_widget_add_controller(parts->event_pill, GTK_EVENT_CONTROLLER(click));
@@ -942,15 +943,17 @@ static void show_day(GtkWidget *row, RowParts *parts, CrimsonMessage *message) {
 /* Events and the server's own short lines both show as a pill in the middle of the chat, which can be clicked
  * where it offers help */
 static void show_notes(RowParts *parts, CrimsonMessage *message, const char *notes, const char *action) {
-	g_autofree char *status = message && message->kind == MESSAGE_STATUS ? strip_irc_formatting(message->text)
-		: NULL;
+	const char *status = message && message->kind == MESSAGE_STATUS ? message->text : NULL;
 	const char *text = notes ? notes : status;
 	parts->note_action = text ? action : NULL;
 	gtk_widget_set_visible(parts->event_pill, text != NULL);
 	gtk_widget_set_cursor_from_name(parts->event_pill, parts->note_action ? "pointer" : NULL);
 	if (!text)
 		return;
-	gtk_label_set_text(GTK_LABEL(parts->event_pill), text);
+	/* Colours stay out of the pill, while its links open like those in messages */
+	g_autofree char *plain = strip_irc_formatting(text);
+	g_autofree char *markup = format_irc_markup(plain);
+	gtk_label_set_markup(GTK_LABEL(parts->event_pill), markup);
 	set_class(parts->event_pill, "merged", strchr(text, '\n') != NULL);
 }
 
