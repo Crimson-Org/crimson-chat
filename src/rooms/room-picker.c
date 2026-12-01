@@ -2,6 +2,7 @@
 
 #include "lang/en.h"
 #include "rooms/room-picker.h"
+#include "session/known-networks.h"
 #include "window/dialogs.h"
 #include "window/wizards.h"
 #include "common/widgets/spacing.h"
@@ -195,12 +196,35 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Picke
 	gtk_widget_set_visible(topic, room && room->topic && *room->topic);
 	/* The topic is cut to one line in the list, so pointing at the room shows all of it */
 	gtk_widget_set_tooltip_text(check, room && room->topic && *room->topic ? room->topic : NULL);
-	g_autofree char *users = joined ? g_strdup(TEXT_ALREADY_JOINED) : format_count(room ? room->users : 0);
-	gtk_label_set_text(g_object_get_data(G_OBJECT(check), "users"), users);
-	gtk_widget_set_visible(g_object_get_data(G_OBJECT(check), "people"), !joined);
+	/* A default room the server did not list has no count to show */
+	gboolean has_count = room && room->users;
+	g_autofree char *users = joined ? g_strdup(TEXT_ALREADY_JOINED) : has_count ? format_count(room->users) : NULL;
+	gtk_label_set_text(g_object_get_data(G_OBJECT(check), "users"), users ? users : "");
+	gtk_widget_set_visible(g_object_get_data(G_OBJECT(check), "people"), !joined && has_count);
 }
 
 
+static ListedRoom *find_listed_room(GPtrArray *rooms, const char *name) {
+	for (guint index = 0; index < rooms->len; index++) {
+		ListedRoom *room = g_ptr_array_index(rooms, index);
+		if (g_ascii_strcasecmp(room->name, name) == 0)
+			return room;
+	}
+	return NULL;
+}
+
+
+static void add_room(Picker *picker, const ListedRoom *room) {
+	ListedRoom *copy = g_new0(ListedRoom, 1);
+	copy->name = g_strdup(room->name);
+	copy->topic = g_strdup(room->topic);
+	copy->users = room->users;
+	g_hash_table_replace(picker->rooms, copy->name, copy);
+	gtk_string_list_append(picker->names, copy->name);
+}
+
+
+/* A well known network's default rooms lead the list, whether the server lists them or not */
 static void show_rooms(GPtrArray *rooms, gpointer data) {
 	Picker *picker = data;
 	if (!rooms) {
@@ -208,15 +232,20 @@ static void show_rooms(GPtrArray *rooms, gpointer data) {
 		adw_dialog_close(picker->dialog);
 		return;
 	}
+	const KnownNetwork *known = find_known_network(picker->network);
+	for (const char *const *name = known ? known->default_rooms : NULL; name && *name; name++) {
+		ListedRoom *room = find_listed_room(rooms, *name);
+		ListedRoom unlisted = {(char *)*name, NULL, 0};
+		add_room(picker, room ? room : &unlisted);
+		/* A ticked default room follows the server's own spelling of its name */
+		if (room && g_hash_table_remove(picker->chosen, *name))
+			g_hash_table_add(picker->chosen, g_strdup(room->name));
+	}
 	guint shown = MIN(rooms->len, ROOMS_SHOWN);
 	for (guint index = 0; index < shown; index++) {
 		ListedRoom *room = g_ptr_array_index(rooms, index);
-		ListedRoom *copy = g_new0(ListedRoom, 1);
-		copy->name = g_strdup(room->name);
-		copy->topic = g_strdup(room->topic);
-		copy->users = room->users;
-		g_hash_table_replace(picker->rooms, copy->name, copy);
-		gtk_string_list_append(picker->names, room->name);
+		if (!g_hash_table_contains(picker->rooms, room->name))
+			add_room(picker, room);
 	}
 	g_clear_handle_id(&picker->wait_source, g_source_remove);
 	gtk_stack_set_visible_child_name(GTK_STACK(picker->stack), "rooms");
@@ -309,7 +338,16 @@ static GtkWidget *create_rooms_page(Picker *picker) {
 }
 
 
-AdwNavigationPage *create_room_picker_page(Window *window, CrimsonNetwork *network, AdwDialog *dialog) {
+static void tick_default_rooms(Picker *picker) {
+	const KnownNetwork *known = find_known_network(picker->network);
+	for (const char *const *name = known ? known->default_rooms : NULL; name && *name; name++)
+		if (!is_joined(picker, *name))
+			g_hash_table_add(picker->chosen, g_strdup(*name));
+}
+
+
+AdwNavigationPage *create_room_picker_page(Window *window, CrimsonNetwork *network, AdwDialog *dialog,
+	gboolean is_new_server) {
 	Picker *picker = g_new0(Picker, 1);
 	picker->window = window;
 	picker->network = network;
@@ -320,6 +358,10 @@ AdwNavigationPage *create_room_picker_page(Window *window, CrimsonNetwork *netwo
 	picker->stack = gtk_stack_new();
 	gtk_stack_add_named(GTK_STACK(picker->stack), create_loading_page(picker), "loading");
 	gtk_stack_add_named(GTK_STACK(picker->stack), create_rooms_page(picker), "rooms");
+	if (is_new_server) {
+		tick_default_rooms(picker);
+		refresh_join_button(picker);
+	}
 	GtkWidget *toolbar = adw_toolbar_view_new();
 	GtkWidget *header = adw_header_bar_new();
 	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP_ROOMS));
@@ -341,7 +383,7 @@ void show_room_picker(Window *window, CrimsonNetwork *network) {
 	adw_dialog_set_content_width(dialog, DIALOG_WIDTH);
 	adw_dialog_set_content_height(dialog, DIALOG_HEIGHT);
 	GtkWidget *pages = adw_navigation_view_new();
-	adw_navigation_view_push(ADW_NAVIGATION_VIEW(pages), create_room_picker_page(window, network, dialog));
+	adw_navigation_view_push(ADW_NAVIGATION_VIEW(pages), create_room_picker_page(window, network, dialog, FALSE));
 	adw_dialog_set_child(dialog, pages);
 	adw_dialog_present(dialog, GTK_WIDGET(window->window));
 }

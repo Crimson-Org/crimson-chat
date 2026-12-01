@@ -243,7 +243,6 @@
 
 /* Guides for adding a server or a bouncer */
 #define TEXT_PICK_NETWORK_TITLE "Pick a Server"
-#define TEXT_CRIMSON_ABOUT "The Crimson community"
 #define TEXT_LIBERA_ABOUT "Open source projects"
 #define TEXT_ERGO_ABOUT "Ergo server development"
 #define TEXT_HACKINT_ABOUT "Hackers and makers"
@@ -382,7 +381,7 @@
 #define TEXT_HELP_BOUNCER "A bouncer is a small server that stays connected for you. It keeps your rooms joined and saves messages while this computer is off. Its owner gives you an address and a login, often through an invite link."
 #define TEXT_HELP_BOUNCER_ADDRESS "The bouncer's address and port, from its owner. An invite link fills these in for you."
 #define TEXT_HELP_LOGIN "The username and password you chose when you signed up on the bouncer's invite page."
-#define TEXT_HELP_PICK "Crimson is the app's own server. Modern servers support today's chat features, and legacy servers are bigger but older. You can add more later."
+#define TEXT_HELP_PICK "Modern servers support today's chat features, and legacy servers are bigger but older. You can add more later."
 #define TEXT_HELP_PICK_MODERN "These networks support modern chat features such as history, replies and reactions. Pick one to start; you can add more later."
 #define TEXT_HELP_PICK_LEGACY "These networks are large and long running, but most modern chat features do not work there. Some only take unencrypted connections, which others along the way can read."
 #define TEXT_HELP_PICK_ON_BOUNCER "Your bouncer will connect to the server you pick and stay there for you. You can add more later."

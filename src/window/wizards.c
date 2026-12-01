@@ -197,7 +197,7 @@ static void finish_connecting(Guide *guide) {
 		return;
 	}
 	choose_network(guide->window, guide->network);
-	AdwNavigationPage *picker = create_room_picker_page(guide->window, guide->network, guide->dialog);
+	AdwNavigationPage *picker = create_room_picker_page(guide->window, guide->network, guide->dialog, TRUE);
 	adw_navigation_view_replace(guide->pages, &picker, 1);
 }
 
@@ -483,12 +483,18 @@ static void pick_network(GtkListBox *list, GtkListBoxRow *row, Guide *guide) {
 }
 
 
-static GtkWidget *create_network_list(Guide *guide, KnownNetworkGroup group) {
+static GtkWidget *create_pick_list(Guide *guide) {
 	GtkWidget *list = create_boxed_list();
+	g_signal_connect(list, "row-activated", G_CALLBACK(pick_network), guide);
+	return list;
+}
+
+
+static GtkWidget *create_network_list(Guide *guide, KnownNetworkGroup group) {
+	GtkWidget *list = create_pick_list(guide);
 	for (guint index = 0; index < KNOWN_NETWORK_COUNT; index++)
 		if (KNOWN_NETWORKS[index].group == group)
 			gtk_list_box_append(GTK_LIST_BOX(list), create_known_network_row(&KNOWN_NETWORKS[index]));
-	g_signal_connect(list, "row-activated", G_CALLBACK(pick_network), guide);
 	return list;
 }
 
@@ -503,7 +509,7 @@ static void push_shelf_step(Guide *guide, guint shelf) {
 void show_server_guide(Window *window) {
 	Guide *guide = create_guide(window, TEXT_ADD_SERVER_TITLE);
 	guide->bouncer = find_bouncer(window->chat);
-	GtkWidget *list = create_network_list(guide, KNOWN_FEATURED);
+	GtkWidget *list = create_pick_list(guide);
 	for (guint shelf = 0; shelf < G_N_ELEMENTS(NETWORK_SHELVES); shelf++) {
 		GtkWidget *row = create_network_row(NETWORK_SHELVES[shelf].title, NETWORK_SHELVES[shelf].about, NULL,
 			NETWORK_SHELVES[shelf].icon, NULL);

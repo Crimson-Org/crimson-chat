@@ -62,19 +62,11 @@ const char *find_own_picture(CrimsonNetwork *network, PictureKind kind, const ch
 }
 
 
-/* The address a server is reached at, kept by the bouncer for its networks and in the account otherwise */
-static const char *read_network_host(CrimsonNetwork *network) {
-	if (network->bouncer_id)
-		return g_hash_table_lookup(network->attributes, "host");
-	return network->session ? network->session->record->host : NULL;
-}
-
-
 /* The picture the server itself offers, or the logo built into the app for a well known network */
 static const char *find_offered_network_picture(CrimsonNetwork *network) {
 	if (network->icon_url)
 		return network->icon_url;
-	const KnownNetwork *known = find_known_network(read_network_host(network));
+	const KnownNetwork *known = find_known_network(network);
 	return known ? known->picture : NULL;
 }
 
