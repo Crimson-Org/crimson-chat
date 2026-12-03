@@ -27,7 +27,7 @@ GtkWidget *create_message_row(void);
 typedef struct {
 	CrimsonMessage *previous;
 	gboolean starts_unread, ends_group;
-	/* An event run's notes one per line on its first row, and NULL on the rest, which draw nothing */
+	/* The notes of the event run the row stands for, one per line, or NULL on other rows */
 	const char *notes;
 	/* What clicking the run's pill does, from its newest event that offers something, or NULL */
 	const char *action;
@@ -37,8 +37,6 @@ typedef struct {
  * above it where the messages not yet read start */
 void fill_message_row(GtkWidget *row, CrimsonMessage *message, const RowPlace *place, CrimsonRoom *room,
 	const MessageActions *actions);
-/* Events following each other on the same day show as one pill on the run's first row */
-gboolean continues_note_run(CrimsonMessage *message, CrimsonMessage *previous, gboolean starts_unread);
 /* The new messages start a group of their own, as does another person, a long pause or a new day */
 gboolean starts_message_group(CrimsonMessage *message, CrimsonMessage *previous, gboolean starts_unread);
 /* Where a row of someone else's message holds its avatar, the avatar itself on a group's first row and an empty

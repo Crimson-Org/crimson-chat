@@ -718,11 +718,6 @@ headerbar.title-bar {
 	padding: var(--spacing-small) 14px;
 }
 
-/* An event inside a run takes no room, since the run's first row shows it */
-.message-row.folded-note {
-	padding: 0;
-}
-
 /* Where the new messages start, quieter than the day headings, with as much room below it as the row's own
  * padding and the row above leave over it */
 .read-line {

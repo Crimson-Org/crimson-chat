@@ -6,6 +6,7 @@
 #include "conversation/formatting.h"
 #include "conversation/images.h"
 #include "conversation/message-row.h"
+#include "conversation/row-list.h"
 #include "conversation/message-search.h"
 #include "app/notifications.h"
 #include "rooms/room-look.h"
@@ -62,16 +63,14 @@ typedef struct {
 	Conversation *conversation;
 	CrimsonRoom *room;
 	GtkWidget *scroller, *list_view;
-	/* The room's messages without the joins and leaves the setting hides */
-	GtkFilterListModel *shown_messages;
+	/* The room's messages as the rows the chat shows */
+	RowList *rows;
 	GtkNoSelection *messages;
 	/* The view follows the newest message until the user scrolls away from it */
 	gboolean is_pinned, has_user_scrolled;
 	gulong layout_handler;
-	/* The last moment read when new messages started coming in unseen, which a line in the chat marks until the
-	 * user leaves the room */
-	gint64 read_line;
-	gboolean has_read_line, was_unread;
+	/* Whether new messages were coming in unseen, which a line in the chat marks until the user leaves the room */
+	gboolean was_unread;
 	/* When the room was last shown, so the view shown longest ago is let go first */
 	gint64 shown_time;
 } RoomView;
@@ -99,7 +98,6 @@ struct Conversation {
 	GtkWidget *room_header, *empty_header, *back_button;
 	GtkWidget *member_view, *empty_note, *loading_spinner, *members_title;
 	GtkStringList *members;
-	gboolean shows_events;
 	Composer *composer;
 	CrimsonRoom *room;
 	gulong room_handler;
@@ -281,16 +279,9 @@ static CrimsonMessage *get_message_at(RoomView *view, guint position) {
 }
 
 
-/* The line needs something read above it, so a chat with no earlier activity shows none */
-static gboolean starts_unread(RoomView *view, CrimsonMessage *message, CrimsonMessage *previous) {
-	gint64 line = view->read_line;
-	return view->has_read_line && previous && message->time > line && previous->time <= line;
-}
-
-
 static gboolean ends_group_at(RoomView *view, guint position, CrimsonMessage *message) {
 	CrimsonMessage *next = get_message_at(view, position + 1);
-	return !next || starts_message_group(next, message, starts_unread(view, next, message));
+	return !next || starts_message_group(next, message, starts_unread_row(view->rows, next, message));
 }
 
 
@@ -304,15 +295,16 @@ static void append_note(GString *notes, const char *line, guint count) {
 }
 
 
-/* The first event of a run gathers the events below it, one per line with repeats counted on one line, and what
- * the newest of them offers to do */
-static char *gather_notes(RoomView *view, guint position, CrimsonMessage *message, const char **action) {
+/* A run of events shows one per line with repeats counted on one line, and offers what the newest of them that
+ * offers anything does */
+static char *gather_notes(RoomView *view, guint position, const char **action) {
+	g_autoptr(GPtrArray) events = list_row_events(view->rows, position);
 	GString *notes = g_string_new(NULL);
 	g_autofree char *line = NULL;
 	guint count = 0;
-	CrimsonMessage *current = message;
-	for (guint index = position;; index++) {
-		g_autofree char *plain = strip_irc_formatting(current->text);
+	for (guint index = 0; index < events->len; index++) {
+		CrimsonMessage *event = g_ptr_array_index(events, index);
+		g_autofree char *plain = strip_irc_formatting(event->text);
 		if (line && g_str_equal(line, plain)) {
 			count++;
 		} else {
@@ -322,12 +314,8 @@ static char *gather_notes(RoomView *view, guint position, CrimsonMessage *messag
 			line = g_steal_pointer(&plain);
 			count = 1;
 		}
-		if (current->action)
-			*action = current->action;
-		CrimsonMessage *next = get_message_at(view, index + 1);
-		if (!next || !continues_note_run(next, current, starts_unread(view, next, current)))
-			break;
-		current = next;
+		if (event->action)
+			*action = event->action;
 	}
 	append_note(notes, line, count);
 	return g_string_free(notes, FALSE);
@@ -338,11 +326,9 @@ static void fill_row(RoomView *view, GtkListItem *item) {
 	CrimsonMessage *message = gtk_list_item_get_item(item);
 	guint position = gtk_list_item_get_position(item);
 	CrimsonMessage *previous = position ? get_message_at(view, position - 1) : NULL;
-	RowPlace place = {previous, starts_unread(view, message, previous), ends_group_at(view, position, message),
-		NULL, NULL};
-	g_autofree char *notes = NULL;
-	if (message->kind == MESSAGE_EVENT && !continues_note_run(message, previous, place.starts_unread))
-		notes = gather_notes(view, position, message, &place.action);
+	RowPlace place = {previous, starts_unread_row(view->rows, message, previous),
+		ends_group_at(view, position, message), NULL, NULL};
+	g_autofree char *notes = message->kind == MESSAGE_EVENT ? gather_notes(view, position, &place.action) : NULL;
 	place.notes = notes;
 	fill_message_row(gtk_list_item_get_child(item), message, &place, view->room, &view->conversation->actions);
 }
@@ -667,12 +653,6 @@ static void sound_new_message(GListModel *messages, guint position, guint remove
 }
 
 
-static gboolean is_message_shown(gpointer item, gpointer data) {
-	Conversation *conversation = data;
-	return !CRIMSON_MESSAGE(item)->is_membership || conversation->shows_events;
-}
-
-
 static GtkWidget *create_jump_button(Conversation *conversation) {
 	conversation->jump_icons = gtk_stack_new();
 	gtk_stack_add_named(GTK_STACK(conversation->jump_icons), gtk_image_new_from_icon_name("go-down-symbolic"),
@@ -732,7 +712,6 @@ static void hide_unseen_views(Conversation *conversation) {
 
 /* The kept rooms' chats sit in one place under the floating avatars, notes and jump button they all share */
 static GtkWidget *create_message_area(Conversation *conversation) {
-	conversation->shows_events = get_settings()->shows_events;
 	conversation->views = g_hash_table_new(NULL, NULL);
 	g_queue_init(&conversation->waiting_builds);
 	conversation->views_stack = gtk_stack_new();
@@ -791,9 +770,8 @@ static RoomView *create_room_view(Conversation *conversation, CrimsonRoom *room)
 	view->conversation = conversation;
 	view->room = g_object_ref(room);
 	view->is_pinned = TRUE;
-	GtkCustomFilter *filter = gtk_custom_filter_new(is_message_shown, conversation, NULL);
-	view->shown_messages = gtk_filter_list_model_new(G_LIST_MODEL(g_object_ref(room->messages)), GTK_FILTER(filter));
-	view->messages = gtk_no_selection_new(G_LIST_MODEL(g_object_ref(view->shown_messages)));
+	view->rows = create_row_list(G_LIST_MODEL(room->messages), get_settings()->shows_events);
+	view->messages = gtk_no_selection_new(G_LIST_MODEL(g_object_ref(view->rows)));
 	GtkListItemFactory *factory = gtk_signal_list_item_factory_new();
 	g_signal_connect(factory, "setup", G_CALLBACK(set_up_message), view);
 	g_signal_connect(factory, "bind", G_CALLBACK(bind_message), view);
@@ -830,7 +808,7 @@ static void free_room_view(RoomView *view) {
 	g_signal_handlers_disconnect_by_data(view->messages, view);
 	gtk_stack_remove(GTK_STACK(conversation->views_stack), view->scroller);
 	g_object_unref(view->messages);
-	g_object_unref(view->shown_messages);
+	g_object_unref(view->rows);
 	g_object_unref(view->room);
 	g_free(view);
 }
@@ -1686,27 +1664,21 @@ static void show_waiting_count(Conversation *conversation) {
 }
 
 
-/* Turning joins and leaves on or off fills each kept list again, since any group and day line may change */
+/* Every kept chat follows the setting for joins and leaves */
 static void follow_event_setting(Conversation *conversation) {
-	gboolean shows_events = get_settings()->shows_events;
-	if (shows_events == conversation->shows_events)
-		return;
-	conversation->shows_events = shows_events;
 	GHashTableIter iterator;
-	gpointer room, value;
+	gpointer value;
 	g_hash_table_iter_init(&iterator, conversation->views);
-	while (g_hash_table_iter_next(&iterator, &room, &value)) {
-		RoomView *view = value;
-		gtk_filter_list_model_set_model(view->shown_messages, NULL);
-		gtk_filter_list_model_set_model(view->shown_messages, G_LIST_MODEL(view->room->messages));
-	}
+	while (g_hash_table_iter_next(&iterator, NULL, &value))
+		show_row_list_membership(((RoomView *)value)->rows, get_settings()->shows_events);
 }
 
 
 void refresh_conversation(Conversation *conversation) {
+	/* The kept chats follow the setting even while none is open, as when a narrow window shows its room list */
+	follow_event_setting(conversation);
 	if (!conversation->room)
 		return;
-	follow_event_setting(conversation);
 	show_waiting_count(conversation);
 	follow_connection(conversation);
 	fill_header(conversation);
@@ -1718,40 +1690,13 @@ void refresh_conversation(Conversation *conversation) {
 }
 
 
-/* The first shown message after a moment, whose row shows the line */
-static CrimsonMessage *find_message_after(RoomView *view, gint64 time) {
-	GListModel *messages = G_LIST_MODEL(view->messages);
-	CrimsonMessage *found = NULL;
-	for (guint index = g_list_model_get_n_items(messages); index > 0; index--) {
-		g_autoptr(CrimsonMessage) message = g_list_model_get_item(messages, index - 1);
-		if (message->time <= time)
-			break;
-		found = message;
-	}
-	return found;
-}
-
-
-/* The rows on either side of the line draw again, which their messages' change signal does */
-static void set_read_line(RoomView *view, gboolean has_line, gint64 time) {
-	CrimsonMessage *old = view->has_read_line ? find_message_after(view, view->read_line) : NULL;
-	view->read_line = has_line ? time : 0;
-	view->has_read_line = has_line;
-	CrimsonMessage *new = has_line ? find_message_after(view, time) : NULL;
-	if (old && old != new)
-		announce_message_change(old);
-	if (new)
-		announce_message_change(new);
-}
-
-
 static void follow_room(CrimsonRoom *room, Conversation *conversation) {
 	/* Messages arriving while the user reads along are read at once, so only unseen ones start a line */
 	RoomView *view = conversation->view;
 	gboolean is_unread = room->unread_count > 0;
 	gboolean is_seen = view->is_pinned && is_room_in_view(conversation->window, room);
 	if (is_unread && !view->was_unread && !is_seen)
-		set_read_line(view, TRUE, room->read_time);
+		set_row_list_read_line(view->rows, TRUE, room->read_time);
 	view->was_unread = is_unread;
 	refresh_conversation(conversation);
 	reach_wanted_message(conversation);
@@ -1764,7 +1709,7 @@ static void show_room_view(Conversation *conversation, RoomView *view) {
 	view->shown_time = g_get_monotonic_time();
 	conversation->view = view;
 	view->was_unread = room->unread_count > 0;
-	set_read_line(view, view->was_unread, room->read_time);
+	set_row_list_read_line(view->rows, view->was_unread, room->read_time);
 	pin_to_bottom(view);
 	/* The wide window fades quickly from one chat to the next, while the narrow window's own page slide moves it */
 	gtk_stack_set_transition_type(GTK_STACK(conversation->views_stack), conversation->is_narrow
@@ -1863,7 +1808,7 @@ void clear_read_line(Conversation *conversation, CrimsonRoom *room) {
 	if (!view)
 		return;
 	view->was_unread = FALSE;
-	set_read_line(view, FALSE, 0);
+	set_row_list_read_line(view->rows, FALSE, 0);
 }
 
 

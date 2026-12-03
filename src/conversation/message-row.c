@@ -920,12 +920,6 @@ GtkWidget *create_message_row(void) {
 }
 
 
-gboolean continues_note_run(CrimsonMessage *message, CrimsonMessage *previous, gboolean starts_unread) {
-	return message->kind == MESSAGE_EVENT && previous && previous->kind == MESSAGE_EVENT && !starts_unread
-		&& is_same_day(previous->time, message->time);
-}
-
-
 static void show_day(GtkWidget *row, RowParts *parts, CrimsonMessage *message) {
 	gtk_widget_set_visible(parts->day_pill, message != NULL);
 	set_class(row, "day-start", message != NULL);
@@ -1132,15 +1126,11 @@ void fill_message_row(GtkWidget *row, CrimsonMessage *message, const RowPlace *p
 	g_set_object(&parts->context.message, message);
 	parts->context.actions = actions;
 	CrimsonMessage *previous = place->previous;
-	/* An event inside a run is already a line of the pill on the run's first row */
-	gboolean is_folded = message->kind == MESSAGE_EVENT && !place->notes;
-	set_class(row, "folded-note", is_folded);
 	gboolean is_new_day = !previous || !is_same_day(previous->time, message->time);
-	show_day(row, parts, !is_folded && is_new_day && message->kind != MESSAGE_STATUS ? message : NULL);
-	gtk_widget_set_visible(parts->read_line, !is_folded && place->starts_unread);
-	show_notes(parts, is_folded ? NULL : message, is_folded ? NULL : place->notes, place->notes ? place->action
-		: message->action);
-	gboolean is_spoken = !is_folded && message->kind != MESSAGE_EVENT && message->kind != MESSAGE_STATUS;
+	show_day(row, parts, is_new_day && message->kind != MESSAGE_STATUS ? message : NULL);
+	gtk_widget_set_visible(parts->read_line, place->starts_unread);
+	show_notes(parts, message, place->notes, place->notes ? place->action : message->action);
+	gboolean is_spoken = message->kind != MESSAGE_EVENT && message->kind != MESSAGE_STATUS;
 	gtk_widget_set_visible(parts->line, is_spoken);
 	/* The new messages start a group of their own, so the first one shows who wrote it again */
 	gboolean is_first = is_spoken && starts_message_group(message, previous, place->starts_unread);

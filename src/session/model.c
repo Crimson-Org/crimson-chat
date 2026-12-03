@@ -213,43 +213,6 @@ static guint find_insert_position(CrimsonRoom *room, gint64 time) {
 }
 
 
-static gboolean is_message_note(CrimsonRoom *room, guint position) {
-	g_autoptr(CrimsonMessage) message = g_list_model_get_item(G_LIST_MODEL(room->messages), position);
-	return message->kind == MESSAGE_EVENT || message->kind == MESSAGE_STATUS;
-}
-
-
-/* Tells the rows of the messages from first up to end to draw again, since a list keeps the row of a message put
- * back in place as it was */
-static void redraw_messages(GListStore *messages, guint first, guint end) {
-	end = MIN(end, g_list_model_get_n_items(G_LIST_MODEL(messages)));
-	for (guint position = first; position < end; position++) {
-		g_autoptr(CrimsonMessage) message = g_list_model_get_item(G_LIST_MODEL(messages), position);
-		announce_message_change(message);
-	}
-}
-
-
-/* The message after new ones may now continue their group or lose its date line, and the one before may no longer
- * end its group, so both are drawn again, reaching past events that may be hidden to the nearest bubbles */
-static void redraw_around(CrimsonRoom *room, guint position, guint added) {
-	guint last = position + added;
-	while (last < g_list_model_get_n_items(G_LIST_MODEL(room->messages)) && is_message_note(room, last))
-		last++;
-	redraw_messages(room->messages, position + added, last + 1);
-	guint first = position;
-	while (first > 0 && is_message_note(room, first - 1))
-		first--;
-	redraw_messages(room->messages, first ? first - 1 : 0, position);
-}
-
-
-static void add_message_run(CrimsonRoom *room, GPtrArray *batch, guint start, guint end, guint position) {
-	g_list_store_splice(room->messages, position, 0, batch->pdata + start, end - start);
-	redraw_around(room, position, end - start);
-}
-
-
 static int compare_message_times(gconstpointer first, gconstpointer second) {
 	gint64 one = (*(CrimsonMessage *const *)first)->time, other = (*(CrimsonMessage *const *)second)->time;
 	return (one > other) - (one < other);
@@ -264,7 +227,7 @@ static void add_batch(CrimsonRoom *room, GPtrArray *batch) {
 	CrimsonMessage *newest = g_ptr_array_index(batch, batch->len - 1);
 	g_autoptr(CrimsonMessage) first = g_list_model_get_item(messages, 0);
 	if (first && newest->time <= first->time) {
-		add_message_run(room, batch, 0, batch->len, 0);
+		g_list_store_splice(room->messages, 0, 0, batch->pdata, batch->len);
 		return;
 	}
 	for (guint start = 0, end; start < batch->len; start = end) {
@@ -274,7 +237,7 @@ static void add_batch(CrimsonRoom *room, GPtrArray *batch) {
 			if (next && ((CrimsonMessage *)g_ptr_array_index(batch, end))->time >= next->time)
 				break;
 		}
-		add_message_run(room, batch, start, end, position);
+		g_list_store_splice(room->messages, position, 0, batch->pdata + start, end - start);
 	}
 }
 
@@ -308,7 +271,6 @@ gboolean insert_room_message(CrimsonRoom *room, CrimsonMessage *message) {
 	} else {
 		guint position = find_insert_position(room, message->time);
 		g_list_store_insert(room->messages, position, message);
-		redraw_around(room, position, 1);
 	}
 	if (message->time >= room->last_time && message->kind != MESSAGE_EVENT) {
 		room->last_time = message->time;
@@ -342,9 +304,7 @@ void fail_pending_messages(CrimsonRoom *room, const char *problem) {
 
 
 void add_upload_message(CrimsonRoom *room, CrimsonMessage *message) {
-	guint position = g_list_model_get_n_items(G_LIST_MODEL(room->messages));
 	g_list_store_append(room->messages, message);
-	redraw_around(room, position, 1);
 }
 
 
@@ -355,7 +315,6 @@ void remove_room_message(CrimsonRoom *room, CrimsonMessage *message) {
 	if (message->id && g_hash_table_lookup(room->by_id, message->id) == message)
 		g_hash_table_remove(room->by_id, message->id);
 	g_list_store_remove(room->messages, position);
-	redraw_around(room, position, 0);
 }
 
 
