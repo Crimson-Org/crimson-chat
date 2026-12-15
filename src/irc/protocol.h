@@ -15,6 +15,9 @@
 #define SEARCH_BATCH CRIMSON_NAMESPACE "search"
 /* The tag that names the network a line belongs to */
 #define NETWORK_TAG CRIMSON_NAMESPACE "network"
+/* The tag the bouncer marks the user's own messages with as it keeps them, since the nick they were sent under can
+ * change later */
+#define OWN_TAG CRIMSON_NAMESPACE "own"
 /* The network attributes that say whether the bouncer reconnects by itself, and what kind of problem stopped it */
 #define RETRY_ATTRIBUTE CRIMSON_NAMESPACE "retrying"
 #define FAILURE_ATTRIBUTE CRIMSON_NAMESPACE "failure"

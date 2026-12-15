@@ -68,6 +68,9 @@ void store_upstream_message(Upstream *upstream, IrcMessage *message, GPtrArray *
 		set_irc_tag(message, "msgid", message_id);
 	}
 	IrcState *state = get_irc_client_state(upstream->client);
+	g_autofree char *sender = get_source_nick(message->source);
+	if (is_own_nick(state, sender))
+		set_irc_tag(message, OWN_TAG, NULL);
 	keep_normal_time(message);
 	g_autofree char *line = format_irc_line(message);
 	const char *time = get_irc_tag(message, "time");

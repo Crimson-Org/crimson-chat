@@ -110,6 +110,12 @@ static gboolean contains_word(const char *text, const char *word) {
 }
 
 
+/* The bouncer marks the user's own lines as it keeps them, so a line sent under an earlier nick stays theirs */
+static gboolean is_own_line(IrcState *state, const IrcMessage *message, const char *sender) {
+	return has_irc_tag(message, OWN_TAG) || is_own_nick(state, sender);
+}
+
+
 static gboolean is_mention(CrimsonNetwork *network, const char *text) {
 	IrcState *state = get_network_state(network);
 	if (state && contains_word(text, state->nick))
@@ -142,7 +148,7 @@ static CrimsonRoom *find_conversation(CrimsonNetwork *network, const IrcMessage 
 	if (context_room && context_room->kind == ROOM_CHANNEL)
 		return context_room;
 	g_autofree char *sender = get_source_nick(message->source);
-	const char *peer = is_own_nick(state, sender) ? target : sender;
+	const char *peer = is_own_line(state, message, sender) ? target : sender;
 	/* What services say, such as the last login, goes with the server's messages instead of opening chats */
 	if (is_service_nick(peer))
 		return network->server_room;
@@ -194,7 +200,7 @@ static CrimsonMessage *read_text_message(CrimsonNetwork *network, const IrcMessa
 	line->reply_to = g_strdup(reply ? reply : get_irc_tag(message, "+draft/reply"));
 	line->is_bot = has_irc_tag(message, "bot");
 	IrcState *state = get_network_state(network);
-	line->is_own = state && is_own_nick(state, sender);
+	line->is_own = state && is_own_line(state, message, sender);
 	return line;
 }
 

@@ -374,6 +374,8 @@ static void quit_user(IrcState *state, const char *nick, GPtrArray *affected) {
 static void rename_user(IrcState *state, const char *old_nick, const char *new_nick, GPtrArray *affected) {
 	g_autofree char *old_folded = fold_state_name(state, old_nick);
 	g_autofree char *new_folded = fold_state_name(state, new_nick);
+	/* The old nick is often the renamed user's own, which is freed below */
+	gboolean is_self = is_own_nick(state, old_nick);
 	list_shared_channels(state, old_folded, affected);
 	GHashTableIter iterator;
 	gpointer channel;
@@ -393,7 +395,7 @@ static void rename_user(IrcState *state, const char *old_nick, const char *new_n
 		user->nick = g_strdup(new_nick);
 		g_hash_table_insert(state->users, g_strdup(new_folded), user);
 	}
-	if (is_own_nick(state, old_nick)) {
+	if (is_self) {
 		g_free(state->nick);
 		state->nick = g_strdup(new_nick);
 	}
