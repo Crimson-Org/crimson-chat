@@ -40,11 +40,9 @@ body::before {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: #ff6b7d;
-	mask:
-		url("pattern.svg") 0 0 / clamp(900px, 68vw, 2000px),
-		linear-gradient(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.1) 24%, transparent 48%);
-	mask-composite: intersect;
+	/* Its color is in the drawing, since Firefox scrolls slowly with a drawing as the mask of the whole page */
+	background: url("pattern.svg") 0 0 / clamp(900px, 68vw, 2000px);
+	mask: linear-gradient(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.1) 24%, transparent 48%);
 	pointer-events: none;
 }
 
