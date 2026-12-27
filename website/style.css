@@ -404,6 +404,14 @@ nav {
 		padding: 40px var(--edge) calc(var(--wave) + 40px);
 	}
 
+	/* A whole window is too small to read there, so only its list shows */
+	header .window,
+	.community .window {
+		aspect-ratio: 420 / 734;
+		object-fit: cover;
+		object-position: 0 0;
+	}
+
 	header .stage {
 		--width: min(100%, 456px);
 		margin: 40px auto 0;
@@ -447,12 +455,8 @@ nav {
 		padding: 0 var(--edge);
 	}
 
-	/* A whole window is too small to read there, so only the list of rooms shows */
 	.community .window {
-		aspect-ratio: 420 / 734;
 		margin: 32px 0 0;
-		object-fit: cover;
-		object-position: 0 0;
 	}
 
 	.bulldog {
