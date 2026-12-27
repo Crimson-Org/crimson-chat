@@ -16,3 +16,5 @@ typedef struct {
 void add_hover_card(GtkWidget *widget, const HoverCardEvents *events, GListModel *answers, gpointer data);
 /* Closes the card that holds this widget */
 void close_hover_card(GtkWidget *content);
+/* Closes the card over this scrolled window, if one is open or about to open */
+void close_card_over(GtkWidget *view);

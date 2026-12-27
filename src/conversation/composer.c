@@ -706,6 +706,11 @@ void reset_composer(Composer *composer) {
 }
 
 
+void close_composer_offers(Composer *composer) {
+	hide_offers(composer->field);
+}
+
+
 /* A hidden box would take the keyboard too, and then Escape would no longer go back or drop a recording */
 gboolean focus_composer(Composer *composer) {
 	GtkWidget *voice = get_voice_widget(composer->voice);

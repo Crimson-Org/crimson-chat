@@ -88,13 +88,17 @@ static void lose_place(Card *card) {
 }
 
 
-/* A press may open a menu there, so the card goes as a tooltip does */
-static void press_view(Card *card) {
-	if (is_in_card(card))
-		return;
+static void close_card(Card *card) {
 	if (card->resting)
 		leave_widget(card->resting);
 	gtk_popover_popdown(GTK_POPOVER(card->popover));
+}
+
+
+/* A press may open a menu there, so the card goes as a tooltip does */
+static void press_view(Card *card) {
+	if (!is_in_card(card))
+		close_card(card);
 }
 
 
@@ -234,4 +238,12 @@ void add_hover_card(GtkWidget *widget, const HoverCardEvents *events, GListModel
 
 void close_hover_card(GtkWidget *content) {
 	gtk_popover_popdown(GTK_POPOVER(gtk_widget_get_ancestor(content, GTK_TYPE_POPOVER)));
+}
+
+
+void close_card_over(GtkWidget *view) {
+	Card *card = g_object_get_data(G_OBJECT(view), "hover-card");
+
+	if (card)
+		close_card(card);
 }

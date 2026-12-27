@@ -19,6 +19,7 @@
 #include "widgets/corner-button.h"
 #include "widgets/css-class.h"
 #include "widgets/focus-door.h"
+#include "widgets/hover-card.h"
 #include "widgets/menu-popover.h"
 
 /* Older messages load while the top of the history is this many screens away */
@@ -1079,8 +1080,7 @@ static char *describe_open_chat(Session *session) {
 }
 
 
-void keep_place(GtkWidget *widget) {
-	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
+static void keep_place(Conversation *conversation) {
 	double bottom;
 
 	if (!conversation->session->open_room_id || conversation->returning || !gtk_widget_get_mapped(conversation->view))
@@ -1095,6 +1095,16 @@ void keep_place(GtkWidget *widget) {
 	KeptPlace *place = g_new(KeptPlace, 1);
 	*place = (KeptPlace){g_strdup(message->event_id), bottom, FALSE};
 	g_hash_table_insert(conversation->places, g_steal_pointer(&chat), place);
+}
+
+
+void put_chat_away(GtkWidget *widget) {
+	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
+
+	/* GTK moves a popover to the corner of the window as its parent hides, where KDE would fade it out */
+	close_card_over(conversation->scroller);
+	close_composer_offers(conversation->composer);
+	keep_place(conversation);
 }
 
 

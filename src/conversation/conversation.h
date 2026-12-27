@@ -34,8 +34,9 @@ void show_upload(GtkWidget *conversation, CrimsonMessage *message);
 Attachments *get_attachments_of(GtkWidget *conversation);
 /* The words of files that could not go out come back to the box */
 void return_words(GtkWidget *conversation, const Draft *returned);
-/* Keeps where the user is in the open chat or thread, which show_new_conversation returns to. Runs before another opens */
-void keep_place(GtkWidget *conversation);
+/* Closes what is open over the chat or thread, and keeps where the user is in it, which show_new_conversation returns to.
+ * Runs before another opens or the chat hides */
+void put_chat_away(GtkWidget *conversation);
 /* Forgets every kept place and waiting file, since the next account may be in the same chats */
 void forget_account(GtkWidget *conversation);
 /* Goes to the message, in its thread unless that is empty */

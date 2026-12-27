@@ -24,6 +24,8 @@ GtkWidget *get_aside_button(Composer *composer);
 /* Empties the box for another chat, whose own draft arrives through show_composer_draft, unless the user already
  * writes */
 void reset_composer(Composer *composer);
+/* Closes the people and emoji offered for the word being written */
+void close_composer_offers(Composer *composer);
 Attachments *get_attachments(Composer *composer);
 /* Puts words that could not go out in front of what the box holds, with the message that they answer or NULL */
 void take_words_back(Composer *composer, const Draft *returned);

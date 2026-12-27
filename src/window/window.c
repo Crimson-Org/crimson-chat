@@ -11,6 +11,7 @@
 #include "common/widgets/sidebar-width.h"
 #include "common/widgets/search-title.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/still-page.h"
 #include "common/widgets/toasts.h"
 #include "common/window/navigation.h"
 #include "common/window/window-geometry.h"
@@ -33,7 +34,6 @@
 #include "widgets/menu-popover.h"
 #include "widgets/over-chat.h"
 #include "widgets/questions.h"
-#include "widgets/still-page.h"
 #include "widgets/window-focus.h"
 #include "window/chat-info.h"
 #include "window/forward.h"
@@ -638,7 +638,7 @@ static void open_page(Window *window, const Page *page) {
 	gboolean is_list = !room && !page->request;
 
 	forget_same_page(window, page);
-	keep_place(window->conversation);
+	put_chat_away(window->conversation);
 	g_free(window->selected_room_id);
 	window->selected_room_id = room ? g_strdup(room->id) : NULL;
 	g_free(window->awaited_request);
@@ -710,7 +710,6 @@ static void show_open_room(Window *window, CrimsonRoom *room) {
 static void follow_open_room(GListModel *rooms, guint position, guint removed, guint added, Window *window) {
 	g_autoptr(CrimsonRoom) room = find_room(rooms, window->selected_room_id);
 
-	/* Before anything in the preview changes, since a page that waits for its new layout leaves no still image */
 	if (window->session->previewed_room && room && (room->is_invite || room->is_asked))
 		close_preview(window);
 	/* A request that was sent answers the click on its button */
@@ -833,7 +832,7 @@ void open_listed_chat(Window *window, const char *room_id) {
 
 /* A hidden chat has no place to keep, so its place comes first */
 static void hold_page_still(Window *window) {
-	keep_place(window->conversation);
+	put_chat_away(window->conversation);
 	hold_still(window->content_pages, window->still_page);
 }
 
