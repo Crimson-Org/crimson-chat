@@ -380,6 +380,9 @@
 
 #define TEXT_YOU _("You")
 #define TEXT_SENDING _("Still sending")
+#define TEXT_SENT _("Sent")
+#define TEXT_SEEN _("Seen")
+#define TEXT_NOT_SENT _("Not sent")
 #define TEXT_UPLOADED "%s / %s"
 #define TEXT_CANCEL_SENDING _("Cancel Sending")
 #define TEXT_NOT_SENT_LINE _("Not sent: %s")

@@ -1,4 +1,3 @@
-#include "common/widgets/loading.h"
 #include "common/widgets/spacing.h"
 #include "conversation/message-meta.h"
 #include "conversation/message-people.h"
@@ -6,12 +5,12 @@
 #include "widgets/css-class.h"
 #include "widgets/hover-card.h"
 #include "widgets/menu-popover.h"
+#include "widgets/send-state.h"
 
 
 void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *message) {
 	GtkWidget *edited = gtk_widget_get_first_child(meta), *moment = gtk_widget_get_last_child(meta);
 	GtkWidget *clock_label = gtk_widget_get_first_child(moment), *state = gtk_widget_get_last_child(moment);
-	GtkWidget *ticks = gtk_overlay_get_child(GTK_OVERLAY(state));
 	g_autoptr(GDateTime) time = g_date_time_new_from_unix_local(message->time / 1000);
 	g_autofree char *clock = g_date_time_format(time, "%H:%M");
 
@@ -23,10 +22,7 @@ void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *messag
 	gtk_widget_set_focusable(edited, !session->previewed_room);
 	gtk_label_set_text(GTK_LABEL(clock_label), clock);
 	gtk_widget_set_visible(state, message->is_own);
-	gtk_widget_set_opacity(ticks, message->is_sending ? 0 : 1);
-	gtk_widget_set_visible(g_object_get_data(G_OBJECT(moment), "spinner"), message->is_sending);
-	gtk_image_set_from_icon_name(GTK_IMAGE(ticks), message->failed ? "crimson-failed-symbolic"
-		: message->is_read ? "crimson-read-symbolic" : "crimson-sent-symbolic");
+	show_send_state(state, message->is_sending, message->failed, message->is_read);
 	set_css_class(meta, "error", message->failed);
 	gtk_widget_set_cursor_from_name(moment, message->failed ? "pointer" : NULL);
 }
@@ -125,20 +121,10 @@ static GtkWidget *create_edited_button(void) {
 /* When the message was sent, and whether the server has it */
 static GtkWidget *create_moment(Session *session) {
 	static const HoverCardEvents CARD = {ask_for_card, create_card};
-	const int TICKS_SIZE = 16;
 	GtkWidget *moment = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_TIGHT);
-	GtkWidget *state = gtk_overlay_new();
-	GtkWidget *ticks = gtk_image_new();
-	GtkWidget *spinner = create_loading_spinner();
 
-	gtk_image_set_pixel_size(GTK_IMAGE(ticks), TICKS_SIZE);
 	gtk_box_append(GTK_BOX(moment), gtk_label_new(NULL));
-	gtk_widget_set_size_request(spinner, TICKS_SIZE, TICKS_SIZE);
-	/* The spinner takes the place of the ticks, so nothing moves once the message is sent */
-	gtk_overlay_set_child(GTK_OVERLAY(state), ticks);
-	gtk_overlay_add_overlay(GTK_OVERLAY(state), spinner);
-	gtk_box_append(GTK_BOX(moment), state);
-	g_object_set_data(G_OBJECT(moment), "spinner", spinner);
+	gtk_box_append(GTK_BOX(moment), create_send_state());
 	gtk_widget_set_has_tooltip(moment, TRUE);
 	g_signal_connect(moment, "query-tooltip", G_CALLBACK(show_state), session);
 	GtkGesture *click = gtk_gesture_click_new();

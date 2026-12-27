@@ -37,7 +37,9 @@ struct _CrimsonRoom {
 	/* Milliseconds since 1970 of the latest message, or 0 */
 	gint64 time;
 	gint64 unread, mentions, members, invited;
-	gboolean is_own, failed, is_direct, is_invite, is_space;
+	/* The latest message is the user's own, and how far it has come */
+	gboolean is_own, is_sending, failed, is_read;
+	gboolean is_direct, is_invite, is_space;
 	/* Both are FALSE until the app knows which it is */
 	gboolean is_encrypted, is_plain;
 	/* The preview tells what someone did, such as called or joined, rather than what they wrote */

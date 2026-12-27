@@ -119,6 +119,10 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	font-feature-settings: "tnum";
 }
 
+.chat-state:not(.error) {
+	color: var(--accent-color);
+}
+
 /* The header row takes no room of its own, so the user's own chats, which have no title, start at the top */
 .chat-list > header {
 	min-height: 0;
@@ -159,6 +163,10 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 
 .chat-preview.typing {
 	color: var(--accent-color);
+	opacity: 1;
+}
+
+.chat-preview.error {
 	opacity: 1;
 }
 

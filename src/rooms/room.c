@@ -58,7 +58,9 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->unread = read_number(&fields, "unread");
 	room->mentions = read_number(&fields, "mentions");
 	room->is_own = read_flag(&fields, "is-own");
+	room->is_sending = read_flag(&fields, "is-sending");
 	room->failed = read_flag(&fields, "failed");
+	room->is_read = read_flag(&fields, "is-read");
 	room->is_direct = read_flag(&fields, "is-direct");
 	room->is_favourite = read_flag(&fields, "is-favourite");
 	room->is_low_priority = read_flag(&fields, "is-low-priority");

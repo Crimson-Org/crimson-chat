@@ -617,8 +617,10 @@ pub fn find_upload(item: &EventTimelineItem) -> Option<Upload> {
 
 pub fn describe_event(item: &EventTimelineItem, own_user: &UserId, is_read: bool) -> Value {
 	let sender = describe_profile_name(item.sender_profile(), item.sender().localpart());
-	let is_sending = matches!(item.send_state(), Some(EventSendState::NotSentYet { .. }));
-	let failed = matches!(item.send_state(), Some(EventSendState::SendingFailed { .. }));
+	// After a passing failure, such as a lost connection, the message goes out by itself
+	let is_sending = matches!(item.send_state(),
+		Some(EventSendState::NotSentYet { .. } | EventSendState::SendingFailed { is_recoverable: true, .. }));
+	let failed = matches!(item.send_state(), Some(EventSendState::SendingFailed { is_recoverable: false, .. }));
 	let upload = find_upload(item).unwrap_or_default();
 	let time = describe_time(item.timestamp());
 	if let Some(change) = describe_event_change(item) {

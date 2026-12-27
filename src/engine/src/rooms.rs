@@ -27,6 +27,7 @@ use crate::{
 	media::{add_avatar, describe_message},
 	people::{name_member, name_person},
 	polls,
+	reads::is_latest_read,
 	room_names::{describe_name, name_room},
 	saved,
 	sending::is_blocked,
@@ -262,29 +263,26 @@ pub async fn describe_room(room: &Room) -> Value {
 	let is_saved = saved::is_saved(room).await;
 	let hides_avatar = room.state() == RoomState::Invited && !hiding::get_rules().shows_invite_avatars();
 	let avatar = if hides_avatar { None } else { find_avatar(room, is_direct).await };
+	let mut is_sending = false;
 	let (preview, sender, is_own, failed) = match (room.latest_event().await, find_failed(room).await) {
-		(LatestEventValue::Remote { .. }, Some((line, sender))) => {
-			let is_own = !sender.is_empty();
-			(line, sender, is_own, true)
-		}
+		(LatestEventValue::Remote { .. }, Some((line, sender))) => (line, sender, true, true),
 		(LatestEventValue::Remote { sender, is_own, profile, content, .. }, None) => {
+			let is_message = describe_change(&content).is_none();
 			let (preview, sender) =
 				describe_latest(&content, describe_profile_name(&profile, sender.localpart()), is_own, room.own_user_id());
 			// Nobody else joins or renames that chat, so only its messages are news
-			if is_saved && describe_change(&content).is_some() {
+			if is_saved && !is_message {
 				(gettext(saved::DESCRIPTION), sender, false, false)
 			} else {
-				let is_own = is_own && !sender.is_empty();
-				(preview, sender, is_own, false)
+				(preview, sender, is_own && is_message, false)
 			}
 		}
 		(LatestEventValue::Local { sender, profile, content, state, .. }, _) => {
 			use matrix_sdk_ui::timeline::LatestEventValueLocalState as Local;
-			let failed = matches!(state, Local::CannotBeSent);
 			let (preview, sender) =
 				describe_latest(&content, describe_profile_name(&profile, sender.localpart()), true, room.own_user_id());
-			let is_own = !sender.is_empty();
-			(preview, sender, is_own, failed)
+			is_sending = matches!(state, Local::IsSending);
+			(preview, sender, true, matches!(state, Local::CannotBeSent))
 		}
 		(LatestEventValue::RemoteInvite { .. } | LatestEventValue::None, _) => (String::new(), String::new(), false, false),
 	};
@@ -307,7 +305,9 @@ pub async fn describe_room(room: &Room) -> Value {
 		"sender": sender,
 		"inviter": inviter_id,
 		"is-own": is_own,
+		"is-sending": is_sending,
 		"failed": failed,
+		"is-read": is_own && is_latest_read(room).await.unwrap_or_default(),
 		"time": room.latest_event_timestamp().map_or(0, crate::timeline::describe_time),
 		"unread": room.num_unread_messages() as i64,
 		"mentions": room.num_unread_mentions() as i64,

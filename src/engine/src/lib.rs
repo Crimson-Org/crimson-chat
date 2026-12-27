@@ -54,6 +54,7 @@ mod places;
 mod polls;
 mod preview;
 mod quotes;
+mod reads;
 mod ready_row;
 mod recovery;
 mod refused;
@@ -1265,6 +1266,7 @@ impl Worker {
 					events.notice_failure(gettext("The chat list stopped updating.\nRestart the app."), error);
 				}
 			}),
+			tokio::spawn(reads::follow_reads(client.clone(), self.events.clone())),
 			tokio::spawn(follow_session_changes(client.clone(), self.events.clone(), self.commands.clone())),
 			tokio::spawn(recovery::follow_recovery(client.clone(), self.events.clone(), recovery_setup.clone())),
 			tokio::spawn(recovery::follow_devices_and_recovery(client.clone(), self.events.clone())),

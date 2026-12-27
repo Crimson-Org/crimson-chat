@@ -1153,6 +1153,15 @@ msgstr ""
 msgid "Still sending"
 msgstr ""
 
+msgid "Sent"
+msgstr ""
+
+msgid "Seen"
+msgstr ""
+
+msgid "Not sent"
+msgstr ""
+
 msgid "Cancel Sending"
 msgstr ""
 

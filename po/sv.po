@@ -1178,6 +1178,15 @@ msgstr "Du"
 msgid "Still sending"
 msgstr "Skickas fortfarande"
 
+msgid "Sent"
+msgstr "Skickat"
+
+msgid "Seen"
+msgstr "Sett"
+
+msgid "Not sent"
+msgstr "Inte skickat"
+
 msgid "Cancel Sending"
 msgstr "Avbryt sändningen"
 

@@ -9,6 +9,7 @@
 #include "widgets/css-class.h"
 #include "widgets/list-top.h"
 #include "widgets/menu-popover.h"
+#include "widgets/send-state.h"
 
 #define AVATAR_SIZE 52
 #define COMPACT_AVATAR_SIZE 32
@@ -65,6 +66,8 @@ typedef struct {
 	AdwAvatar *avatar;
 	GtkLabel *name, *time, *preview, *badge;
 	GtkWidget *pin;
+	/* How far the user's own latest message has come, and the box with it and the time */
+	GtkWidget *state, *moment;
 	/* Only in a compact row */
 	GtkLabel *members;
 	GtkListItem *item;
@@ -164,6 +167,11 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	row->avatar = ADW_AVATAR(adw_avatar_new(AVATAR_SIZE, NULL, TRUE));
 	row->name = create_label("chat-name", TRUE);
 	row->time = create_label("chat-time", FALSE);
+	row->state = create_send_state();
+	gtk_widget_add_css_class(row->state, "chat-state");
+	row->moment = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_TIGHT);
+	gtk_box_append(GTK_BOX(row->moment), row->state);
+	gtk_box_append(GTK_BOX(row->moment), GTK_WIDGET(row->time));
 	row->preview = create_label("chat-preview", TRUE);
 	row->pin = gtk_image_new_from_icon_name("view-pin-symbolic");
 	gtk_widget_add_css_class(row->pin, "dim-label");
@@ -173,7 +181,7 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	gtk_widget_add_css_class(box, "chat-row");
 	gtk_widget_set_valign(lines, GTK_ALIGN_CENTER);
 	gtk_box_append(GTK_BOX(top), GTK_WIDGET(row->name));
-	gtk_box_append(GTK_BOX(top), GTK_WIDGET(row->time));
+	gtk_box_append(GTK_BOX(top), row->moment);
 	gtk_box_append(GTK_BOX(bottom), create_covered_label(GTK_WIDGET(row->preview)));
 	gtk_box_append(GTK_BOX(bottom), row->pin);
 	gtk_box_append(GTK_BOX(bottom), GTK_WIDGET(row->badge));
@@ -206,12 +214,10 @@ static char *describe_preview(CrimsonRoom *room) {
 		return g_strdup(TEXT_ASKED);
 	if (room->failed)
 		return g_strdup_printf(TEXT_NOT_SENT_LINE, room->preview);
-	/* Where nobody else is, it goes without saying who wrote */
-	if (is_only_user(room) && room->preview[0])
-		return g_strdup(room->preview);
-	if (room->is_own && room->preview[0])
+	/* Only the latest message shows by its state that it is the user's own */
+	if (room->is_own && room->found_event[0] && !is_only_user(room))
 		return g_strdup_printf("%s: %s", TEXT_YOU, room->preview);
-	if (!room->is_direct && room->sender[0] && room->preview[0])
+	if (!room->is_own && !room->is_direct && room->sender[0] && room->preview[0])
 		return g_strdup_printf("%s: %s", room->sender, room->preview);
 	/* The newest message may still be on its way or wait for its key, so the row only says what is known */
 	if (!room->preview[0])
@@ -236,6 +242,12 @@ static char *describe_badge(CrimsonRoom *room) {
 }
 
 
+/* Where nobody else is, nobody can read what the user wrote, and a draft is no message yet */
+static gboolean shows_state(CrimsonRoom *room, gboolean is_draft) {
+	return room->is_own && room->preview[0] && !room->found_event[0] && !is_draft && !is_only_user(room);
+}
+
+
 /* Typing and muting reach the list apart from its chats: someone typing takes the place of the latest message,
  * since it is the newest news, and a muted chat counts quietly. A message that a search found stays as it is */
 static void show_row_state(ChatList *list, ChatRow *row) {
@@ -249,12 +261,16 @@ static void show_row_state(ChatList *list, ChatRow *row) {
 	g_autofree char *time = describe_time(room->time);
 
 	gtk_label_set_text(row->time, time);
+	gtk_widget_set_visible(row->state, shows_state(room, is_draft));
+	show_send_state(row->state, room->is_sending, room->failed, room->is_read);
+	set_css_class(row->state, "error", room->failed);
 	show_covered_line(row->preview, single_line);
 	set_css_class(GTK_WIDGET(row->preview), "typing", typing != NULL);
 	/* A tint tells what someone did from what they wrote */
 	set_css_class(GTK_WIDGET(row->preview), "action",
 		!typing && !is_draft && (room->is_action || room->is_invite || room->is_asked));
 	set_css_class(GTK_WIDGET(row->preview), "draft", is_draft);
+	set_css_class(GTK_WIDGET(row->preview), "error", !typing && room->failed);
 	/* A muted chat still counts its messages, quietly, unless one mentions the user */
 	set_css_class(GTK_WIDGET(row->badge), "muted",
 		get_notification_mode(list->session, room->id) == NOTIFY_OFF && room->mentions == 0);
@@ -302,7 +318,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, ChatL
 	gtk_label_set_text(row->badge, badge ? badge : "");
 	gtk_widget_set_visible(GTK_WIDGET(row->badge), badge != NULL);
 	/* An invite's time is when the app learned of it, which says nothing */
-	gtk_widget_set_visible(GTK_WIDGET(row->time), !room->is_invite && !room->is_asked && room->time > 0);
+	gtk_widget_set_visible(row->moment, !room->is_invite && !room->is_asked && room->time > 0);
 	if (list->is_compact)
 		show_member_count(row, room);
 }
