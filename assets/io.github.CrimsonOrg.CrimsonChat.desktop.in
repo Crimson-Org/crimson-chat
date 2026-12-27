@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Crimson Chat
+Comment=Chat with friends and communities on Matrix
+Exec=@EXEC@ %U
+Icon=io.github.CrimsonOrg.CrimsonChat
+Terminal=false
+Categories=Network;Chat;InstantMessaging;GTK;
+Keywords=matrix;chat;messenger;element;
+StartupNotify=true
+MimeType=x-scheme-handler/matrix;

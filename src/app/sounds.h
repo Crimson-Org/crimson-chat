@@ -1,0 +1,12 @@
+#pragma once
+
+#include <glib.h>
+
+#define SOUND_DEFAULT_MESSAGE "drop"
+#define SOUND_DEFAULT_MENTION "bell"
+
+/* Loads what plays them beside the window. On a new system that looks through every plugin, which takes seconds */
+void prepare_sounds(void);
+/* Plays a sound of the app by its name or a file by its path from the start, at the chosen volume, or nothing for an
+ * empty name */
+void play_sound(const char *sound);

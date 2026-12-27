@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+	<id>io.github.CrimsonOrg.CrimsonChat</id>
+	<name>Crimson Chat</name>
+	<summary>Chat with friends and communities on Matrix</summary>
+	<metadata_license>CC0-1.0</metadata_license>
+	<project_license>LicenseRef-proprietary</project_license>
+	<description>
+		<p>A Matrix client as easy as Telegram, with your chats beside the open conversation and encryption that works without your help.</p>
+	</description>
+	<developer id="io.github.crimsonorg">
+		<name>Crimson</name>
+	</developer>
+	<url type="homepage">https://github.com/Crimson-Org/crimson-chat</url>
+	<launchable type="desktop-id">io.github.CrimsonOrg.CrimsonChat.desktop</launchable>
+	<provides>
+		<binary>crimson-chat</binary>
+	</provides>
+	<content_rating type="oars-1.1"/>
+</component>

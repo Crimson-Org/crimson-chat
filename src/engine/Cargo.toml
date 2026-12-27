@@ -1,0 +1,38 @@
+[package]
+name = "crimson-chat-engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "engine"
+path = "src/lib.rs"
+crate-type = ["staticlib"]
+
+[dependencies]
+matrix-sdk = { version = "0.21", features = ["sso-login", "experimental-search"] }
+matrix-sdk-common = "0.21"
+matrix-sdk-ui = { version = "0.21", features = ["experimental-search"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync"] }
+futures-util = "0.3"
+linkify = "0.10"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+unicode-normalization = "0.1"
+ruma-html = { version = "0.10", features = ["matrix"] }
+mime = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+emojis = "0.9"
+glib = "0.22.11"
+unicode-segmentation = "1"
+similar = { version = "3", default-features = false, features = ["std"] }
+oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+matrix-sdk-crypto = { version = "0.21", default-features = false }
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "tiff", "webp"] }
+
+[lints.rust]
+warnings = "deny"
+
+[profile.release]
+debug = "line-tables-only"

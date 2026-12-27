@@ -1,0 +1,100 @@
+// crimson-build writes each task as a .sh script for Linux and macOS in this folder, and those
+// scripts run anywhere without Crimson Build.
+{
+	"systems": ["unix"],
+	"env": {
+		"PROGRAM": "crimson-chat",
+		"APPLICATION_ID": "io.github.CrimsonOrg.CrimsonChat",
+		"PREFIX": "${HOME}/.local",
+		"STD": "c11",
+		"WARN": "-Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter",
+		"OPT": "-O2 -g",
+		"GTK_MINOR": "16",
+		"ADWAITA_MINOR": "7",
+		"SOURCE_VIEW_MINOR": "16",
+		"PKGS": "gtk4 >= 4.${GTK_MINOR} libadwaita-1 >= 1.${ADWAITA_MINOR} gtksourceview-5 >= 5.${SOURCE_VIEW_MINOR} gstreamer-1.0 sqlite3 enchant-2",
+		"DEFINES": "-D_GNU_SOURCE",
+		"VERSION_CHECKS": "-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_${GTK_MINOR} -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_${GTK_MINOR} -DADW_VERSION_MIN_REQUIRED=ADW_VERSION_1_${ADWAITA_MINOR} -DADW_VERSION_MAX_ALLOWED=ADW_VERSION_1_${ADWAITA_MINOR} -DGTK_SOURCE_VERSION_MIN_REQUIRED=GTK_SOURCE_VERSION_5_${SOURCE_VIEW_MINOR} -DGTK_SOURCE_VERSION_MAX_ALLOWED=GTK_SOURCE_VERSION_5_${SOURCE_VIEW_MINOR}",
+		"INCLUDES": "-Isrc -Isubprojects/crimson-core/src",
+		"HEADERS": "src/*/*.h subprojects/crimson-core/src/*/*.h subprojects/crimson-core/src/*/*/*.h",
+		"ENGINE": "build/engine/release/libengine.a",
+		"EXTRA_LIBRARIES": "/usr/lib/enchant-2/enchant_hunspell.so",
+		"EXTRA_LICENSES": "crates=build/bundled-licenses.txt emoji=po/emoji/LICENSE compared-emoji=po/emoji/LICENSE-COMPARED open-sans=data/fonts/OFL.txt",
+		"LIBS": "-lm -lgcc_s -lutil -lrt -lpthread -ldl"
+	},
+	"tasks": {
+		"build-engine": {
+			"description": "Build the Matrix engine, which cargo rebuilds only when its code changed",
+			"steps": [
+				{"needs": ["cargo"]},
+				"CARGO_TARGET_DIR=build/engine cargo build --release --quiet --manifest-path src/engine/Cargo.toml"
+			]
+		},
+		"build": {
+			"description": "Build Crimson Chat into the project folder",
+			"depends": "build-engine",
+			"steps": [
+				{"needs": ["cc", "pkg-config", "glib-compile-resources", "msgcat", "msgfmt"]},
+				{"pkg": "${PKGS}"},
+				{"mkdir": ["build/obj"]},
+				"glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-chat.gresource.xml",
+				"sh subprojects/crimson-core/scripts/version.sh",
+				"glib-compile-resources --sourcedir subprojects/crimson-core/assets --target build/core-resources.c --generate-source subprojects/crimson-core/assets/crimson-core.gresource.xml",
+				{"each": {"from": "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c", "to": "build/obj/{id}.o", "run": "cc -std=${STD} $WARN $OPT $DEFINES $VERSION_CHECKS $INCLUDES $(pkg-config --cflags \"$PKGS\" | sed \"s/-I/-isystem /g\") -c {from} -o {to}", "also": "${HEADERS}"}},
+				{"each": {"from": "build/version.c build/resources.c build/core-resources.c", "to": "build/obj/{id}.o", "run": "cc -std=gnu11 $OPT $(pkg-config --cflags gio-2.0) -c {from} -o {to}"}},
+				"cc -o build/${PROGRAM} build/obj/*.o ${ENGINE} $(pkg-config --libs \"$PKGS\") $LIBS -Wl,--gc-sections",
+				"sh subprojects/crimson-core/scripts/translations.sh",
+				{"remove": "share/${APPLICATION_ID}"},
+				{"copy": {"from": "data", "to": "share/${APPLICATION_ID}"}},
+				{"copy": {"from": "build/${PROGRAM}", "to": ".${PROGRAM}.new"}},
+				{"move": {"from": ".${PROGRAM}.new", "to": "${PROGRAM}"}},
+				{"mkdir": ["logs"]}
+			]
+		},
+		"run": {
+			"description": "Build and start Crimson Chat",
+			"depends": "build",
+			"steps": [
+				"./${PROGRAM}"
+			]
+		},
+		"install": {
+			"description": "Install Crimson Chat for the current user",
+			"depends": "build",
+			"steps": [
+				"sh subprojects/crimson-core/scripts/install.sh"
+			]
+		},
+		"uninstall": {
+			"description": "Remove Crimson Chat from the current user",
+			"steps": [
+				"sh subprojects/crimson-core/scripts/uninstall.sh"
+			]
+		},
+		"archive": {
+			"description": "Pack Crimson Chat into a tar.gz archive in dist",
+			"depends": "build",
+			"steps": [
+				"strip build/${PROGRAM}",
+				"sh scripts/bundled-licenses.sh build/bundled-licenses.txt",
+				"sh subprojects/crimson-core/scripts/package.sh"
+			]
+		},
+		"appimage": {
+			"description": "Pack Crimson Chat into an AppImage in dist",
+			"depends": "build",
+			"steps": [
+				{"needs": ["quick-sharun"]},
+				"sh scripts/bundled-licenses.sh build/bundled-licenses.txt",
+				"sh subprojects/crimson-core/scripts/appimage.sh"
+			]
+		},
+		"clean": {
+			"description": "Remove everything the build made",
+			"steps": [
+				{"remove": "build"},
+				{"remove": "share"}
+			]
+		}
+	}
+}

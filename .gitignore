@@ -1,0 +1,8 @@
+/build/
+/dist/
+/logs/
+/share/
+/crimson-chat
+/.crimson-chat.new
+__pycache__/
+/src/engine/klipy.key

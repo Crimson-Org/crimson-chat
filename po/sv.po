@@ -1,0 +1,3425 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Crimson Chat\n"
+"Report-Msgid-Bugs-To: https://github.com/Crimson-Org/crimson-chat/issues\n"
+"PO-Revision-Date: 2026-12-26 12:00+0100\n"
+"Last-Translator: Crimson <noreply@crimson-org.invalid>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Show Crimson Chat"
+msgstr "Visa Crimson Chat"
+
+msgid "Quit"
+msgstr "Avsluta"
+
+msgid "Sign In"
+msgstr "Logga in"
+
+msgid "Create Account"
+msgstr "Skapa konto"
+
+msgid "Continue in Your Browser"
+msgstr "Fortsätt i webbläsaren"
+
+msgid "Finish signing in on the page that opened."
+msgstr "Logga in på sidan som öppnades."
+
+msgid ""
+"The browser could not open.\n"
+"Open it and try again."
+msgstr ""
+"Webbläsaren kunde inte öppnas.\n"
+"Öppna den och försök igen."
+
+msgid "Open the Page Again"
+msgstr "Öppna sidan igen"
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Signing in..."
+msgstr "Loggar in..."
+
+msgid "Chats"
+msgstr "Chattar"
+
+msgid "Rooms"
+msgstr "Rum"
+
+msgid "Some rooms could not be loaded"
+msgstr "Vissa rum kunde inte hämtas"
+
+msgid "No chats yet"
+msgstr "Inga chattar än"
+
+msgid "No rooms in this space yet"
+msgstr "Inga rum i utrymmet än"
+
+msgid "You have not joined any rooms yet"
+msgstr "Du har inte gått med i några rum än"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "No chats or people found"
+msgstr "Inga chattar eller personer hittades"
+
+msgid "Public rooms"
+msgstr "Offentliga rum"
+
+msgid "Your chats"
+msgstr "Dina chattar"
+
+msgid "Messages"
+msgstr "Meddelanden"
+
+msgid "Spaces"
+msgstr "Utrymmen"
+
+msgid "Space"
+msgstr "Utrymme"
+
+msgid "Show all"
+msgstr "Visa alla"
+
+msgid "Show fewer"
+msgstr "Visa färre"
+
+msgctxt "text"
+msgid "Show all"
+msgstr "Visa allt"
+
+msgid "Show less"
+msgstr "Visa mindre"
+
+msgid "People"
+msgstr "Personer"
+
+msgid "[LINK...]"
+msgstr "[LÄNK...]"
+
+msgid "Start hidden in the tray"
+msgstr "Starta dolt i systemfältet"
+
+msgid "More rooms in this space"
+msgstr "Fler rum i utrymmet"
+
+msgid "More Rooms in This Space"
+msgstr "Fler rum i utrymmet"
+
+msgid "No more rooms to join"
+msgstr "Det finns inga fler rum att gå med i"
+
+msgid "Loading more rooms"
+msgstr "Hämtar fler rum"
+
+msgid "Searching"
+msgstr "Söker"
+
+msgid "Person"
+msgstr "Person"
+
+msgid "Send Message"
+msgstr "Skicka meddelande"
+
+msgid "Public room"
+msgstr "Offentligt rum"
+
+msgid "Pick a chat to read it"
+msgstr "Välj en chatt för att läsa den"
+
+msgid "Find Chats"
+msgstr "Hitta chattar"
+
+msgid "New"
+msgstr "Ny"
+
+msgid "New Room"
+msgstr "Nytt rum"
+
+msgid "New Space"
+msgstr "Nytt utrymme"
+
+msgid "Low Priority Chats"
+msgstr "Lågprioriterade chattar"
+
+msgid "No low priority chats"
+msgstr "Inga lågprioriterade chattar"
+
+msgid "Right-click a chat to move it here."
+msgstr "Högerklicka på en chatt för att flytta den hit."
+
+msgid "Only the people you invite can join."
+msgstr "Bara de du bjuder in kan gå med."
+
+#, c-format
+msgid "Everyone in %s can join."
+msgstr "Alla i %s kan gå med."
+
+msgid ""
+"A home for your rooms.\n"
+"Only the people you invite can join."
+msgstr ""
+"En plats för dina rum.\n"
+"Bara de du bjuder in kan gå med."
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Creating..."
+msgstr "Skapar..."
+
+msgid "Room Info"
+msgstr "Rumsinfo"
+
+msgid "Chat Info"
+msgstr "Chattinfo"
+
+msgid "Mark as Read"
+msgstr "Markera som läst"
+
+msgid "Space Info"
+msgstr "Utrymmesinfo"
+
+msgid "Newest Messages"
+msgstr "Senaste meddelandena"
+
+msgid "Next Mention"
+msgstr "Nästa omnämnande"
+
+msgid "Members"
+msgstr "Medlemmar"
+
+msgid "Asking to Join"
+msgstr "Vill gå med"
+
+msgid "Admins"
+msgstr "Administratörer"
+
+msgid "Moderators"
+msgstr "Moderatorer"
+
+msgid "Invited"
+msgstr "Inbjudna"
+
+msgid "Banned"
+msgstr "Bannade"
+
+#, c-format
+msgid "%s, %u invited"
+msgid_plural "%s, %u invited"
+msgstr[0] "%s, %u inbjuden"
+msgstr[1] "%s, %u inbjudna"
+
+msgid "Notifications"
+msgstr "Notiser"
+
+msgid "Invite People"
+msgstr "Bjud in personer"
+
+msgid "Invite"
+msgstr "Bjud in"
+
+msgctxt "one person"
+msgid "Invited"
+msgstr "Inbjuden"
+
+msgid "Name or user ID"
+msgstr "Namn eller användar-ID"
+
+msgid "Type a name or a user ID."
+msgstr "Skriv ett namn eller ett användar-ID."
+
+msgid ""
+"Nobody found.\n"
+"Try a full user ID, such as @name:matrix.org."
+msgstr ""
+"Ingen hittades.\n"
+"Prova ett helt användar-ID, till exempel @namn:matrix.org."
+
+msgid "Leave"
+msgstr "Lämna"
+
+msgid "Leave Chat"
+msgstr "Lämna chatten"
+
+#, c-format
+msgid "You are no longer in %s"
+msgstr "Du är inte längre med i %s"
+
+#, c-format
+msgid "%s removed you from %s"
+msgstr "%s tog bort dig från %s"
+
+#, c-format
+msgid "%s banned you from %s"
+msgstr "%s bannade dig från %s"
+
+#, c-format
+msgid "%s took back your invite to %s"
+msgstr "%s tog tillbaka din inbjudan till %s"
+
+#, c-format
+msgid "%s declined your request to join %s"
+msgstr "%s avslog din begäran om att gå med i %s"
+
+#, c-format
+msgid "Reason: %s"
+msgstr "Anledning: %s"
+
+msgid "Leave Room"
+msgstr "Lämna rummet"
+
+msgid "Leave Chat?"
+msgstr "Lämna chatten?"
+
+msgid "Leave Room?"
+msgstr "Lämna rummet?"
+
+msgid "Leave Space"
+msgstr "Lämna utrymmet"
+
+msgid "Leave Space?"
+msgstr "Lämna utrymmet?"
+
+msgid "You will stay in the rooms you joined."
+msgstr "Du är kvar i rummen du har gått med i."
+
+msgid ""
+"You are the last member, so the space will be gone for good.\n"
+"You will stay in the rooms you joined."
+msgstr ""
+"Du är den sista medlemmen, så utrymmet försvinner för gott.\n"
+"Du är kvar i rummen du har gått med i."
+
+msgid "You are the last member, so the room will be gone for good."
+msgstr "Du är den sista medlemmen, så rummet försvinner för gott."
+
+msgid "Today"
+msgstr "I dag"
+
+#, c-format
+msgid "%s, and %u more change"
+msgid_plural "%s, and %u more changes"
+msgstr[0] "%s och %u ändring till"
+msgstr[1] "%s och %u ändringar till"
+
+msgid "Message"
+msgstr "Meddelande"
+
+msgid "Reply in thread"
+msgstr "Svara i tråden"
+
+msgid "Caption"
+msgstr "Bildtext"
+
+#. Short for high quality, on a small button over a picture
+msgid "HQ"
+msgstr "HQ"
+
+msgid ""
+"Send this picture exactly as it is, including where it was taken.\n"
+"Without HQ, it is sent smaller and without that place.\n"
+"Right-click to change all pictures."
+msgstr ""
+"Skicka bilden precis som den är, även med platsen där den togs.\n"
+"Utan HQ skickas den mindre och utan den platsen.\n"
+"Högerklicka för att ändra alla bilder."
+
+msgid "Send in Full Quality"
+msgstr "Skicka i full kvalitet"
+
+msgid "Send All in Full Quality"
+msgstr "Skicka alla i full kvalitet"
+
+msgid "Yesterday"
+msgstr "I går"
+
+#. How dates are written, such as 3 May, 3 May 2026 and 17:06 on 3 May
+#, no-c-format
+msgid "%-d %B"
+msgstr "%-d %B"
+
+#, no-c-format
+msgid "%-d %B %Y"
+msgstr "%-d %B %Y"
+
+#, no-c-format
+msgid "%-d %b"
+msgstr "%-d %b"
+
+#, no-c-format
+msgid "%-d %b %Y"
+msgstr "%-d %b %Y"
+
+#, no-c-format
+msgid "%H:%M on %-d %B"
+msgstr "%-d %B kl. %H:%M"
+
+#, no-c-format
+msgid "%H:%M on %-d %B %Y"
+msgstr "%-d %B %Y kl. %H:%M"
+
+msgid "Sign Out"
+msgstr "Logga ut"
+
+msgid "Sign Out?"
+msgstr "Logga ut?"
+
+msgid ""
+"Your chats stay on the server.\n"
+"To read old messages on a new computer, you need your recovery key."
+msgstr ""
+"Dina chattar finns kvar på servern.\n"
+"För att läsa gamla meddelanden på en ny dator behöver du din "
+"återställningsnyckel."
+
+msgid ""
+"This is your only signed-in device.\n"
+"If you sign out, you can never read your old messages again."
+msgstr ""
+"Det här är din enda inloggade enhet.\n"
+"Om du loggar ut kan du aldrig läsa dina gamla meddelanden igen."
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "About Crimson Chat"
+msgstr "Om Crimson Chat"
+
+msgid "Keyboard Shortcuts"
+msgstr "Tangentbordsgenvägar"
+
+msgid "Find a Chat"
+msgstr "Hitta en chatt"
+
+msgid "Previous Chat"
+msgstr "Föregående chatt"
+
+msgid "Next Chat"
+msgstr "Nästa chatt"
+
+msgid "Go to the Messages"
+msgstr "Gå till meddelandena"
+
+msgid "Show or Hide the Members"
+msgstr "Visa eller dölj medlemmarna"
+
+msgid "Larger Text"
+msgstr "Större text"
+
+msgid "Smaller Text"
+msgstr "Mindre text"
+
+msgid "Normal Text Size"
+msgstr "Normal textstorlek"
+
+msgid "Close the Window"
+msgstr "Stäng fönstret"
+
+msgid "Send the Message"
+msgstr "Skicka meddelandet"
+
+msgid "Put the Message Aside or Bring It Back"
+msgstr "Lägg undan meddelandet eller ta fram det"
+
+msgid "Put Aside"
+msgstr "Lägg undan"
+
+msgid "Bring Back"
+msgstr "Ta fram"
+
+msgid "Bring back the message you put aside"
+msgstr "Ta fram meddelandet du lade undan"
+
+#, c-format
+msgid "Bring back \"%s\""
+msgstr "Ta fram \"%s\""
+
+#, c-format
+msgid "Swap with \"%s\""
+msgstr "Byt med \"%s\""
+
+msgid "Writing"
+msgstr "När du skriver"
+
+msgid "Longer Message"
+msgstr "Längre meddelande"
+
+#, c-format
+msgid "About %s character left"
+msgid_plural "About %s characters left"
+msgstr[0] "Ungefär %s tecken kvar"
+msgstr[1] "Ungefär %s tecken kvar"
+
+#, c-format
+msgid "About %s character too long"
+msgid_plural "About %s characters too long"
+msgstr[0] "Ungefär %s tecken för långt"
+msgstr[1] "Ungefär %s tecken för långt"
+
+msgid ""
+"You are no longer in this chat.\n"
+"Copy your text if you want to keep it."
+msgstr ""
+"Du är inte längre med i chatten.\n"
+"Kopiera din text om du vill behålla den."
+
+msgctxt "message"
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+msgid "The file is in the message field of this chat, ready to send."
+msgstr "Filen ligger i chattens meddelandefält, redo att skickas."
+
+msgid "Formatting"
+msgstr "Formatering"
+
+msgid "Headings"
+msgstr "Rubriker"
+
+msgid "Bold"
+msgstr "Fetstil"
+
+msgid "Italic"
+msgstr "Kursiv stil"
+
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
+#: src/engine/src/markup.rs
+msgid "Spoiler"
+msgstr "Spoiler"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Link"
+msgstr "Länk"
+
+msgid "Bulleted List"
+msgstr "Punktlista"
+
+msgid "Numbered List"
+msgstr "Numrerad lista"
+
+msgid "Quote"
+msgstr "Citat"
+
+msgid "Table"
+msgstr "Tabell"
+
+msgid "Normal Text"
+msgstr "Vanlig text"
+
+msgid "Title"
+msgstr "Rubrik"
+
+msgid "Heading"
+msgstr "Underrubrik"
+
+msgid "Subheading"
+msgstr "Mindre rubrik"
+
+msgid "Add Link"
+msgstr "Lägg till länk"
+
+msgid "Change Link"
+msgstr "Ändra länk"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Address"
+msgstr "Adress"
+
+msgid "Add Table"
+msgstr "Lägg till tabell"
+
+msgid "Change Table"
+msgstr "Ändra tabell"
+
+msgid "Column"
+msgstr "Kolumn"
+
+msgid "Fix Spelling"
+msgstr "Rätta stavningen"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Alerts"
+msgstr "Notiser"
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Reset Theme"
+msgstr "Återställ temat"
+
+msgid "Reset the Theme?"
+msgstr "Återställ temat?"
+
+msgid ""
+"The style, themes, font and look of your chats go back to how they were when "
+"you first opened the app."
+msgstr ""
+"Stilen, temana, typsnittet och chattarnas utseende blir som när du öppnade "
+"appen första gången."
+
+msgid "Background"
+msgstr "Bakgrund"
+
+msgid "Grain"
+msgstr "Kornig"
+
+msgid "Solid"
+msgstr "Enfärgad"
+
+msgid "Pattern"
+msgstr "Mönster"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Background Color"
+msgstr "Bakgrundsfärg"
+
+msgid "Use the Theme's Color"
+msgstr "Använd temats färg"
+
+msgid "Pattern Size"
+msgstr "Mönstrets storlek"
+
+msgid "Pattern Strength"
+msgstr "Mönstrets styrka"
+
+msgid "Line Colors"
+msgstr "Linjernas färger"
+
+msgid "From the bottom left to the top right"
+msgstr "Från nedre vänstra till övre högra hörnet"
+
+msgid "Bottom Left"
+msgstr "Nere till vänster"
+
+msgid "Top Right"
+msgstr "Uppe till höger"
+
+msgid "Choose..."
+msgstr "Välj..."
+
+msgid "I changed the background!"
+msgstr "Jag har bytt bakgrund!"
+
+msgid "How do you like it?"
+msgstr "Vad tycker du?"
+
+msgid "Love it!"
+msgstr "Jättefin!"
+
+msgid "Use the First Colors"
+msgstr "Använd originalfärgerna"
+
+msgid "Color Gradient on Your Messages"
+msgstr "Färgtoning på dina meddelanden"
+
+msgid "Message Colors"
+msgstr "Meddelandenas färger"
+
+msgid "From the bottom to the top"
+msgstr "Nerifrån och upp"
+
+msgid "Bottom"
+msgstr "Nere"
+
+msgid "Top"
+msgstr "Uppe"
+
+msgid "Show in Chats"
+msgstr "Visa i chattar"
+
+msgid "People Joining and Leaving"
+msgstr "Personer som går med och lämnar"
+
+msgid "New Names of People"
+msgstr "Personers nya namn"
+
+msgid "New Pictures of People"
+msgstr "Personers nya bilder"
+
+msgid "New Name or Picture of the Room"
+msgstr "Rummets nya namn eller bild"
+
+msgid "Pinned Messages Changing"
+msgstr "Ändringar av fästa meddelanden"
+
+msgid "Changed Permissions and Settings"
+msgstr "Ändrade behörigheter och inställningar"
+
+msgid "Deleted Messages"
+msgstr "Raderade meddelanden"
+
+msgid "Deletions with a reason always show"
+msgstr "Raderingar med en anledning visas alltid"
+
+msgid "Send with Enter"
+msgstr "Skicka med Enter"
+
+msgid "Ctrl+Enter always sends"
+msgstr "Ctrl+Enter skickar alltid"
+
+msgid "Spell Check"
+msgstr "Stavningskontroll"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "No languages"
+msgstr "Inga språk"
+
+msgid "Languages"
+msgstr "Språk"
+
+msgid ""
+"Choose the languages you write in.\n"
+"New ones are downloaded from LibreOffice."
+msgstr ""
+"Välj språken du skriver på.\n"
+"Nya språk hämtas från LibreOffice."
+
+msgid "Find a language"
+msgstr "Hitta ett språk"
+
+msgid "No languages found"
+msgstr "Inga språk hittades"
+
+#, c-format
+msgid "Could not download the dictionary for %s"
+msgstr "Ordlistan för %s kunde inte laddas ner"
+
+#, c-format
+msgid "Downloading the dictionary for %s"
+msgstr "Laddar ner ordlistan för %s"
+
+msgid "Could not download the dictionary"
+msgstr "Ordlistan kunde inte laddas ner"
+
+msgid "Add to Dictionary"
+msgstr "Lägg till i ordlistan"
+
+msgid "No Corrections Found"
+msgstr "Inga rättelser hittades"
+
+msgid "Low Priority Chats in Sidebar"
+msgstr "Lågprioriterade chattar i sidofältet"
+
+msgid "Hide Room Suggestions in Chat List"
+msgstr "Dölj rumsförslag i chattlistan"
+
+msgid "You still find them in Space Info"
+msgstr "De finns kvar i utrymmets info"
+
+msgid "Tray"
+msgstr "Systemfältet"
+
+msgid "Keep Running When Closed"
+msgstr "Fortsätt i bakgrunden när fönstret stängs"
+
+msgid "Start with the Computer"
+msgstr "Starta när datorn startar"
+
+msgid "Show a Dot For"
+msgstr "Visa en prick på ikonen för"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "Messages to Me"
+msgstr "Meddelanden till mig"
+
+msgid "All Messages"
+msgstr "Alla meddelanden"
+
+msgid "This Computer"
+msgstr "Den här datorn"
+
+msgid "Show Notifications"
+msgstr "Visa notiser"
+
+msgid "Show the Message Text"
+msgstr "Visa meddelandets text"
+
+#: src/engine/src/notifications.rs
+msgid "New message"
+msgstr "Nytt meddelande"
+
+msgid "Your message was not sent"
+msgstr "Ditt meddelande skickades inte"
+
+#, c-format
+msgid ""
+"%s\n"
+"Your text waits in the chat."
+msgstr ""
+"%s\n"
+"Din text väntar i chatten."
+
+msgid "Sounds"
+msgstr "Ljud"
+
+msgid "Play Sounds"
+msgstr "Spela ljud"
+
+msgid "Message Sound"
+msgstr "Ljud för meddelanden"
+
+msgid "Mention Sound"
+msgstr "Ljud för omnämnanden"
+
+msgid "Also for direct chats and invites"
+msgstr "Även för direktchattar och inbjudningar"
+
+msgid "Sound in the Open Chat"
+msgstr "Ljud i den öppna chatten"
+
+#, c-format
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Volume"
+msgstr "Volym"
+
+msgid "None"
+msgstr "Inget"
+
+msgid "Drop"
+msgstr "Droppe"
+
+msgid "Bell"
+msgstr "Klocka"
+
+msgid "Chirp"
+msgstr "Kvitter"
+
+msgid "Pluck"
+msgstr "Knäpp"
+
+msgid "Knock"
+msgstr "Knackning"
+
+msgid "Glass"
+msgstr "Glas"
+
+msgid "Choose a File..."
+msgstr "Välj en fil..."
+
+msgid "Choose a Sound"
+msgstr "Välj ett ljud"
+
+msgid "Play"
+msgstr "Spela"
+
+msgid "Notify Me About"
+msgstr "Ge mig notiser om"
+
+msgid "The same on all your devices."
+msgstr "Samma på alla dina enheter."
+
+msgid "Direct Chats"
+msgstr "Direktchattar"
+
+msgid "Mentions of Me"
+msgstr "När någon nämner mig"
+
+msgid "Mentions of Everyone"
+msgstr "När någon nämner alla"
+
+msgid "Invites"
+msgstr "Inbjudningar"
+
+msgid "Keywords"
+msgstr "Nyckelord"
+
+msgid "Messages with these words always notify."
+msgstr "Meddelanden med de här orden ger alltid en notis."
+
+msgid "Add a Keyword"
+msgstr "Lägg till ett nyckelord"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Remove All"
+msgstr "Ta bort alla"
+
+msgid "Chats With Their Own Setting"
+msgstr "Chattar med egen inställning"
+
+msgid "Use the Default"
+msgstr "Använd standard"
+
+msgid "Default"
+msgstr "Som i inställningarna"
+
+msgid "Only Mentions"
+msgstr "Bara omnämnanden"
+
+msgid "Show Picture"
+msgstr "Visa bilden"
+
+msgid "Show Video"
+msgstr "Visa videon"
+
+msgid "Hide Picture"
+msgstr "Dölj bilden"
+
+msgid "Hide Video"
+msgstr "Dölj videon"
+
+msgid "Open This Link?"
+msgstr "Öppna länken?"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Privacy"
+msgstr "Integritet"
+
+msgid "Others Can See"
+msgstr "Andra kan se"
+
+msgid "When I Am Online"
+msgstr "När jag är online"
+
+msgid "When I Have Read a Message"
+msgstr "När jag har läst ett meddelande"
+
+msgid "When I Am Typing"
+msgstr "När jag skriver"
+
+msgid "Pictures and Videos From Others"
+msgstr "Bilder och videor från andra"
+
+msgid "Show Them"
+msgstr "Visa bilder och videor"
+
+msgid "Always"
+msgstr "Alltid"
+
+msgid "Not in Public Rooms"
+msgstr "Inte i offentliga rum"
+
+msgid "When I Click Them"
+msgstr "När jag klickar på dem"
+
+msgid "Pictures in Invites"
+msgstr "Bilder i inbjudningar"
+
+msgid "Links"
+msgstr "Länkar"
+
+msgid "Preview Links"
+msgstr "Förhandsvisa länkar"
+
+msgid "Your server opens links to get their title and picture"
+msgstr "Din server öppnar länkar för att hämta deras titel och bild"
+
+msgid "In Encrypted Chats Too"
+msgstr "Även i krypterade chattar"
+
+msgid "Your server will see the links you send and receive"
+msgstr "Din server ser länkarna du skickar och får"
+
+msgid "Other Services"
+msgstr "Andra tjänster"
+
+msgid "Find Rooms on Other Servers"
+msgstr "Hitta rum på andra servrar"
+
+msgid "MatrixRooms.info will see your searches and which server you use"
+msgstr "MatrixRooms.info ser dina sökningar och vilken server du använder"
+
+msgid "Show GIFs"
+msgstr "Visa GIF:ar"
+
+msgid "KLIPY will see your searches and the GIFs you load"
+msgstr "KLIPY ser dina sökningar och GIF:arna du hämtar"
+
+msgid "Show Maps"
+msgstr "Visa kartor"
+
+msgid "OpenStreetMap will see the places you look at"
+msgstr "OpenStreetMap ser platserna du tittar på"
+
+msgid "The map could not be loaded"
+msgstr "Kartan kunde inte hämtas"
+
+#. The name OpenStreetMap, as a link
+#, c-format
+msgid "© %s contributors"
+msgstr "© %s-bidragsgivare"
+
+#: src/engine/src/places.rs
+msgid "Location"
+msgstr "Plats"
+
+msgid "Click the map to place a pin"
+msgstr "Klicka på kartan för att sätta ut en nål"
+
+#, c-format
+msgid "Live until %s"
+msgstr "I realtid till kl. %s"
+
+msgid "Live"
+msgstr "I realtid"
+
+#, c-format
+msgid "Updated %s"
+msgstr "Uppdaterad %s"
+
+msgid "Waiting for the location..."
+msgstr "Väntar på platsen..."
+
+msgid "No location was sent"
+msgstr "Ingen plats skickades"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "Live location ended"
+msgstr "Plats i realtid avslutad"
+
+msgid "Stop"
+msgstr "Sluta dela"
+
+msgid "Stop sharing your location?"
+msgstr "Sluta dela din plats?"
+
+msgid "You can only start again on your phone."
+msgstr "Du kan bara börja igen på din telefon."
+
+msgid "Open in Browser"
+msgstr "Öppna i webbläsaren"
+
+msgid "Zoom In"
+msgstr "Zooma in"
+
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+msgid "Back to the Location"
+msgstr "Tillbaka till platsen"
+
+msgid "Others Can"
+msgstr "Andra kan"
+
+msgid "Invite Me to Chats"
+msgstr "Bjuda in mig till chattar"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Follow System"
+msgstr "Följ systemet"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Restart to Change Language"
+msgstr "Starta om för att byta språk"
+
+msgid "Light"
+msgstr "Ljus"
+
+msgid "Dark"
+msgstr "Mörk"
+
+msgid "Light Theme"
+msgstr "Ljust tema"
+
+msgid "Dark Theme"
+msgstr "Mörkt tema"
+
+msgid "Font"
+msgstr "Typsnitt"
+
+#. Translators: the font that the app uses until the user picks another one. Open Sans is its name
+msgid "Open Sans (Default)"
+msgstr "Open Sans (standard)"
+
+#. Translators: in the list of fonts, the one that the computer uses
+msgid "System Font"
+msgstr "Systemets typsnitt"
+
+msgid "Font Size"
+msgstr "Teckenstorlek"
+
+msgid "Emoji Skin Color"
+msgstr "Hudfärg på emojier"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Password, Email and More"
+msgstr "Lösenord, e-post med mera"
+
+msgid "Opens your server's page"
+msgstr "Öppnar serverns sida"
+
+msgid "Change Password"
+msgstr "Byt lösenord"
+
+msgid "Your other devices are signed out."
+msgstr "Dina andra enheter loggas ut."
+
+msgid "Old Password"
+msgstr "Gammalt lösenord"
+
+msgid "New Password"
+msgstr "Nytt lösenord"
+
+msgid "Change"
+msgstr "Byt"
+
+msgid "Reactions"
+msgstr "Reaktioner"
+
+msgid "Custom emoji"
+msgstr "Egen emoji"
+
+#, c-format
+msgid "Show all %u"
+msgstr "Visa alla %u"
+
+msgid "Old Messages"
+msgstr "Gamla meddelanden"
+
+msgid "Locked"
+msgstr "Låsta"
+
+msgid "Unlocked"
+msgstr "Upplåsta"
+
+msgid "Show Key"
+msgstr "Visa återställningsnyckeln"
+
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "Connecting..."
+msgstr "Ansluter..."
+
+msgid "Offline, retrying"
+msgstr "Offline, försöker igen"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Your account is suspended, so you can only read"
+msgstr "Ditt konto är avstängt, så du kan bara läsa"
+
+msgid "Contact Server"
+msgstr "Kontakta servern"
+
+msgid "You"
+msgstr "Du"
+
+msgid "Still sending"
+msgstr "Skickas fortfarande"
+
+msgid "Cancel Sending"
+msgstr "Avbryt sändningen"
+
+#, c-format
+msgid "Not sent: %s"
+msgstr "Inte skickat: %s"
+
+#. The start of a message that is not sent yet
+#, c-format
+msgid "Draft: %s"
+msgstr "Utkast: %s"
+
+msgid ""
+"This message could not be sent.\n"
+"Click here to send it again or delete it."
+msgstr ""
+"Meddelandet kunde inte skickas.\n"
+"Klicka här för att skicka det igen eller radera det."
+
+msgid "Waiting for the message above that could not be sent."
+msgstr "Väntar på meddelandet ovanför som inte kunde skickas."
+
+msgid "You are invited"
+msgstr "Du är inbjuden"
+
+#, c-format
+msgid "Invite from %s"
+msgstr "Inbjudan från %s"
+
+msgctxt "noun"
+msgid "Invite"
+msgstr "Inbjudan"
+
+msgid "Direct chat"
+msgstr "Direktchatt"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Last seen just now"
+msgstr "Sågs alldeles nyss"
+
+#, c-format
+msgid "Last seen %d min ago"
+msgstr "Sågs för %d min sedan"
+
+#, c-format
+msgid "Last seen today at %s"
+msgstr "Sågs i dag kl. %s"
+
+#, c-format
+msgid "Last seen yesterday at %s"
+msgstr "Sågs i går kl. %s"
+
+#, c-format
+msgid "Last seen %s"
+msgstr "Sågs %s"
+
+msgid "Room"
+msgstr "Rum"
+
+msgid "Only you"
+msgstr "Bara du"
+
+msgid "typing..."
+msgstr "skriver..."
+
+#, c-format
+msgid "%s is typing..."
+msgstr "%s skriver..."
+
+#, c-format
+msgid "%s and %s are typing..."
+msgstr "%s och %s skriver..."
+
+#, c-format
+msgid "%u person is typing..."
+msgid_plural "%u people are typing..."
+msgstr[0] "%u person skriver..."
+msgstr[1] "%u personer skriver..."
+
+#, c-format
+msgid "%s member"
+msgid_plural "%s members"
+msgstr[0] "%s medlem"
+msgstr[1] "%s medlemmar"
+
+msgid "Encrypted chat"
+msgstr "Krypterad chatt"
+
+msgid "Encrypted"
+msgstr "Krypterat"
+
+msgid "Not encrypted"
+msgstr "Inte krypterat"
+
+#, c-format
+msgid "%s invited you to this chat."
+msgstr "%s bjöd in dig till den här chatten."
+
+msgid "You are invited to this chat."
+msgstr "Du är inbjuden till den här chatten."
+
+#, c-format
+msgid "%s invited you to this space."
+msgstr "%s bjöd in dig till det här utrymmet."
+
+msgid "You are invited to this space."
+msgstr "Du är inbjuden till det här utrymmet."
+
+msgid "Join"
+msgstr "Gå med"
+
+msgid "Decline"
+msgstr "Tacka nej"
+
+msgid "Preview"
+msgstr "Titta in"
+
+msgid "You have to join this room to see its messages."
+msgstr "Du måste gå med i rummet för att se meddelandena."
+
+msgid "Join to write in this room."
+msgstr "Gå med för att skriva i rummet."
+
+msgid "Ask to Join"
+msgstr "Be om att få gå med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You asked to join"
+msgstr "Du har bett om att få gå med"
+
+msgid "Someone in the room has to let you in."
+msgstr "Någon i rummet måste släppa in dig."
+
+msgid "Cancel Request"
+msgstr "Ta tillbaka begäran"
+
+msgid "Let In"
+msgstr "Släpp in"
+
+msgid "Permissions"
+msgstr "Behörigheter"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Threads"
+msgstr "Trådar"
+
+msgid "No Threads"
+msgstr "Inga trådar"
+
+msgid "Pictures and Files"
+msgstr "Bilder och filer"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "No Pictures"
+msgstr "Inga bilder"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "No Files"
+msgstr "Inga filer"
+
+#: src/engine/src/media.rs
+msgid "Voice message"
+msgstr "Röstmeddelande"
+
+msgid "Who Can Join"
+msgstr "Vem kan gå med"
+
+msgid "Invited people"
+msgstr "Inbjudna personer"
+
+msgid "People you let in"
+msgstr "Personer du släpper in"
+
+#, c-format
+msgid "Everyone in %s"
+msgstr "Alla i %s"
+
+msgid "Everyone in its space"
+msgstr "Alla i rummets utrymme"
+
+msgid "Anyone"
+msgstr "Vem som helst"
+
+msgid "New Members Can Read"
+msgstr "Nya medlemmar kan läsa"
+
+msgid "All, without joining"
+msgstr "Alla meddelanden, även utan att gå med"
+
+msgid "All messages"
+msgstr "Alla meddelanden"
+
+msgid "Since their invite"
+msgstr "Sedan de bjöds in"
+
+msgid "Since they joined"
+msgstr "Sedan de gick med"
+
+msgid "Public Address"
+msgstr "Offentlig adress"
+
+msgid "Show in Public Search"
+msgstr "Visa i offentlig sökning"
+
+msgid "Who Can"
+msgstr "Vem kan"
+
+msgid "Write Messages"
+msgstr "Skriva meddelanden"
+
+msgid "Share Live Location"
+msgstr "Dela plats i realtid"
+
+msgid "Mention Everyone"
+msgstr "Nämna alla"
+
+msgid "Pin Messages"
+msgstr "Fästa meddelanden"
+
+msgid "Change Name and Picture"
+msgstr "Ändra namn och bild"
+
+msgid "Delete Messages of Others"
+msgstr "Radera andras meddelanden"
+
+msgid "Remove People"
+msgstr "Ta bort personer"
+
+msgid "Ban People"
+msgstr "Banna personer"
+
+msgid "Add and Remove Rooms"
+msgstr "Lägga till och ta bort rum"
+
+msgid "Everyone"
+msgstr "Alla"
+
+msgid "Turn On Encryption"
+msgstr "Slå på kryptering"
+
+msgid "Turn on encryption?"
+msgstr "Slå på kryptering?"
+
+msgid "It cannot be turned off again."
+msgstr "Det går inte att slå av den igen."
+
+msgid "Turn On"
+msgstr "Slå på"
+
+msgid "Upgrade Room"
+msgstr "Uppgradera rummet"
+
+msgid "Upgrade this room?"
+msgstr "Uppgradera rummet?"
+
+msgid ""
+"This makes a new room with the latest fixes.\n"
+"Everyone here gets an invite to it.\n"
+"Old messages stay in the old room.\n"
+"This cannot be undone."
+msgstr ""
+"Då skapas ett nytt rum med de senaste rättningarna.\n"
+"Alla här får en inbjudan till det.\n"
+"Gamla meddelanden stannar i det gamla rummet.\n"
+"Det går inte att ångra."
+
+msgid ""
+"This makes a new room with the latest fixes.\n"
+"Everyone here has to join it.\n"
+"Old messages stay in the old room.\n"
+"This cannot be undone."
+msgstr ""
+"Då skapas ett nytt rum med de senaste rättningarna.\n"
+"Alla här måste gå med i det.\n"
+"Gamla meddelanden stannar i det gamla rummet.\n"
+"Det går inte att ångra."
+
+msgid "Upgrade"
+msgstr "Uppgradera"
+
+msgid "Upgrading..."
+msgstr "Uppgraderar..."
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Checking..."
+msgstr "Kontrollerar..."
+
+msgid "Unlock Old Messages"
+msgstr "Lås upp gamla meddelanden"
+
+msgid "Paste your recovery key to read your old messages."
+msgstr ""
+"Klistra in din återställningsnyckel för att läsa dina gamla meddelanden."
+
+msgid "Lost Your Key?"
+msgstr "Har du tappat bort nyckeln?"
+
+msgid "Get a new key?"
+msgstr "Skaffa en ny nyckel?"
+
+msgid ""
+"You only get locked messages back if another of your devices can still read "
+"them.\n"
+"\n"
+"You will have to confirm your other devices again."
+msgstr ""
+"Du får bara tillbaka låsta meddelanden om en annan av dina enheter "
+"fortfarande kan läsa dem.\n"
+"\n"
+"Du måste bekräfta dina andra enheter igen."
+
+msgid "Get New Key"
+msgstr "Skaffa ny nyckel"
+
+msgid "Approve the new key in your browser."
+msgstr "Godkänn den nya nyckeln i webbläsaren."
+
+msgid "Making the new key..."
+msgstr "Skapar den nya nyckeln..."
+
+msgid "Recovery key"
+msgstr "Återställningsnyckel"
+
+msgid "Old messages unlocked"
+msgstr "Gamla meddelanden är upplåsta"
+
+msgid "Recovery Key"
+msgstr "Återställningsnyckel"
+
+msgid ""
+"Keep it somewhere safe.\n"
+"You need it to read old messages on a new computer."
+msgstr ""
+"Förvara den på ett säkert ställe.\n"
+"Du behöver den för att läsa gamla meddelanden på en ny dator."
+
+msgid ""
+"Your recovery key is not saved on this computer.\n"
+"If you make a new one, the old one stops working."
+msgstr ""
+"Din återställningsnyckel är inte sparad på den här datorn.\n"
+"Om du skapar en ny slutar den gamla att fungera."
+
+msgid "Make New Key"
+msgstr "Skapa ny nyckel"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Copy Key"
+msgstr "Kopiera nyckeln"
+
+msgid "Recovery key copied"
+msgstr "Återställningsnyckeln kopierades"
+
+msgid "New messages"
+msgstr "Nya meddelanden"
+
+msgid "edited"
+msgstr "redigerat"
+
+msgid "Show Edits"
+msgstr "Visa redigeringar"
+
+msgid "Edits"
+msgstr "Redigeringar"
+
+#, c-format
+msgid "Edited at %s"
+msgstr "Redigerat %s"
+
+msgid "This Message Is Gone"
+msgstr "Meddelandet är borta"
+
+msgid "🔒 Locked message"
+msgstr "🔒 Låst meddelande"
+
+msgid "Send"
+msgstr "Skicka"
+
+#. Sends "waves hello" as what the user does, so it reads "Anna waves hello"
+msgid "Send as Action"
+msgstr "Skicka som handling"
+
+msgid "Emoji"
+msgstr "Emojier"
+
+msgid "Search Emoji"
+msgstr "Sök emojier"
+
+msgid "Stickers"
+msgstr "Klistermärken"
+
+msgid "Search Stickers"
+msgstr "Sök klistermärken"
+
+msgid "No stickers found"
+msgstr "Inga klistermärken hittades"
+
+msgid ""
+"Right-click a sticker in a chat to keep it here, or make one from a picture."
+msgstr ""
+"Högerklicka på ett klistermärke i en chatt för att spara det här, eller gör "
+"ett av en bild."
+
+msgid "My Stickers"
+msgstr "Mina klistermärken"
+
+msgid "Use Everywhere"
+msgstr "Använd överallt"
+
+msgid "Add Sticker"
+msgstr "Lägg till klistermärke"
+
+msgid "Add to My Stickers"
+msgstr "Lägg till i Mina klistermärken"
+
+msgid "Remove from My Stickers"
+msgstr "Ta bort från Mina klistermärken"
+
+msgid "No emoji found"
+msgstr "Inga emojier hittades"
+
+msgid "GIFs"
+msgstr "GIF:ar"
+
+msgid "Search KLIPY"
+msgstr "Sök på KLIPY"
+
+msgid "No GIFs found"
+msgstr "Inga GIF:ar hittades"
+
+msgid ""
+"The GIFs could not be loaded.\n"
+"Try again later."
+msgstr ""
+"GIF:arna kunde inte hämtas.\n"
+"Försök igen senare."
+
+msgid "Recently Used"
+msgstr "Senast använda"
+
+msgid "Smileys"
+msgstr "Smilisar"
+
+msgctxt "emoji"
+msgid "People"
+msgstr "Människor"
+
+msgid "Animals and Nature"
+msgstr "Djur och natur"
+
+msgid "Food and Drink"
+msgstr "Mat och dryck"
+
+msgid "Travel and Places"
+msgstr "Resor och platser"
+
+msgid "Activities"
+msgstr "Aktiviteter"
+
+msgid "Objects"
+msgstr "Föremål"
+
+msgid "Symbols"
+msgstr "Symboler"
+
+msgid "Flags"
+msgstr "Flaggor"
+
+msgid "Attach"
+msgstr "Bifoga"
+
+msgid "Send Files"
+msgstr "Skicka filer"
+
+msgid "New Poll"
+msgstr "Ny omröstning"
+
+msgid "Send a Location"
+msgstr "Skicka en plats"
+
+msgid "Question"
+msgstr "Fråga"
+
+#, c-format
+msgid "Answer %u"
+msgstr "Alternativ %u"
+
+msgid "Allow Several Answers"
+msgstr "Tillåt flera svar"
+
+msgid "Hide Votes Until It Ends"
+msgstr "Dölj rösterna tills omröstningen avslutas"
+
+msgid "End Poll"
+msgstr "Avsluta omröstningen"
+
+msgid "You cannot write in this chat."
+msgstr "Du kan inte skriva i den här chatten."
+
+msgid "This room has moved."
+msgstr "Rummet har flyttat."
+
+msgid "Open the New Room"
+msgstr "Öppna det nya rummet"
+
+msgid "Open the Old Room"
+msgstr "Öppna det gamla rummet"
+
+msgid "Confirm this device to write in encrypted chats."
+msgstr "Bekräfta den här enheten för att skriva i krypterade chattar."
+
+msgid "Confirm This Device"
+msgstr "Bekräfta den här enheten"
+
+#. The name of a person
+#, c-format
+msgid "%s is no longer confirmed."
+msgstr "%s är inte längre bekräftad."
+
+msgid "Confirm Again"
+msgstr "Bekräfta igen"
+
+msgid "Write Anyway"
+msgstr "Skriv ändå"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "This picture could not be loaded."
+msgstr "Bilden kunde inte hämtas."
+
+msgid "Download"
+msgstr "Ladda ner"
+
+msgid "Rotate"
+msgstr "Rotera"
+
+msgid "More"
+msgstr "Mer"
+
+msgid "Previous"
+msgstr "Föregående"
+
+msgid "Next"
+msgstr "Nästa"
+
+msgid "Go to Message"
+msgstr "Gå till meddelandet"
+
+#: src/engine/src/markup.rs
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Copied"
+msgstr "Kopierat"
+
+msgid "Save As..."
+msgstr "Spara som..."
+
+msgid "Show All Pictures"
+msgstr "Visa alla bilder"
+
+msgid "This video cannot be played."
+msgstr "Videon kan inte spelas."
+
+msgid "Playback position"
+msgstr "Uppspelningsposition"
+
+msgid "This sound cannot be played."
+msgstr "Ljudet kan inte spelas."
+
+#: src/engine/src/media.rs
+msgid "The file could not be read."
+msgstr "Filen kunde inte läsas."
+
+#, c-format
+msgid ""
+"%s is too large.\n"
+"Your server allows files up to %s."
+msgstr ""
+"%s är för stor.\n"
+"Din server tillåter filer på upp till %s."
+
+msgid ""
+"This picture could not be used.\n"
+"Try another one."
+msgstr ""
+"Bilden kunde inte användas.\n"
+"Prova en annan."
+
+msgid "Record a Voice Message"
+msgstr "Spela in ett röstmeddelande"
+
+msgid "Delete the Recording"
+msgstr "Radera inspelningen"
+
+msgid "No microphone was found."
+msgstr "Ingen mikrofon hittades."
+
+msgid "This computer cannot record sound."
+msgstr "Datorn kan inte spela in ljud."
+
+#, c-format
+msgid "Sent at %s"
+msgstr "Skickat %s"
+
+#, c-format
+msgid "Seen by %u"
+msgstr "Sett av %u"
+
+msgid "Seen By"
+msgstr "Sett av"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Choose Picture"
+msgstr "Välj bild"
+
+msgid "Remove Picture"
+msgstr "Ta bort bilden"
+
+msgid "Your Address"
+msgstr "Din adress"
+
+msgid "Role"
+msgstr "Roll"
+
+msgid "Member"
+msgstr "Medlem"
+
+#: src/engine/src/levels.rs
+msgid "Moderator"
+msgstr "Moderator"
+
+#: src/engine/src/levels.rs
+msgid "Admin"
+msgstr "Administratör"
+
+#, c-format
+msgid "Make %s an admin?"
+msgstr "Göra %s till administratör?"
+
+msgid "Admins cannot remove each other."
+msgstr "Administratörer kan inte ta bort varandra."
+
+msgid "Make Admin"
+msgstr "Gör till administratör"
+
+msgid "Remove from Room"
+msgstr "Ta bort från rummet"
+
+#, c-format
+msgid "Remove %s?"
+msgstr "Ta bort %s?"
+
+msgid "They can come back if someone invites them again."
+msgstr "Personen kan komma tillbaka om någon bjuder in hen igen."
+
+msgid "Ban"
+msgstr "Banna"
+
+#, c-format
+msgid "Ban %s?"
+msgstr "Banna %s?"
+
+msgid "They cannot come back until you unban them."
+msgstr "Personen kan inte komma tillbaka förrän du häver banningen."
+
+msgid "Unban"
+msgstr "Häv banning"
+
+msgid "Block"
+msgstr "Blockera"
+
+#, c-format
+msgid "Block %s?"
+msgstr "Blockera %s?"
+
+msgid ""
+"You will not see their messages or invites.\n"
+"They will not know that you blocked them."
+msgstr ""
+"Du ser inte personens meddelanden eller inbjudningar.\n"
+"Personen får inte veta att du har blockerat hen."
+
+msgid ""
+"You will not see their messages or invites.\n"
+"They will not know that you blocked them.\n"
+"This also declines the invite."
+msgstr ""
+"Du ser inte personens meddelanden eller inbjudningar.\n"
+"Personen får inte veta att du har blockerat hen.\n"
+"Du tackar också nej till inbjudan."
+
+msgid "Unblock"
+msgstr "Avblockera"
+
+msgid "Blocked People"
+msgstr "Blockerade personer"
+
+msgid "Report"
+msgstr "Anmäl"
+
+msgid "Report Room"
+msgstr "Anmäl rummet"
+
+msgid "Report Space"
+msgstr "Anmäl utrymmet"
+
+#, c-format
+msgid "Report %s?"
+msgstr "Anmäla %s?"
+
+msgid "Report this message?"
+msgstr "Anmäla meddelandet?"
+
+msgid "The report goes to your server's admins."
+msgstr "Anmälan går till serverns administratörer."
+
+msgid "Report this invite?"
+msgstr "Anmäla inbjudan?"
+
+msgid ""
+"The report goes to your server's admins.\n"
+"This also declines the invite."
+msgstr ""
+"Anmälan går till serverns administratörer.\n"
+"Du tackar också nej till inbjudan."
+
+msgid "What is wrong? (optional)"
+msgstr "Vad är fel? (valfritt)"
+
+msgid "Devices"
+msgstr "Enheter"
+
+msgid "This device"
+msgstr "Den här enheten"
+
+msgid "Not seen yet"
+msgstr "Inte sedd än"
+
+msgid "Not confirmed"
+msgstr "Inte bekräftad"
+
+msgid "Confirm"
+msgstr "Bekräfta"
+
+#, c-format
+msgid "Sign out %s?"
+msgstr "Logga ut %s?"
+
+msgid "Finish the sign out in your browser."
+msgstr "Slutför utloggningen i webbläsaren."
+
+msgid "Use Another Device"
+msgstr "Använd en annan enhet"
+
+msgid "Is this you?"
+msgstr "Är det här du?"
+
+msgid "Compare emoji with your other device?"
+msgstr "Jämföra emojier med din andra enhet?"
+
+#, c-format
+msgid "Compare emoji with %s?"
+msgstr "Jämföra emojier med %s?"
+
+msgid "Not Me"
+msgstr "Inte jag"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Look at Your Other Device"
+msgstr "Titta på din andra enhet"
+
+msgid "Accept the request there."
+msgstr "Godkänn begäran där."
+
+msgid "Compare the Emoji"
+msgstr "Jämför emojierna"
+
+msgid "Check that both devices show the same emoji."
+msgstr "Kontrollera att båda enheterna visar samma emojier."
+
+msgid "The emoji will show in a moment."
+msgstr "Emojierna visas strax."
+
+msgid "They Differ"
+msgstr "De skiljer sig"
+
+msgid "They Match"
+msgstr "De stämmer"
+
+msgid "Almost Done"
+msgstr "Nästan klart"
+
+msgid "Confirm on your other device too."
+msgstr "Bekräfta på din andra enhet också."
+
+msgid "Device Confirmed"
+msgstr "Enheten är bekräftad"
+
+msgid "Both devices can now read your messages."
+msgstr "Båda enheterna kan nu läsa dina meddelanden."
+
+msgid "Not Confirmed"
+msgstr "Inte bekräftad"
+
+#. Each %s of these is the name of a person
+#, c-format
+msgid "Is It Really %s?"
+msgstr "Är det verkligen %s?"
+
+#, c-format
+msgid "%s wants to compare emoji with you."
+msgstr "%s vill jämföra emojier med dig."
+
+msgid "Not Now"
+msgstr "Inte nu"
+
+#, c-format
+msgid "Waiting for %s"
+msgstr "Väntar på %s"
+
+msgid "They have to accept the request in your chat."
+msgstr "Personen måste godkänna begäran i er chatt."
+
+#, c-format
+msgid ""
+"Ask %s which emoji they see, in person or on a call.\n"
+"They must match yours."
+msgstr ""
+"Träffa eller ring %s och fråga vilka emojier som visas där.\n"
+"De måste vara samma som dina."
+
+#, c-format
+msgid "%s has to confirm too."
+msgstr "%s måste också bekräfta."
+
+#, c-format
+msgid "%s Is Confirmed"
+msgstr "%s är bekräftad"
+
+msgid "You compared emoji, so you know it is them."
+msgstr "Ni har jämfört emojier, så du vet att det är rätt person."
+
+#, c-format
+msgid ""
+"You and %s did not finish comparing emoji.\n"
+"You can try again."
+msgstr ""
+"Du och %s blev inte klara med att jämföra emojier.\n"
+"Du kan försöka igen."
+
+msgid "Compare Emoji"
+msgstr "Jämför emojier"
+
+msgid ""
+"This shows that it is really them, and that nobody else can read your "
+"encrypted chat.\n"
+"They get a request in your chat.\n"
+"Then you tell each other which emoji you see, in person or on a call."
+msgstr ""
+"Det visar att det verkligen är rätt person, och att ingen annan kan läsa er "
+"krypterade chatt.\n"
+"Personen får en begäran i er chatt.\n"
+"Sedan berättar ni för varandra vilka emojier ni ser, öga mot öga eller i ett "
+"samtal."
+
+msgid "Send Request"
+msgstr "Skicka begäran"
+
+msgid "In Common"
+msgstr "Gemensamt"
+
+msgid "No chats in common"
+msgstr "Inga gemensamma chattar"
+
+msgid "Confirmed"
+msgstr "Bekräftad"
+
+msgid ""
+"The emoji were not compared.\n"
+"You can try again."
+msgstr ""
+"Emojierna jämfördes inte.\n"
+"Du kan försöka igen."
+
+msgid "Done"
+msgstr "Klart"
+
+msgid "Reply"
+msgstr "Svara"
+
+msgid "Reply in Thread"
+msgstr "Svara i tråd"
+
+msgid "Forward"
+msgstr "Vidarebefordra"
+
+#. The number of messages
+#, c-format
+msgid "Forward %u"
+msgstr "Vidarebefordra %u"
+
+msgid "Forward To"
+msgstr "Vidarebefordra till"
+
+msgid "Share"
+msgstr "Dela"
+
+msgid "Share With"
+msgstr "Dela med"
+
+msgid "Search Messages"
+msgstr "Sök bland meddelanden"
+
+msgid "Go to a Date"
+msgstr "Gå till ett datum"
+
+msgid "Words in the message"
+msgstr "Ord i meddelandet"
+
+msgid "The search failed"
+msgstr "Sökningen misslyckades"
+
+msgid ""
+"The server did not answer.\n"
+"Try again in a moment."
+msgstr ""
+"Servern svarade inte.\n"
+"Försök igen om en stund."
+
+msgid "No messages found"
+msgstr "Inga meddelanden hittades"
+
+msgid "Scroll up in the chat to search older messages."
+msgstr "Skrolla upp i chatten för att söka bland äldre meddelanden."
+
+msgid "Find a chat"
+msgstr "Hitta en chatt"
+
+msgid "Find a person"
+msgstr "Hitta en person"
+
+msgid "Nobody found"
+msgstr "Ingen hittades"
+
+msgid "Pin"
+msgstr "Fäst"
+
+msgid "Unpin"
+msgstr "Lossa"
+
+msgid "Pinned message"
+msgstr "Fäst meddelande"
+
+#, c-format
+msgid "Pinned message %u of %u"
+msgstr "Fäst meddelande %u av %u"
+
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+msgid ""
+"This message could not be shown.\n"
+"It may be deleted, or you may be offline."
+msgstr ""
+"Meddelandet kunde inte visas.\n"
+"Det kan vara raderat, eller så är du offline."
+
+msgid "Link copied"
+msgstr "Länken kopierades"
+
+msgid "Send Again"
+msgstr "Skicka igen"
+
+msgid "Try Again"
+msgstr "Försök igen"
+
+msgid "More Emoji"
+msgstr "Fler emojier"
+
+msgid "Mark as Unread"
+msgstr "Markera som oläst"
+
+msgid "Pin to Top"
+msgstr "Fäst högst upp"
+
+msgid "Unpin from Top"
+msgstr "Lossa från toppen"
+
+msgid "Move to Low Priority"
+msgstr "Flytta till lågprioriterade"
+
+msgid "Remove from Low Priority"
+msgstr "Ta bort från lågprioriterade"
+
+msgid "Copy Text"
+msgstr "Kopiera text"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Delete"
+msgstr "Radera"
+
+#. The number of messages
+#, c-format
+msgid "Delete %u"
+msgstr "Radera %u"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Delete this message?"
+msgstr "Radera meddelandet?"
+
+msgid "It is deleted for everyone in the chat."
+msgstr "Det raderas för alla i chatten."
+
+#, c-format
+msgid "Delete %u message?"
+msgid_plural "Delete %u messages?"
+msgstr[0] "Radera %u meddelande?"
+msgstr[1] "Radera %u meddelanden?"
+
+msgid "They are deleted for everyone in the chat."
+msgstr "De raderas för alla i chatten."
+
+msgid "Reason (optional)"
+msgstr "Anledning (valfritt)"
+
+msgid "You can only delete your own messages here."
+msgstr "Du kan bara radera dina egna meddelanden här."
+
+msgid "Select"
+msgstr "Välj"
+
+msgid "Copy Selected as Text"
+msgstr "Kopiera valda som text"
+
+msgid "Forward Selected"
+msgstr "Vidarebefordra valda"
+
+msgid "Delete Selected"
+msgstr "Radera valda"
+
+msgid "Clear Selection"
+msgstr "Avbryt val"
+
+#, c-format
+msgid "Reply to %s"
+msgstr "Svara %s"
+
+msgid "Edit message"
+msgstr "Redigera meddelandet"
+
+msgid "Thread"
+msgstr "Tråd"
+
+#, c-format
+msgid "%u reply"
+msgid_plural "%u replies"
+msgstr[0] "%u svar"
+msgstr[1] "%u svar"
+
+#. Translators: a locale in your language, such as de_DE.UTF-8, best of a country where the week starts on Monday
+msgid "en_GB.UTF-8"
+msgstr "sv_SE.UTF-8"
+
+msgid "Print the version"
+msgstr "Skriv ut versionen"
+
+msgctxt "pattern"
+msgid "Arcade"
+msgstr "Arkad"
+
+msgctxt "pattern"
+msgid "Doodles"
+msgstr "Klotter"
+
+msgctxt "pattern"
+msgid "Garden"
+msgstr "Trädgård"
+
+msgctxt "pattern"
+msgid "Sea"
+msgstr "Hav"
+
+msgctxt "pattern"
+msgid "Space"
+msgstr "Rymden"
+
+#: src/engine/src/access.rs src/engine/src/identity.rs src/engine/src/packs.rs
+#: src/engine/src/spaces.rs
+msgid ""
+"The change was not saved.\n"
+"Check your connection and try again."
+msgstr ""
+"Ändringen sparades inte.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/access.rs
+msgid "Applies to new messages only"
+msgstr "Gäller bara nya meddelanden"
+
+#: src/engine/src/access.rs
+msgid "Use only letters, digits and hyphens."
+msgstr "Använd bara bokstäver, siffror och bindestreck."
+
+#: src/engine/src/access.rs
+msgid "Another room has this address."
+msgstr "Ett annat rum har den adressen."
+
+#: src/engine/src/access.rs src/engine/src/lib.rs src/engine/src/timeline.rs
+msgid "This chat is not available."
+msgstr "Chatten är inte tillgänglig."
+
+#: src/engine/src/access.rs
+msgid ""
+"The request was not sent.\n"
+"Check your connection and try again."
+msgstr ""
+"Begäran skickades inte.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/account.rs
+msgid ""
+"The server's page could not be found.\n"
+"Try again in a moment."
+msgstr ""
+"Serverns sida hittades inte.\n"
+"Försök igen om en stund."
+
+#: src/engine/src/account.rs src/engine/src/hiding.rs
+msgid ""
+"The setting could not be saved.\n"
+"Check your connection and try again."
+msgstr ""
+"Inställningen kunde inte sparas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/account.rs
+msgid "Password changed"
+msgstr "Lösenordet är bytt"
+
+#. The server asks again only when the password was wrong
+#: src/engine/src/account.rs
+msgid "The old password is wrong."
+msgstr "Det gamla lösenordet är fel."
+
+#: src/engine/src/account.rs
+msgid ""
+"You did not confirm the new password.\n"
+"Try again."
+msgstr ""
+"Du bekräftade inte det nya lösenordet.\n"
+"Försök igen."
+
+#: src/engine/src/account.rs
+msgid ""
+"The password could not be changed.\n"
+"Try another one."
+msgstr ""
+"Lösenordet kunde inte bytas.\n"
+"Prova ett annat."
+
+#: src/engine/src/create.rs
+msgid ""
+"It could not be created.\n"
+"Check your connection and try again."
+msgstr ""
+"Det kunde inte skapas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/create.rs
+msgid "The room was created, but it could not be added to the space."
+msgstr "Rummet skapades, men det kunde inte läggas till i utrymmet."
+
+#: src/engine/src/devices.rs
+msgid ""
+"The device could not be signed out.\n"
+"Check your connection and try again."
+msgstr ""
+"Enheten kunde inte loggas ut.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/devices.rs
+msgid ""
+"You did not confirm the sign out.\n"
+"Try again."
+msgstr ""
+"Du bekräftade inte utloggningen.\n"
+"Försök igen."
+
+#. The server asks again only when the password was wrong
+#: src/engine/src/devices.rs src/engine/src/recovery.rs
+msgid "The password is wrong."
+msgstr "Lösenordet är fel."
+
+#: src/engine/src/directory.rs
+msgid ""
+"This link could not be opened.\n"
+"The room may be private or gone."
+msgstr ""
+"Länken kunde inte öppnas.\n"
+"Rummet kan vara privat eller borttaget."
+
+#: src/engine/src/directory.rs
+msgid "This link does not work."
+msgstr "Länken fungerar inte."
+
+#: src/engine/src/directory.rs
+msgid ""
+"The chat could not be started.\n"
+"Check your connection and try again."
+msgstr ""
+"Chatten kunde inte startas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "{name} wrote a message on an unconfirmed device"
+msgstr "{name} skrev ett meddelande på en obekräftad enhet"
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "You wrote a message on an unconfirmed device"
+msgstr "Du skrev ett meddelande på en obekräftad enhet"
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "{name} wrote a message, but is no longer confirmed"
+msgstr "{name} skrev ett meddelande, men är inte längre bekräftad"
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "You wrote a message, but are no longer confirmed"
+msgstr "Du skrev ett meddelande, men är inte längre bekräftad"
+
+#: src/engine/src/edits.rs
+msgid "Some edits could not be loaded."
+msgstr "Vissa redigeringar kunde inte hämtas."
+
+#. The first line says what failed, and the others give advice that does not help here
+#: src/engine/src/events.rs
+#, rust-format
+msgid ""
+"{failure}\n"
+"Your account is suspended."
+msgstr ""
+"{failure}\n"
+"Ditt konto är avstängt."
+
+#: src/engine/src/lib.rs
+msgid "Only invited people can join this room."
+msgstr "Bara inbjudna personer kan gå med i rummet."
+
+#: src/engine/src/lib.rs
+msgid "No room has this address."
+msgstr "Inget rum har den adressen."
+
+#: src/engine/src/lib.rs src/engine/src/sign_in.rs
+msgid ""
+"Too many attempts.\n"
+"Wait a minute and try again."
+msgstr ""
+"För många försök.\n"
+"Vänta en minut och försök igen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"Could not join the room.\n"
+"Check your connection and try again."
+msgstr ""
+"Du kunde inte gå med i rummet.\n"
+"Kontrollera anslutningen och försök igen."
+
+#. / The server no longer knows the session, so the account is gone from this device
+#: src/engine/src/lib.rs
+msgid ""
+"Your session ended.\n"
+"Sign in again."
+msgstr ""
+"Din inloggning har upphört.\n"
+"Logga in igen."
+
+#: src/engine/src/lib.rs
+msgid "The sign in could not be saved."
+msgstr "Inloggningen kunde inte sparas."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The sign in could not be saved.\n"
+"Sign in again."
+msgstr ""
+"Inloggningen kunde inte sparas.\n"
+"Logga in igen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The chats could not be loaded.\n"
+"Restart the app."
+msgstr ""
+"Chattarna kunde inte hämtas.\n"
+"Starta om appen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The chat list stopped updating.\n"
+"Restart the app."
+msgstr ""
+"Chattlistan slutade uppdateras.\n"
+"Starta om appen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The saved sign in could not be read.\n"
+"Sign in again."
+msgstr ""
+"Den sparade inloggningen kunde inte läsas.\n"
+"Logga in igen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The saved account could not be opened.\n"
+"Restart the app."
+msgstr ""
+"Det sparade kontot kunde inte öppnas.\n"
+"Starta om appen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The old account could not be cleared.\n"
+"Restart the app."
+msgstr ""
+"Det gamla kontot kunde inte rensas.\n"
+"Starta om appen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The sign in could not be saved.\n"
+"Try again."
+msgstr ""
+"Inloggningen kunde inte sparas.\n"
+"Försök igen."
+
+#: src/engine/src/lib.rs
+msgid "This thread is not available."
+msgstr "Tråden är inte tillgänglig."
+
+#: src/engine/src/lib.rs
+msgid ""
+"The newest messages could not be shown.\n"
+"Try again."
+msgstr ""
+"De senaste meddelandena kunde inte visas.\n"
+"Försök igen."
+
+#: src/engine/src/lib.rs
+msgid ""
+"That day could not be opened.\n"
+"Check your connection and try again."
+msgstr ""
+"Den dagen kunde inte öppnas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/lib.rs
+msgid "The old account could not be removed."
+msgstr "Det gamla kontot kunde inte tas bort."
+
+#: src/engine/src/markup.rs
+#, rust-format
+msgid "Spoiler: {reason}"
+msgstr "Spoiler: {reason}"
+
+#: src/engine/src/markup.rs
+msgid "Click to show the spoiler"
+msgstr "Klicka för att visa spoilern"
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid "Saved to {path}"
+msgstr "Sparad i {path}"
+
+#: src/engine/src/media.rs
+msgid ""
+"The file could not be saved.\n"
+"Try another folder."
+msgstr ""
+"Filen kunde inte sparas.\n"
+"Prova en annan mapp."
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid ""
+"{name} cannot be made smaller.\n"
+"Turn on HQ on the picture to send it as it is."
+msgstr ""
+"{name} kan inte göras mindre.\n"
+"Slå på HQ på bilden för att skicka den som den är."
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid ""
+"{name} is too large.\n"
+"Your server allows files up to {size}."
+msgstr ""
+"{name} är för stor.\n"
+"Din server tillåter filer på upp till {size}."
+
+#. / Reads the file, or tells why it cannot go out
+#: src/engine/src/media.rs
+msgid "This kind of file cannot be sent."
+msgstr "Den här typen av fil kan inte skickas."
+
+#: src/engine/src/media.rs
+msgid ""
+"The file could not be sent.\n"
+"Check your connection and try again."
+msgstr ""
+"Filen kunde inte skickas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/media.rs
+msgid "GIF"
+msgstr "GIF"
+
+#: src/engine/src/media.rs
+msgid "Photo"
+msgstr "Bild"
+
+#: src/engine/src/media.rs
+msgid "Video"
+msgstr "Video"
+
+#: src/engine/src/media.rs
+msgid "Audio"
+msgstr "Ljud"
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid "{kind}: {caption}"
+msgstr "{kind}: {caption}"
+
+#: src/engine/src/members.rs
+msgid "Everyone here"
+msgstr "Alla här"
+
+#: src/engine/src/members.rs
+msgid ""
+"The invite could not be sent.\n"
+"Check your connection and try again."
+msgstr ""
+"Inbjudan kunde inte skickas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/notification_rules.rs
+msgid ""
+"The notifications could not be changed.\n"
+"Check your connection and try again."
+msgstr ""
+"Notiserna kunde inte ändras.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/people.rs
+msgid ""
+"That did not work.\n"
+"Check your connection and try again."
+msgstr ""
+"Det fungerade inte.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/people.rs
+msgid "Report sent"
+msgstr "Anmälan skickades"
+
+#: src/engine/src/people.rs
+msgid "Your server does not take reports."
+msgstr "Din server tar inte emot anmälningar."
+
+#: src/engine/src/pinned.rs src/engine/src/rooms.rs
+msgid "Sticker"
+msgstr "Klistermärke"
+
+#: src/engine/src/places.rs
+msgid ""
+"Your location is still shared.\n"
+"Check your connection and try again."
+msgstr ""
+"Din plats delas fortfarande.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/places.rs
+msgid "The location could not be sent."
+msgstr "Platsen kunde inte skickas."
+
+#. / The poll as one line, such as in the chat list
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "Poll: {question}"
+msgstr "Omröstning: {question}"
+
+#: src/engine/src/polls.rs
+msgid "Ended without votes"
+msgstr "Avslutades utan röster"
+
+#: src/engine/src/polls.rs
+msgid "No votes yet, results show at the end"
+msgstr "Inga röster än, resultatet visas när omröstningen är slut"
+
+#: src/engine/src/polls.rs
+msgid "No votes yet"
+msgstr "Inga röster än"
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "Ended, {count} person voted"
+msgid_plural "Ended, {count} people voted"
+msgstr[0] "Avslutad, {count} person röstade"
+msgstr[1] "Avslutad, {count} personer röstade"
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "{count} person voted, results show at the end"
+msgid_plural "{count} people voted, results show at the end"
+msgstr[0] ""
+"{count} person har röstat, resultatet visas när omröstningen är slut"
+msgstr[1] ""
+"{count} personer har röstat, resultatet visas när omröstningen är slut"
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "{count} person voted"
+msgid_plural "{count} people voted"
+msgstr[0] "{count} person har röstat"
+msgstr[1] "{count} personer har röstat"
+
+#: src/engine/src/polls.rs
+msgid "A poll needs 1 to 20 answers."
+msgstr "En omröstning måste ha 1 till 20 alternativ."
+
+#: src/engine/src/polls.rs
+msgid "The poll could not be sent."
+msgstr "Omröstningen kunde inte skickas."
+
+#: src/engine/src/polls.rs
+msgid "The vote could not be sent."
+msgstr "Rösten kunde inte skickas."
+
+#: src/engine/src/polls.rs
+msgid "The poll could not be ended."
+msgstr "Omröstningen kunde inte avslutas."
+
+#: src/engine/src/preview.rs src/engine/src/rooms.rs
+msgid "Encrypted message"
+msgstr "Krypterat meddelande"
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This is not the recovery key of this account.\n"
+"If you made a newer key, use that one."
+msgstr ""
+"Det här är inte kontots återställningsnyckel.\n"
+"Om du har skapat en nyare nyckel, använd den."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This key has a typo.\n"
+"Check each group of four characters."
+msgstr ""
+"Det är ett skrivfel i nyckeln.\n"
+"Kontrollera varje grupp med fyra tecken."
+
+#: src/engine/src/recovery.rs src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"Could not reach the server.\n"
+"Try again in a moment."
+msgstr ""
+"Servern svarade inte.\n"
+"Försök igen om en stund."
+
+#: src/engine/src/recovery.rs
+#, rust-format
+msgid ""
+"The system keyring did not open.\n"
+"Open it and try again."
+msgstr ""
+"Systemets nyckelring öppnades inte.\n"
+"Öppna den och försök igen."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"Confirm this device first.\n"
+"You can do that on another device where you are signed in."
+msgstr ""
+"Bekräfta den här enheten först.\n"
+"Det kan du göra på en annan enhet där du är inloggad."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"The new key could not be created.\n"
+"Try again in a moment."
+msgstr ""
+"Den nya nyckeln kunde inte skapas.\n"
+"Försök igen om en stund."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"You did not approve the new key in time.\n"
+"Try again."
+msgstr ""
+"Du godkände inte den nya nyckeln i tid.\n"
+"Försök igen."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your reaction in {name} was not sent."
+msgstr "Din reaktion i {name} skickades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your edit in {name} was not sent."
+msgstr "Din redigering i {name} skickades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your vote in {name} was not sent."
+msgstr "Din röst i {name} skickades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your change in {name} was not sent."
+msgstr "Din ändring i {name} skickades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid ""
+"{failure}\n"
+"The text is too long."
+msgstr ""
+"{failure}\n"
+"Texten är för lång."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your message in {name} was not sent."
+msgstr "Ditt meddelande i {name} skickades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "A message in {name} was not deleted."
+msgstr "Ett meddelande i {name} raderades inte."
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid ""
+"{change}\n"
+"Send or delete the message that failed before it."
+msgstr ""
+"{change}\n"
+"Skicka eller radera först det tidigare meddelandet som misslyckades."
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "{count} person"
+msgid_plural "{count} people"
+msgstr[0] "{count} person"
+msgstr[1] "{count} personer"
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "{names}, and {count} other"
+msgid_plural "{names}, and {count} others"
+msgstr[0] "{names} och {count} till"
+msgstr[1] "{names} och {count} till"
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "Empty Room (was {names})"
+msgstr "Tomt rum (tidigare {names})"
+
+#: src/engine/src/room_names.rs
+msgid "Empty Room"
+msgstr "Tomt rum"
+
+#. / The place where a live share is now as a link to a map of it, or as words alone while it has none
+#: src/engine/src/rooms.rs src/engine/src/timeline.rs
+#, rust-format
+msgid "Live location"
+msgstr "Plats i realtid"
+
+#: src/engine/src/rooms.rs
+msgid ""
+"Could not leave the chat.\n"
+"Check your connection and try again."
+msgstr ""
+"Det gick inte att lämna chatten.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/rooms.rs
+msgid ""
+"The chat could not be changed.\n"
+"Check your connection and try again."
+msgstr ""
+"Chatten kunde inte ändras.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/saved.rs
+#, rust-format
+msgid "Saved Messages"
+msgstr "Sparade meddelanden"
+
+#: src/engine/src/saved.rs
+#, rust-format
+msgid "Your own saved messages"
+msgstr "Dina egna sparade meddelanden"
+
+#: src/engine/src/saved.rs
+msgid "Saved Messages could not be opened."
+msgstr "Sparade meddelanden kunde inte öppnas."
+
+#: src/engine/src/sending.rs
+#, rust-format
+msgid ""
+"{person} is no longer confirmed.\n"
+"Your message in {name} was not sent."
+msgstr ""
+"{person} är inte längre bekräftad.\n"
+"Ditt meddelande i {name} skickades inte."
+
+#: src/engine/src/sending.rs
+msgid ""
+"Confirm this device first.\n"
+"Then you can write in encrypted chats."
+msgstr ""
+"Bekräfta den här enheten först.\n"
+"Sedan kan du skriva i krypterade chattar."
+
+#: src/engine/src/sending.rs
+#, rust-format
+msgid ""
+"{name} is no longer confirmed.\n"
+"Open the chat to confirm them again."
+msgstr ""
+"{name} är inte längre bekräftad.\n"
+"Öppna chatten för att bekräfta personen igen."
+
+#: src/engine/src/share.rs src/engine/src/timeline.rs
+msgid "The link could not be created."
+msgstr "Länken kunde inte skapas."
+
+#: src/engine/src/share.rs
+msgid "The link could not be shared."
+msgstr "Länken kunde inte delas."
+
+#: src/engine/src/share.rs
+msgid "Shared"
+msgstr "Länken delades"
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"No Matrix server answers at {server}.\n"
+"Check the name and your internet connection."
+msgstr ""
+"Ingen Matrix-server svarar på {server}.\n"
+"Kontrollera namnet och din internetanslutning."
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"The account could not be prepared.\n"
+"Try again."
+msgstr ""
+"Kontot kunde inte förberedas.\n"
+"Försök igen."
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid "{server} does not let apps sign in."
+msgstr "{server} låter inte appar logga in."
+
+#: src/engine/src/sign_in.rs
+msgid "This account was closed."
+msgstr "Kontot är avslutat."
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Could not sign in.\n"
+"Check your connection and try again."
+msgstr ""
+"Det gick inte att logga in.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/sign_in.rs
+msgid "The username or password is wrong."
+msgstr "Användarnamnet eller lösenordet är fel."
+
+#: src/engine/src/sign_in.rs
+msgid "Signing in was cancelled on the server's page."
+msgstr "Inloggningen avbröts på serverns sida."
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"You did not finish signing in.\n"
+"Try again."
+msgstr ""
+"Du slutförde inte inloggningen.\n"
+"Försök igen."
+
+#. / The page the browser shows once the server sends the user back, so they know to return to the app
+#: src/engine/src/sign_in.rs
+msgid "You are signed in"
+msgstr "Du är inloggad"
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Go back to Crimson Chat.\n"
+"You can close this page."
+msgstr ""
+"Gå tillbaka till Crimson Chat.\n"
+"Du kan stänga den här sidan."
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Could not sign in.\n"
+"Restart the app and try again."
+msgstr ""
+"Det gick inte att logga in.\n"
+"Starta om appen och försök igen."
+
+#: src/engine/src/spaces.rs
+msgid ""
+"The space could not be moved.\n"
+"Check your connection and try again."
+msgstr ""
+"Utrymmet kunde inte flyttas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/stickers.rs
+msgid "The sticker could not be added."
+msgstr "Klistermärket kunde inte läggas till."
+
+#: src/engine/src/stickers.rs
+msgid "This picture cannot be a sticker."
+msgstr "Bilden kan inte bli ett klistermärke."
+
+#: src/engine/src/stickers.rs
+msgid "This sticker is already in My Stickers."
+msgstr "Klistermärket finns redan i Mina klistermärken."
+
+#: src/engine/src/stickers.rs
+msgid "Added to My Stickers"
+msgstr "Tillagt i Mina klistermärken"
+
+#: src/engine/src/stickers.rs
+msgid "The sticker could not be removed."
+msgstr "Klistermärket kunde inte tas bort."
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} joined"
+msgstr "{name} gick med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You joined"
+msgstr "Du gick med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} left"
+msgstr "{name} lämnade chatten"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You left"
+msgstr "Du lämnade chatten"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was invited"
+msgstr "{name} blev inbjuden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were invited"
+msgstr "Du blev inbjuden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was removed"
+msgstr "{name} togs bort"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were removed"
+msgstr "Du togs bort"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was banned"
+msgstr "{name} blev bannad"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were banned"
+msgstr "Du blev bannad"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was let back in"
+msgstr "{name} släpptes in igen"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were let back in"
+msgstr "Du släpptes in igen"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} declined the invite"
+msgstr "{name} tackade nej till inbjudan"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You declined the invite"
+msgstr "Du tackade nej till inbjudan"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} is no longer invited"
+msgstr "{name} är inte längre inbjuden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You are no longer invited"
+msgstr "Du är inte längre inbjuden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} asked to join"
+msgstr "{name} bad om att få gå med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} no longer asks to join"
+msgstr "{name} ber inte längre om att få gå med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You no longer ask to join"
+msgstr "Du ber inte längre om att få gå med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{change}: {reason}"
+msgstr "{change}: {reason}"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} sent something this app cannot show"
+msgstr "{name} skickade något som appen inte kan visa"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You sent something this app cannot show"
+msgstr "Du skickade något som appen inte kan visa"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed their picture"
+msgstr "{name} bytte bild"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} is now called {new}"
+msgstr "{name} heter nu {new}"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You are now called {new}"
+msgstr "Du heter nu {new}"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} moved the room here from an old one"
+msgstr "{name} flyttade rummet hit från ett gammalt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You moved the room here from an old one"
+msgstr "Du flyttade rummet hit från ett gammalt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} created the room"
+msgstr "{name} skapade rummet"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You created the room"
+msgstr "Du skapade rummet"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} renamed the room"
+msgstr "{name} bytte namn på rummet"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You renamed the room"
+msgstr "Du bytte namn på rummet"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the description"
+msgstr "{name} ändrade beskrivningen"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You changed the description"
+msgstr "Du ändrade beskrivningen"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the picture"
+msgstr "{name} ändrade bilden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You changed the picture"
+msgstr "Du ändrade bilden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} moved the room to a new one"
+msgstr "{name} flyttade rummet till ett nytt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You moved the room to a new one"
+msgstr "Du flyttade rummet till ett nytt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} turned on encryption"
+msgstr "{name} slog på kryptering"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed who can join"
+msgstr "{name} ändrade vem som kan gå med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed who can read older messages"
+msgstr "{name} ändrade vem som kan läsa äldre meddelanden"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed what members may do"
+msgstr "{name} ändrade vad medlemmar får göra"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the pinned messages"
+msgstr "{name} ändrade de fästa meddelandena"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the address of the chat"
+msgstr "{name} ändrade chattens adress"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed which servers can take part"
+msgstr "{name} ändrade vilka servrar som får vara med"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} invited someone by email"
+msgstr "{name} bjöd in någon via e-post"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed which space the chat is in"
+msgstr "{name} ändrade vilket utrymme chatten är i"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed a setting of the chat"
+msgstr "{name} ändrade en inställning i chatten"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} called"
+msgstr "{name} ringde"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You called"
+msgstr "Du ringde"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} wrote a message that was deleted"
+msgstr "{name} skrev ett meddelande som raderades"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} asked to compare emoji"
+msgstr "{name} bad om att få jämföra emojier"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You asked to compare emoji"
+msgstr "Du bad om att få jämföra emojier"
+
+#: src/engine/src/timeline.rs
+msgid "Asked to compare emoji"
+msgstr "Bad om att få jämföra emojier"
+
+#: src/engine/src/timeline.rs
+msgid ""
+"The chat could not be marked as read.\n"
+"Check your connection and try again."
+msgstr ""
+"Chatten kunde inte markeras som läst.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/timeline.rs
+msgid ""
+"The chat could not be opened.\n"
+"Try again."
+msgstr ""
+"Chatten kunde inte öppnas.\n"
+"Försök igen."
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be forwarded."
+msgstr "Meddelandet kunde inte vidarebefordras."
+
+#: src/engine/src/timeline.rs
+msgid "This message cannot be forwarded."
+msgstr "Meddelandet kan inte vidarebefordras."
+
+#: src/engine/src/timeline.rs
+msgid "Message forwarded"
+msgstr "Meddelandet vidarebefordrades"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{count} message forwarded"
+msgid_plural "{count} messages forwarded"
+msgstr[0] "{count} meddelande vidarebefordrades"
+msgstr[1] "{count} meddelanden vidarebefordrades"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{sent} of {count} message forwarded"
+msgid_plural "{sent} of {count} messages forwarded"
+msgstr[0] "{sent} av {count} meddelande vidarebefordrades"
+msgstr[1] "{sent} av {count} meddelanden vidarebefordrades"
+
+#: src/engine/src/timeline.rs src/engine/src/unsent.rs
+msgid "The message could not be sent."
+msgstr "Meddelandet kunde inte skickas."
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be deleted."
+msgstr "Meddelandet kunde inte raderas."
+
+#: src/engine/src/timeline.rs
+msgid "Some messages could not be deleted."
+msgstr "Vissa meddelanden kunde inte raderas."
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be changed."
+msgstr "Meddelandet kunde inte ändras."
+
+#: src/engine/src/timeline.rs
+msgid "The reaction could not be sent."
+msgstr "Reaktionen kunde inte skickas."
+
+#: src/engine/src/timeline.rs
+msgid "The pinned messages could not be changed."
+msgstr "De fästa meddelandena kunde inte ändras."
+
+#: src/engine/src/timeline.rs
+msgid "This sticker was removed."
+msgstr "Klistermärket är borttaget."
+
+#: src/engine/src/timeline.rs
+msgid "The sticker could not be sent."
+msgstr "Klistermärket kunde inte skickas."
+
+#: src/engine/src/unsent.rs
+msgid "The message could not be sent again."
+msgstr "Meddelandet kunde inte skickas igen."
+
+#: src/engine/src/unsent.rs
+msgid "The message was already sent."
+msgstr "Meddelandet är redan skickat."
+
+#: src/engine/src/unsent.rs
+msgid "The message could not be stopped."
+msgstr "Meddelandet kunde inte stoppas."
+
+#: src/engine/src/upgrade.rs
+msgid ""
+"The room could not be upgraded.\n"
+"Check your connection and try again."
+msgstr ""
+"Rummet kunde inte uppgraderas.\n"
+"Kontrollera anslutningen och försök igen."
+
+#: src/engine/src/upgrade.rs
+#, rust-format
+msgid "{count} person could not be invited to the new room of {name}."
+msgid_plural "{count} people could not be invited to the new room of {name}."
+msgstr[0] "{count} person kunde inte bjudas in till det nya rummet {name}."
+msgstr[1] "{count} personer kunde inte bjudas in till det nya rummet {name}."
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Crimson Chat"
+msgstr "Crimson Chat"
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Chat with friends and communities on Matrix"
+msgstr "Chatta med vänner och grupper på Matrix"
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+msgid "matrix;chat;messenger;element;"
+msgstr "matrix;chatt;chat;meddelanden;element;"
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid ""
+"A Matrix client as easy as Telegram, with your chats beside the open "
+"conversation and encryption that works without your help."
+msgstr ""
+"En Matrix-klient som är lika enkel som Telegram, med chattarna bredvid den "
+"öppna konversationen och kryptering som sköter sig själv."
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Crimson"
+msgstr "Crimson"

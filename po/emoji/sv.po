@@ -1,0 +1,7943 @@
+# The names of emoji and the words that find them come from Unicode CLDR, under the license beside this file.
+# The names of the emoji to compare come from the Matrix specification, under the Apache License 2.0.
+msgid ""
+msgstr ""
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "emoji"
+msgid "😀"
+msgstr "ansikte med stort leende\nansikte glad kul leende roligt skratt"
+
+msgctxt "emoji"
+msgid "😃"
+msgstr "flinande ansikte med stora ögon\nansikte flina glad kul leende mun ögon öppen roligt skratt stora tänder"
+
+msgctxt "emoji"
+msgid "😄"
+msgstr "flinande ansikte med leende ögon\nansikte blundar flina glad kul leende lol ögon roligt skratt"
+
+msgctxt "emoji"
+msgid "😁"
+msgstr "strålande ansikte med leende ögon\nansikte leende ögon roligt skratt strålande tänder"
+
+msgctxt "emoji"
+msgid "😆"
+msgstr "flinande ansikte med kisande ögon\nansikte flinande hahaha jätteroligt kiknar leende mun ögon öppen roligt skratt stängda"
+
+msgctxt "emoji"
+msgid "😅"
+msgstr "flinande ansikte med svettdroppe\nansikte droppe glad jobbigt leende nervös stress svett trött"
+
+msgctxt "emoji"
+msgid "🤣"
+msgstr "rullar runt på golvet och skrattar\nansikte gapskratt golv gråter jätteroligt rullar skratt tårar"
+
+msgctxt "emoji"
+msgid "😂"
+msgstr "ansikte med glädjetårar\nansikte gapskratt glädjetårar gråt jätteroligt skratt tårar"
+
+msgctxt "emoji"
+msgid "🙂"
+msgstr "småleende ansikte\nansikte glad leende ler litet nöjd"
+
+msgctxt "emoji"
+msgid "🙃"
+msgstr "upp-och-nervänt ansikte\nansikte leende upp-och-ner"
+
+msgctxt "emoji"
+msgid "🫠"
+msgstr "smältande ansikte\nansikte flytande försvinner smälter upplöses varmt"
+
+msgctxt "emoji"
+msgid "🫫"
+msgstr "ansikte som spricker\navslöja bryter krackelerar sönder trasig"
+
+msgctxt "emoji"
+msgid "😉"
+msgstr "ansikte som blinkar med ett öga\nansikte blinkar flört öga skämt"
+
+msgctxt "emoji"
+msgid "😊"
+msgstr "leende ansikte och ögon\nansikte glad kinder leende ler nöjd ögon rosiga"
+
+msgctxt "emoji"
+msgid "😇"
+msgstr "leende ansikte med gloria\nansikte gloria leende"
+
+msgctxt "emoji"
+msgid "🥰"
+msgstr "leende ansikte med tre hjärtan\nälskar ansikte förtjust hjärtan kär leende romantik"
+
+msgctxt "emoji"
+msgid "😍"
+msgstr "leende ansikte med hjärtformade ögon\nälskar ansikte gullig hjärta kärlek leende ögon söt"
+
+msgctxt "emoji"
+msgid "🤩"
+msgstr "stjärnögt ansikte\nansikte glad imponerad stjärnögd stjärnsmäll wow"
+
+msgctxt "emoji"
+msgid "😘"
+msgstr "ansikte ger en slängkyss\nälskar ansikte hjärta puss slängkyss"
+
+msgctxt "emoji"
+msgid "😗"
+msgstr "pussande ansikte\nansikte plutar puss"
+
+msgctxt "emoji"
+msgid "☺"
+msgstr "leende ansikte\nansikte glad leende nöjd smiley"
+
+msgctxt "emoji"
+msgid "😚"
+msgstr "pussande ansikte med slutna ögon\nansikte blundar glad kinder puss rosiga"
+
+msgctxt "emoji"
+msgid "😙"
+msgstr "pussande ansikte med leende ögon\nansikte glad godnatt leende ögon puss"
+
+msgctxt "emoji"
+msgid "🥲"
+msgstr "tårögt leende ansikte\nansikte berörd lättad leende smiley stolt tacksam tår tårögt"
+
+msgctxt "emoji"
+msgid "😋"
+msgstr "ansikte som njuter av god mat\nansikte dreglar god gott hungrig leende mat mums njuter smakar tunga"
+
+msgctxt "emoji"
+msgid "😛"
+msgstr "ansikte räcker ut tungan\nansikte blä räcker ut tunga"
+
+msgctxt "emoji"
+msgid "😜"
+msgstr "blinkande ansikte räcker ut tungan\nansikte blinkande knäpp räcker ut skojar tokigt tungan"
+
+msgctxt "emoji"
+msgid "🤪"
+msgstr "tokigt ansikte\nansikte liten öga skojar stor tokigt tunga"
+
+msgctxt "emoji"
+msgid "😝"
+msgstr "ansikte räcker ut tungan med stängda ögon\näckligt ansikte kniper ihop ögon räcker ut tunga"
+
+msgctxt "emoji"
+msgid "🤑"
+msgstr "ansikte med dollarögon\nansikte dollarögon girig pengamun pengar tjäna"
+
+msgctxt "emoji"
+msgid "🤗"
+msgstr "ansikte som kramas\nansikte glad hej kram leende vinkar"
+
+msgctxt "emoji"
+msgid "🤭"
+msgstr "ansikte med handen för munnen\nansikte fnissar hand hoppsan mun"
+
+msgctxt "emoji"
+msgid "🫢"
+msgstr "ansikte med stora ögon och hand för mun\nåh nej ansikte chockad förvånad generad hand mun ögon överraskad överväldigad rädd stora"
+
+msgctxt "emoji"
+msgid "🫣"
+msgstr "ansikte med kikande öga\nansikte blyg fängslad försiktig kikar öga rädd tjuvkikar"
+
+msgctxt "emoji"
+msgid "🤫"
+msgstr "hyssjande ansikte\nansikte hemlighet hyssjar tyst"
+
+msgctxt "emoji"
+msgid "🤔"
+msgstr "ansikte som tänker\nansikte funderar fundersamt tänker undrar"
+
+msgctxt "emoji"
+msgid "🫡"
+msgstr "ansikte som gör honnör\najaj kapten ansikte hälsa honnör instämma ja lycka till ok salutera"
+
+msgctxt "emoji"
+msgid "🤐"
+msgstr "ansikte som tiger\nansikte dragkedja håller hemlighet mun tiger tyst"
+
+msgctxt "emoji"
+msgid "🤨"
+msgstr "ansikte med höjt ögonbryn\nansikte höjt ögonbryn skeptisk tveksam"
+
+msgctxt "emoji"
+msgid "😐"
+msgstr "neutralt ansikte\nansikte ingen kommentar neutralt"
+
+msgctxt "emoji"
+msgid "😑"
+msgstr "uttryckslöst ansikte\nansikte ingen kommentar uttryckslöst"
+
+msgctxt "emoji"
+msgid "😶"
+msgstr "ansikte utan mun\nansikte hemlighet mun stum tyst utan uttryckslös"
+
+msgctxt "emoji"
+msgid "🫥"
+msgstr "osynligt ansikte\nansikte deprimerad försvinner gömd introvert osynlig"
+
+msgctxt "emoji"
+msgid "😶‍🌫"
+msgstr "ansikte i moln\nansikte dimma disträ glömsk moln tankspridd"
+
+msgctxt "emoji"
+msgid "😏"
+msgstr "halvleende ansikte\nansikte flin halvleende småleende"
+
+msgctxt "emoji"
+msgid "😒"
+msgstr "missnöjt ansikte\nansikte less missnöjd sur"
+
+msgctxt "emoji"
+msgid "🙄"
+msgstr "ansikte som himlar med ögonen\nansikte himlar ögon osäker"
+
+msgctxt "emoji"
+msgid "😬"
+msgstr "grimaserande ansikte\nansikte biter ihop grimaserar tänder"
+
+msgctxt "emoji"
+msgid "😮‍💨"
+msgstr "ansikte andas ut\nandas ut ansikte ledsen pustar suckar"
+
+msgctxt "emoji"
+msgid "🤥"
+msgstr "ljugande ansikte\nansikte ljugande ljuger lögn näsa pinocchio växer"
+
+msgctxt "emoji"
+msgid "🫨"
+msgstr "skakande ansikte\nansikte chock förvirring galet jordbävning överraskad panik shock skakande vibrera"
+
+msgctxt "emoji"
+msgid "🙂‍↔"
+msgstr "huvud skakar horisontellt\nhorisontellt huvud nej skakar"
+
+msgctxt "emoji"
+msgid "🙂‍↕"
+msgstr "huvud skakar vertikalt\nhuvud ja nickar skakar vertikalt"
+
+msgctxt "emoji"
+msgid "😌"
+msgstr "lättat ansikte\nansikte lättat lättnad lugn"
+
+msgctxt "emoji"
+msgid "😔"
+msgstr "funderande ansikte\nansikte funderande funderar ledsen sörjer tänker"
+
+msgctxt "emoji"
+msgid "😪"
+msgstr "sömnigt ansikte\nansikte gråtande sömnig trött"
+
+msgctxt "emoji"
+msgid "🤤"
+msgstr "dreglande ansikte\nansikte dreglar"
+
+msgctxt "emoji"
+msgid "😴"
+msgstr "sovande ansikte\nansikte gäsp sängdags snarkar sömnig sover trött zzz"
+
+msgctxt "emoji"
+msgid "🫩"
+msgstr "ansikte med påsar under ögonen\nansikte rödögd sent sömnig trött utmattad"
+
+msgctxt "emoji"
+msgid "😷"
+msgstr "ansikte med munskydd\nansikte baciller läkare munskydd sjuk smitta virus"
+
+msgctxt "emoji"
+msgid "🤒"
+msgstr "ansikte med termometer\nansikte feber sjuk termometer"
+
+msgctxt "emoji"
+msgid "🤕"
+msgstr "ansikte med bandage på huvudet\naj ansikte bandage huvud skadad"
+
+msgctxt "emoji"
+msgid "🤢"
+msgstr "äcklat ansikte\näcklad ansikte kasta upp kräks mår illa spy"
+
+msgctxt "emoji"
+msgid "🤮"
+msgstr "kräkande ansikte\nansikte illamående kräks spyr"
+
+msgctxt "emoji"
+msgid "🤧"
+msgstr "nysande ansikte\nansikte atjoo nysa nyser prosit"
+
+msgctxt "emoji"
+msgid "🥵"
+msgstr "hett ansikte\nansikte febrig hett överhettad rött svett värmeslag varmt"
+
+msgctxt "emoji"
+msgid "🥶"
+msgstr "kallt ansikte\nansikte blått frostbiten frusen istappar kall minus snö"
+
+msgctxt "emoji"
+msgid "🥴"
+msgstr "yrt ansikte\nansikte full mun ostadig på örat påverkad vågig yr"
+
+msgctxt "emoji"
+msgid "😵"
+msgstr "omtumlat ansikte\nansikte död knockad kryss ögon omtumlad yr"
+
+msgctxt "emoji"
+msgid "😵‍💫"
+msgstr "ansikte med spiralögon\nansikte fara förvirrad fundersam hypnotiserad snurrig spiralögon yrsel"
+
+msgctxt "emoji"
+msgid "🤯"
+msgstr "exploderande huvud\nchockad exploderande huvud"
+
+msgctxt "emoji"
+msgid "🤠"
+msgstr "ansikte med cowboyhatt\nansikte cowboy cowboyhatt cowgirl hatt"
+
+msgctxt "emoji"
+msgid "🥳"
+msgstr "festande ansikte\nansikte fest födelsedag hatt kalas partyhatt tuta"
+
+msgctxt "emoji"
+msgid "🥸"
+msgstr "maskerat ansikte\nanonym ansikte förklädnad glasögon inkognito mask maskerat ansikte näsa"
+
+msgctxt "emoji"
+msgid "😎"
+msgstr "leende ansikte med solglasögon\nansikte chillar cool koppla av leende solglasögon"
+
+msgctxt "emoji"
+msgid "🤓"
+msgstr "nördansikte\nansikte expert glad glasögon intelligent nörd smart"
+
+msgctxt "emoji"
+msgid "🧐"
+msgstr "ansikte med monokel\nansikte gammaldags monokel torr"
+
+msgctxt "emoji"
+msgid "😕"
+msgstr "förbryllat ansikte\nansikte förbryllad inte ledsen vad vet"
+
+msgctxt "emoji"
+msgid "🫤"
+msgstr "ansikte med diagonal mun\nansikte besviken diagonal förvirrad mun osäker skeptisk tveksam"
+
+msgctxt "emoji"
+msgid "😟"
+msgstr "bekymrat ansikte\nansikte bekymrad ledsen nervös orolig rädd"
+
+msgctxt "emoji"
+msgid "🙁"
+msgstr "ansikte med lite sur mun\nansikte besviken mun sur"
+
+msgctxt "emoji"
+msgid "☹"
+msgstr "ansikte med sur mun\nansikte besviken mun sur"
+
+msgctxt "emoji"
+msgid "😮"
+msgstr "förvånat ansikte\nansikte chockad förvånad gapar mun omg öppen otroligt"
+
+msgctxt "emoji"
+msgid "😯"
+msgstr "hyssjat ansikte\nansikte gapar hyssjad överraskad stum"
+
+msgctxt "emoji"
+msgid "😲"
+msgstr "chockat ansikte\nansikte chockad förvånad inte otroligt sant"
+
+msgctxt "emoji"
+msgid "😳"
+msgstr "rodnande ansikte\nansikte generad omtumlad pinsamt rodnar skäms"
+
+msgctxt "emoji"
+msgid "🫪"
+msgstr "ansikte i närbild\nchockad förstoppad orolig överraskad panik rädd vettskrämd"
+
+msgctxt "emoji"
+msgid "🥺"
+msgstr "bönfallande ansikte\nansikte bönfallande hundögon ledsen nåd snälla tigga varför"
+
+msgctxt "emoji"
+msgid "🥹"
+msgstr "ansikte som håller tillbaka tårarna\nansikte glädjetårar gråter känslosam ledsen ögon stolt tårar tårfyllda"
+
+msgctxt "emoji"
+msgid "😦"
+msgstr "ogillande ansikte med öppen mun\nansikte bister mun oförstående ogillande öppen rädd vad"
+
+msgctxt "emoji"
+msgid "😧"
+msgstr "plågat ansikte\nåh nej ångest ansikte lider olycklig plågat rädd"
+
+msgctxt "emoji"
+msgid "😨"
+msgstr "skrämt ansikte\nansikte rädd skräckinjagat skrämd"
+
+msgctxt "emoji"
+msgid "😰"
+msgstr "oroligt svettigt ansikte\nansikte blått kallsvettig orolig panik rädd svettig"
+
+msgctxt "emoji"
+msgid "😥"
+msgstr "besviket men lättat ansikte\nansikte besviken lättad nära ögat"
+
+msgctxt "emoji"
+msgid "😢"
+msgstr "gråtande ansikte\nansikte gråter ledsen saknar sorgligt tårar"
+
+msgctxt "emoji"
+msgid "😭"
+msgstr "storgråtande ansikte\nansikte bölar gråter ledsen olycklig rinner storgråtande tårar"
+
+msgctxt "emoji"
+msgid "😱"
+msgstr "ansikte som skriker av fasa\nansikte fasa katastrof livrädd rädd skriet skriker"
+
+msgctxt "emoji"
+msgid "😖"
+msgstr "förvirrat ansikte\nansikte besviken förvirrad frustrerad irriterad"
+
+msgctxt "emoji"
+msgid "😣"
+msgstr "uthålligt ansikte\nansikte besviken huvudvärk misslyckades står ut uthålligt uthärdar"
+
+msgctxt "emoji"
+msgid "😞"
+msgstr "besviket ansikte\nansikte besviken misslyckades nedslagen"
+
+msgctxt "emoji"
+msgid "😓"
+msgstr "nedslaget kallsvettigt ansikte\nansikte kallsvettig nedslagen nervös rädd svettig"
+
+msgctxt "emoji"
+msgid "😩"
+msgstr "uttröttat ansikte\nansikte besviken ledsen olycklig slut uppgiven uttröttad"
+
+msgctxt "emoji"
+msgid "😫"
+msgstr "trött ansikte\nansikte inte ledsen less orkar trött"
+
+msgctxt "emoji"
+msgid "🥱"
+msgstr "gäspande ansikte\nansikte gäspa godnatt sängdags sömnig trött uttråkad"
+
+msgctxt "emoji"
+msgid "😤"
+msgstr "ansikte med ånga ur näsan\nånga ansikte arg näsan rasande seger triumf vansinnig"
+
+msgctxt "emoji"
+msgid "😡"
+msgstr "rasande ansikte\nansikte arg rasande röd sur"
+
+msgctxt "emoji"
+msgid "😠"
+msgstr "argt ansikte\nansikte arg ilsken upprörd"
+
+msgctxt "emoji"
+msgid "🤬"
+msgstr "ansikte med symboler på munnen\nansikte arg förbannad mun svär svordomar symboler"
+
+msgctxt "emoji"
+msgid "😈"
+msgstr "leende ansikte med horn\nansikte djävul elak horn leende lila"
+
+msgctxt "emoji"
+msgid "👿"
+msgstr "argt ansikte med horn\nansikte arg djävul horn"
+
+msgctxt "emoji"
+msgid "💀"
+msgstr "dödskalle\ndödskalle döskalle"
+
+msgctxt "emoji"
+msgid "☠"
+msgstr "dödskalle med ben i kors\nbenknotor dödskalle pirater"
+
+msgctxt "emoji"
+msgid "💩"
+msgstr "bajshög\navföring bajs bajshög"
+
+msgctxt "emoji"
+msgid "🤡"
+msgstr "clownansikte\nansikte clown clownansikte pajas"
+
+msgctxt "emoji"
+msgid "👹"
+msgstr "japanskt monster\nansikte demon japansk monster saga"
+
+msgctxt "emoji"
+msgid "👺"
+msgstr "japanskt troll\nansikte japansk saga troll"
+
+msgctxt "emoji"
+msgid "👻"
+msgstr "spöke\nansikte saga spöke"
+
+msgctxt "emoji"
+msgid "👽"
+msgstr "utomjording\nalien rymdvarelse saga ufo utomjording"
+
+msgctxt "emoji"
+msgid "👾"
+msgstr "utomjordiskt monster\nmonster rymdvarelse saga ufo utomjording utomjordiskt monster"
+
+msgctxt "emoji"
+msgid "🤖"
+msgstr "robotansikte\nansikte robot"
+
+msgctxt "emoji"
+msgid "😺"
+msgstr "flinande kattansikte\nflinande glad katt leende"
+
+msgctxt "emoji"
+msgid "😸"
+msgstr "flinande kattansikte med leende ögon\nflin glad grin kattansikte leende ögon tänder"
+
+msgctxt "emoji"
+msgid "😹"
+msgstr "kattansikte med glädjetårar\nglädjetårar gråter kattansikte roligt skrattar tårar"
+
+msgctxt "emoji"
+msgid "😻"
+msgstr "leende kattansikte med hjärtformade ögon\nälskar hjärtan kärlek kattansikte leende ögon"
+
+msgctxt "emoji"
+msgid "😼"
+msgstr "kattansikte med snett leende\nironiskt kattansikte leende snett"
+
+msgctxt "emoji"
+msgid "😽"
+msgstr "kyssande kattansikte\nblundar kattansikte kyss plutar puss"
+
+msgctxt "emoji"
+msgid "🙀"
+msgstr "uttröttat kattansikte\nchockad förvånad kattansikte överraskad rädd uttröttad"
+
+msgctxt "emoji"
+msgid "😿"
+msgstr "gråtande kattansikte\ngråter kattansikte ledsen tår"
+
+msgctxt "emoji"
+msgid "😾"
+msgstr "tjurande katt\nkatt sur tjura tjurig"
+
+msgctxt "emoji"
+msgid "🙈"
+msgstr "apa ser inget\napa håller för inget ögon ser"
+
+msgctxt "emoji"
+msgid "🙉"
+msgstr "apa hör inget\napa håller för hör inget öron"
+
+msgctxt "emoji"
+msgid "🙊"
+msgstr "apa säger inget\napa håller för hemlighet inget munnen säger tyst"
+
+msgctxt "emoji"
+msgid "💌"
+msgstr "kärleksbrev\nbrev hjärta kärlek"
+
+msgctxt "emoji"
+msgid "💘"
+msgstr "hjärta med pil\namors hjärta kärlek pil"
+
+msgctxt "emoji"
+msgid "💝"
+msgstr "hjärta med rosett\nhjärta kärlek present rosa rosett"
+
+msgctxt "emoji"
+msgid "💖"
+msgstr "gnistrande hjärta\ngnistrande hjärta känslor kärlek upprymd"
+
+msgctxt "emoji"
+msgid "💗"
+msgstr "växande hjärta\nhjärta känslor kärlek nervös puls upprymd växande"
+
+msgctxt "emoji"
+msgid "💓"
+msgstr "bultande hjärta\nbankar bultande hjärta känslor kärlek puls slår"
+
+msgctxt "emoji"
+msgid "💞"
+msgstr "snurrande hjärtan\nhjärtan känslor kärlek snurrar två"
+
+msgctxt "emoji"
+msgid "💕"
+msgstr "två hjärtan\nhjärtan känslor kärlek två"
+
+msgctxt "emoji"
+msgid "💟"
+msgstr "hjärtdekoration\ndekoration hjärta lila vitt"
+
+msgctxt "emoji"
+msgid "❣"
+msgstr "utropstecken i form av ett hjärta\nhjärta rött utropstecken"
+
+msgctxt "emoji"
+msgid "💔"
+msgstr "brustet hjärta\nbrustet hjärta känslor trasigt"
+
+msgctxt "emoji"
+msgid "❤‍🔥"
+msgstr "brinnande hjärta\nbrinnande eld hjärta lust"
+
+msgctxt "emoji"
+msgid "❤‍🩹"
+msgstr "läkande hjärta\nfriskna till läkande hjärta läker läker sår repa sig tillfriskna"
+
+msgctxt "emoji"
+msgid "❤"
+msgstr "rött hjärta\nhjärta känslor kärlek rött"
+
+msgctxt "emoji"
+msgid "🩷"
+msgstr "rosa hjärta\nälskar bedårande gullig hjärta kärlek rosa sött"
+
+msgctxt "emoji"
+msgid "🧡"
+msgstr "hjärta i orange\nhjärta orange"
+
+msgctxt "emoji"
+msgid "💛"
+msgstr "gult hjärta\ngult hjärta"
+
+msgctxt "emoji"
+msgid "💚"
+msgstr "grönt hjärta\ngrönt hjärta"
+
+msgctxt "emoji"
+msgid "💙"
+msgstr "blått hjärta\nblått hjärta"
+
+msgctxt "emoji"
+msgid "🩵"
+msgstr "ljusblått hjärta\ncyan himmelsblå hjärta känsla kärlek ljusblå"
+
+msgctxt "emoji"
+msgid "💜"
+msgstr "lila hjärta\nhjärta lila"
+
+msgctxt "emoji"
+msgid "🤎"
+msgstr "brunt hjärta\nbrunt hjärta"
+
+msgctxt "emoji"
+msgid "🖤"
+msgstr "svart hjärta\nhjärta ond svart"
+
+msgctxt "emoji"
+msgid "🩶"
+msgstr "grått hjärta\ngrå hjärta känsla kärlek silver skiffer"
+
+msgctxt "emoji"
+msgid "🤍"
+msgstr "vitt hjärta\nhjärta vitt"
+
+msgctxt "emoji"
+msgid "💋"
+msgstr "läppavtryck\nkärlek kyssmärke läppar läppavtryck"
+
+msgctxt "emoji"
+msgid "💯"
+msgstr "100 poäng\n100 poäng full pott"
+
+msgctxt "emoji"
+msgid "💢"
+msgstr "symbol för ilska\narg ilska symbol"
+
+msgctxt "emoji"
+msgid "🫯"
+msgstr "slagsmål\nbråk brottas fajt fajtas fight slagsmål slåss våld"
+
+msgctxt "emoji"
+msgid "💥"
+msgstr "explosion\nexplosion kollision serietidning smäll"
+
+msgctxt "emoji"
+msgid "💫"
+msgstr "omtumlad\nomtumlad serietidning stjärna stjärnfall yr"
+
+msgctxt "emoji"
+msgid "💦"
+msgstr "stänkande svett\ndroppar serietidning stänkande svettig"
+
+msgctxt "emoji"
+msgid "💨"
+msgstr "fartsymbol\nborta fartsymbol pust springa springer iväg"
+
+msgctxt "emoji"
+msgid "🕳"
+msgstr "hål\nhål"
+
+msgctxt "emoji"
+msgid "💬"
+msgstr "pratbubbla\nbubbla dialogbubbla pratbubbla"
+
+msgctxt "emoji"
+msgid "👁‍🗨"
+msgstr "öga i pratbubbla\nöga pratbubbla vittne"
+
+msgctxt "emoji"
+msgid "🗨"
+msgstr "pratbubbla åt vänster\npratbubbla svart vänster"
+
+msgctxt "emoji"
+msgid "🗯"
+msgstr "arg pratbubbla åt höger\narg höger pratbubbla taggig"
+
+msgctxt "emoji"
+msgid "💭"
+msgstr "tankebubbla\nbubbla funderar tankebubbla"
+
+msgctxt "emoji"
+msgid "💤"
+msgstr "snarkningar\nsnarkar sömnig sover trött uttråkad zzz"
+
+msgctxt "emoji"
+msgid "👋"
+msgstr "vinkande hand\när du där? hallå hand hej vinka vinkande hand vinkning"
+
+msgctxt "emoji"
+msgid "🤚"
+msgstr "höjd handrygg\nhand höjd handrygg lyft"
+
+msgctxt "emoji"
+msgid "🖐"
+msgstr "hand med utspretade fingrar\nfinger hand hand med utspretade fingrar"
+
+msgctxt "emoji"
+msgid "✋"
+msgstr "hand i luften\nhand hand i luften handflata uppräckt"
+
+msgctxt "emoji"
+msgid "🖖"
+msgstr "vulcan-hälsning\nhand spock Star Trek vulcan vulcan-hälsning"
+
+msgctxt "emoji"
+msgid "🫱"
+msgstr "hand som pekar till höger\nhälsa hand hand som pekar till höger handslag hej höger skaka till höger"
+
+msgctxt "emoji"
+msgid "🫲"
+msgstr "hand som pekar till vänster\nhand hand som pekar till vänster skaka till vänster vänster"
+
+msgctxt "emoji"
+msgid "🫳"
+msgstr "handflatan nedåt\navvisa handflatan nedåt neka plocka upp schas släppa släppte"
+
+msgctxt "emoji"
+msgid "🫴"
+msgstr "handflatan uppåt\nbjuda in erbjuda fånga handflatan uppåt kalla på sträcka ut en hand"
+
+msgctxt "emoji"
+msgid "🫷"
+msgstr "hand som knuffar åt vänster\nhand hand som knuffar åt vänster high five neka stanna stopp till vänster trycka vänta"
+
+msgctxt "emoji"
+msgid "🫸"
+msgstr "hand som knuffar åt höger\nblockera hand hand som knuffar åt höger high five neka pausa stanna stopp till höger trycka vänta"
+
+msgctxt "emoji"
+msgid "👌"
+msgstr "OK-tecken\nhand Instämmer Javisst Ok OK OK-tecken tecken"
+
+msgctxt "emoji"
+msgid "🤌"
+msgstr "fingerportmonnä\nfingerportmonnä fingrar förhör handgest nypa sarkastisk"
+
+msgctxt "emoji"
+msgid "🤏"
+msgstr "nypande hand\nliten mängd nypande hand"
+
+msgctxt "emoji"
+msgid "✌"
+msgstr "v-tecken\nseger v-tecken"
+
+msgctxt "emoji"
+msgid "🤞"
+msgstr "korsade fingrar\nfinger hand korsa korsade fingrar lycka"
+
+msgctxt "emoji"
+msgid "🫰"
+msgstr "hand med tummen och pekfingret korsade\n<3 betala dyrt fingrarna knäppa korsade pekfinger pengar tumme"
+
+msgctxt "emoji"
+msgid "🤟"
+msgstr "jag älskar dig-gest\nhand jag älskar dig-gest"
+
+msgctxt "emoji"
+msgid "🤘"
+msgstr "djävulstecknet\ndjävulstecken djävulstecknet hand hårdrock horn rock rocka loss"
+
+msgctxt "emoji"
+msgid "🤙"
+msgstr "ring mig-hand\nhand ring ring mig-hand"
+
+msgctxt "emoji"
+msgid "👈"
+msgstr "vänsterpekande finger\npeka åt vänster pekfinger vänsterpekande finger"
+
+msgctxt "emoji"
+msgid "👉"
+msgstr "högerpekande finger\nhögerpekande finger peka åt höger pekfinger"
+
+msgctxt "emoji"
+msgid "👆"
+msgstr "pekfinger upp\nfinger hand som pekar pekfingret uppåt peka uppåt pekfinger pekfinger upp"
+
+msgctxt "emoji"
+msgid "🖕"
+msgstr "långfinger upp\nfinger hand långfinger upp"
+
+msgctxt "emoji"
+msgid "👇"
+msgstr "nedåtpekande finger\nfinger nedåtpekande finger peka nedåt pekfinger"
+
+msgctxt "emoji"
+msgid "☝"
+msgstr "finger upp\nfinger finger upp förmaning peka"
+
+msgctxt "emoji"
+msgid "🫵"
+msgstr "finger som pekar på mig\ndu finger som pekar mot tittaren finger som pekar på mig mig peka"
+
+msgctxt "emoji"
+msgid "👍"
+msgstr "tummen upp\nbra gillar ok okej tumme tummen upp upp"
+
+msgctxt "emoji"
+msgid "👎"
+msgstr "tummen ned\nner ogilla tumme tummen ned"
+
+msgctxt "emoji"
+msgid "🫹"
+msgstr "tumme åt vänster\ndär dit grepp peka"
+
+msgctxt "emoji"
+msgid "🫺"
+msgstr "tumme åt höger\ndär dit grepp peka"
+
+msgctxt "emoji"
+msgid "✊"
+msgstr "knytnäve i luften\nhand knytnäve knytnäve i luften"
+
+msgctxt "emoji"
+msgid "👊"
+msgstr "knuten hand\nknuten hand knytnäve"
+
+msgctxt "emoji"
+msgid "🤛"
+msgstr "vänstervänd näve\nnäve vänster vänstervänd"
+
+msgctxt "emoji"
+msgid "🤜"
+msgstr "högervänd näve\nhöger högervänd näve"
+
+msgctxt "emoji"
+msgid "👏"
+msgstr "klappande händer\nklappa klappa händer klappande händer"
+
+msgctxt "emoji"
+msgid "🙌"
+msgstr "båda händerna i luften\nbåda händerna i luften hurra räcker upp händerna"
+
+msgctxt "emoji"
+msgid "🫶"
+msgstr "handhjärta\nälskar handhjärta kärlek"
+
+msgctxt "emoji"
+msgid "👐"
+msgstr "öppna händer\nhand händer jazzhänder öppna"
+
+msgctxt "emoji"
+msgid "🤲"
+msgstr "handflatorna upp\nbön handflatorna upp"
+
+msgctxt "emoji"
+msgid "🤝"
+msgstr "handskakning\navtal hand handskakning möte"
+
+msgctxt "emoji"
+msgid "🙏"
+msgstr "beende händer\nbe beende händer ber händer knäppta händer"
+
+msgctxt "emoji"
+msgid "✍"
+msgstr "hand som skriver\nhand hand som skriver skriver"
+
+msgctxt "emoji"
+msgid "💅"
+msgstr "nagellack\nmåla naglar manikyr nagellack smink"
+
+msgctxt "emoji"
+msgid "🤳"
+msgstr "selfie\narm som tar en selfie med telefon kamera selfie telefon"
+
+msgctxt "emoji"
+msgid "💪"
+msgstr "spänd biceps\nmuskler spänd biceps stark"
+
+msgctxt "emoji"
+msgid "🦾"
+msgstr "mekanisk arm\nbionisk arm mekanisk arm protes"
+
+msgctxt "emoji"
+msgid "🦿"
+msgstr "mekaniskt ben\nbioniskt ben mekaniskt ben protes"
+
+msgctxt "emoji"
+msgid "🦵"
+msgstr "ben\nben lem sparka"
+
+msgctxt "emoji"
+msgid "🦶"
+msgstr "fot\nfot sparka stampa"
+
+msgctxt "emoji"
+msgid "👂"
+msgstr "öra\nkropp öra"
+
+msgctxt "emoji"
+msgid "🦻"
+msgstr "öra med hörapparat\nöra med hörapparat"
+
+msgctxt "emoji"
+msgid "👃"
+msgstr "näsa\nkropp näsa"
+
+msgctxt "emoji"
+msgid "🧠"
+msgstr "hjärna\nhjärna klok"
+
+msgctxt "emoji"
+msgid "🫀"
+msgstr "hjärta\nhjärta kardiologi organ puls"
+
+msgctxt "emoji"
+msgid "🫁"
+msgstr "lungor\nandning exhalering inhalering lungor organ"
+
+msgctxt "emoji"
+msgid "🦷"
+msgstr "tand\ntand tandläkare"
+
+msgctxt "emoji"
+msgid "🦴"
+msgstr "benknota\nbenknota skelett"
+
+msgctxt "emoji"
+msgid "👀"
+msgstr "ögon\nöga ögon"
+
+msgctxt "emoji"
+msgid "👁"
+msgstr "öga\nkropp öga"
+
+msgctxt "emoji"
+msgid "👅"
+msgstr "tunga\nkropp tunga"
+
+msgctxt "emoji"
+msgid "👄"
+msgstr "mun\nläppar mun"
+
+msgctxt "emoji"
+msgid "🫦"
+msgstr "biter i läppen\nängslig biter i läppen flirtar nervös obekväm orolig rädd tveksam"
+
+msgctxt "emoji"
+msgid "👶"
+msgstr "bebis\nbaby bebis liten ung"
+
+msgctxt "emoji"
+msgid "🧒"
+msgstr "barn\nbarn könsneutral leende barn ung"
+
+msgctxt "emoji"
+msgid "👦"
+msgstr "pojke\nkille pojke ung"
+
+msgctxt "emoji"
+msgid "👧"
+msgstr "flicka\nflicka jungfru stjärntecken tjej ung"
+
+msgctxt "emoji"
+msgid "🧑"
+msgstr "person\nkönsneutral person vuxen"
+
+msgctxt "emoji"
+msgid "👱"
+msgstr "blond person\nblond blond man blond person människor"
+
+msgctxt "emoji"
+msgid "👨"
+msgstr "man\nman vuxen"
+
+msgctxt "emoji"
+msgid "🧔"
+msgstr "man med skägg\nman med skägg person med skägg skägg"
+
+msgctxt "emoji"
+msgid "🧔‍♂"
+msgstr "man: skägg\nman man: skägg skägg"
+
+msgctxt "emoji"
+msgid "🧔‍♀"
+msgstr "kvinna: skägg\nkvinna kvinna: skägg skägg"
+
+msgctxt "emoji"
+msgid "👨‍🦰"
+msgstr "man: rödhårig\nman rödhårig vuxen"
+
+msgctxt "emoji"
+msgid "👨‍🦱"
+msgstr "man: lockigt hår\nlockigt hår man vuxen"
+
+msgctxt "emoji"
+msgid "👨‍🦳"
+msgstr "man: vithårig\nman vithårig vuxen"
+
+msgctxt "emoji"
+msgid "👨‍🦲"
+msgstr "man: skallig\nman skallig vuxen"
+
+msgctxt "emoji"
+msgid "👩"
+msgstr "kvinna\nkvinna vuxen"
+
+msgctxt "emoji"
+msgid "👩‍🦰"
+msgstr "kvinna: rödhårig\nkvinna rödhårig vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🦰"
+msgstr "person: rödhårig\nkönsneutral person rödhårig vuxen"
+
+msgctxt "emoji"
+msgid "👩‍🦱"
+msgstr "kvinna: lockigt hår\nkvinna lockigt hår vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🦱"
+msgstr "person: lockigt hår\nkönsneutral lockigt hår person vuxen"
+
+msgctxt "emoji"
+msgid "👩‍🦳"
+msgstr "kvinna: vithårig\nkvinna vithårig vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🦳"
+msgstr "person: vithårig\nkönsneutral person vithårig vuxen"
+
+msgctxt "emoji"
+msgid "👩‍🦲"
+msgstr "kvinna: skallig\nkvinna skallig vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🦲"
+msgstr "person: skallig\nkönsneutral person skallig vuxen"
+
+msgctxt "emoji"
+msgid "👱‍♀"
+msgstr "blond kvinna\nblond blondin kvinna"
+
+msgctxt "emoji"
+msgid "👱‍♂"
+msgstr "blond man\nblond man"
+
+msgctxt "emoji"
+msgid "🧓"
+msgstr "äldre person\näldre äldre person gammal könsneutral vuxen"
+
+msgctxt "emoji"
+msgid "👴"
+msgstr "gammal man\näldre man gammal man vuxen"
+
+msgctxt "emoji"
+msgid "👵"
+msgstr "gammal kvinna\näldre kvinna gammal kvinna vuxen"
+
+msgctxt "emoji"
+msgid "🙍"
+msgstr "sur person\nmissnöjd person sur sur kvinna sur uppsyn"
+
+msgctxt "emoji"
+msgid "🙍‍♂"
+msgstr "sur man\ngest man missnöjd sur"
+
+msgctxt "emoji"
+msgid "🙍‍♀"
+msgstr "sur kvinna\ngest kvinna sur"
+
+msgctxt "emoji"
+msgid "🙎"
+msgstr "plutande person\nkvinna som putar med läpparna person som plutar plutande person plutar puta med munnen putar med läpparna"
+
+msgctxt "emoji"
+msgid "🙎‍♂"
+msgstr "plutande man\nman plutande man plutar"
+
+msgctxt "emoji"
+msgid "🙎‍♀"
+msgstr "plutande kvinna\nkvinna plutande kvinna plutar"
+
+msgctxt "emoji"
+msgid "🙅"
+msgstr "person gestikulerar NEJ\nförbjudet gest gest för NEJ icke kvinna som gestikulerar NEJ nej person gestikulerar NEJ"
+
+msgctxt "emoji"
+msgid "🙅‍♂"
+msgstr "man gestikulerar NEJ\nförbjudet gest man man gestikulerar NEJ"
+
+msgctxt "emoji"
+msgid "🙅‍♀"
+msgstr "kvinna gestikulerar NEJ\nförbjudet gest kvinna kvinna gestikulerar NEJ"
+
+msgctxt "emoji"
+msgid "🙆"
+msgstr "person gestikulerar OK\ngest gest för OK hand kvinna som gestikulerar OK okej person gestikulerar OK"
+
+msgctxt "emoji"
+msgid "🙆‍♂"
+msgstr "man gestikulerar OK\ngest gest för OK hand man gestikulerar OK okej"
+
+msgctxt "emoji"
+msgid "🙆‍♀"
+msgstr "kvinna gestikulerar OK\ngest gest för OK hand kvinna gestikulerar OK okej"
+
+msgctxt "emoji"
+msgid "💁"
+msgstr "receptionist\nhand information kvinna som vinkar med handen människor reception receptionist sarkastisk skvaller"
+
+msgctxt "emoji"
+msgid "💁‍♂"
+msgstr "hjälpande man\nhjälpa hjälpande man information man man som vinkar"
+
+msgctxt "emoji"
+msgid "💁‍♀"
+msgstr "hjälpande kvinna\nhjälpa hjälpande kvinna information kvinna"
+
+msgctxt "emoji"
+msgid "🙋"
+msgstr "person som räcker upp handen\nfråga jag vet kvinna som räcker upp handen person person som räcker upp handen räcker upp handen"
+
+msgctxt "emoji"
+msgid "🙋‍♂"
+msgstr "man som räcker upp handen\nman man som räcker upp handen räcka upp handen"
+
+msgctxt "emoji"
+msgid "🙋‍♀"
+msgstr "kvinna som räcker upp handen\nkvinna kvinna som räcker upp handen räcka upp handen"
+
+msgctxt "emoji"
+msgid "🧏"
+msgstr "hörselskadad person\ndöv hörsel hörselskadad person öra tillgänglighet"
+
+msgctxt "emoji"
+msgid "🧏‍♂"
+msgstr "hörselskadad man\ndåligt döv gest höra man öra tillgänglighet"
+
+msgctxt "emoji"
+msgid "🧏‍♀"
+msgstr "hörselskadad kvinna\ndöv funktion hörselskada kvinna nedsatt öra"
+
+msgctxt "emoji"
+msgid "🙇"
+msgstr "bugande person\nångra be bön förlåt gest meditation meditera person ursäkt"
+
+msgctxt "emoji"
+msgid "🙇‍♂"
+msgstr "bugande man\nbeklagelse buga bugande man man ursäkt"
+
+msgctxt "emoji"
+msgid "🙇‍♀"
+msgstr "bugande kvinna\nbeklagelse buga bugande kvinna kvinna ursäkt"
+
+msgctxt "emoji"
+msgid "🤦"
+msgstr "person som slår sig för pannan\nansikte frustration handflata irritation person som slår sig för pannan slå sig för pannan"
+
+msgctxt "emoji"
+msgid "🤦‍♂"
+msgstr "man som slår sig för pannan\nfacepalm frustration irritation man man som slår sig för pannan"
+
+msgctxt "emoji"
+msgid "🤦‍♀"
+msgstr "kvinna som slår sig för pannan\nfacepalm frustration irritation kvinna kvinna som slår sig för pannan"
+
+msgctxt "emoji"
+msgid "🤷"
+msgstr "person som rycker på axlarna\naxelryckning likgiltighet okunskap person som rycker på axlarna tvivel"
+
+msgctxt "emoji"
+msgid "🤷‍♂"
+msgstr "man som rycker på axlarna\naxelryckning likgiltighet man man som rycker på axlarna okunskap tvivel vet inte"
+
+msgctxt "emoji"
+msgid "🤷‍♀"
+msgstr "kvinna som rycker på axlarna\naxelryckning kvinna kvinna som rycker på axlarna likgiltighet okunskap tvivel"
+
+msgctxt "emoji"
+msgid "🧑‍⚕"
+msgstr "läkare\nläkare sjuksköterska sjukvård terapeut vårdpersonal"
+
+msgctxt "emoji"
+msgid "👨‍⚕"
+msgstr "manlig läkare\ndoktor hälsovård läkare man manlig skötare"
+
+msgctxt "emoji"
+msgid "👩‍⚕"
+msgstr "kvinnlig läkare\ndoktor hälsovård kvinna kvinnlig läkare skötare"
+
+msgctxt "emoji"
+msgid "🧑‍🎓"
+msgstr "student\nstudent studerande"
+
+msgctxt "emoji"
+msgid "👨‍🎓"
+msgstr "manlig student\nman manlig student studerande"
+
+msgctxt "emoji"
+msgid "👩‍🎓"
+msgstr "kvinnlig student\nkvinna kvinnlig student studerande"
+
+msgctxt "emoji"
+msgid "🧑‍🏫"
+msgstr "lärare\ninstruktör lärare professor"
+
+msgctxt "emoji"
+msgid "👨‍🏫"
+msgstr "manlig lärare\ninstruktör lärare man manlig professor"
+
+msgctxt "emoji"
+msgid "👩‍🏫"
+msgstr "kvinnlig lärare\ninstruktör kvinna kvinnlig kvinnlig lärare lärarinna professor"
+
+msgctxt "emoji"
+msgid "🧑‍⚖"
+msgstr "domare\nadvokat domare"
+
+msgctxt "emoji"
+msgid "👨‍⚖"
+msgstr "manlig domare\nadvokat jurist man manlig manlig domare"
+
+msgctxt "emoji"
+msgid "👩‍⚖"
+msgstr "kvinnlig domare\nadvokat jurist kvinna kvinnlig kvinnlig domare"
+
+msgctxt "emoji"
+msgid "🧑‍🌾"
+msgstr "bonde\nbonde jordbrukare lantbrukare"
+
+msgctxt "emoji"
+msgid "👨‍🌾"
+msgstr "manlig bonde\nbonde jordbruk man manlig bonde trädgårdsmästare"
+
+msgctxt "emoji"
+msgid "👩‍🌾"
+msgstr "kvinnlig bonde\nbonde jordbruk kvinna kvinnlig bonde trädgårdsmästare"
+
+msgctxt "emoji"
+msgid "🧑‍🍳"
+msgstr "kock\nkock köksmästare"
+
+msgctxt "emoji"
+msgid "👨‍🍳"
+msgstr "manlig kock\nman manlig kock matlagning restaurang"
+
+msgctxt "emoji"
+msgid "👩‍🍳"
+msgstr "kvinnlig kock\nkvinna kvinnlig kock matlaging restaurang"
+
+msgctxt "emoji"
+msgid "🧑‍🔧"
+msgstr "mekaniker\nelektriker mekaniker rörmontör"
+
+msgctxt "emoji"
+msgid "👨‍🔧"
+msgstr "manlig mekaniker\nbil elektriker man manlig mekaniker mekaniker motor rörmokare"
+
+msgctxt "emoji"
+msgid "👩‍🔧"
+msgstr "kvinnlig mekaniker\nbil kvinna kvinnlig mekaniker mekaniker motor"
+
+msgctxt "emoji"
+msgid "🧑‍🏭"
+msgstr "fabriksarbetare\narbetare fabriksarbetare industri industriarbetare"
+
+msgctxt "emoji"
+msgid "👨‍🏭"
+msgstr "manlig fabriksarbetare\nfabrik industri man manlig fabriksarbetare produktion"
+
+msgctxt "emoji"
+msgid "👩‍🏭"
+msgstr "kvinnlig fabriksarbetare\nfabrik industri kvinna kvinnlig fabriksarbetare produktion"
+
+msgctxt "emoji"
+msgid "🧑‍💼"
+msgstr "kontorist\naffärsman ämbetsman arkitekt kontorist tjänsteman"
+
+msgctxt "emoji"
+msgid "👨‍💼"
+msgstr "kontorstjänsteman\nchef kontor kontorstjänsteman man näringsliv"
+
+msgctxt "emoji"
+msgid "👩‍💼"
+msgstr "kontorstjänstekvinna\nchef kontor kontorstjänstekvinna kvinna näringsliv"
+
+msgctxt "emoji"
+msgid "🧑‍🔬"
+msgstr "forskare\nbiolog forskare fysiker kemist vetenskapsman"
+
+msgctxt "emoji"
+msgid "👨‍🔬"
+msgstr "manlig forskare\nkemi laboratorium man manlig forskare vetenskap vetenskapsman"
+
+msgctxt "emoji"
+msgid "👩‍🔬"
+msgstr "kvinnlig forskare\nkemi kvinna kvinnlig forskare laboratorium vetenskap"
+
+msgctxt "emoji"
+msgid "🧑‍💻"
+msgstr "IT-tekniker\ningenjör IT-tekniker mjukvarutekniker uppfinnare utvecklare"
+
+msgctxt "emoji"
+msgid "👨‍💻"
+msgstr "manlig IT-expert\ndata IT man manlig IT-expert teknologi"
+
+msgctxt "emoji"
+msgid "👩‍💻"
+msgstr "kvinnlig IT-expert\ndata IT kvinna kvinnlig IT-expert teknologi"
+
+msgctxt "emoji"
+msgid "🧑‍🎤"
+msgstr "sångare\nartist rockstjärna sångare underhållare vokalist"
+
+msgctxt "emoji"
+msgid "👨‍🎤"
+msgstr "manlig sångare\nartist kändis konsert man manlig sångare stjärna"
+
+msgctxt "emoji"
+msgid "👩‍🎤"
+msgstr "kvinnlig sångare\nartist kändis konsert kvinna kvinnlig sångare stjärna"
+
+msgctxt "emoji"
+msgid "🧑‍🎨"
+msgstr "konstnär\nkonstnär palett"
+
+msgctxt "emoji"
+msgid "👨‍🎨"
+msgstr "manlig konstnär\nmålare man manlig konstnär palett"
+
+msgctxt "emoji"
+msgid "👩‍🎨"
+msgstr "kvinnlig konstnär\nkvinna kvinnlig konstnär målare palett"
+
+msgctxt "emoji"
+msgid "🧑‍✈"
+msgstr "pilot\nflygkapten pilot"
+
+msgctxt "emoji"
+msgid "👨‍✈"
+msgstr "manlig pilot\nflyga man manlig pilot pilot"
+
+msgctxt "emoji"
+msgid "👩‍✈"
+msgstr "kvinnlig pilot\nflyga kvinna kvinnlig pilot pilot"
+
+msgctxt "emoji"
+msgid "🧑‍🚀"
+msgstr "astronaut\nastronaut kosmonaut"
+
+msgctxt "emoji"
+msgid "👨‍🚀"
+msgstr "manlig astronaut\nastronaut man manlig astronaut raket rymden"
+
+msgctxt "emoji"
+msgid "👩‍🚀"
+msgstr "kvinnlig astronaut\nastronaut kvinna kvinnlig astronaut raket rymden"
+
+msgctxt "emoji"
+msgid "🧑‍🚒"
+msgstr "brandman\nbrandbil brandman"
+
+msgctxt "emoji"
+msgid "👨‍🚒"
+msgstr "manlig brandman\nbrandbil brandman brandväsendet man manlig brandman"
+
+msgctxt "emoji"
+msgid "👩‍🚒"
+msgstr "kvinnlig brandman\nbrandbil brandväsendet kvinna kvinnlig brandman"
+
+msgctxt "emoji"
+msgid "👮"
+msgstr "polis\naina arrestera bötfälla farbror blå gripa konstapel lagen snut"
+
+msgctxt "emoji"
+msgid "👮‍♂"
+msgstr "manlig polis\nkonstapel lagen man manlig polis polisman"
+
+msgctxt "emoji"
+msgid "👮‍♀"
+msgstr "kvinnlig polis\naina arrestera bötfälla farbror blå gripa konstapel kvinna lagen snut"
+
+msgctxt "emoji"
+msgid "🕵"
+msgstr "detektiv\ndetektiv spion"
+
+msgctxt "emoji"
+msgid "🕵‍♂"
+msgstr "manlig detektiv\nkommissarie man manlig detektiv privatdetektiv spanare spion"
+
+msgctxt "emoji"
+msgid "🕵‍♀"
+msgstr "kvinnlig detektiv\ndetektiv kommissarie kvinna kvinnlig detektiv privatdetektiv spanare spion"
+
+msgctxt "emoji"
+msgid "💂"
+msgstr "vakt\ngrenadjär vakt"
+
+msgctxt "emoji"
+msgid "💂‍♂"
+msgstr "manlig grenadjär\ngrenadjär man manlig grenadjär manlig vakt vaktbyte vaktparad"
+
+msgctxt "emoji"
+msgid "💂‍♀"
+msgstr "kvinnlig grenadjär\ngrenadjär kvinna kvinnlig grenadjär kvinnlig vakt vaktbyte vaktparad"
+
+msgctxt "emoji"
+msgid "🥷"
+msgstr "ninja\ngömd hemlig lönnmördare ninja"
+
+msgctxt "emoji"
+msgid "👷"
+msgstr "byggarbetare\narbetare byggarbetare hatt"
+
+msgctxt "emoji"
+msgid "👷‍♂"
+msgstr "manlig byggarbetare\narbetare bygge man manlig byggarbetare"
+
+msgctxt "emoji"
+msgid "👷‍♀"
+msgstr "kvinnlig byggarbetare\narbetare bygge kvinna kvinnlig byggarbetare"
+
+msgctxt "emoji"
+msgid "🫅"
+msgstr "person med krona\nädling kung kunglighet monark person med krona"
+
+msgctxt "emoji"
+msgid "🤴"
+msgstr "prins\nprins"
+
+msgctxt "emoji"
+msgid "👸"
+msgstr "prinsessa\nprinsessa saga"
+
+msgctxt "emoji"
+msgid "👳"
+msgstr "man med turban\nman med turban person med turban turban"
+
+msgctxt "emoji"
+msgid "👳‍♂"
+msgstr "man i turban\nman man i turban turban"
+
+msgctxt "emoji"
+msgid "👳‍♀"
+msgstr "kvinna i turban\nkvinna kvinna i turban turban"
+
+msgctxt "emoji"
+msgid "👲"
+msgstr "man med kinesisk hatt\nhatt kinesisk hatt man man med hatt man med kinesisk hatt"
+
+msgctxt "emoji"
+msgid "🧕"
+msgstr "kvinna i sjal\nhijab kvinna i sjal sjal slöja"
+
+msgctxt "emoji"
+msgid "🤵"
+msgstr "person i smoking\nbröllop brudgum person person i smoking smoking"
+
+msgctxt "emoji"
+msgid "🤵‍♂"
+msgstr "man i smoking\nman man i smoking smoking"
+
+msgctxt "emoji"
+msgid "🤵‍♀"
+msgstr "kvinna i smoking\nkvinna kvinna i smoking smoking"
+
+msgctxt "emoji"
+msgid "👰"
+msgstr "person i brudslöja\nbröllop brud brud med slöja brudslöja person person i brudslöja"
+
+msgctxt "emoji"
+msgid "👰‍♂"
+msgstr "man i brudslöja\nbrudslöja man man i brudslöja"
+
+msgctxt "emoji"
+msgid "👰‍♀"
+msgstr "kvinna i brudslöja\nbrudslöja kvinna kvinna i brudslöja"
+
+msgctxt "emoji"
+msgid "🤰"
+msgstr "gravid kvinna\ngravid kvinna"
+
+msgctxt "emoji"
+msgid "🫃"
+msgstr "gravid man\ngravid gravid man proppmätt stor mage uppsvälld"
+
+msgctxt "emoji"
+msgid "🫄"
+msgstr "gravid person\ngravid gravid person stor mage uppsvälld"
+
+msgctxt "emoji"
+msgid "🤱"
+msgstr "amning\namma amning baby bröst"
+
+msgctxt "emoji"
+msgid "👩‍🍼"
+msgstr "kvinna matar spädbarn\namma kvinna kvinna matar spädbarn mata spädbarn"
+
+msgctxt "emoji"
+msgid "👨‍🍼"
+msgstr "man matar spädbarn\namma barnskötare fader far man man matar spädbarn mata pappa spädbarn"
+
+msgctxt "emoji"
+msgid "🧑‍🍼"
+msgstr "person ammar spädbarn\namma barnskötare bebis förälder mata person person ammar spädbarn person matar spädbarn spädbarn"
+
+msgctxt "emoji"
+msgid "👼"
+msgstr "bebisängel\nängel bebisängel saga"
+
+msgctxt "emoji"
+msgid "🎅"
+msgstr "jultomte\nhögtid jul jultomte tomten"
+
+msgctxt "emoji"
+msgid "🤶"
+msgstr "tomtemor\njul mor nisse tomtemor"
+
+msgctxt "emoji"
+msgid "🧑‍🎄"
+msgstr "könsneutral tomte\njul jultomte könsneutral tomte tomte"
+
+msgctxt "emoji"
+msgid "🦸"
+msgstr "superhjälte\ngod hjälte hjältinna superhjälte superkraft superkrafter"
+
+msgctxt "emoji"
+msgid "🦸‍♂"
+msgstr "manlig superhjälte\ngod hjälte man manlig superhjälte superkraft"
+
+msgctxt "emoji"
+msgid "🦸‍♀"
+msgstr "kvinnlig superhjälte\ngod hjälte hjältinna kvinna kvinnlig superhjälte man superkraft"
+
+msgctxt "emoji"
+msgid "🦹"
+msgstr "superskurk\nbrottsling elak ond skurk superkraft superkrafter superskurk"
+
+msgctxt "emoji"
+msgid "🦹‍♂"
+msgstr "manlig superskurk\nbrottsling man manlig superskurk ond skurk superkraft"
+
+msgctxt "emoji"
+msgid "🦹‍♀"
+msgstr "kvinnlig superskurk\nbrottsling kvinna kvinnlig superskurk ond skurk superkraft"
+
+msgctxt "emoji"
+msgid "🧙"
+msgstr "magiker\nhäxa magiker trollkarl"
+
+msgctxt "emoji"
+msgid "🧙‍♂"
+msgstr "manlig magiker\nmanlig magiker trollkarl"
+
+msgctxt "emoji"
+msgid "🧙‍♀"
+msgstr "kvinnlig magiker\nhäxa kvinnlig magiker"
+
+msgctxt "emoji"
+msgid "🧚"
+msgstr "fé\nälva fé Oberon Puck Titania vingar"
+
+msgctxt "emoji"
+msgid "🧚‍♂"
+msgstr "manlig älva\nmanlig älva Oberon Puck"
+
+msgctxt "emoji"
+msgid "🧚‍♀"
+msgstr "kvinnlig fé\nkvinnlig älva kvinnlig fé Titania"
+
+msgctxt "emoji"
+msgid "🧛"
+msgstr "vampyr\nblod Drakula huggtänder vampyr vandöd"
+
+msgctxt "emoji"
+msgid "🧛‍♂"
+msgstr "manlig vampyr\nDrakula manlig vampyr vandöd"
+
+msgctxt "emoji"
+msgid "🧛‍♀"
+msgstr "kvinnlig vampyr\nkvinnlig vampyr vandöd"
+
+msgctxt "emoji"
+msgid "🧜"
+msgstr "vattenväsen\nnäcken sjöjungfru sjörå vattenväsen"
+
+msgctxt "emoji"
+msgid "🧜‍♂"
+msgstr "strömkarl\nströmkarl Triton"
+
+msgctxt "emoji"
+msgid "🧜‍♀"
+msgstr "sjöjungfru\nsjöjungfru sjörå"
+
+msgctxt "emoji"
+msgid "🧝"
+msgstr "alv\nalv magisk mystisk"
+
+msgctxt "emoji"
+msgid "🧝‍♂"
+msgstr "manlig alv\nmagisk manlig alv"
+
+msgctxt "emoji"
+msgid "🧝‍♀"
+msgstr "kvinnlig alv\nkvinnlig alv magisk"
+
+msgctxt "emoji"
+msgid "🧞"
+msgstr "ande\nande anden i flaskan djinn"
+
+msgctxt "emoji"
+msgid "🧞‍♂"
+msgstr "manlig ande\nande manlig ande manlig djinn"
+
+msgctxt "emoji"
+msgid "🧞‍♀"
+msgstr "kvinnlig ande\ndjinn kvinnlig ande"
+
+msgctxt "emoji"
+msgid "🧟"
+msgstr "zombie\nlevande död odöd vandöd zombie"
+
+msgctxt "emoji"
+msgid "🧟‍♂"
+msgstr "manlig zombie\nlevande död manlig zombie odöd vandöd"
+
+msgctxt "emoji"
+msgid "🧟‍♀"
+msgstr "kvinnlig zombie\nkvinnlig zombie levande död odöd vandöd"
+
+msgctxt "emoji"
+msgid "🧌"
+msgstr "troll\nfantasy monster saga sägen troll"
+
+msgctxt "emoji"
+msgid "🫈"
+msgstr "hårig varelse\nbigfoot hårig jätte sasquatch yeti"
+
+msgctxt "emoji"
+msgid "💆"
+msgstr "person som blir masserad\nansiktsmassage behandling kvinna som blir masserad massage person som blir masserad"
+
+msgctxt "emoji"
+msgid "💆‍♂"
+msgstr "man som blir masserad\navslappning huvudmassage man man som blir masserad man som får massage massage"
+
+msgctxt "emoji"
+msgid "💆‍♀"
+msgstr "kvinna som blir masserad\navslappning huvudmassage kvinna kvinna som blir masserad kvinna som får massage massage"
+
+msgctxt "emoji"
+msgid "💇"
+msgstr "person som får håret klippt\nfrisör frisyr hårklippning kvinna som får håret klippt person som får håret klippt skönhet"
+
+msgctxt "emoji"
+msgid "💇‍♂"
+msgstr "man som får håret klippt\nfrisör hårklipp man man som får håret klippt"
+
+msgctxt "emoji"
+msgid "💇‍♀"
+msgstr "kvinna som får håret klippt\nfrisör hårklipp kvinna kvinna som får håret klippt"
+
+msgctxt "emoji"
+msgid "🚶"
+msgstr "fotgängare\nfotgängare lunka man som går promenerar vandra"
+
+msgctxt "emoji"
+msgid "🚶‍♂"
+msgstr "man som går\nfotgängare gå man man går man som går"
+
+msgctxt "emoji"
+msgid "🚶‍♀"
+msgstr "kvinna som går\nfotgängare gå kvinna kvinna går kvinna som går"
+
+msgctxt "emoji"
+msgid "🚶‍➡"
+msgstr "fotgängare: åt höger\nåt fotgängare höger lunka man som går promenerar vandra"
+
+msgctxt "emoji"
+msgid "🚶‍♀‍➡"
+msgstr "kvinna som går: åt höger\nåt fotgängare gå höger kvinna kvinna går kvinna som går"
+
+msgctxt "emoji"
+msgid "🚶‍♂‍➡"
+msgstr "man som går: åt höger\nåt fotgängare gå höger man man går man som går"
+
+msgctxt "emoji"
+msgid "🧍"
+msgstr "stående person\nperson stående"
+
+msgctxt "emoji"
+msgid "🧍‍♂"
+msgstr "stående man\nman stående"
+
+msgctxt "emoji"
+msgid "🧍‍♀"
+msgstr "stående kvinna\nkvinna stående"
+
+msgctxt "emoji"
+msgid "🧎"
+msgstr "knäsittande person\nknäsittande knästående person på knäna"
+
+msgctxt "emoji"
+msgid "🧎‍♂"
+msgstr "knäsittande man\nknäsittande knästående man"
+
+msgctxt "emoji"
+msgid "🧎‍♀"
+msgstr "knäsittande kvinna\nknäsittande knästående kvinna"
+
+msgctxt "emoji"
+msgid "🧎‍➡"
+msgstr "knäsittande person: åt höger\nåt höger knäsittande knästående person på knäna"
+
+msgctxt "emoji"
+msgid "🧎‍♀‍➡"
+msgstr "knäsittande kvinna: åt höger\nåt höger knäsittande knästående kvinna"
+
+msgctxt "emoji"
+msgid "🧎‍♂‍➡"
+msgstr "knäsittande man: åt höger\nåt höger knäsittande knästående man"
+
+msgctxt "emoji"
+msgid "🧑‍🦯"
+msgstr "person med vit käpp\nhjälpmedel person med vit käpp synskadad"
+
+msgctxt "emoji"
+msgid "🧑‍🦯‍➡"
+msgstr "person med vit käpp: åt höger\nåt hjälpmedel höger person med vit käpp synskadad"
+
+msgctxt "emoji"
+msgid "👨‍🦯"
+msgstr "man med vit käpp\nblind blindkäpp man man med blindkäpp man med vit käpp vit käpp"
+
+msgctxt "emoji"
+msgid "👨‍🦯‍➡"
+msgstr "man med vit käpp: åt höger\nåt blind blindkäpp höger man man med blindkäpp man med vit käpp vit käpp"
+
+msgctxt "emoji"
+msgid "👩‍🦯"
+msgstr "kvinna med vit käpp\nblind blindkäpp kvinna kvinna med blindkäpp kvinna med vit käpp vit käpp"
+
+msgctxt "emoji"
+msgid "👩‍🦯‍➡"
+msgstr "kvinna med vit käpp: åt höger\nåt blind blindkäpp höger kvinna kvinna med blindkäpp kvinna med vit käpp vit käpp"
+
+msgctxt "emoji"
+msgid "🧑‍🦼"
+msgstr "person i permobil\neldriven rullstol elektrisk rullstol person i permobil tillträde"
+
+msgctxt "emoji"
+msgid "🧑‍🦼‍➡"
+msgstr "person i permobil: åt höger\nåt eldriven rullstol elektrisk rullstol höger person i permobil tillträde"
+
+msgctxt "emoji"
+msgid "👨‍🦼"
+msgstr "man i permobil\nman man i permobil permobil rullstol"
+
+msgctxt "emoji"
+msgid "👨‍🦼‍➡"
+msgstr "man i permobil: åt höger\nåt höger man man i permobil permobil rullstol"
+
+msgctxt "emoji"
+msgid "👩‍🦼"
+msgstr "kvinna i permobil\nkvinna kvinna i permobil permobil rullstol"
+
+msgctxt "emoji"
+msgid "👩‍🦼‍➡"
+msgstr "kvinna i permobil: åt höger\nåt höger kvinna kvinna i permobil permobil rullstol"
+
+msgctxt "emoji"
+msgid "🧑‍🦽"
+msgstr "person i manuell rullstol\nperson i manuell rullstol rullstol tillträde"
+
+msgctxt "emoji"
+msgid "🧑‍🦽‍➡"
+msgstr "person i manuell rullstol: åt höger\nåt höger person i manuell rullstol rullstol tillträde"
+
+msgctxt "emoji"
+msgid "👨‍🦽"
+msgstr "man i manuell rullstol\nman man i manuell rullstol rullstol"
+
+msgctxt "emoji"
+msgid "👨‍🦽‍➡"
+msgstr "man i manuell rullstol: åt höger\nåt höger man man i manuell rullstol rullstol"
+
+msgctxt "emoji"
+msgid "👩‍🦽"
+msgstr "kvinna i manuell rullstol\nkvinna kvinna i manuell rullstol rullstol"
+
+msgctxt "emoji"
+msgid "👩‍🦽‍➡"
+msgstr "kvinna i manuell rullstol: åt höger\nåt höger kvinna kvinna i manuell rullstol rullstol"
+
+msgctxt "emoji"
+msgid "🏃"
+msgstr "person som springer\nlöpare löpning maraton person som löper person som springer"
+
+msgctxt "emoji"
+msgid "🏃‍♂"
+msgstr "man som springer\njogga löpa man man som springer man springer"
+
+msgctxt "emoji"
+msgid "🏃‍♀"
+msgstr "kvinna som springer\njogga kvinna kvinna som springer kvinna springer löpa"
+
+msgctxt "emoji"
+msgid "🏃‍➡"
+msgstr "person som springer: åt höger\nåt höger löpare löpning maraton person som löper person som springer"
+
+msgctxt "emoji"
+msgid "🏃‍♀‍➡"
+msgstr "kvinna som springer: åt höger\nåt höger jogga kvinna kvinna som springer kvinna springer löpa"
+
+msgctxt "emoji"
+msgid "🏃‍♂‍➡"
+msgstr "man som springer: åt höger\nåt höger jogga löpa man man som springer man springer"
+
+msgctxt "emoji"
+msgid "🧑‍🩰"
+msgstr "balettdansare\nbalett ballerina dansare"
+
+msgctxt "emoji"
+msgid "💃"
+msgstr "dansande kvinna\ndans dansande kvinna människor"
+
+msgctxt "emoji"
+msgid "🕺"
+msgstr "dansande man\ndans dansande man man"
+
+msgctxt "emoji"
+msgid "🕴"
+msgstr "svävande man i kostym\nkostym människor svävande man i kostym svävar"
+
+msgctxt "emoji"
+msgid "👯"
+msgstr "personer med kaninöron\nkaninöron kvinna kvinnor med kaninöron människor personer med kaninöron tjej"
+
+msgctxt "emoji"
+msgid "👯‍♂"
+msgstr "män med kaninöron\ndans kaninöron man män män med kaninöron party"
+
+msgctxt "emoji"
+msgid "👯‍♀"
+msgstr "kvinnor med kaninöron\ndans kaninöron kvinna kvinnor kvinnor med kaninöron party"
+
+msgctxt "emoji"
+msgid "🧖"
+msgstr "person i ångbastu\nångbastu bastu person i ångbastu slappna av spa"
+
+msgctxt "emoji"
+msgid "🧖‍♂"
+msgstr "man i ångbastu\nångbastu bastu man i ångbastu"
+
+msgctxt "emoji"
+msgid "🧖‍♀"
+msgstr "kvinna i ångbastu\nångbastu bastu kvinna i ångbastu"
+
+msgctxt "emoji"
+msgid "🧗"
+msgstr "person som klättrar\nbergsklättring klättra upp klättrare person klättrar person som klättrar"
+
+msgctxt "emoji"
+msgid "🧗‍♂"
+msgstr "man som klättrar\nklättrare man klättrar man som klättrar"
+
+msgctxt "emoji"
+msgid "🧗‍♀"
+msgstr "kvinna som klättrar\nklättrare kvinna klättrar kvinna som klättrar"
+
+msgctxt "emoji"
+msgid "🤺"
+msgstr "person som fäktas\nfäktare fäktning person person som fäktas sport svärd"
+
+msgctxt "emoji"
+msgid "🏇"
+msgstr "hästkapplöpning\nhäst hästkapplöpning jockey kapplöpning person som galopperar med en häst"
+
+msgctxt "emoji"
+msgid "⛷"
+msgstr "skidåkare\nskidåkare skidor snö vinter"
+
+msgctxt "emoji"
+msgid "🏂"
+msgstr "snowboardåkare\nsnowboard snowboardåkare"
+
+msgctxt "emoji"
+msgid "🏌"
+msgstr "person som spelar golf\nbirdie golf golfspelare person som spelar golf putt sport tee"
+
+msgctxt "emoji"
+msgid "🏌‍♂"
+msgstr "man som spelar golf\ngolf man man som spelar golf man spelar golf manlig"
+
+msgctxt "emoji"
+msgid "🏌‍♀"
+msgstr "kvinna som spelar golf\ngolf kvinna kvinna som spelar golf kvinna spelar golf kvinnlig"
+
+msgctxt "emoji"
+msgid "🏄"
+msgstr "person som surfar\nhav person som surfar strand surfare surfing surfning"
+
+msgctxt "emoji"
+msgid "🏄‍♂"
+msgstr "man som surfar\nman man som surfar man surfar manlig surfing"
+
+msgctxt "emoji"
+msgid "🏄‍♀"
+msgstr "kvinna som surfar\nkvinna som surfar kvinna surfar kvinnlig surfing woman"
+
+msgctxt "emoji"
+msgid "🚣"
+msgstr "person som ror en båt\nbåt person som ror en båt roddbåt"
+
+msgctxt "emoji"
+msgid "🚣‍♂"
+msgstr "man som ror en båt\neka man man ror man som ror en båt manlig roddbåt"
+
+msgctxt "emoji"
+msgid "🚣‍♀"
+msgstr "kvinna som ror en båt\neka kvinna kvinna ror kvinna som ror en båt kvinnlig roddbåt"
+
+msgctxt "emoji"
+msgid "🏊"
+msgstr "person som simmar\nperson som simmar simma simmare simning"
+
+msgctxt "emoji"
+msgid "🏊‍♂"
+msgstr "man som simmar\nman man som simmar simmare simning"
+
+msgctxt "emoji"
+msgid "🏊‍♀"
+msgstr "kvinna som simmar\nkvinna kvinna som simmar simmare simning"
+
+msgctxt "emoji"
+msgid "⛹"
+msgstr "person med boll\nbasket basketspelare boll dribbla person med boll sport"
+
+msgctxt "emoji"
+msgid "⛹‍♂"
+msgstr "man med boll\nboll man man med boll manlig"
+
+msgctxt "emoji"
+msgid "⛹‍♀"
+msgstr "kvinna med boll\nboll kvinna kvinna med boll kvinnlig"
+
+msgctxt "emoji"
+msgid "🏋"
+msgstr "person som lyfter tyngder\nkroppsbyggare person som lyfter tyngder sport tyngdlyftare"
+
+msgctxt "emoji"
+msgid "🏋‍♂"
+msgstr "man som lyfter tyngder\nman man lyfter tyngder man som lyfter tyngder manlig tyngdlyftare"
+
+msgctxt "emoji"
+msgid "🏋‍♀"
+msgstr "kvinna som lyfter tyngder\nkvinna kvinna lyfter tyngder kvinna som lyfter tyngder kvinnlig tyngdlyftare"
+
+msgctxt "emoji"
+msgid "🚴"
+msgstr "person som cyklar\ncykel cykla cyklist person som cyklar"
+
+msgctxt "emoji"
+msgid "🚴‍♂"
+msgstr "man som cyklar\ncykel cyklist man man cyklar man som cyklar manlig"
+
+msgctxt "emoji"
+msgid "🚴‍♀"
+msgstr "kvinna som cyklar\ncykel cyklist kvinna kvinna cyklar kvinna som cyklar kvinnlig"
+
+msgctxt "emoji"
+msgid "🚵"
+msgstr "person som cyklar på en mountainbike\ncykel cykla cyklist mountainbikeåkare person som cyklar på en mountainbike"
+
+msgctxt "emoji"
+msgid "🚵‍♂"
+msgstr "man som cyklar på en mountainbike\ncykel cyklist man man åker mountainbike man som cyklar på en mountainbike"
+
+msgctxt "emoji"
+msgid "🚵‍♀"
+msgstr "kvinna som cyklar på en mountainbike\ncykel cyklist kvinna kvinna åker mountainbike kvinna som cyklar kvinna som cyklar på en mountainbike"
+
+msgctxt "emoji"
+msgid "🤸"
+msgstr "person som hjular\ngymnastik hjula person person som hjular"
+
+msgctxt "emoji"
+msgid "🤸‍♂"
+msgstr "man som hjular\ngymnastik kullerbytta man man som hjular volt"
+
+msgctxt "emoji"
+msgid "🤸‍♀"
+msgstr "kvinna som hjular\ngymnastik kullerbytta kvinna kvinna som hjular volt"
+
+msgctxt "emoji"
+msgid "🤼"
+msgstr "brottande personer\nbrottande personer brottare brottning person sport"
+
+msgctxt "emoji"
+msgid "🤼‍♂"
+msgstr "brottande män\nbrottande män brottning män män som brottas manlig person sport"
+
+msgctxt "emoji"
+msgid "🤼‍♀"
+msgstr "brottande kvinnor\nbrottande kvinnor brottning kvinnor sport"
+
+msgctxt "emoji"
+msgid "🤽"
+msgstr "person som spelar vattenpolo\nperson person som spelar vattenpolo polo sport vattenpolo"
+
+msgctxt "emoji"
+msgid "🤽‍♂"
+msgstr "man som spelar vattenpolo\nman man som spelar vattenpolo sport vattenpolo"
+
+msgctxt "emoji"
+msgid "🤽‍♀"
+msgstr "kvinna som spelar vattenpolo\nkvinna kvinna som spelar vattenpolo sport vattenpolo"
+
+msgctxt "emoji"
+msgid "🤾"
+msgstr "person som spelar handboll\nboll handboll person person som spelar handboll sport"
+
+msgctxt "emoji"
+msgid "🤾‍♂"
+msgstr "man som spelar handboll\nhandboll man man som spelar handboll sport"
+
+msgctxt "emoji"
+msgid "🤾‍♀"
+msgstr "kvinna som spelar handboll\nboll handboll kasta kvinna kvinna som spelar handboll sport"
+
+msgctxt "emoji"
+msgid "🤹"
+msgstr "person som jonglerar\nbalans färdighet jonglera jonglering multitasking person som jonglerar"
+
+msgctxt "emoji"
+msgid "🤹‍♂"
+msgstr "man som jonglerar\njonglera jonglering man man som jonglerar multitasking"
+
+msgctxt "emoji"
+msgid "🤹‍♀"
+msgstr "kvinna som jonglerar\njonglering kvinna kvinna jonglerar kvinna som jonglerar kvinnlig multitask"
+
+msgctxt "emoji"
+msgid "🧘"
+msgstr "person i lotusposition\nben fokus frid korsade lotusposition meditation yoga"
+
+msgctxt "emoji"
+msgid "🧘‍♂"
+msgstr "man i lotusposition\nman i lotusposition meditering yoga"
+
+msgctxt "emoji"
+msgid "🧘‍♀"
+msgstr "kvinna i lotusposition\nkvinna i lotusposition meditering yoga"
+
+msgctxt "emoji"
+msgid "🛀"
+msgstr "person som badar\nbad badar badkar person som badar"
+
+msgctxt "emoji"
+msgid "🛌"
+msgstr "person i en säng\nhotell hotellnatt ligger i sängen person i en säng säng sömn sömnig sova sova middag trött"
+
+msgctxt "emoji"
+msgid "🧑‍🤝‍🧑"
+msgstr "personer som håller hand\nhåller hand människor par personer som håller hand"
+
+msgctxt "emoji"
+msgid "👭"
+msgstr "två kvinnor håller hand\nhåller hand människor par två kvinnor två kvinnor håller hand"
+
+msgctxt "emoji"
+msgid "👫"
+msgstr "man och kvinna håller hand\nhåller hand man och kvinna håller hand människor par"
+
+msgctxt "emoji"
+msgid "👬"
+msgstr "två män håller hand\nhåller hand människor par två män två män håller hand"
+
+msgctxt "emoji"
+msgid "💏"
+msgstr "puss\nkärlek kyssas människor puss"
+
+msgctxt "emoji"
+msgid "👩‍❤‍💋‍👨"
+msgstr "puss: kvinna, man\nkärlek kvinna kyssas man människor puss"
+
+msgctxt "emoji"
+msgid "👨‍❤‍💋‍👨"
+msgstr "puss: man, man\nkärlek kyssas man människor puss"
+
+msgctxt "emoji"
+msgid "👩‍❤‍💋‍👩"
+msgstr "puss: kvinna, kvinna\nkärlek kvinna kyssas människor puss"
+
+msgctxt "emoji"
+msgid "💑"
+msgstr "par med hjärta\nhjärta kärlek människor par med hjärta"
+
+msgctxt "emoji"
+msgid "👩‍❤‍👨"
+msgstr "par med hjärta: kvinna, man\nhjärta kärlek kvinna man människor par med hjärta"
+
+msgctxt "emoji"
+msgid "👨‍❤‍👨"
+msgstr "par med hjärta: man, man\nhjärta kärlek man människor par med hjärta"
+
+msgctxt "emoji"
+msgid "👩‍❤‍👩"
+msgstr "par med hjärta: kvinna, kvinna\nhjärta kärlek kvinna människor par med hjärta"
+
+msgctxt "emoji"
+msgid "👨‍👩‍👦"
+msgstr "familj: man, kvinna, pojke\nbarn familj kvinna mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👩‍👧"
+msgstr "familj: man, kvinna, flicka\nbarn familj flicka kvinna mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👨‍👩‍👧‍👦"
+msgstr "familj: man, kvinna, flicka, pojke\nbarn familj flicka kvinna mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👩‍👦‍👦"
+msgstr "familj: man, kvinna, pojke, pojke\nbarn familj kvinna mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👩‍👧‍👧"
+msgstr "familj: man, kvinna, flicka, flicka\nbarn familj flicka kvinna mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👨‍👨‍👦"
+msgstr "familj: man, man, pojke\nbarn familj mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👨‍👧"
+msgstr "familj: man, man, flicka\nbarn familj flicka mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👨‍👨‍👧‍👦"
+msgstr "familj: man, man, flicka, pojke\nbarn familj flicka mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👨‍👦‍👦"
+msgstr "familj: man, man, pojke, pojke\nbarn familj mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👨‍👧‍👧"
+msgstr "familj: man, man, flicka, flicka\nbarn familj flicka mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👩‍👩‍👦"
+msgstr "familj: kvinna, kvinna, pojke\nbarn familj kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👩‍👧"
+msgstr "familj: kvinna, kvinna, flicka\nbarn familj flicka kvinna mamma människor pappa"
+
+msgctxt "emoji"
+msgid "👩‍👩‍👧‍👦"
+msgstr "familj: kvinna, kvinna, flicka, pojke\nbarn familj flicka kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👩‍👦‍👦"
+msgstr "familj: kvinna, kvinna, pojke, pojke\nbarn familj kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👩‍👧‍👧"
+msgstr "familj: kvinna, kvinna, flicka, flicka\nbarn familj flicka kvinna mamma människor pappa"
+
+msgctxt "emoji"
+msgid "👨‍👦"
+msgstr "familj: man, pojke\nbarn familj mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👦‍👦"
+msgstr "familj: man, pojke, pojke\nbarn familj mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👧"
+msgstr "familj: man, flicka\nbarn familj flicka mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👨‍👧‍👦"
+msgstr "familj: man, flicka, pojke\nbarn familj flicka mamma man människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👨‍👧‍👧"
+msgstr "familj: man, flicka, flicka\nbarn familj flicka mamma man människor pappa"
+
+msgctxt "emoji"
+msgid "👩‍👦"
+msgstr "familj: kvinna, pojke\nbarn familj kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👦‍👦"
+msgstr "familj: kvinna, pojke, pojke\nbarn familj kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👧"
+msgstr "familj: kvinna, flicka\nbarn familj flicka kvinna mamma människor pappa"
+
+msgctxt "emoji"
+msgid "👩‍👧‍👦"
+msgstr "familj: kvinna, flicka, pojke\nbarn familj flicka kvinna mamma människor pappa pojke"
+
+msgctxt "emoji"
+msgid "👩‍👧‍👧"
+msgstr "familj: kvinna, flicka, flicka\nbarn familj flicka kvinna mamma människor pappa"
+
+msgctxt "emoji"
+msgid "🗣"
+msgstr "silhuett som talar\nsilhuett silhuett som talar talar"
+
+msgctxt "emoji"
+msgid "👤"
+msgstr "figur i silhuett\nfigur figur i silhuett människa"
+
+msgctxt "emoji"
+msgid "👥"
+msgstr "figurer i silhuett\nfigurer figurer i silhuett människor"
+
+msgctxt "emoji"
+msgid "🫂"
+msgstr "personer kramas\nadjö hej kram personer kramas tack"
+
+msgctxt "emoji"
+msgid "👪"
+msgstr "familj\nbarn familj mamma människor pappa"
+
+msgctxt "emoji"
+msgid "🧑‍🧑‍🧒"
+msgstr "familj: vuxen, vuxen, barn\nbarn familj vuxna"
+
+msgctxt "emoji"
+msgid "🧑‍🧑‍🧒‍🧒"
+msgstr "familj: vuxen, vuxen, barn, barn\nbarn familj vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🧒"
+msgstr "familj: vuxen, barn\nbarn familj vuxen"
+
+msgctxt "emoji"
+msgid "🧑‍🧒‍🧒"
+msgstr "familj: vuxen, barn, barn\nbarn familj vuxen"
+
+msgctxt "emoji"
+msgid "👣"
+msgstr "fotavtryck\navtryck fotavtryck fötter"
+
+msgctxt "emoji"
+msgid "🫆"
+msgstr "fingeravtryck\nfingeravtryck identitet kriminalteknik säkerhet"
+
+msgctxt "emoji"
+msgid "🐵"
+msgstr "apansikte\napa apansikte djur"
+
+msgctxt "emoji"
+msgid "🐒"
+msgstr "apa\napa djur"
+
+msgctxt "emoji"
+msgid "🦍"
+msgstr "gorilla\ndjur gorilla"
+
+msgctxt "emoji"
+msgid "🦧"
+msgstr "orangutang\napa orangutang"
+
+msgctxt "emoji"
+msgid "🐶"
+msgstr "hundansikte\ndjur hund hundansikte"
+
+msgctxt "emoji"
+msgid "🐕"
+msgstr "hund\ndjur hund valp"
+
+msgctxt "emoji"
+msgid "🦮"
+msgstr "ledarhund\nblindhund hjälp hund ledarhund service"
+
+msgctxt "emoji"
+msgid "🐕‍🦺"
+msgstr "servicehund\nhjälp hund service servicehund tillgång"
+
+msgctxt "emoji"
+msgid "🐩"
+msgstr "pudel\ndjur hund pudel"
+
+msgctxt "emoji"
+msgid "🐺"
+msgstr "vargansikte\ndjur varg vargansikte"
+
+msgctxt "emoji"
+msgid "🦊"
+msgstr "rävansikte\nansikte djur räv rävansikte"
+
+msgctxt "emoji"
+msgid "🦝"
+msgstr "tvättbjörn\nnyfiken slug tvättbjörn"
+
+msgctxt "emoji"
+msgid "🐱"
+msgstr "kattansikte\ndjur katt kattansikte"
+
+msgctxt "emoji"
+msgid "🐈"
+msgstr "katt\ndjur katt"
+
+msgctxt "emoji"
+msgid "🐈‍⬛"
+msgstr "svart katt\ndjur halloween katt mjau otur skrock svart"
+
+msgctxt "emoji"
+msgid "🦁"
+msgstr "lejonansikte\ndjur lejon lejonansikte"
+
+msgctxt "emoji"
+msgid "🐯"
+msgstr "tigeransikte\ndjur tiger tigeransikte"
+
+msgctxt "emoji"
+msgid "🐅"
+msgstr "tiger\ndjur tiger"
+
+msgctxt "emoji"
+msgid "🐆"
+msgstr "leopard\ndjur leopard"
+
+msgctxt "emoji"
+msgid "🐴"
+msgstr "hästansikte\ndjur häst hästansikte"
+
+msgctxt "emoji"
+msgid "🫎"
+msgstr "älg\nalces älg älghorn däggdjur djur hjortdjur horn"
+
+msgctxt "emoji"
+msgid "🫏"
+msgstr "åsna\nåsna däggdjur djur envis mula mulåsna"
+
+msgctxt "emoji"
+msgid "🐎"
+msgstr "häst\ndjur galopp galopperande häst häst hästlopp trav"
+
+msgctxt "emoji"
+msgid "🦄"
+msgstr "enhörningsansikte\ndjur enhörning enhörningsansikte"
+
+msgctxt "emoji"
+msgid "🦓"
+msgstr "zebra\nränder zebra"
+
+msgctxt "emoji"
+msgid "🦌"
+msgstr "hjort\ndjur hjort"
+
+msgctxt "emoji"
+msgid "🦬"
+msgstr "bisonoxe\nbisonoxe buffalo hjord visent"
+
+msgctxt "emoji"
+msgid "🐮"
+msgstr "koansikte\ndjur ko koansikte"
+
+msgctxt "emoji"
+msgid "🐂"
+msgstr "oxe\noxe oxen stjärntecken tjur"
+
+msgctxt "emoji"
+msgid "🐃"
+msgstr "vattenbuffel\ndjur vattenbuffel"
+
+msgctxt "emoji"
+msgid "🐄"
+msgstr "ko\ndjur ko kossa"
+
+msgctxt "emoji"
+msgid "🐷"
+msgstr "grisansikte\ndjur gris grisansikte"
+
+msgctxt "emoji"
+msgid "🐖"
+msgstr "gris\ngris so sugga"
+
+msgctxt "emoji"
+msgid "🐗"
+msgstr "vildsvin\ndjur svin vildsvin"
+
+msgctxt "emoji"
+msgid "🐽"
+msgstr "gristryne\ndjur gris gristryne tryne"
+
+msgctxt "emoji"
+msgid "🐏"
+msgstr "vädur\nbagge får stjärntecken vädur"
+
+msgctxt "emoji"
+msgid "🐑"
+msgstr "tacka\nfår tacka"
+
+msgctxt "emoji"
+msgid "🐐"
+msgstr "get\nget stenbock stjärntecken"
+
+msgctxt "emoji"
+msgid "🐪"
+msgstr "dromedar\ndromedar puckel"
+
+msgctxt "emoji"
+msgid "🐫"
+msgstr "kamel\nkamel puckel pucklar"
+
+msgctxt "emoji"
+msgid "🦙"
+msgstr "lama\nalpaca guanaco lama ull vicuña"
+
+msgctxt "emoji"
+msgid "🦒"
+msgstr "giraff\ngiraff prickar"
+
+msgctxt "emoji"
+msgid "🐘"
+msgstr "elefant\ndjur elefant"
+
+msgctxt "emoji"
+msgid "🦣"
+msgstr "mammut\nbetar mammut stor utrotad"
+
+msgctxt "emoji"
+msgid "🦏"
+msgstr "noshörning\ndjur horn näsa noshörning"
+
+msgctxt "emoji"
+msgid "🦛"
+msgstr "flodhäst\nflodhäst hovdjur"
+
+msgctxt "emoji"
+msgid "🐭"
+msgstr "musansikte\ndjur mus musansikte"
+
+msgctxt "emoji"
+msgid "🐁"
+msgstr "mus\ndjur mus"
+
+msgctxt "emoji"
+msgid "🐀"
+msgstr "råtta\ndjur råtta"
+
+msgctxt "emoji"
+msgid "🐹"
+msgstr "hamsteransikte\ndjur hamster hamsteransikte"
+
+msgctxt "emoji"
+msgid "🐰"
+msgstr "kaninansikte\ndjur kanin kaninansikte"
+
+msgctxt "emoji"
+msgid "🐇"
+msgstr "kanin\ndjur kanin"
+
+msgctxt "emoji"
+msgid "🐿"
+msgstr "jordekorre\ndjur jordekorre"
+
+msgctxt "emoji"
+msgid "🦫"
+msgstr "bäver\nbäver damm"
+
+msgctxt "emoji"
+msgid "🦔"
+msgstr "igelkott\nigelkott taggig"
+
+msgctxt "emoji"
+msgid "🦇"
+msgstr "fladdermus\ndjur fladdermus vampyr"
+
+msgctxt "emoji"
+msgid "🐻"
+msgstr "björnansikte\nbjörn björnansikte djur"
+
+msgctxt "emoji"
+msgid "🐻‍❄"
+msgstr "isbjörn\ndjur isbjörn vit"
+
+msgctxt "emoji"
+msgid "🐨"
+msgstr "koala\nAustralien djur koala koala-ansikte koalabjörn pungdjur"
+
+msgctxt "emoji"
+msgid "🐼"
+msgstr "pandaansikte\ndjur panda pandaansikte"
+
+msgctxt "emoji"
+msgid "🦥"
+msgstr "sengångare\nlångsam lat sengångare"
+
+msgctxt "emoji"
+msgid "🦦"
+msgstr "utter\nfiskar lekfull utter"
+
+msgctxt "emoji"
+msgid "🦨"
+msgstr "skunk\nskunk stank"
+
+msgctxt "emoji"
+msgid "🦘"
+msgstr "känguru\nAustralien hoppa joey känguru pungdjur"
+
+msgctxt "emoji"
+msgid "🦡"
+msgstr "grävling\ngrävling honungsgrävling plåga"
+
+msgctxt "emoji"
+msgid "🐾"
+msgstr "tassavtryck\ndjur tassar tassavtryck"
+
+msgctxt "emoji"
+msgid "🦃"
+msgstr "kalkon\nfågel kalkon"
+
+msgctxt "emoji"
+msgid "🐔"
+msgstr "höna\nfågel höna"
+
+msgctxt "emoji"
+msgid "🐓"
+msgstr "tupp\nfågel tupp"
+
+msgctxt "emoji"
+msgid "🐣"
+msgstr "nykläckt kyckling\nfågel kläckt kyckling nykläckt kyckling"
+
+msgctxt "emoji"
+msgid "🐤"
+msgstr "kyckling\ndjur kyckling kycklingansikte"
+
+msgctxt "emoji"
+msgid "🐥"
+msgstr "kyckling framifrån\nfågel kyckling kyckling framifrån"
+
+msgctxt "emoji"
+msgid "🐦"
+msgstr "fågel\ndjur fågel fågelansikte"
+
+msgctxt "emoji"
+msgid "🐧"
+msgstr "pingvin\nfågel pingvin pingvinansikte"
+
+msgctxt "emoji"
+msgid "🕊"
+msgstr "duva\nduva fågel fred fredsduva"
+
+msgctxt "emoji"
+msgid "🦅"
+msgstr "örn\nfågel örn"
+
+msgctxt "emoji"
+msgid "🦆"
+msgstr "and\nand fågel"
+
+msgctxt "emoji"
+msgid "🦢"
+msgstr "svan\nden fula ankungen fågel svan"
+
+msgctxt "emoji"
+msgid "🦉"
+msgstr "uggla\nfågel uggla vis"
+
+msgctxt "emoji"
+msgid "🦤"
+msgstr "dront\ndront Dront Mauritius stor utrotad"
+
+msgctxt "emoji"
+msgid "🪶"
+msgstr "fågelfjäder\nfågel fågelfjäder fjäder fjäderdräkt lätt"
+
+msgctxt "emoji"
+msgid "🦩"
+msgstr "flamingo\nflambojant flamingo tropisk"
+
+msgctxt "emoji"
+msgid "🦚"
+msgstr "påfågel\nfågel påfågel praktfull stolt"
+
+msgctxt "emoji"
+msgid "🦜"
+msgstr "papegoja\nfågel papegoja pirat prata"
+
+msgctxt "emoji"
+msgid "🪽"
+msgstr "vinge\nänglalik fågel flyga flyger himmelsk mytologi stiga vinge"
+
+msgctxt "emoji"
+msgid "🐦‍⬛"
+msgstr "koltrast\ndjur fågel koltrast korp kråka kraxa näbb råka svart"
+
+msgctxt "emoji"
+msgid "🪿"
+msgstr "gås\nand anka dum fä fågel fånig flock gås kackel rolig"
+
+msgctxt "emoji"
+msgid "🐦‍🔥"
+msgstr "fenix\neldfågel fantasy fenix förnyelse pånyttfödelse reinkarnation"
+
+msgctxt "emoji"
+msgid "🐸"
+msgstr "grodansikte\ndjur groda grodansikte"
+
+msgctxt "emoji"
+msgid "🐊"
+msgstr "krokodil\ndjur krokodil"
+
+msgctxt "emoji"
+msgid "🐢"
+msgstr "sköldpadda\nhavssköldpadda padda sköldpadda"
+
+msgctxt "emoji"
+msgid "🦎"
+msgstr "ödla\nkräldjur ödla"
+
+msgctxt "emoji"
+msgid "🐍"
+msgstr "orm\ndjur orm"
+
+msgctxt "emoji"
+msgid "🐲"
+msgstr "drakansikte\ndjur drakansikte drake"
+
+msgctxt "emoji"
+msgid "🐉"
+msgstr "drake\ndjur drake"
+
+msgctxt "emoji"
+msgid "🦕"
+msgstr "sauropod\nbrachiosaurus brontosaurus diplodocus sauropod"
+
+msgctxt "emoji"
+msgid "🦖"
+msgstr "T-rex\nT-rex Tyrannosaurus Rex"
+
+msgctxt "emoji"
+msgid "🐳"
+msgstr "val som sprutar vatten\ndjur val val som sprutar vatten vatten"
+
+msgctxt "emoji"
+msgid "🐋"
+msgstr "val\ndjur val"
+
+msgctxt "emoji"
+msgid "🐬"
+msgstr "delfin\ndelfin djur"
+
+msgctxt "emoji"
+msgid "🫍"
+msgstr "späckhuggare\nhav ocean val"
+
+msgctxt "emoji"
+msgid "🦭"
+msgstr "säl\nsäl sjölejon"
+
+msgctxt "emoji"
+msgid "🐟"
+msgstr "fisk\nfisk fiskarna stjärntecken"
+
+msgctxt "emoji"
+msgid "🐠"
+msgstr "tropisk fisk\ndjur fisk tropisk"
+
+msgctxt "emoji"
+msgid "🐡"
+msgstr "blåsfisk\nblåsfisk djur fisk"
+
+msgctxt "emoji"
+msgid "🦈"
+msgstr "haj\nfisk haj"
+
+msgctxt "emoji"
+msgid "🐙"
+msgstr "bläckfisk\nbläckfisk djur"
+
+msgctxt "emoji"
+msgid "🐚"
+msgstr "snäcka\ndjur snäcka snäckskal"
+
+msgctxt "emoji"
+msgid "🪸"
+msgstr "korall\nklimatförändring korall ocean rev"
+
+msgctxt "emoji"
+msgid "🪼"
+msgstr "manet\nbränner brännmanet hav manet nässeldjur ocean svida svider tentakler"
+
+msgctxt "emoji"
+msgid "🦀"
+msgstr "krabba\nkrabba kräfta skaldjur stjärntecken"
+
+msgctxt "emoji"
+msgid "🦞"
+msgstr "hummer\nfisksoppa hummer klor skaldjur"
+
+msgctxt "emoji"
+msgid "🦐"
+msgstr "räka\nliten mat räka skaldjur"
+
+msgctxt "emoji"
+msgid "🦑"
+msgstr "mindre bläckfisk\nbläck bläckfisk mat mindre bläckfisk skaldjur"
+
+msgctxt "emoji"
+msgid "🦪"
+msgstr "ostron\ndyka ostron pärlor"
+
+msgctxt "emoji"
+msgid "🐌"
+msgstr "snigel\ndjur snigel"
+
+msgctxt "emoji"
+msgid "🦋"
+msgstr "fjäril\nfjäril insekt sommar vacker"
+
+msgctxt "emoji"
+msgid "🫌"
+msgstr "monarkfjäril\nförändring insekt larv metamorfos skör"
+
+msgctxt "emoji"
+msgid "🐛"
+msgstr "tusenfoting\ndjur kryp larv tusenfoting"
+
+msgctxt "emoji"
+msgid "🐜"
+msgstr "myra\ndjur insekt myra"
+
+msgctxt "emoji"
+msgid "🐝"
+msgstr "bi\nbi djur geting insekt"
+
+msgctxt "emoji"
+msgid "🪲"
+msgstr "skalbagge\ninsekt skalbagge småkryp"
+
+msgctxt "emoji"
+msgid "🐞"
+msgstr "nyckelpiga\ndjur insekt nyckelpiga skalbagge"
+
+msgctxt "emoji"
+msgid "🦗"
+msgstr "syrsa\ngräshoppa syrsa"
+
+msgctxt "emoji"
+msgid "🪳"
+msgstr "kackerlacka\ninsekt kackerlacka skadedjur"
+
+msgctxt "emoji"
+msgid "🕷"
+msgstr "spindel\ndjur insekt spindel"
+
+msgctxt "emoji"
+msgid "🕸"
+msgstr "spindelnät\nnät spindel spindelnät"
+
+msgctxt "emoji"
+msgid "🦂"
+msgstr "skorpion\nskorpion skorpionen stjärntecken"
+
+msgctxt "emoji"
+msgid "🦟"
+msgstr "mygga\ninsekt malaria mygga sjukdom virus"
+
+msgctxt "emoji"
+msgid "🪰"
+msgstr "fluga\nasätande insekt fluga sjukdom"
+
+msgctxt "emoji"
+msgid "🪱"
+msgstr "mask\ndaggmask mask parasit ringmask"
+
+msgctxt "emoji"
+msgid "🦠"
+msgstr "mikrob\namöba bakterie mikrob mikrober virus"
+
+msgctxt "emoji"
+msgid "💐"
+msgstr "blombukett\nblombukett blommor kärlek"
+
+msgctxt "emoji"
+msgid "🌸"
+msgstr "körsbärsblomma\nblomma körsbär körsbärsblomma"
+
+msgctxt "emoji"
+msgid "💮"
+msgstr "vit blomma\nblomma vit blomma"
+
+msgctxt "emoji"
+msgid "🪷"
+msgstr "lotus\nblomma buddhism frid hinduism lotus renhet stillhet"
+
+msgctxt "emoji"
+msgid "🏵"
+msgstr "bandros\nbandros blomma"
+
+msgctxt "emoji"
+msgid "🌹"
+msgstr "ros\nblomma ros"
+
+msgctxt "emoji"
+msgid "🥀"
+msgstr "vissnad blomma\nblomma torkad vissen vissnad blomma"
+
+msgctxt "emoji"
+msgid "🌺"
+msgstr "hibiskus\nblomma hibiskus hibiskusblomma"
+
+msgctxt "emoji"
+msgid "🌻"
+msgstr "solros\nblomma solros"
+
+msgctxt "emoji"
+msgid "🌼"
+msgstr "blomma\nblomma blomster växt"
+
+msgctxt "emoji"
+msgid "🌷"
+msgstr "tulpan\nblomma tulpan"
+
+msgctxt "emoji"
+msgid "🪻"
+msgstr "hyacint\nblomma bluebonnet hyacint lavendel lila luktärter lupin purpur violblå violett"
+
+msgctxt "emoji"
+msgid "🌱"
+msgstr "skott\ngrodd skott växtskott"
+
+msgctxt "emoji"
+msgid "🪴"
+msgstr "krukväxt\ninomhus krukväxt odla växt"
+
+msgctxt "emoji"
+msgid "🌲"
+msgstr "barrträd\nbarrträd gran träd vintergrön"
+
+msgctxt "emoji"
+msgid "🌳"
+msgstr "lövträd\nlövfällande lövträd träd"
+
+msgctxt "emoji"
+msgid "🌴"
+msgstr "palm\npalm träd"
+
+msgctxt "emoji"
+msgid "🌵"
+msgstr "kaktus\nkaktus växt"
+
+msgctxt "emoji"
+msgid "🌾"
+msgstr "risax\nplanta ris risax risplanta"
+
+msgctxt "emoji"
+msgid "🌿"
+msgstr "ört\nblad ört"
+
+msgctxt "emoji"
+msgid "☘"
+msgstr "treklöver\nIrland treklöver"
+
+msgctxt "emoji"
+msgid "🍀"
+msgstr "fyrklöver\nfyrklöver Irland klöver lycka tur"
+
+msgctxt "emoji"
+msgid "🍁"
+msgstr "lönnlöv\nhöst lönnlöv löv"
+
+msgctxt "emoji"
+msgid "🍂"
+msgstr "fallande löv\nfallande löv faller fallna löv höst höstlöv löv"
+
+msgctxt "emoji"
+msgid "🍃"
+msgstr "löv i vinden\nblåser fladdrande höst löv löv i vinden vind"
+
+msgctxt "emoji"
+msgid "🪹"
+msgstr "tomt bo\nrede ruva tomt bo"
+
+msgctxt "emoji"
+msgid "🪺"
+msgstr "bo med ägg\nbo med ägg fågelbo rede med ägg ruva"
+
+msgctxt "emoji"
+msgid "🍄"
+msgstr "svamp\nflugsvamp svamp växt"
+
+msgctxt "emoji"
+msgid "🪾"
+msgstr "träd utan löv\nkargt torka träd utan löv vinter"
+
+msgctxt "emoji"
+msgid "🍇"
+msgstr "vindruvor\nfrukt vindruvor"
+
+msgctxt "emoji"
+msgid "🍈"
+msgstr "melon\ncantaloupe frukt melon nätmelon"
+
+msgctxt "emoji"
+msgid "🍉"
+msgstr "vattenmelon\nfrukt melon vattenmelon vattenmelonskiva"
+
+msgctxt "emoji"
+msgid "🍊"
+msgstr "mandarin\ncitrusfrukt frukt mandarin"
+
+msgctxt "emoji"
+msgid "🍋"
+msgstr "citron\ncitron citrusfrukt frukt"
+
+msgctxt "emoji"
+msgid "🍋‍🟩"
+msgstr "lime\ncitrusfrukt frukt lime tropisk"
+
+msgctxt "emoji"
+msgid "🍌"
+msgstr "banan\nbanan frukt"
+
+msgctxt "emoji"
+msgid "🍍"
+msgstr "ananas\nananas frukt"
+
+msgctxt "emoji"
+msgid "🥭"
+msgstr "mango\nfrukt mango tropisk frukt"
+
+msgctxt "emoji"
+msgid "🍎"
+msgstr "rött äpple\näpple frukt hälsa mat moget nyttigt rött sunt"
+
+msgctxt "emoji"
+msgid "🍏"
+msgstr "grönt äpple\näpple frukt grönt"
+
+msgctxt "emoji"
+msgid "🍐"
+msgstr "päron\nfrukt päron"
+
+msgctxt "emoji"
+msgid "🍑"
+msgstr "persika\nfrukt persika"
+
+msgctxt "emoji"
+msgid "🍒"
+msgstr "körsbär\nfrukt körsbär"
+
+msgctxt "emoji"
+msgid "🍓"
+msgstr "jordgubbe\nbär frukt jordgubbe"
+
+msgctxt "emoji"
+msgid "🫐"
+msgstr "blåbär\nblåbär"
+
+msgctxt "emoji"
+msgid "🥝"
+msgstr "kiwifrukt\nfrukt kiwi kiwifrukt mat"
+
+msgctxt "emoji"
+msgid "🍅"
+msgstr "tomat\ngrönsak tomat"
+
+msgctxt "emoji"
+msgid "🫒"
+msgstr "oliv\nmat oliv"
+
+msgctxt "emoji"
+msgid "🥥"
+msgstr "kokosnöt\nhalv kokosnöt kokosnöt palm piña colada"
+
+msgctxt "emoji"
+msgid "🥑"
+msgstr "avokado\navokado frukt mat"
+
+msgctxt "emoji"
+msgid "🍆"
+msgstr "aubergine\näggplanta aubergine grönsak"
+
+msgctxt "emoji"
+msgid "🥔"
+msgstr "potatis\ngrönsak mat potatis"
+
+msgctxt "emoji"
+msgid "🥕"
+msgstr "morot\ngrönsak mat morot rotfrukt"
+
+msgctxt "emoji"
+msgid "🌽"
+msgstr "majskolv\nmajs majskolv"
+
+msgctxt "emoji"
+msgid "🌶"
+msgstr "chili\nchili peppar starkt växt"
+
+msgctxt "emoji"
+msgid "🫑"
+msgstr "paprika\ngrönsak paprika"
+
+msgctxt "emoji"
+msgid "🥒"
+msgstr "gurka\ngrönsak gurka mat"
+
+msgctxt "emoji"
+msgid "🫝"
+msgstr "smörgåsgurka\ncornichon inlagd picklad primör"
+
+msgctxt "emoji"
+msgid "🥬"
+msgstr "sallat\nbok choy grönkål kål sallad salladsblad sallat"
+
+msgctxt "emoji"
+msgid "🥦"
+msgstr "broccoli\nbroccoli kål"
+
+msgctxt "emoji"
+msgid "🧄"
+msgstr "vitlök\nsmaksättning vitlök"
+
+msgctxt "emoji"
+msgid "🧅"
+msgstr "lök\ngul lök lök smaksättning"
+
+msgctxt "emoji"
+msgid "🥜"
+msgstr "jordnötter\ngrönsak jordnöt jordnötter mat nöt"
+
+msgctxt "emoji"
+msgid "🫘"
+msgstr "bönor\nbönor kidneybönor mat små"
+
+msgctxt "emoji"
+msgid "🌰"
+msgstr "kastanj\nkastanj växt"
+
+msgctxt "emoji"
+msgid "🫚"
+msgstr "ingefära\nhälsa ingefära krydda kryddväxt öl ört rot"
+
+msgctxt "emoji"
+msgid "🫛"
+msgstr "ärtskida\närta ärtskida bönor bönstjälk edamame grönsaker sojaböna"
+
+msgctxt "emoji"
+msgid "🍄‍🟫"
+msgstr "brun svamp\nbrun flugsvamp brun svamp brunsvamp grönsaker mat natur sopp svamp trädgårdschampinjon tryffel"
+
+msgctxt "emoji"
+msgid "🫜"
+msgstr "rotfrukt\ngrönsak rödbeta rotfrukt rova trädgård"
+
+msgctxt "emoji"
+msgid "🍞"
+msgstr "bröd\nbröd limpa"
+
+msgctxt "emoji"
+msgid "🥐"
+msgstr "croissant\nbröd croissant fransk mat"
+
+msgctxt "emoji"
+msgid "🥖"
+msgstr "baguette\nbaguette bröd fransk mat"
+
+msgctxt "emoji"
+msgid "🫓"
+msgstr "tunnbröd\nnaanbröd pitabröd tunnbröd"
+
+msgctxt "emoji"
+msgid "🥨"
+msgstr "pretzel\npretzel snurrad"
+
+msgctxt "emoji"
+msgid "🥯"
+msgstr "bagel\nbagel bakverk bröd"
+
+msgctxt "emoji"
+msgid "🥞"
+msgstr "pannkakor\ncrêpes mat pannkaka pannkakor"
+
+msgctxt "emoji"
+msgid "🧇"
+msgstr "våffla\nvåffeldagen våffeljärn våffla"
+
+msgctxt "emoji"
+msgid "🧀"
+msgstr "ostbit\nost ostbit"
+
+msgctxt "emoji"
+msgid "🍖"
+msgstr "köttben\nkött köttben på ben"
+
+msgctxt "emoji"
+msgid "🍗"
+msgstr "kycklinglår\nkyckling kycklinglår lår"
+
+msgctxt "emoji"
+msgid "🥩"
+msgstr "styckdel\nfläskkotlett lammkotlett stek styckdel"
+
+msgctxt "emoji"
+msgid "🥓"
+msgstr "bacon\nbacon kött mat"
+
+msgctxt "emoji"
+msgid "🍔"
+msgstr "hamburgare\nburgare hamburgare"
+
+msgctxt "emoji"
+msgid "🍟"
+msgstr "pommes frites\npommes pommes frites"
+
+msgctxt "emoji"
+msgid "🍕"
+msgstr "pizzabit\nbit pizza pizzabit slice"
+
+msgctxt "emoji"
+msgid "🌭"
+msgstr "varmkorv\nkorv mat varmkorv"
+
+msgctxt "emoji"
+msgid "🥪"
+msgstr "smörgås\nbröd macka smörgås"
+
+msgctxt "emoji"
+msgid "🌮"
+msgstr "taco\nfredagsmys mat mexikanskt taco"
+
+msgctxt "emoji"
+msgid "🌯"
+msgstr "burrito\nburrito fredagsmys mat mexikanskt"
+
+msgctxt "emoji"
+msgid "🫔"
+msgstr "tamale\nmexikanskt tamale wrap"
+
+msgctxt "emoji"
+msgid "🥙"
+msgstr "pitabröd\nfalafel gyro kebab mat pita pitabröd"
+
+msgctxt "emoji"
+msgid "🧆"
+msgstr "falafel\nfalafel kikärter köttbulle"
+
+msgctxt "emoji"
+msgid "🥚"
+msgstr "ägg\nägg mat"
+
+msgctxt "emoji"
+msgid "🍳"
+msgstr "matlagning\nlaga mat matlagning steka ägg"
+
+msgctxt "emoji"
+msgid "🥘"
+msgstr "paella\nmat paella stekpanna"
+
+msgctxt "emoji"
+msgid "🍲"
+msgstr "gryta\ngryta mat varm gryta"
+
+msgctxt "emoji"
+msgid "🫕"
+msgstr "fondue\nchoklad fondue gryta ost schweiziskt smältande"
+
+msgctxt "emoji"
+msgid "🥣"
+msgstr "skål och sked\nflingor frukost skål och sked"
+
+msgctxt "emoji"
+msgid "🥗"
+msgstr "grönsallad\ngrön grönsallad mat sallad"
+
+msgctxt "emoji"
+msgid "🍿"
+msgstr "popcorn\nbio popcorn snacks"
+
+msgctxt "emoji"
+msgid "🧈"
+msgstr "smör\nmjölkprodukt smör"
+
+msgctxt "emoji"
+msgid "🧂"
+msgstr "salt\nkrydda salt saltkar saltströare"
+
+msgctxt "emoji"
+msgid "🥫"
+msgstr "konserv\nburk konserv konservburk"
+
+msgctxt "emoji"
+msgid "🍱"
+msgstr "bentolåda\nbento bentolåda låda"
+
+msgctxt "emoji"
+msgid "🍘"
+msgstr "riskaka\nkex ris riskaka"
+
+msgctxt "emoji"
+msgid "🍙"
+msgstr "risboll\nris risboll risportion"
+
+msgctxt "emoji"
+msgid "🍚"
+msgstr "kokt ris\nkokt ris ris"
+
+msgctxt "emoji"
+msgid "🍛"
+msgstr "curry och ris\ncurry ris"
+
+msgctxt "emoji"
+msgid "🍜"
+msgstr "skål nudelsoppa\nnudelsoppa nudlar rykande skål soppa"
+
+msgctxt "emoji"
+msgid "🍝"
+msgstr "spagetti\nmat pasta spagetti"
+
+msgctxt "emoji"
+msgid "🍠"
+msgstr "rostad sötpotatis\nmat rostad sötpotatis"
+
+msgctxt "emoji"
+msgid "🍢"
+msgstr "skaldjursspett\nskaldjur skaldjursspett spett"
+
+msgctxt "emoji"
+msgid "🍣"
+msgstr "sushi\nsushi"
+
+msgctxt "emoji"
+msgid "🍤"
+msgstr "friterad räka\nfriterad räka tempura"
+
+msgctxt "emoji"
+msgid "🍥"
+msgstr "fiskkaka\nfisk fiskkaka snurrad fiskkaka"
+
+msgctxt "emoji"
+msgid "🥮"
+msgstr "månkaka\nfestival höst månfest månkaka"
+
+msgctxt "emoji"
+msgid "🍡"
+msgstr "dango\ndango efterrätt japan"
+
+msgctxt "emoji"
+msgid "🥟"
+msgstr "dumpling\ndegknyte dumpling empanada gyōza jiaozi pirog"
+
+msgctxt "emoji"
+msgid "🥠"
+msgstr "lyckokaka\nlyckokaka profetia"
+
+msgctxt "emoji"
+msgid "🥡"
+msgstr "hämtmatkartong\nhämtmatkartong takeout box"
+
+msgctxt "emoji"
+msgid "🍦"
+msgstr "mjukglass\nefterrätt glass mjukglass"
+
+msgctxt "emoji"
+msgid "🍧"
+msgstr "kakigōri\ndessert efterrätt is kakigōri"
+
+msgctxt "emoji"
+msgid "🍨"
+msgstr "glass\nefterrätt glass"
+
+msgctxt "emoji"
+msgid "🍩"
+msgstr "munk\ndonut munk"
+
+msgctxt "emoji"
+msgid "🍪"
+msgstr "kaka\ndesert efterrätt kaka småbröd"
+
+msgctxt "emoji"
+msgid "🎂"
+msgstr "födelsedagstårta\nfest Fest födelsedag födelsedagstårta fördelsedagstårta Grattis tårta Tårta med ljus på"
+
+msgctxt "emoji"
+msgid "🍰"
+msgstr "tårtbit\nkaka kakbit tårta tårtbit"
+
+msgctxt "emoji"
+msgid "🧁"
+msgstr "muffin\nbakelse bakverk muffin"
+
+msgctxt "emoji"
+msgid "🥧"
+msgstr "paj\ndeg fyllnad paj"
+
+msgctxt "emoji"
+msgid "🍫"
+msgstr "chokladkaka\nchoklad chokladbit chokladkaka godis"
+
+msgctxt "emoji"
+msgid "🍬"
+msgstr "godis\ngodis karamell"
+
+msgctxt "emoji"
+msgid "🍭"
+msgstr "klubba\ngodis klubba"
+
+msgctxt "emoji"
+msgid "🍮"
+msgstr "brylépudding\nbrylépudding efterrätt"
+
+msgctxt "emoji"
+msgid "🍯"
+msgstr "honungsburk\nburk honung honungsburk"
+
+msgctxt "emoji"
+msgid "🍼"
+msgstr "nappflaska\ndryck flaska mjölk nappflaska"
+
+msgctxt "emoji"
+msgid "🥛"
+msgstr "mjölkglas\ndryck glas mjölk mjölkglas"
+
+msgctxt "emoji"
+msgid "☕"
+msgstr "varm dryck\nångande dryck kaffe te varm"
+
+msgctxt "emoji"
+msgid "🫖"
+msgstr "tekanna\ndryck kanna te tekanna"
+
+msgctxt "emoji"
+msgid "🍵"
+msgstr "tekopp\nte tekopp varm dryck"
+
+msgctxt "emoji"
+msgid "🍶"
+msgstr "sake\ndryck flaska flaska och kopp med saké kopp sake"
+
+msgctxt "emoji"
+msgid "🍾"
+msgstr "champagne\nbubbel champagne fest nyår"
+
+msgctxt "emoji"
+msgid "🍷"
+msgstr "vinglas\ndryck glas rödvinsglas vin vinglas"
+
+msgctxt "emoji"
+msgid "🍸"
+msgstr "cocktailglas\ncocktail cocktailglas drink"
+
+msgctxt "emoji"
+msgid "🍹"
+msgstr "tropisk drink\nalkohol bar cocktail drink drinkar festa full mai tai nattklubb party supa tropisk"
+
+msgctxt "emoji"
+msgid "🍺"
+msgstr "ölstop\nglas öl ölglas ölstop stop"
+
+msgctxt "emoji"
+msgid "🍻"
+msgstr "skålande ölstop\nglas öl skål skålande ölglas skålande ölstop"
+
+msgctxt "emoji"
+msgid "🥂"
+msgstr "skålande glas\ndryck fira glas skål skålande glas"
+
+msgctxt "emoji"
+msgid "🥃"
+msgstr "whiskyglas\nbrännvin glas shot sprit whisky whiskyglas"
+
+msgctxt "emoji"
+msgid "🫗"
+msgstr "hälla vätska\ndryck glas hälla hälla vätska oj då! spilla tomt"
+
+msgctxt "emoji"
+msgid "🥤"
+msgstr "mugg med sugrör\njuice läskedryck mugg med sugrör"
+
+msgctxt "emoji"
+msgid "🧋"
+msgstr "bubbelte\nbubbelte mjölk pärlor tapiokapärlor te"
+
+msgctxt "emoji"
+msgid "🧃"
+msgstr "dryckeskartong\ndryckesförpackning dryckeskartong"
+
+msgctxt "emoji"
+msgid "🧉"
+msgstr "mate-te\ndryck mate-te"
+
+msgctxt "emoji"
+msgid "🧊"
+msgstr "isbit\nisberg isbit kallt"
+
+msgctxt "emoji"
+msgid "🥢"
+msgstr "ätpinnar\nätpinnar"
+
+msgctxt "emoji"
+msgid "🍽"
+msgstr "tallrik, kniv och gaffel\näta bestick dukning kniv och gaffel tallrik tallrik, kniv och gaffel"
+
+msgctxt "emoji"
+msgid "🍴"
+msgstr "kniv och gaffel\näta bestick gaffel gaffel och kniv hungrig kniv kniv och gaffel mat matdags middag"
+
+msgctxt "emoji"
+msgid "🥄"
+msgstr "sked\nbestick sked"
+
+msgctxt "emoji"
+msgid "🔪"
+msgstr "kökskniv\nkniv kökskniv"
+
+msgctxt "emoji"
+msgid "🫙"
+msgstr "burk\nbehållare burk förvaring krydda sås tom"
+
+msgctxt "emoji"
+msgid "🏺"
+msgstr "amfora\namfora kruka krus"
+
+msgctxt "emoji"
+msgid "🌍"
+msgstr "jordglob Europa-Afrika\nAfrika Europa Europa-Afrika jorden jordglob världen visar"
+
+msgctxt "emoji"
+msgid "🌎"
+msgstr "jordglob nord- och sydamerika\njorden jordglob nord- och sydamerika Nordamerika Sydamerika världen visar"
+
+msgctxt "emoji"
+msgid "🌏"
+msgstr "jordglob Asien-Australien\nAsien Asien-Australien Australien jorden jordglob världen visar"
+
+msgctxt "emoji"
+msgid "🌐"
+msgstr "jordglob med meridianer\njordglob med meridianer meridianer"
+
+msgctxt "emoji"
+msgid "🗺"
+msgstr "världskarta\nkarta världen världskarta"
+
+msgctxt "emoji"
+msgid "🗾"
+msgstr "karta över Japan\nJapan karta karta över Japan"
+
+msgctxt "emoji"
+msgid "🧭"
+msgstr "kompass\nkompass magnetisk navigation orientering"
+
+msgctxt "emoji"
+msgid "🏔"
+msgstr "snöklätt berg\nberg kallt snö snöklädda berg snöklätt berg"
+
+msgctxt "emoji"
+msgid "⛰"
+msgstr "berg\nberg"
+
+msgctxt "emoji"
+msgid "🛘"
+msgstr "jordskred\nberg fallande fara ras stenar"
+
+msgctxt "emoji"
+msgid "🌋"
+msgstr "vulkan\nvulkan vulkanutbrott"
+
+msgctxt "emoji"
+msgid "🗻"
+msgstr "Fuji\nberg Fuji"
+
+msgctxt "emoji"
+msgid "🏕"
+msgstr "camping\ncamping tält"
+
+msgctxt "emoji"
+msgid "🏖"
+msgstr "strand med parasoll\nparasoll strand strand med parasoll"
+
+msgctxt "emoji"
+msgid "🏜"
+msgstr "öken\nöken torrt varmt"
+
+msgctxt "emoji"
+msgid "🏝"
+msgstr "öde ö\nö öde"
+
+msgctxt "emoji"
+msgid "🏞"
+msgstr "nationalpark\nnationalpark park"
+
+msgctxt "emoji"
+msgid "🏟"
+msgstr "stadion\nstadion"
+
+msgctxt "emoji"
+msgid "🏛"
+msgstr "klassisk byggnad\nbyggnad klassisk byggnad sevärdhet"
+
+msgctxt "emoji"
+msgid "🏗"
+msgstr "byggarbetsplats\nbyggarbetsplats bygge"
+
+msgctxt "emoji"
+msgid "🧱"
+msgstr "tegelsten\nbruk lera tegelsten tegelstenar tegelstensvägg vägg"
+
+msgctxt "emoji"
+msgid "🪨"
+msgstr "sten\nberg bumling klippa sten"
+
+msgctxt "emoji"
+msgid "🪵"
+msgstr "trästockar\nstock stubbe timmerstock trä trästock trästockar ved"
+
+msgctxt "emoji"
+msgid "🛖"
+msgstr "koja\nhydda kåta koja"
+
+msgctxt "emoji"
+msgid "🏘"
+msgstr "flera hus\nbyggnader flera hus hus"
+
+msgctxt "emoji"
+msgid "🏚"
+msgstr "fallfärdigt hus\nfallfärdigt hus förfallet hus öde ödehus"
+
+msgctxt "emoji"
+msgid "🏠"
+msgstr "hus\nbyggnad hus"
+
+msgctxt "emoji"
+msgid "🏡"
+msgstr "hus med trädgård\nhus hus med trädgård trädgård"
+
+msgctxt "emoji"
+msgid "🏢"
+msgstr "kontorsbyggnad\nbyggnad kontor kontorsbyggnad"
+
+msgctxt "emoji"
+msgid "🏣"
+msgstr "japanskt postkontor\nbyggnad japanskt postkontor postkontor"
+
+msgctxt "emoji"
+msgid "🏤"
+msgstr "postkontor\nbyggnad europeiskt postkontor postkontor"
+
+msgctxt "emoji"
+msgid "🏥"
+msgstr "sjukhus\nbyggnad sjukhus"
+
+msgctxt "emoji"
+msgid "🏦"
+msgstr "bank\nbank byggnad"
+
+msgctxt "emoji"
+msgid "🏨"
+msgstr "hotell\nbyggnad hotell"
+
+msgctxt "emoji"
+msgid "🏩"
+msgstr "kärlekshotell\nbyggnad hotell hotell med hjärta kärlek kärlekshotell"
+
+msgctxt "emoji"
+msgid "🏪"
+msgstr "jourbutik\naffär butik butik som har öppet dygnet runt byggnad jourbutik"
+
+msgctxt "emoji"
+msgid "🏫"
+msgstr "skola\nbyggnad skola skolbyggnad"
+
+msgctxt "emoji"
+msgid "🏬"
+msgstr "varuhus\nbutik varuhus"
+
+msgctxt "emoji"
+msgid "🏭"
+msgstr "fabrik\nbyggnad fabrik"
+
+msgctxt "emoji"
+msgid "🏯"
+msgstr "japanskt slott\njapanskt slott slott"
+
+msgctxt "emoji"
+msgid "🏰"
+msgstr "slott\neuropeiskt slott slott"
+
+msgctxt "emoji"
+msgid "💒"
+msgstr "bröllop\nbröllop bröllopskapell kärlek kyrka"
+
+msgctxt "emoji"
+msgid "🗼"
+msgstr "Tokyo Tower\nTokyo Tokyo Tower torn torn i Tokyo"
+
+msgctxt "emoji"
+msgid "🗽"
+msgstr "Frihetsgudinnan\nfrihet frihetsgudinnan new york ny nyc staty"
+
+msgctxt "emoji"
+msgid "⛪"
+msgstr "kyrka\nbyggnad kristen kyrka"
+
+msgctxt "emoji"
+msgid "🕌"
+msgstr "moské\nislam moské muslim religion"
+
+msgctxt "emoji"
+msgid "🛕"
+msgstr "hindutempel\nhindu hindutempel tempel"
+
+msgctxt "emoji"
+msgid "🕍"
+msgstr "synagoga\njudisk religion synagoga tempel"
+
+msgctxt "emoji"
+msgid "⛩"
+msgstr "shintohelgedom\nreligion shinto shintohelgedom"
+
+msgctxt "emoji"
+msgid "🕋"
+msgstr "kaba\nislam kaba muslim religion"
+
+msgctxt "emoji"
+msgid "⛲"
+msgstr "fontän\nfontän springbrunn"
+
+msgctxt "emoji"
+msgid "⛺"
+msgstr "tält\ncamping tält"
+
+msgctxt "emoji"
+msgid "🌁"
+msgstr "dimmigt\ndimma dimmigt"
+
+msgctxt "emoji"
+msgid "🌃"
+msgstr "stjärnklar natt\nnatt stjärnklar natt stjärnor"
+
+msgctxt "emoji"
+msgid "🏙"
+msgstr "stadsbild\nhöga hus skyskrapa stadsbild storstad"
+
+msgctxt "emoji"
+msgid "🌄"
+msgstr "soluppgång över berg\nberg morgonsol soluppgång soluppgång över berg soluppgång vid berg"
+
+msgctxt "emoji"
+msgid "🌅"
+msgstr "soluppgång\nmorgonsol soluppgång"
+
+msgctxt "emoji"
+msgid "🌆"
+msgstr "stad i skymning\nbyggnader kväll skymning solnedgång stad i skymning stadsvy"
+
+msgctxt "emoji"
+msgid "🌇"
+msgstr "solnedgång\nbyggnader skymning solnedgång solnedgång över stad"
+
+msgctxt "emoji"
+msgid "🌉"
+msgstr "bro på natten\nbro bro på natten natt"
+
+msgctxt "emoji"
+msgid "♨"
+msgstr "varma källor\nångande het källa termalkälla varma källor"
+
+msgctxt "emoji"
+msgid "🎠"
+msgstr "karusellhäst\nhäst karusell karusellhäst"
+
+msgctxt "emoji"
+msgid "🛝"
+msgstr "rutschbana\nleka lekplats nöjesfält rutschbana"
+
+msgctxt "emoji"
+msgid "🎡"
+msgstr "pariserhjul\nkarusell nöjespark pariserhjul"
+
+msgctxt "emoji"
+msgid "🎢"
+msgstr "berg- och dalbana\nberg- och dalbana karusell nöjespark"
+
+msgctxt "emoji"
+msgid "💈"
+msgstr "barberarstolpe\nbarberare barberarstolpe frisör stolpe"
+
+msgctxt "emoji"
+msgid "🎪"
+msgstr "cirkustält\ncirkus cirkustält tält"
+
+msgctxt "emoji"
+msgid "🚂"
+msgstr "ånglok\nånglok fordon lok lokomotiv tåg"
+
+msgctxt "emoji"
+msgid "🚃"
+msgstr "tågvagn\nfordon järnväg tåg tågvagn"
+
+msgctxt "emoji"
+msgid "🚄"
+msgstr "snabbtåg\nfordon snabbtåg tåg"
+
+msgctxt "emoji"
+msgid "🚅"
+msgstr "höghastighetståg\nfordon höghastighetståg Shinkansen tåg TGV"
+
+msgctxt "emoji"
+msgid "🚆"
+msgstr "tåg\nfordon järnväg tåg"
+
+msgctxt "emoji"
+msgid "🚇"
+msgstr "tunnelbana\nfordon metro tunnelbana"
+
+msgctxt "emoji"
+msgid "🚈"
+msgstr "snabbspårväg\nanlänt balkbana enskensbana lättbana monorail spårväg spårvagn"
+
+msgctxt "emoji"
+msgid "🚉"
+msgstr "tågstation\nstation tåg tågstation"
+
+msgctxt "emoji"
+msgid "🚊"
+msgstr "spårvagn\nfordon spårvagn"
+
+msgctxt "emoji"
+msgid "🚝"
+msgstr "monorail\nbalkbana fordon monorail tåg"
+
+msgctxt "emoji"
+msgid "🚞"
+msgstr "bergbana\nbergbana bergsbana bergståg järnväg"
+
+msgctxt "emoji"
+msgid "🚋"
+msgstr "spårvagnsvagn\nfordon spårvagn spårvagnsvagn"
+
+msgctxt "emoji"
+msgid "🚌"
+msgstr "buss\nbuss fordon"
+
+msgctxt "emoji"
+msgid "🚍"
+msgstr "mötande buss\nbuss fordon mötande"
+
+msgctxt "emoji"
+msgid "🚎"
+msgstr "trådbuss\nbuss fordon trådbuss"
+
+msgctxt "emoji"
+msgid "🚐"
+msgstr "minibuss\nbuss fordon minibuss"
+
+msgctxt "emoji"
+msgid "🚑"
+msgstr "ambulans\nambulans fordon"
+
+msgctxt "emoji"
+msgid "🚒"
+msgstr "brandbil\nbrandbil fordon"
+
+msgctxt "emoji"
+msgid "🚓"
+msgstr "polisbil\nfordon polis polisbil"
+
+msgctxt "emoji"
+msgid "🚔"
+msgstr "mötande polisbil\nfordon mötande polisbil polis polisbil"
+
+msgctxt "emoji"
+msgid "🚕"
+msgstr "taxi\nfordon taxi"
+
+msgctxt "emoji"
+msgid "🚖"
+msgstr "mötande taxi\nfordon mötande taxi taxi taxi framifrån"
+
+msgctxt "emoji"
+msgid "🚗"
+msgstr "bil\nbil fordon"
+
+msgctxt "emoji"
+msgid "🚘"
+msgstr "mötande bil\nbil bilar fordon körde mötande"
+
+msgctxt "emoji"
+msgid "🚙"
+msgstr "SUV\nbil fordon SUV"
+
+msgctxt "emoji"
+msgid "🛻"
+msgstr "pickup\nlastbil pickup transportvagn varubil"
+
+msgctxt "emoji"
+msgid "🚚"
+msgstr "budbil\nbudbil fordon skåpbil"
+
+msgctxt "emoji"
+msgid "🚛"
+msgstr "lastbil\nfordon lastbil"
+
+msgctxt "emoji"
+msgid "🚜"
+msgstr "traktor\nfordon traktor"
+
+msgctxt "emoji"
+msgid "🏎"
+msgstr "racerbil\nbil racerbil sport"
+
+msgctxt "emoji"
+msgid "🏍"
+msgstr "motorcykel\nmotorcykel racing"
+
+msgctxt "emoji"
+msgid "🛵"
+msgstr "skoter\nmotor skoter"
+
+msgctxt "emoji"
+msgid "🦽"
+msgstr "manuell rullstol\nmanuell rullstol tillgänglighet"
+
+msgctxt "emoji"
+msgid "🦼"
+msgstr "eldriven rullstol\neldriven rullstol tillgänglighet"
+
+msgctxt "emoji"
+msgid "🛺"
+msgstr "automatisk riksha\nmotordriven rickshaw riksha tuk-tuk"
+
+msgctxt "emoji"
+msgid "🚲"
+msgstr "cykel\ncykel fordon"
+
+msgctxt "emoji"
+msgid "🛴"
+msgstr "sparkcykel\ncykel sparka sparkcykel"
+
+msgctxt "emoji"
+msgid "🛹"
+msgstr "skateboard\nbräda skateboard"
+
+msgctxt "emoji"
+msgid "🛼"
+msgstr "rullskridsko\nrullskridsko"
+
+msgctxt "emoji"
+msgid "🚏"
+msgstr "busshållplats\nbuss busshållplats hållplats"
+
+msgctxt "emoji"
+msgid "🛣"
+msgstr "motorväg\nmotorväg väg"
+
+msgctxt "emoji"
+msgid "🛤"
+msgstr "räls\njärnväg räls tåg tågräls"
+
+msgctxt "emoji"
+msgid "🛢"
+msgstr "oljefat\nolja oljefat"
+
+msgctxt "emoji"
+msgid "⛽"
+msgstr "bränslepump\nbensin bensinpump bensinstation bränsle bränslepump"
+
+msgctxt "emoji"
+msgid "🛞"
+msgstr "hjul\ncirkel däck hjul rulla"
+
+msgctxt "emoji"
+msgid "🚨"
+msgstr "polisbilslampa\nlampa polisbil polisbilslampa saftblandare"
+
+msgctxt "emoji"
+msgid "🚥"
+msgstr "vågräta trafikljus\ntrafikljus vågräta trafikljus"
+
+msgctxt "emoji"
+msgid "🚦"
+msgstr "lodräta trafikljus\nlodräta trafikljus trafikljus"
+
+msgctxt "emoji"
+msgid "🛑"
+msgstr "stoppskylt\nåttakantig skylt stopp stoppskylt"
+
+msgctxt "emoji"
+msgid "🚧"
+msgstr "skylt för byggområde\nbygge skylt för byggområde"
+
+msgctxt "emoji"
+msgid "🛙"
+msgstr "fyr\nhopp navigering signal upplysning vägledning"
+
+msgctxt "emoji"
+msgid "⚓"
+msgstr "ankare\nankare hopp"
+
+msgctxt "emoji"
+msgid "🛟"
+msgstr "livboj\nflytetyg frälsarkrans livboj livräddning räddning säkerhet"
+
+msgctxt "emoji"
+msgid "⛵"
+msgstr "segelbåt\nbåt segelbåt segling"
+
+msgctxt "emoji"
+msgid "🛶"
+msgstr "kanot\nbåt kanot"
+
+msgctxt "emoji"
+msgid "🚤"
+msgstr "racerbåt\nbåt fordon racerbåt"
+
+msgctxt "emoji"
+msgid "🛳"
+msgstr "passagerarfartyg\nfartyg fordon passagerare passagerarfartyg"
+
+msgctxt "emoji"
+msgid "⛴"
+msgstr "färja\nbåt färja passagerare"
+
+msgctxt "emoji"
+msgid "🛥"
+msgstr "motorbåt\nbåt fordon motorbåt"
+
+msgctxt "emoji"
+msgid "🚢"
+msgstr "fartyg\nbåt fartyg fordon"
+
+msgctxt "emoji"
+msgid "✈"
+msgstr "flygplan\nflygplan fordon"
+
+msgctxt "emoji"
+msgid "🛩"
+msgstr "litet flygplan\nflygplan fordon litet flygplan"
+
+msgctxt "emoji"
+msgid "🛫"
+msgstr "avgång med flyg\navgång avgång med flyg flyg flyg som avgår resa"
+
+msgctxt "emoji"
+msgid "🛬"
+msgstr "ankomst med flyg\nankomst ankomst med flyg flyg flyg som landar resa"
+
+msgctxt "emoji"
+msgid "🪂"
+msgstr "fallskärm\nfallskärm fallskärmshopp hängflygning parasegling"
+
+msgctxt "emoji"
+msgid "💺"
+msgstr "flygstol\nflygstol stol"
+
+msgctxt "emoji"
+msgid "🚁"
+msgstr "helikopter\nfordon helikopter"
+
+msgctxt "emoji"
+msgid "🚟"
+msgstr "hängbana\nfordon hängbana"
+
+msgctxt "emoji"
+msgid "🚠"
+msgstr "linbana\ngondolbana kabinbana linbana skidlift"
+
+msgctxt "emoji"
+msgid "🚡"
+msgstr "kabinbana\nfunifor gondolbana kabinbana linbana"
+
+msgctxt "emoji"
+msgid "🛰"
+msgstr "satellit\nfordon rymden satellit"
+
+msgctxt "emoji"
+msgid "🚀"
+msgstr "raket\nfordon raket rymdraket"
+
+msgctxt "emoji"
+msgid "🛸"
+msgstr "flygande tefat\nflygande tefat UFO"
+
+msgctxt "emoji"
+msgid "🛎"
+msgstr "receptionsklocka\nhotell klocka piccolo plingklocka receptionsklocka"
+
+msgctxt "emoji"
+msgid "🧳"
+msgstr "bagage\nbagage packning resa resväska"
+
+msgctxt "emoji"
+msgid "⌛"
+msgstr "utrunnet timglas\nsand timglas utrunnet timglas"
+
+msgctxt "emoji"
+msgid "⏳"
+msgstr "timglas med rinnande sand\nsand tid timglas timglas med rinnande sand"
+
+msgctxt "emoji"
+msgid "⌚"
+msgstr "armbandsur\narmbandsur klocka"
+
+msgctxt "emoji"
+msgid "⏰"
+msgstr "väckarklocka\nklocka väckarklocka"
+
+msgctxt "emoji"
+msgid "⏱"
+msgstr "tidtagarur\nklocka stoppur tidtagarur"
+
+msgctxt "emoji"
+msgid "⏲"
+msgstr "timer\nklocka tid tidtagarklocka timer"
+
+msgctxt "emoji"
+msgid "🕰"
+msgstr "mantelklocka\nklocka mantelklocka"
+
+msgctxt "emoji"
+msgid "🕛"
+msgstr "klockan tolv\n00.00 24.00 klocka som visar tolv klockan tolv tolv"
+
+msgctxt "emoji"
+msgid "🕧"
+msgstr "halv ett\n00.30 12.30 halv ett klocka som visar halv ett"
+
+msgctxt "emoji"
+msgid "🕐"
+msgstr "klockan ett\n01.00 13.00 ett klocka som visar ett klockan ett"
+
+msgctxt "emoji"
+msgid "🕜"
+msgstr "halv två\n01.30 13.30 halv två klocka som visar halv två"
+
+msgctxt "emoji"
+msgid "🕑"
+msgstr "klockan två\n02.00 14.00 klocka som visar två klockan två två"
+
+msgctxt "emoji"
+msgid "🕝"
+msgstr "halv tre\n02.30 14.30 halv tre klocka som visar halv tre"
+
+msgctxt "emoji"
+msgid "🕒"
+msgstr "klockan tre\n03.00 15.00 klocka som visar tre klockan tre tre"
+
+msgctxt "emoji"
+msgid "🕞"
+msgstr "halv fyra\n03.30 15.30 halv fyra klocka som visar halv fyra"
+
+msgctxt "emoji"
+msgid "🕓"
+msgstr "klockan fyra\n04.00 16.00 fyra klocka som visar fyra klockan fyra"
+
+msgctxt "emoji"
+msgid "🕟"
+msgstr "halv fem\n04.30 16.30 halv fem klocka som visar halv fem"
+
+msgctxt "emoji"
+msgid "🕔"
+msgstr "klockan fem\n05.00 17.00 fem klocka som visar fem klockan fem"
+
+msgctxt "emoji"
+msgid "🕠"
+msgstr "halv sex\n05.30 17.30 halv sex klocka som visar halv sex"
+
+msgctxt "emoji"
+msgid "🕕"
+msgstr "klockan sex\n06.00 18.00 klocka som visar sex klockan sex sex"
+
+msgctxt "emoji"
+msgid "🕡"
+msgstr "halv sju\n06.30 18.30 halv sju klocka som visar halv sju"
+
+msgctxt "emoji"
+msgid "🕖"
+msgstr "klockan sju\n07.00 19.00 klocka som visar halv sju klockan sju sju"
+
+msgctxt "emoji"
+msgid "🕢"
+msgstr "halv åtta\n07.30 19.30 halv åtta klocka som visar halv åtta"
+
+msgctxt "emoji"
+msgid "🕗"
+msgstr "klockan åtta\n08.00 20.00 åtta klocka som visar åtta klockan åtta"
+
+msgctxt "emoji"
+msgid "🕣"
+msgstr "halv nio\n08.30 20.30 halv nio klocka som visar halv nio"
+
+msgctxt "emoji"
+msgid "🕘"
+msgstr "klockan nio\n09.00 21.00 klocka som visar nio klockan nio nio"
+
+msgctxt "emoji"
+msgid "🕤"
+msgstr "halv tio\n09.30 21.30 halv tio klocka som visar halv tio"
+
+msgctxt "emoji"
+msgid "🕙"
+msgstr "klockan tio\n10.00 22.00 klocka som visar tio klockan tio tio"
+
+msgctxt "emoji"
+msgid "🕥"
+msgstr "halv elva\n10.30 22.30 halv elva klocka som visar halv elva"
+
+msgctxt "emoji"
+msgid "🕚"
+msgstr "klockan elva\n11.00 23.00 elva klocka som visar elva klockan elva"
+
+msgctxt "emoji"
+msgid "🕦"
+msgstr "halv tolv\n11.30 23.30 halv tolv klocka som visar halv tolv"
+
+msgctxt "emoji"
+msgid "🌑"
+msgstr "nymåne\nmåne nymåne"
+
+msgctxt "emoji"
+msgid "🌒"
+msgstr "måne i första kvarteret\nkvartsmåne måne måne i första kvarteret månskära tilltagande måne"
+
+msgctxt "emoji"
+msgid "🌓"
+msgstr "tilltagande halvmåne\nkvarts måne tilltagande halvmåne"
+
+msgctxt "emoji"
+msgid "🌔"
+msgstr "måne i andra kvarteret\nhalvmåne till fullmåne måne i andra kvarteret tilltagande måne"
+
+msgctxt "emoji"
+msgid "🌕"
+msgstr "fullmåne\nfullmåne måne"
+
+msgctxt "emoji"
+msgid "🌖"
+msgstr "måne i tredje kvarteret\nmåne måne i tredje kvarteret rymden tilltagande"
+
+msgctxt "emoji"
+msgid "🌗"
+msgstr "avtagande halvmåne\navtagande halvmåne avtagande måne halvmåne måne"
+
+msgctxt "emoji"
+msgid "🌘"
+msgstr "måne i fjärde kvarteret\navtagande måne kvartsmåne måne måne i fjärde kvarteret månskära"
+
+msgctxt "emoji"
+msgid "🌙"
+msgstr "månskära\nmåne månskära"
+
+msgctxt "emoji"
+msgid "🌚"
+msgstr "nymåne med ansikte\nansikte gubben i månen månansikte måne nymåne nymåne med ansikte"
+
+msgctxt "emoji"
+msgid "🌛"
+msgstr "tilltagande halvmåne med ansikte\nansikte gubben i månen halvmåne månansikte måne tilltagande halvmåne med ansikte"
+
+msgctxt "emoji"
+msgid "🌜"
+msgstr "avtagande halvmåne med ansikte\nansikte avtagande halvmåne med ansikte gubben i månen halvmåne månansikte måne"
+
+msgctxt "emoji"
+msgid "🌡"
+msgstr "termometer\ntermometer väder"
+
+msgctxt "emoji"
+msgid "☀"
+msgstr "sol\nsol strålar väder"
+
+msgctxt "emoji"
+msgid "🌝"
+msgstr "fullmåne med ansikte\nansikte fullmåne fullmåne med ansikte gubben i månen månansikte måne"
+
+msgctxt "emoji"
+msgid "🌞"
+msgstr "sol med ansikte\nansikte sol sol med ansikte"
+
+msgctxt "emoji"
+msgid "🪐"
+msgstr "planet med ringar\nplanet med ringar saturnine saturnus"
+
+msgctxt "emoji"
+msgid "⭐"
+msgstr "stjärna\nstjärna vit medelstor stjärna"
+
+msgctxt "emoji"
+msgid "🌟"
+msgstr "blänkande stjärna\nblänkande glänsande glittrande gnistrande natt seger stjärna"
+
+msgctxt "emoji"
+msgid "🌠"
+msgstr "stjärnfall\nfallande stjärna stjärnfall"
+
+msgctxt "emoji"
+msgid "🌌"
+msgstr "Vintergatan\ngalax rymden vintergatan Vintergatan"
+
+msgctxt "emoji"
+msgid "☁"
+msgstr "moln\nmoln väder"
+
+msgctxt "emoji"
+msgid "⛅"
+msgstr "sol bakom moln\nmoln sol sol bakom moln sol med moln"
+
+msgctxt "emoji"
+msgid "⛈"
+msgstr "moln med regn och blixtar\nmoln moln med regn och blixtar oväder väder"
+
+msgctxt "emoji"
+msgid "🌤"
+msgstr "sol bakom litet moln\nmoln sol sol bakom litet moln väder"
+
+msgctxt "emoji"
+msgid "🌥"
+msgstr "sol bakom stort moln\nmoln sol sol bakom stort moln väder"
+
+msgctxt "emoji"
+msgid "🌦"
+msgstr "sol bakom moln med regn\nmoln regn sol sol bakom moln med regn väder"
+
+msgctxt "emoji"
+msgid "🌧"
+msgstr "regnmoln\nmoln regn regnmoln väder"
+
+msgctxt "emoji"
+msgid "🌨"
+msgstr "moln med snö\nmoln moln med snö snö väder"
+
+msgctxt "emoji"
+msgid "🌩"
+msgstr "moln med blixt\nmoln moln med blixt oväder väder"
+
+msgctxt "emoji"
+msgid "🌪"
+msgstr "tornado\ntornado väder virvelvind"
+
+msgctxt "emoji"
+msgid "🌫"
+msgstr "dimma\ndimma dimmigt väder"
+
+msgctxt "emoji"
+msgid "🌬"
+msgstr "blåser vind\nansikte som blåser luft blåser väder vind"
+
+msgctxt "emoji"
+msgid "🌀"
+msgstr "cyklon\ncyklon tromb tyfon väder vind"
+
+msgctxt "emoji"
+msgid "🌈"
+msgstr "regnbåge\nregn regnbåge väder"
+
+msgctxt "emoji"
+msgid "🌂"
+msgstr "hopfällt paraply\nhopfällt paraply paraply"
+
+msgctxt "emoji"
+msgid "☂"
+msgstr "paraply\naccessoar paraply regn utfällt paraply väder"
+
+msgctxt "emoji"
+msgid "☔"
+msgstr "paraply med regndroppar\naccessoar paraply paraply med regndroppar regn väder"
+
+msgctxt "emoji"
+msgid "⛱"
+msgstr "parasoll på marken\nparaply parasoll parasoll på marken sol väder"
+
+msgctxt "emoji"
+msgid "⚡"
+msgstr "högspänning\nfara hög spänning högspänning spänning varningssymbol"
+
+msgctxt "emoji"
+msgid "❄"
+msgstr "snöflinga\nsnö snöflinga"
+
+msgctxt "emoji"
+msgid "☃"
+msgstr "snögubbe\nsnö snöar snögubbe"
+
+msgctxt "emoji"
+msgid "⛄"
+msgstr "snögubbe utan snö\nsnö snögubbe snögubbe utan snö"
+
+msgctxt "emoji"
+msgid "☄"
+msgstr "komet\nkomet rymden"
+
+msgctxt "emoji"
+msgid "🪋"
+msgstr "meteor\napokalyps eldkula faller gravitation rymden"
+
+msgctxt "emoji"
+msgid "🔥"
+msgstr "eld\nbrinner eld flamma"
+
+msgctxt "emoji"
+msgid "💧"
+msgstr "droppe\ndroppe kallsvettig svettdroppe svettig vattendroppe"
+
+msgctxt "emoji"
+msgid "🌊"
+msgstr "våg\nhavsvåg våg"
+
+msgctxt "emoji"
+msgid "🎃"
+msgstr "lyktgubbe\nfest Halloween lykta lyktgubbe pumpa pumplykta"
+
+msgctxt "emoji"
+msgid "🎄"
+msgstr "julgran\ngran högtid jul julgran"
+
+msgctxt "emoji"
+msgid "🎆"
+msgstr "fyrverkerier\nfirande fyrverkerier högtid"
+
+msgctxt "emoji"
+msgid "🎇"
+msgstr "glittrande fyrverkeri\nfyrverkerier glittrande fyrverkeri högtid"
+
+msgctxt "emoji"
+msgid "🧨"
+msgstr "smällare\ndynamit fyrverkeri smällare sprängämne"
+
+msgctxt "emoji"
+msgid "✨"
+msgstr "gnistrande stjärnor\ngnistrande stjärnor gnistrar stjärnor"
+
+msgctxt "emoji"
+msgid "🎈"
+msgstr "ballong\nballong fest"
+
+msgctxt "emoji"
+msgid "🎉"
+msgstr "konfettismällare\nfest konfettismällare partypopper serpentiner"
+
+msgctxt "emoji"
+msgid "🎊"
+msgstr "konfettiboll\nboll fest konfetti konfettiboll"
+
+msgctxt "emoji"
+msgid "🎋"
+msgstr "tanabataträd\nfest japansk festival pappersremsor tanabataträd träd träd med pappersremsor"
+
+msgctxt "emoji"
+msgid "🎍"
+msgstr "pinjedekoration\nbambu japanskt nyår pinjedekoration"
+
+msgctxt "emoji"
+msgid "🎎"
+msgstr "japanska dockor\ndockor festival japanska dockor"
+
+msgctxt "emoji"
+msgid "🎏"
+msgstr "karpvindstrut\nfest japan karp karpvindstrut vindstrut"
+
+msgctxt "emoji"
+msgid "🎐"
+msgstr "vindspel\nfest japan vindspel"
+
+msgctxt "emoji"
+msgid "🎑"
+msgstr "månskådning\njapan månfest månskådning"
+
+msgctxt "emoji"
+msgid "🧧"
+msgstr "rött kuvert\nhóngbāo lai see pengar present rött kuvert tur"
+
+msgctxt "emoji"
+msgid "🎀"
+msgstr "rosett\nfest rosett"
+
+msgctxt "emoji"
+msgid "🎁"
+msgstr "inslagen present\nfest födelsedag gåva inslagen julklapp överraskning paket present"
+
+msgctxt "emoji"
+msgid "🎗"
+msgstr "påminnelseband\nband firande påminnelseband"
+
+msgctxt "emoji"
+msgid "🎟"
+msgstr "inträdesbiljetter\nbiljett inträde inträdesbiljetter"
+
+msgctxt "emoji"
+msgid "🎫"
+msgstr "biljett\nbiljett inträde"
+
+msgctxt "emoji"
+msgid "🎖"
+msgstr "militär medalj\nfirande medalj militär pris"
+
+msgctxt "emoji"
+msgid "🏆"
+msgstr "pokal\npokal pris"
+
+msgctxt "emoji"
+msgid "🏅"
+msgstr "sportmedalj\nmedalj sport sportmedalj"
+
+msgctxt "emoji"
+msgid "🥇"
+msgstr "guldmedalj\nguld guldmedalj medalj segrare"
+
+msgctxt "emoji"
+msgid "🥈"
+msgstr "silvermedalj\nandra plats medalj silver silvermedalj"
+
+msgctxt "emoji"
+msgid "🥉"
+msgstr "bronsmedalj\nbrons bronsmedalj medalj tredje plats"
+
+msgctxt "emoji"
+msgid "⚽"
+msgstr "fotboll\nboll fotboll sport"
+
+msgctxt "emoji"
+msgid "⚾"
+msgstr "baseboll\nbaseboll sport"
+
+msgctxt "emoji"
+msgid "🥎"
+msgstr "softboll\nboll handske softboll underarm"
+
+msgctxt "emoji"
+msgid "🏀"
+msgstr "basketboll\nbasket basketboll boll"
+
+msgctxt "emoji"
+msgid "🏐"
+msgstr "volleyboll\nsport volleyboll"
+
+msgctxt "emoji"
+msgid "🏈"
+msgstr "amerikansk fotboll\namerikansk fotboll boll sport"
+
+msgctxt "emoji"
+msgid "🏉"
+msgstr "rugbyboll\nboll rugby rugbyboll sport"
+
+msgctxt "emoji"
+msgid "🎾"
+msgstr "tennis\nboll tennis tennisboll tennisrack och boll tennisracket och boll"
+
+msgctxt "emoji"
+msgid "🥏"
+msgstr "frisbee\nfrisbee ultimate"
+
+msgctxt "emoji"
+msgid "🎳"
+msgstr "bowling\nbowling bowlingklot bowlingklot och käglor klot"
+
+msgctxt "emoji"
+msgid "🏏"
+msgstr "cricket\ncricket cricketslagträ och boll sport"
+
+msgctxt "emoji"
+msgid "🏑"
+msgstr "landhockey\nlandhockey landhockeyklubba landhockeyklubba och boll sport"
+
+msgctxt "emoji"
+msgid "🏒"
+msgstr "ishockey\nishockey ishockeyklubba och puck klubba puck sport"
+
+msgctxt "emoji"
+msgid "🥍"
+msgstr "lacrosse\nboll klubba lacrosse mål"
+
+msgctxt "emoji"
+msgid "🏓"
+msgstr "bordtennis\nbordtennis bordtennisracket med pingisboll pingis pingpong sport"
+
+msgctxt "emoji"
+msgid "🏸"
+msgstr "badminton\nbadminton badmintonracket och badmintonboll sport"
+
+msgctxt "emoji"
+msgid "🥊"
+msgstr "boxningshandske\nboxning boxningshandske handske sport"
+
+msgctxt "emoji"
+msgid "🥋"
+msgstr "kampsportdräkt\njudo kampsport kampsportdräkt karate självförsvar sport taekwondo"
+
+msgctxt "emoji"
+msgid "🥅"
+msgstr "målnät\nmål målnät nät sport"
+
+msgctxt "emoji"
+msgid "⛳"
+msgstr "flagga i hål\nflagga i hål golf golfflagga hål"
+
+msgctxt "emoji"
+msgid "⛸"
+msgstr "skridsko\nis skridsko sport"
+
+msgctxt "emoji"
+msgid "🎣"
+msgstr "fiskespö\nfisk fiska fiskespö fiskespö och fisk spö"
+
+msgctxt "emoji"
+msgid "🤿"
+msgstr "dykmask\ndyka dykmask snorkelmask snorkla"
+
+msgctxt "emoji"
+msgid "🎽"
+msgstr "löparlinne\nlöparlinne löpartröja löpning träningskläder"
+
+msgctxt "emoji"
+msgid "🎿"
+msgstr "skidor\nskidor skidor och pjäxa skidor och stavar"
+
+msgctxt "emoji"
+msgid "🛷"
+msgstr "kälke\nkälke släde"
+
+msgctxt "emoji"
+msgid "🥌"
+msgstr "curlingsten\ncurlingsten spel sten"
+
+msgctxt "emoji"
+msgid "🎯"
+msgstr "mitt i prick\nbullseye fullträff mitt i prick pilkastning piltavla med pil mitt i prick rakt på mål"
+
+msgctxt "emoji"
+msgid "🪀"
+msgstr "jojo\njojare jojo snöre trissa"
+
+msgctxt "emoji"
+msgid "🪁"
+msgstr "flygande drake\nflyga flygande drake sväva"
+
+msgctxt "emoji"
+msgid "🔫"
+msgstr "vattenpistol\nleksakspistol pistol revolver vapen vattenpistol"
+
+msgctxt "emoji"
+msgid "🎱"
+msgstr "biljardboll\nåttan biljard biljardboll biljardboll med nummer 8"
+
+msgctxt "emoji"
+msgid "🔮"
+msgstr "kristallkula\nframtiden kristallkula spåkula"
+
+msgctxt "emoji"
+msgid "🪄"
+msgstr "trollspö\nhäxa magi trollkarl trollkonst trollspö trollstav"
+
+msgctxt "emoji"
+msgid "🎮"
+msgstr "tv-spel\nkontroll spel tv-spel tv-spelskontroll"
+
+msgctxt "emoji"
+msgid "🕹"
+msgstr "joystick\njoystick spak spel styrspak"
+
+msgctxt "emoji"
+msgid "🎰"
+msgstr "enarmad bandit\nenarmad bandit spel spelautomat spelmaskin"
+
+msgctxt "emoji"
+msgid "🎲"
+msgstr "speltärning\nspel speltärning tärning"
+
+msgctxt "emoji"
+msgid "🧩"
+msgstr "pusselbit\nbit ledtråd pussel pusselbit pusselbitar sammanfoga"
+
+msgctxt "emoji"
+msgid "🧸"
+msgstr "nallebjörn\ngosedjur leksak mjukdjur nallebjörn"
+
+msgctxt "emoji"
+msgid "🪅"
+msgstr "piñata\nfest kalas piñata"
+
+msgctxt "emoji"
+msgid "🪩"
+msgstr "discokula\ndansa disco discokula fest glitter"
+
+msgctxt "emoji"
+msgid "🪆"
+msgstr "ryska dockor\nbabuschkadocka matrjosjka rysk docka ryska dockor"
+
+msgctxt "emoji"
+msgid "♠"
+msgstr "spader\nfärg kort spader svart spader"
+
+msgctxt "emoji"
+msgid "♥"
+msgstr "hjärter\nfärg hjärter kort rött hjärter"
+
+msgctxt "emoji"
+msgid "♦"
+msgstr "ruter\nfärg kort röd ruter ruter"
+
+msgctxt "emoji"
+msgid "♣"
+msgstr "klöver\nfärg klöver kort svart klöver"
+
+msgctxt "emoji"
+msgid "♟"
+msgstr "schackbonde\nschack schackbonde utbytbar"
+
+msgctxt "emoji"
+msgid "🃏"
+msgstr "joker\nJoker Joker-kort spelkort spelkort med joker"
+
+msgctxt "emoji"
+msgid "🀄"
+msgstr "mahjong-bricka\ndrake mahjong-bricka Mahjong-bricka röd drake spelbricka"
+
+msgctxt "emoji"
+msgid "🎴"
+msgstr "spelkort med blomma\nblomma japanskt spelkort med blomma kort kortspel spelkort spelkort med blomma"
+
+msgctxt "emoji"
+msgid "🎭"
+msgstr "dans och teater\nansiktsmasker dans och teater masker teater"
+
+msgctxt "emoji"
+msgid "🖼"
+msgstr "tavla\nbild i ram konst museum tavla"
+
+msgctxt "emoji"
+msgid "🎨"
+msgstr "färgpalett\nfärger färgpalett konst palett"
+
+msgctxt "emoji"
+msgid "🧵"
+msgstr "tråd\nnål spole tråd trådrulle"
+
+msgctxt "emoji"
+msgid "🪡"
+msgstr "synål\nbroderi nål skräddarsy stygn synål"
+
+msgctxt "emoji"
+msgid "🧶"
+msgstr "garn\ngarn garnnystan sticka virka"
+
+msgctxt "emoji"
+msgid "🪢"
+msgstr "knut\nknop knut rep tågvirke"
+
+msgctxt "emoji"
+msgid "👓"
+msgstr "glasögon\naccessoarer brillor glasögon ögon"
+
+msgctxt "emoji"
+msgid "🕶"
+msgstr "solglasögon\nglasögon solglasögon"
+
+msgctxt "emoji"
+msgid "🥽"
+msgstr "simglasögon\nögonskydd simglasögon simma svetsning"
+
+msgctxt "emoji"
+msgid "🥼"
+msgstr "labbrock\ndoktor experiment labbrock vetenskapsman"
+
+msgctxt "emoji"
+msgid "🦺"
+msgstr "varselväst\nnöd säkerhet varningsväst varselväst väst"
+
+msgctxt "emoji"
+msgid "👔"
+msgstr "skjorta med slips\nkläder skjorta skjorta med slips slips"
+
+msgctxt "emoji"
+msgid "👕"
+msgstr "t-shirt\nkläder t-shirt tröja"
+
+msgctxt "emoji"
+msgid "👖"
+msgstr "jeans\nbyxor jeans kläder"
+
+msgctxt "emoji"
+msgid "🧣"
+msgstr "halsduk\nhals halsduk scarf"
+
+msgctxt "emoji"
+msgid "🧤"
+msgstr "handske\nhand handske"
+
+msgctxt "emoji"
+msgid "🧥"
+msgstr "jacka\njacka kavaj"
+
+msgctxt "emoji"
+msgid "🧦"
+msgstr "sockor\nsockor strumpa"
+
+msgctxt "emoji"
+msgid "👗"
+msgstr "klänning\nkläder klänning"
+
+msgctxt "emoji"
+msgid "👘"
+msgstr "kimono\nkimono kläder klänning"
+
+msgctxt "emoji"
+msgid "🥻"
+msgstr "sari\nkläder klänning sari"
+
+msgctxt "emoji"
+msgid "🩱"
+msgstr "baddräkt\nbaddräkt simdräkt"
+
+msgctxt "emoji"
+msgid "🩲"
+msgstr "badbyxor\nbadbyxor badkläder badshorts simutrustning"
+
+msgctxt "emoji"
+msgid "🩳"
+msgstr "shorts\nbadbyxor badkläder badshorts shorts underkläder"
+
+msgctxt "emoji"
+msgid "👙"
+msgstr "bikini\nbadkläder bikini kläder"
+
+msgctxt "emoji"
+msgid "👚"
+msgstr "blus\nblus damkläder kläder"
+
+msgctxt "emoji"
+msgid "🪭"
+msgstr "solfjäder\nblyg dans fläkt fläktar flört hett solfjäder svalka"
+
+msgctxt "emoji"
+msgid "👛"
+msgstr "portmonnä\naccessoar portmonnä"
+
+msgctxt "emoji"
+msgid "👜"
+msgstr "handväska\naccessoar handväska väska"
+
+msgctxt "emoji"
+msgid "👝"
+msgstr "kuvertväska\naccessoar clutch kuvertväska"
+
+msgctxt "emoji"
+msgid "🛍"
+msgstr "shoppingpåsar\npåsar shopping shoppingpåsar"
+
+msgctxt "emoji"
+msgid "🎒"
+msgstr "ryggsäck\nryggsäck skolväska väska"
+
+msgctxt "emoji"
+msgid "🩴"
+msgstr "flip-flops\nflip-flops remsko sandaler"
+
+msgctxt "emoji"
+msgid "👞"
+msgstr "herrsko\nherrsko sko skor"
+
+msgctxt "emoji"
+msgid "👟"
+msgstr "gympasko\ngympasko sko sneaker"
+
+msgctxt "emoji"
+msgid "🥾"
+msgstr "vandringskänga\ncamping pjäxor vandring vandringskänga"
+
+msgctxt "emoji"
+msgid "🥿"
+msgstr "ballerinasko\nballerinasko lågklackad toffla"
+
+msgctxt "emoji"
+msgid "👠"
+msgstr "högklackad sko\nhögklackad sko klack pumps sko"
+
+msgctxt "emoji"
+msgid "👡"
+msgstr "damsandal\ndamsandal högklackad damsandal sandal sko"
+
+msgctxt "emoji"
+msgid "🩰"
+msgstr "ballettskor\nbalett ballettskor dans"
+
+msgctxt "emoji"
+msgid "👢"
+msgstr "damstövel\ndamstövel sko stövel"
+
+msgctxt "emoji"
+msgid "🪮"
+msgstr "afrokam\nafro afrokam hår kam"
+
+msgctxt "emoji"
+msgid "👑"
+msgstr "krona\ndrottning krona kung kungakrona"
+
+msgctxt "emoji"
+msgid "👒"
+msgstr "damhatt\ndamhatt hatt"
+
+msgctxt "emoji"
+msgid "🎩"
+msgstr "hög hatt\nhatt hög hatt"
+
+msgctxt "emoji"
+msgid "🎓"
+msgstr "examenshatt\nexamen examenshatt hatt högtid"
+
+msgctxt "emoji"
+msgid "🧢"
+msgstr "skärmmössa\nbasebollkeps keps skärmmössa"
+
+msgctxt "emoji"
+msgid "🪖"
+msgstr "militärhjälm\narmé hjälm krigare militär militärhjälm soldat"
+
+msgctxt "emoji"
+msgid "⛑"
+msgstr "räddningsarbetarhjälm\nhjälm hjälm med vitt kors hjälp räddningsarbetare räddningsarbetarhjälm utryckningspersonal"
+
+msgctxt "emoji"
+msgid "📿"
+msgstr "radband\nbön halsband radband religion"
+
+msgctxt "emoji"
+msgid "💄"
+msgstr "läppstift\nläppstift makeup smink"
+
+msgctxt "emoji"
+msgid "💍"
+msgstr "ring\ndiamant diamantring kärlek ring romantik"
+
+msgctxt "emoji"
+msgid "💎"
+msgstr "ädelsten\nädelsten diamant juvel kärlek"
+
+msgctxt "emoji"
+msgid "🔇"
+msgstr "avstängd högtalare\navstängd högtalare tyst"
+
+msgctxt "emoji"
+msgid "🔈"
+msgstr "högtalare\nhögtalare högtalare med låg volym låg volym"
+
+msgctxt "emoji"
+msgid "🔉"
+msgstr "högtalare med medium volym\nhögtalare högtalare med medium volym volym"
+
+msgctxt "emoji"
+msgid "🔊"
+msgstr "högtalare med hög volym\nhögtalare högtalare med hög volym volym"
+
+msgctxt "emoji"
+msgid "📢"
+msgstr "handhögtalare\nhandhögtalare kommunikation"
+
+msgctxt "emoji"
+msgid "📣"
+msgstr "megafon\nkommunikation megafon"
+
+msgctxt "emoji"
+msgid "📯"
+msgstr "postsymbol\nposthorn postsymbol"
+
+msgctxt "emoji"
+msgid "🔔"
+msgstr "ringklocka\nklocka ljud ringklocka"
+
+msgctxt "emoji"
+msgid "🔕"
+msgstr "överstruken ringklocka\ninget ljud ljudlös överstruken ringklocka ringklocka"
+
+msgctxt "emoji"
+msgid "🎼"
+msgstr "g-klav\ng-klav musik noter"
+
+msgctxt "emoji"
+msgid "🎵"
+msgstr "musiknot\nmusik musiknot not"
+
+msgctxt "emoji"
+msgid "🎶"
+msgstr "musiknoter\nmusik musiknoter not noter"
+
+msgctxt "emoji"
+msgid "🎙"
+msgstr "studiomikrofon\nmikrofon sjunga studiomikrofon"
+
+msgctxt "emoji"
+msgid "🎚"
+msgstr "nivåreglage\nnivåreglage reglage"
+
+msgctxt "emoji"
+msgid "🎛"
+msgstr "reglagevred\nmusik reglage reglagevred"
+
+msgctxt "emoji"
+msgid "🎤"
+msgstr "mikrofon\nkaraoke mikrofon sjunga"
+
+msgctxt "emoji"
+msgid "🎧"
+msgstr "hörlur\nhörlur musik"
+
+msgctxt "emoji"
+msgid "📻"
+msgstr "radio\nradio video"
+
+msgctxt "emoji"
+msgid "🎷"
+msgstr "saxofon\nmusik musikinstrument saxofon"
+
+msgctxt "emoji"
+msgid "🎺"
+msgstr "trumpet\nmusik musikinstrument trumpet"
+
+msgctxt "emoji"
+msgid "🪊"
+msgstr "trombon\nbleckblås instrument jazz musik sorgen"
+
+msgctxt "emoji"
+msgid "🪗"
+msgstr "dragspel\nackordeon dragharmonika dragspel"
+
+msgctxt "emoji"
+msgid "🎸"
+msgstr "gitarr\nelgitarr gitarr musik musikinstrument"
+
+msgctxt "emoji"
+msgid "🎹"
+msgstr "klaviatur\nklaviatur musik musikinstrument piano"
+
+msgctxt "emoji"
+msgid "🎻"
+msgstr "fiol\nfiol fiol med stråke musik musikinstrument violin"
+
+msgctxt "emoji"
+msgid "🪕"
+msgstr "banjo\nbanjo musik sträng"
+
+msgctxt "emoji"
+msgid "🥁"
+msgstr "trumma\nmusik trumma trumma med trumpinnar trumpinnar"
+
+msgctxt "emoji"
+msgid "🪘"
+msgstr "congatrumma\ncongatrumma djembe rytm takt trumma"
+
+msgctxt "emoji"
+msgid "🪇"
+msgstr "maracas\ninstrument maracas musik skaka slaginstrument slagverk"
+
+msgctxt "emoji"
+msgid "🪈"
+msgstr "flöjt\nband blockflöjt flöjt flöjtist instrument musik orkester panflöjt pickolaflöjt träblås"
+
+msgctxt "emoji"
+msgid "🪉"
+msgstr "harpa\namor harpa instrument musik orkester romantik"
+
+msgctxt "emoji"
+msgid "📱"
+msgstr "mobiltelefon\nmobil mobiltelefon telefon"
+
+msgctxt "emoji"
+msgid "📲"
+msgstr "mobiltelefon med pil\nmobil mobiltelefon med pil ringa telefon"
+
+msgctxt "emoji"
+msgid "☎"
+msgstr "telefon\ntelefon"
+
+msgctxt "emoji"
+msgid "📞"
+msgstr "telefonlur\nkommunikation telefon telefonlur"
+
+msgctxt "emoji"
+msgid "📟"
+msgstr "personsökare\nkommunikation personsökare"
+
+msgctxt "emoji"
+msgid "📠"
+msgstr "fax\nfax kommunikation"
+
+msgctxt "emoji"
+msgid "🔋"
+msgstr "batteri\nbatteri"
+
+msgctxt "emoji"
+msgid "🪫"
+msgstr "låg batterinivå\nelektronik låg batterinivå låg energinivå"
+
+msgctxt "emoji"
+msgid "🔌"
+msgstr "elkontakt\nelkontakt kontakt"
+
+msgctxt "emoji"
+msgid "💻"
+msgstr "bärbar dator\nbärbar dator kontor laptop pc"
+
+msgctxt "emoji"
+msgid "🖥"
+msgstr "stationär dator\ndator pc stationär dator"
+
+msgctxt "emoji"
+msgid "🖨"
+msgstr "skrivare\ndator skrivare"
+
+msgctxt "emoji"
+msgid "⌨"
+msgstr "tangentbord\ndator tangentbord"
+
+msgctxt "emoji"
+msgid "🖱"
+msgstr "datormus\ndator datormus mus"
+
+msgctxt "emoji"
+msgid "🖲"
+msgstr "styrkula\ndator mus styrkula"
+
+msgctxt "emoji"
+msgid "💽"
+msgstr "datordiskett\ndator datordiskett optisk skiva"
+
+msgctxt "emoji"
+msgid "💾"
+msgstr "diskett\ndator diskett"
+
+msgctxt "emoji"
+msgid "💿"
+msgstr "optisk skiva\nbluray-skiva cd-skiva dvd-skiva optisk skiva"
+
+msgctxt "emoji"
+msgid "📀"
+msgstr "dvd-skiva\nbluray-skiva dvd-skiva"
+
+msgctxt "emoji"
+msgid "🧮"
+msgstr "kulram\nberäkning kulram"
+
+msgctxt "emoji"
+msgid "🎥"
+msgstr "filmkamera\nfilm filmkamera spela in film"
+
+msgctxt "emoji"
+msgid "🎞"
+msgstr "filmnegativ\nfilm filmnegativ negativ"
+
+msgctxt "emoji"
+msgid "📽"
+msgstr "filmprojektor\nfilm filmprojektor projektor"
+
+msgctxt "emoji"
+msgid "🎬"
+msgstr "filmklappa\nfilm filmklappa klappa"
+
+msgctxt "emoji"
+msgid "📺"
+msgstr "tv\ntelevision tv video"
+
+msgctxt "emoji"
+msgid "📷"
+msgstr "kamera\nkamera video"
+
+msgctxt "emoji"
+msgid "📸"
+msgstr "kamera med blixt\nblixt kamera kamera med blixt"
+
+msgctxt "emoji"
+msgid "📹"
+msgstr "videokamera\nkamera video videokamera"
+
+msgctxt "emoji"
+msgid "📼"
+msgstr "videokassett\nVHS video videoband videokassett"
+
+msgctxt "emoji"
+msgid "🔍"
+msgstr "förstoringsglas som lutar åt vänster\nförstoringsglas förstoringsglas som lutar åt vänster förstoringsglas vänster vänsterpekande"
+
+msgctxt "emoji"
+msgid "🔎"
+msgstr "förstoringsglas som lutar åt höger\nförstoringsglas förstoringsglas höger förstoringsglas som lutar åt höger högerpekande"
+
+msgctxt "emoji"
+msgid "🕯"
+msgstr "stearinljus\nlevande ljus ljus stearinljus"
+
+msgctxt "emoji"
+msgid "💡"
+msgstr "glödlampa\nelektrisk fått en idé glödlampa lampa"
+
+msgctxt "emoji"
+msgid "🔦"
+msgstr "ficklampa\nficklampa lampa"
+
+msgctxt "emoji"
+msgid "🏮"
+msgstr "röd papperslykta\nlykta restaurang röd lykta röd papperslykta"
+
+msgctxt "emoji"
+msgid "🪔"
+msgstr "diyalampa\ndiya diyalampa lampa oljelampa"
+
+msgctxt "emoji"
+msgid "📔"
+msgstr "anteckningsbok med dekorativt omslag\nanteckningsbok med dekorativt omslag anteckningsbok med snyggt omslag skrivbok"
+
+msgctxt "emoji"
+msgid "📕"
+msgstr "stängd bok\nbok stängd bok"
+
+msgctxt "emoji"
+msgid "📖"
+msgstr "öppen bok\nbok öppen bok"
+
+msgctxt "emoji"
+msgid "📗"
+msgstr "grön bok\nbok grön bok"
+
+msgctxt "emoji"
+msgid "📘"
+msgstr "blå bok\nblå bok bok"
+
+msgctxt "emoji"
+msgid "📙"
+msgstr "orange bok\nbok orange bok"
+
+msgctxt "emoji"
+msgid "📚"
+msgstr "böcker\nböcker bok"
+
+msgctxt "emoji"
+msgid "📓"
+msgstr "anteckningsbok\nanteckningsbok skrivbok"
+
+msgctxt "emoji"
+msgid "📒"
+msgstr "liggare\nliggare skrivbok"
+
+msgctxt "emoji"
+msgid "📃"
+msgstr "upprullad sida\ndokument upprullad sida"
+
+msgctxt "emoji"
+msgid "📜"
+msgstr "bokrulle\nbokrulle pergament rulle"
+
+msgctxt "emoji"
+msgid "📄"
+msgstr "sida med text uppåt\ndokument sida sida med text uppåt text uppåt"
+
+msgctxt "emoji"
+msgid "📰"
+msgstr "tidning\nnyheter tidning"
+
+msgctxt "emoji"
+msgid "🗞"
+msgstr "ihoprullad tidning\nihoprullad nyheter tidning"
+
+msgctxt "emoji"
+msgid "📑"
+msgstr "bokmärkesflikar\nbokmärken bokmärkesflikar flikar markörer"
+
+msgctxt "emoji"
+msgid "🔖"
+msgstr "bokmärke\nbokmärke märke"
+
+msgctxt "emoji"
+msgid "🏷"
+msgstr "etikett\netikett"
+
+msgctxt "emoji"
+msgid "🪙"
+msgstr "mynt\nguld mynt pengar silver skatt"
+
+msgctxt "emoji"
+msgid "💰"
+msgstr "pengapåse\npengapåse pengar säck"
+
+msgctxt "emoji"
+msgid "🪎"
+msgstr "skattkista\nädelstenar guld pengar pris rikedom"
+
+msgctxt "emoji"
+msgid "💴"
+msgstr "yensedel\npengar sedel yen yensedel"
+
+msgctxt "emoji"
+msgid "💵"
+msgstr "dollarsedel\ndollar dollarsedel pengar sedel"
+
+msgctxt "emoji"
+msgid "💶"
+msgstr "eurosedel\neuro eurosedel pengar sedel"
+
+msgctxt "emoji"
+msgid "💷"
+msgstr "pundsedel\npengar pund pundsedel sedel"
+
+msgctxt "emoji"
+msgid "💸"
+msgstr "pengar med vingar\nflygande sedlar pengar pengar med vingar"
+
+msgctxt "emoji"
+msgid "💳"
+msgstr "kreditkort\nbetalkort kort kreditkort"
+
+msgctxt "emoji"
+msgid "🧾"
+msgstr "kvitto\nbelägg bevis bokföring kvitto redovisning"
+
+msgctxt "emoji"
+msgid "💹"
+msgstr "stigande diagram med yen\ndiagram diagram stigande marknad stigande diagram med yen stigande marknad uppåtpekande"
+
+msgctxt "emoji"
+msgid "✉"
+msgstr "kuvert\nbrev e-post e-postmeddelande kuvert mail mejl"
+
+msgctxt "emoji"
+msgid "📧"
+msgstr "e-post\nbrev e-post e-postsymbol kommunikation mail mejl"
+
+msgctxt "emoji"
+msgid "📨"
+msgstr "inkommande brev\ne-post inkommande brev kommunikation kuvert mottaget brev"
+
+msgctxt "emoji"
+msgid "📩"
+msgstr "kuvert med pil\ne-post kuvert kuvert med pil mejl pil skickat utgående"
+
+msgctxt "emoji"
+msgid "📤"
+msgstr "utkorg\nkommunikation skickat utkorg"
+
+msgctxt "emoji"
+msgid "📥"
+msgstr "inkorg\ninkorg kommunikation mottaget"
+
+msgctxt "emoji"
+msgid "📦"
+msgstr "paket\nlåda paket"
+
+msgctxt "emoji"
+msgid "📫"
+msgstr "stängd brevlåda med hissad flagga\npost stängd brevlåda med hissad flagga"
+
+msgctxt "emoji"
+msgid "📪"
+msgstr "stängd brevlåda med sänkt flagga\npost stängd brevlåda med sänkt flagga"
+
+msgctxt "emoji"
+msgid "📬"
+msgstr "öppen brevlåda med hissad flagga\nöppen brevlåda med hissad flagga post"
+
+msgctxt "emoji"
+msgid "📭"
+msgstr "öppen brevlåda med sänkt flagga\nöppen brevlåda med sänkt flagga post"
+
+msgctxt "emoji"
+msgid "📮"
+msgstr "postlåda\nbrevlåda postlåda"
+
+msgctxt "emoji"
+msgid "🗳"
+msgstr "valurna med röstsedel\nrösta val valurna med röstsedel"
+
+msgctxt "emoji"
+msgid "✏"
+msgstr "blyertspenna\nblyertspenna"
+
+msgctxt "emoji"
+msgid "✒"
+msgstr "stiftpenna\npenna reservoarpenna stift stiftpenna"
+
+msgctxt "emoji"
+msgid "🖋"
+msgstr "reservoarpenna\npenna reservoarpenna"
+
+msgctxt "emoji"
+msgid "🖊"
+msgstr "kulspetspenna\nkulspetspenna"
+
+msgctxt "emoji"
+msgid "🖌"
+msgstr "målarpensel\nmålarpensel pensel"
+
+msgctxt "emoji"
+msgid "🖍"
+msgstr "krita\nkrita"
+
+msgctxt "emoji"
+msgid "📝"
+msgstr "kom ihåg-block\nanteckningar kom ihåg-block"
+
+msgctxt "emoji"
+msgid "🪌"
+msgstr "suddgummi\nångra fel gnugga misstag radera"
+
+msgctxt "emoji"
+msgid "💼"
+msgstr "portfölj\nportfölj väska"
+
+msgctxt "emoji"
+msgid "📁"
+msgstr "arkivmapp\narkiv arkivmapp mapp"
+
+msgctxt "emoji"
+msgid "📂"
+msgstr "öppen mapp\nmapp öppen mapp öppet arkiv"
+
+msgctxt "emoji"
+msgid "🗂"
+msgstr "indexflikar\nflikar index indexflikar kort pärmflikar"
+
+msgctxt "emoji"
+msgid "📅"
+msgstr "kalender\ndatum kalender"
+
+msgctxt "emoji"
+msgid "📆"
+msgstr "avdragbar kalender\navdragbar kalender datum kalender"
+
+msgctxt "emoji"
+msgid "🗒"
+msgstr "anteckningsblock\nanteckningar anteckningsblock block spiralblock"
+
+msgctxt "emoji"
+msgid "🗓"
+msgstr "spiralbunden kalender\nkalender månadskalender spiralbunden kalender"
+
+msgctxt "emoji"
+msgid "📇"
+msgstr "kortregister\nkortregister register"
+
+msgctxt "emoji"
+msgid "📈"
+msgstr "uppåtgående trend\ndiagram graf uppåtgående trend"
+
+msgctxt "emoji"
+msgid "📉"
+msgstr "nedåtgående trend\ndiagram graf nedåtgående trend"
+
+msgctxt "emoji"
+msgid "📊"
+msgstr "stapeldiagram\ndiagram stapeldiagram staplar"
+
+msgctxt "emoji"
+msgid "📋"
+msgstr "skrivplatta\nclipboard skrivplatta urklipp"
+
+msgctxt "emoji"
+msgid "📌"
+msgstr "kartnål\nkartnål stift"
+
+msgctxt "emoji"
+msgid "📍"
+msgstr "knappnål\nknappnål nål stift"
+
+msgctxt "emoji"
+msgid "📎"
+msgstr "gem\ngem"
+
+msgctxt "emoji"
+msgid "🖇"
+msgstr "länkade gem\ngem ihopsatta gem länkade gem"
+
+msgctxt "emoji"
+msgid "📏"
+msgstr "linjal\nlinjal rak"
+
+msgctxt "emoji"
+msgid "📐"
+msgstr "rätvinklig linjal\nlinjal rätvinklig linjal triangel"
+
+msgctxt "emoji"
+msgid "✂"
+msgstr "sax\nklippa sax"
+
+msgctxt "emoji"
+msgid "🗃"
+msgstr "kartotek\nkartotek låda"
+
+msgctxt "emoji"
+msgid "🗄"
+msgstr "dokumentskåp\ndokument dokumentskåp skåp"
+
+msgctxt "emoji"
+msgid "🗑"
+msgstr "papperskorg\npapperskorg skräp sopor soptunna"
+
+msgctxt "emoji"
+msgid "🔒"
+msgstr "låst lås\nlås låst lås stängt lås"
+
+msgctxt "emoji"
+msgid "🔓"
+msgstr "öppet lås\nlås olåst öppet lås"
+
+msgctxt "emoji"
+msgid "🔏"
+msgstr "lås med bläckpenna\nbläckpenna lås lås med bläckpenna"
+
+msgctxt "emoji"
+msgid "🔐"
+msgstr "lås med nyckel\nlås lås med nyckel stängt"
+
+msgctxt "emoji"
+msgid "🔑"
+msgstr "nyckel\nlösenord nyckel"
+
+msgctxt "emoji"
+msgid "🗝"
+msgstr "gammal nyckel\ngammal nyckel nyckel"
+
+msgctxt "emoji"
+msgid "🪍"
+msgstr "håv\nfånga nät samla"
+
+msgctxt "emoji"
+msgid "🔨"
+msgstr "hammare\nhammare verktyg"
+
+msgctxt "emoji"
+msgid "🪓"
+msgstr "yxa\nhacka hugga klyva ved yxa"
+
+msgctxt "emoji"
+msgid "⛏"
+msgstr "hacka\nhacka verktyg"
+
+msgctxt "emoji"
+msgid "⚒"
+msgstr "hammare och hacka\nhacka hammare hammare och hacka verktyg"
+
+msgctxt "emoji"
+msgid "🛠"
+msgstr "hammare och skiftnyckel\nhammare hammare och skiftnyckel skiftnyckel verktyg"
+
+msgctxt "emoji"
+msgid "🗡"
+msgstr "dolk\ndolk kniv vapen"
+
+msgctxt "emoji"
+msgid "⚔"
+msgstr "korslagda svärd\nkorsade korslagda svärd svärd vapen"
+
+msgctxt "emoji"
+msgid "💣"
+msgstr "bomb\nbomb serietidning"
+
+msgctxt "emoji"
+msgid "🪃"
+msgstr "boomerang\naustralien boomerang bumerang flyga tillbaka"
+
+msgctxt "emoji"
+msgid "🏹"
+msgstr "pil och båge\nbåge bågskytt pil och båge pilbåge vapen"
+
+msgctxt "emoji"
+msgid "🛡"
+msgstr "sköld\nsköld vapen"
+
+msgctxt "emoji"
+msgid "🪚"
+msgstr "fogsvans\nfogsvans såg snickare trä verktyg"
+
+msgctxt "emoji"
+msgid "🔧"
+msgstr "skiftnyckel\nskiftnyckel verktyg"
+
+msgctxt "emoji"
+msgid "🪛"
+msgstr "skruvmejsel\nskruvmejsel verktyg"
+
+msgctxt "emoji"
+msgid "🔩"
+msgstr "skruv och mutter\nmutter skruv skruv och mutter"
+
+msgctxt "emoji"
+msgid "⚙"
+msgstr "kugghjul\nkugge kugghjul"
+
+msgctxt "emoji"
+msgid "🗜"
+msgstr "skruvtving\nskruvtving tving verktyg"
+
+msgctxt "emoji"
+msgid "⚖"
+msgstr "balansvåg\nbalansvåg rättvisa våg vågen"
+
+msgctxt "emoji"
+msgid "🦯"
+msgstr "blindkäpp\nblind blindkäpp tillgänglighet"
+
+msgctxt "emoji"
+msgid "🔗"
+msgstr "länk\nlänk länkar länksymbol två ringar"
+
+msgctxt "emoji"
+msgid "⛓‍💥"
+msgstr "bruten länk\nboja bruten länk bryta frihet kedja"
+
+msgctxt "emoji"
+msgid "⛓"
+msgstr "kedjor\nkedja kedjor"
+
+msgctxt "emoji"
+msgid "🪝"
+msgstr "krok\nhake klo krok snärja"
+
+msgctxt "emoji"
+msgid "🧰"
+msgstr "verktygslåda\nlåda mekaniker verktyg verktygslåda"
+
+msgctxt "emoji"
+msgid "🧲"
+msgstr "magnet\nhästsko magnet magnetisk"
+
+msgctxt "emoji"
+msgid "🪜"
+msgstr "stege\nklätterstege klättra steg stege"
+
+msgctxt "emoji"
+msgid "🪏"
+msgstr "spade\nbegrava gräva hål plantera scoop skopa skyffel trädgård"
+
+msgctxt "emoji"
+msgid "⚗"
+msgstr "retort\nkemi retort"
+
+msgctxt "emoji"
+msgid "🧪"
+msgstr "provrör\nexperiment kemi kemist labb provrör vetenskap"
+
+msgctxt "emoji"
+msgid "🧫"
+msgstr "petriskål\nbakterie biolog biologi labb petriskål"
+
+msgctxt "emoji"
+msgid "🧬"
+msgstr "DNA\nbiolog DNA evolution gen genetik liv"
+
+msgctxt "emoji"
+msgid "🔬"
+msgstr "mikroskop\nmikroskop vetenskap"
+
+msgctxt "emoji"
+msgid "🔭"
+msgstr "teleskop\nkikare stjärnkikare teleskop"
+
+msgctxt "emoji"
+msgid "📡"
+msgstr "tv-satellit\nantenn kommunikation satellit tv-satellit tv-satellitantenn"
+
+msgctxt "emoji"
+msgid "💉"
+msgstr "spruta\nnål sjukvård spruta"
+
+msgctxt "emoji"
+msgid "🩸"
+msgstr "blodsdroppe\nbloddroppe blodsdroppe ge blod medicin menstruation"
+
+msgctxt "emoji"
+msgid "💊"
+msgstr "piller\nmedicin piller tablett"
+
+msgctxt "emoji"
+msgid "🩹"
+msgstr "plåster\nbandage plåster"
+
+msgctxt "emoji"
+msgid "🩼"
+msgstr "krycka\nfunktionsnedsättning handikapp käpp krycka mobilitetshjälpmedel skadad"
+
+msgctxt "emoji"
+msgid "🩺"
+msgstr "stetoskop\ndoktor hjärta medicin stetoskop"
+
+msgctxt "emoji"
+msgid "🩻"
+msgstr "röntgen\nben läkare medicin röntgen skelett undersökning"
+
+msgctxt "emoji"
+msgid "🚪"
+msgstr "dörr\ndörr"
+
+msgctxt "emoji"
+msgid "🛗"
+msgstr "hiss\nhiss lift tillgång vinsch"
+
+msgctxt "emoji"
+msgid "🪞"
+msgstr "spegel\nreflektor spegel spegelglas"
+
+msgctxt "emoji"
+msgid "🪟"
+msgstr "fönster\nfönster genomskinlig öppning ram utsikt"
+
+msgctxt "emoji"
+msgid "🛏"
+msgstr "säng\nhotell säng sömn"
+
+msgctxt "emoji"
+msgid "🛋"
+msgstr "soffa och lampa\nhotell lampa soffa soffa och lampa"
+
+msgctxt "emoji"
+msgid "🪑"
+msgstr "stol\nsäte sitta stol"
+
+msgctxt "emoji"
+msgid "🚽"
+msgstr "toalett\ntoalett toalettstol"
+
+msgctxt "emoji"
+msgid "🪠"
+msgstr "vaskrensare\nrörmokare sugkopp toalett vaskrensare"
+
+msgctxt "emoji"
+msgid "🚿"
+msgstr "dusch\ndusch vatten"
+
+msgctxt "emoji"
+msgid "🛁"
+msgstr "badkar\nbad badkar"
+
+msgctxt "emoji"
+msgid "🪤"
+msgstr "musfälla\nbete fälla musfälla snara"
+
+msgctxt "emoji"
+msgid "🪒"
+msgstr "rakhyvel\nraka rakhyvel vass"
+
+msgctxt "emoji"
+msgid "🧴"
+msgstr "lotionflaska\nkräm lotion lotionflaska shampoo solkräm"
+
+msgctxt "emoji"
+msgid "🧷"
+msgstr "säkerhetsnål\nblöja punkrock säkerhetsnål"
+
+msgctxt "emoji"
+msgid "🧹"
+msgstr "kvast\nhäxa kvast sopa städa"
+
+msgctxt "emoji"
+msgid "🧺"
+msgstr "korg\njordbruk korg picknick tvätt"
+
+msgctxt "emoji"
+msgid "🧻"
+msgstr "toarulle\npappershanddukar toalettpapper toarulle"
+
+msgctxt "emoji"
+msgid "🪣"
+msgstr "spann\nämbar hink kärl spann"
+
+msgctxt "emoji"
+msgid "🧼"
+msgstr "tvål\nbada duscha lödder skål tvål tvålbit"
+
+msgctxt "emoji"
+msgid "🫧"
+msgstr "bubblor\nbubblor lödder rap rent såpbubblor tvål under vatten"
+
+msgctxt "emoji"
+msgid "🪥"
+msgstr "tandborste\nborste ren tandborste tänder tandhygien tvätta"
+
+msgctxt "emoji"
+msgid "🧽"
+msgstr "tvättsvamp\nmjuk rengörande tvättsvamp"
+
+msgctxt "emoji"
+msgid "🧯"
+msgstr "brandsläckare\nbrandsläckare eld kväva släcka"
+
+msgctxt "emoji"
+msgid "🛒"
+msgstr "shoppingvagn\nhandla inköp shopping shoppingvagn vagn"
+
+msgctxt "emoji"
+msgid "🚬"
+msgstr "cigarett\ncigarett rökning rökning tillåtet rykande cigarett symbol"
+
+msgctxt "emoji"
+msgid "⚰"
+msgstr "kista\nbegravning kista"
+
+msgctxt "emoji"
+msgid "🪦"
+msgstr "gravsten\nbegravningsplats grav gravplats gravsten minneslund"
+
+msgctxt "emoji"
+msgid "⚱"
+msgstr "begravningsurna\naska begravning begravningsurna urna"
+
+msgctxt "emoji"
+msgid "🧿"
+msgstr "onda ögat-sten\namulett nazar onda ögat onda ögat-sten"
+
+msgctxt "emoji"
+msgid "🪬"
+msgstr "hamsa\namulett Fatima hamsa hand lycka Maria Miriam skydd"
+
+msgctxt "emoji"
+msgid "🗿"
+msgstr "staty\npåskön staty"
+
+msgctxt "emoji"
+msgid "🪧"
+msgstr "plakat\ndemonstration plakat protest skylt"
+
+msgctxt "emoji"
+msgid "🪪"
+msgstr "ID-kort\nID ID-kort legitimation personuppgifter säkerhet"
+
+msgctxt "emoji"
+msgid "🏧"
+msgstr "bankomat\nbankomat bankomatskylt pengar uttagsautomat"
+
+msgctxt "emoji"
+msgid "🚮"
+msgstr "soptunna\nslänga skräp soptunna symbol"
+
+msgctxt "emoji"
+msgid "🚰"
+msgstr "dricksvatten\ndrickbart vatten dricksvatten symbol"
+
+msgctxt "emoji"
+msgid "♿"
+msgstr "rullstolssymbol\nrullstol rullstolssymbol symbol tillgänglighet"
+
+msgctxt "emoji"
+msgid "🚹"
+msgstr "herrtoalett\nherrtoalett män symbol för män toalett"
+
+msgctxt "emoji"
+msgid "🚺"
+msgstr "damtoalett\ndamtoalett kvinnor symbol för kvinnor toalett"
+
+msgctxt "emoji"
+msgid "🚻"
+msgstr "wc-skylt\ntoalett wc wc-skylt"
+
+msgctxt "emoji"
+msgid "🚼"
+msgstr "bebissymbol\nbebis bebissymbol skötrum"
+
+msgctxt "emoji"
+msgid "🚾"
+msgstr "WC\ntoalett uthus WC"
+
+msgctxt "emoji"
+msgid "🛂"
+msgstr "passkontroll\nkontroll pass passkontroll"
+
+msgctxt "emoji"
+msgid "🛃"
+msgstr "tull\ntull tullkontroll"
+
+msgctxt "emoji"
+msgid "🛄"
+msgstr "bagagehämtning\nbagage bagagehämtning"
+
+msgctxt "emoji"
+msgid "🛅"
+msgstr "kvarlämnat bagage\nbagage bagageservice kvarlämnat bagage"
+
+msgctxt "emoji"
+msgid "⚠"
+msgstr "varning\nfara se upp skylt utropstecken varning varningstecken"
+
+msgctxt "emoji"
+msgid "🚸"
+msgstr "passerande barn\nbarn passerande barn passerar symbol"
+
+msgctxt "emoji"
+msgid "⛔"
+msgstr "förbud mot infart med fordon\nförbud mot infart med fordon infart förbjuden"
+
+msgctxt "emoji"
+msgid "🚫"
+msgstr "förbjudet\nförbjudet förbudsmarkering"
+
+msgctxt "emoji"
+msgid "🚳"
+msgstr "förbud mot trafik med cykel\ncyklar förbjudna förbud mot trafik med cykel fordon inte tillåtet att cykla"
+
+msgctxt "emoji"
+msgid "🚭"
+msgstr "rökning förbjuden\nrökning rökning förbjuden rökning förbjudet symbol"
+
+msgctxt "emoji"
+msgid "🚯"
+msgstr "skräpa inte ner\ninget skräp skräpa inte ner släng inte skräp här symbol"
+
+msgctxt "emoji"
+msgid "🚱"
+msgstr "ej dricksvatten\nej dricksvatten odrickbart vatten symbol"
+
+msgctxt "emoji"
+msgid "🚷"
+msgstr "förbud mot gångtrafik\nförbud mot gångtrafik inga fotgängare inte tillåtet att gå symbol"
+
+msgctxt "emoji"
+msgid "📵"
+msgstr "mobil förbjuden\ninga mobiler inga samtal mobil förbjuden"
+
+msgctxt "emoji"
+msgid "🔞"
+msgstr "ej för minderåriga\nåldersgräns barnförbjuden ej för minderåriga förbjudet minderåriga"
+
+msgctxt "emoji"
+msgid "☢"
+msgstr "varning för strålrisk\nfara joniserande strålning radioaktiv radioaktiva ämnen strålning varning varning för strålrisk"
+
+msgctxt "emoji"
+msgid "☣"
+msgstr "biologisk fara\nbiologisk fara skylt varning"
+
+msgctxt "emoji"
+msgid "⬆"
+msgstr "uppåtpil\nnorr pil riktning uppåtpil väderstreck"
+
+msgctxt "emoji"
+msgid "↗"
+msgstr "uppåtpil höger\nhöger pil uppåt uppåtpil höger"
+
+msgctxt "emoji"
+msgid "➡"
+msgstr "högerpil\nhögerpil öster pil riktning väderstreck"
+
+msgctxt "emoji"
+msgid "↘"
+msgstr "nedåtpil höger\nhöger nedåt nedåtpil höger pil"
+
+msgctxt "emoji"
+msgid "⬇"
+msgstr "nedåtpil\nnedåt nedåtpil pil riktning söder väderstreck"
+
+msgctxt "emoji"
+msgid "↙"
+msgstr "nedåtpil vänster\nnedåt nedåtpil vänster pil vänster"
+
+msgctxt "emoji"
+msgid "⬅"
+msgstr "vänsterpil\npil riktning väderstreck vänsterpil väster"
+
+msgctxt "emoji"
+msgid "↖"
+msgstr "uppåtpil vänster\npil uppåt uppåtpil vänster vänster"
+
+msgctxt "emoji"
+msgid "↕"
+msgstr "pil upp och ned\nnedåt pil pil upp och ned uppåt"
+
+msgctxt "emoji"
+msgid "↔"
+msgstr "pil höger och vänster\nhöger pil pil höger och vänster vänster"
+
+msgctxt "emoji"
+msgid "↩"
+msgstr "svängd vänsterpil\npil sväng svängd vänsterpil vänster"
+
+msgctxt "emoji"
+msgid "↪"
+msgstr "svängd högerpil\nhöger pil sväng svängd högerpil"
+
+msgctxt "emoji"
+msgid "⤴"
+msgstr "svängd uppåtpil\npil sväng svängd uppåtpil uppåt"
+
+msgctxt "emoji"
+msgid "⤵"
+msgstr "svängd nedåtpil\nnedåt pil sväng svängd nedåtpil"
+
+msgctxt "emoji"
+msgid "🔃"
+msgstr "vertikala pilar medurs\npilar pilar medurs uppdateringssymbol vertikala pilar medurs"
+
+msgctxt "emoji"
+msgid "🔄"
+msgstr "pilar moturs\ndeja vu förnya moturs pil pilar spola tilllbaka uppdatera upprepa"
+
+msgctxt "emoji"
+msgid "🔙"
+msgstr "Back med vänsterpil\nBack med vänsterpil bakåt TILLBAKA med vänsterpil vänsterpil"
+
+msgctxt "emoji"
+msgid "🔚"
+msgstr "End med högerpil\nEnd med högerpil framåt högerpil Slut med högerpil"
+
+msgctxt "emoji"
+msgid "🔛"
+msgstr "ON! med pil höger och vänster ovanför\nhöger ON! PÅ! pil vänster"
+
+msgctxt "emoji"
+msgid "🔜"
+msgstr "Soon med högerpil ovanför\nhöger omw pil SNART SOON"
+
+msgctxt "emoji"
+msgid "🔝"
+msgstr "Top med uppåtpil\nhomie kompis pil TOP TOPP upp uppåtpil"
+
+msgctxt "emoji"
+msgid "🛐"
+msgstr "plats för tillbedjan\nplats för tillbedjan religion tempel tillbedjan"
+
+msgctxt "emoji"
+msgid "⚛"
+msgstr "symbol för atom\nateist atom naturvetenskap symbol för atom"
+
+msgctxt "emoji"
+msgid "🕉"
+msgstr "aum-tecken\naum-tecken hinduism ohm-tecken religion"
+
+msgctxt "emoji"
+msgid "✡"
+msgstr "davidsstjärna\ndavidsstjärna jude judendom religion stjärna"
+
+msgctxt "emoji"
+msgid "☸"
+msgstr "livets hjul\nbuddhist hjul livets hjul livshjul religion"
+
+msgctxt "emoji"
+msgid "☯"
+msgstr "yin och yang\nreligion tao taoist yang yin yin och yang"
+
+msgctxt "emoji"
+msgid "✝"
+msgstr "latinskt kors\nkors kristendom latinskt kors religion"
+
+msgctxt "emoji"
+msgid "☦"
+msgstr "ortodoxt kors\nkors kristendom ortodoxt kors religion"
+
+msgctxt "emoji"
+msgid "☪"
+msgstr "stjärna och halvmåne\nhalvmåne islam muslim religion stjärna och halvmåne"
+
+msgctxt "emoji"
+msgid "☮"
+msgstr "fredssymbol\nfred fredssymbol peace"
+
+msgctxt "emoji"
+msgid "🕎"
+msgstr "menora\njudendom ljusstake menora"
+
+msgctxt "emoji"
+msgid "🔯"
+msgstr "sexuddig stjärna med prick\nsexuddig stjärna med prick spådom stjärna"
+
+msgctxt "emoji"
+msgid "🪯"
+msgstr "khanda\nKhalsa khanda religion Sikh sikhism tro"
+
+msgctxt "emoji"
+msgid "♈"
+msgstr "Väduren\nstjärntecken Väduren"
+
+msgctxt "emoji"
+msgid "♉"
+msgstr "Oxen\nOxen stjärntecken"
+
+msgctxt "emoji"
+msgid "♊"
+msgstr "Tvillingarna\nstjärntecken Tvillingarna"
+
+msgctxt "emoji"
+msgid "♋"
+msgstr "Kräftan\nKräftan stjärntecken"
+
+msgctxt "emoji"
+msgid "♌"
+msgstr "Lejonet\nLejonet stjärntecken"
+
+msgctxt "emoji"
+msgid "♍"
+msgstr "Jungfrun\nJungfrun stjärntecken"
+
+msgctxt "emoji"
+msgid "♎"
+msgstr "Vågen\nbalans rättvisa stjärntecken Vågen"
+
+msgctxt "emoji"
+msgid "♏"
+msgstr "Skorpionen\nSkorpionen stjärntecken"
+
+msgctxt "emoji"
+msgid "♐"
+msgstr "Skytten\nSkytten stjärntecken"
+
+msgctxt "emoji"
+msgid "♑"
+msgstr "Stenbocken\nStenbocken stjärntecken"
+
+msgctxt "emoji"
+msgid "♒"
+msgstr "Vattumannen\nstjärntecken Vattumannen"
+
+msgctxt "emoji"
+msgid "♓"
+msgstr "Fiskarna\nFiskarna stjärntecken"
+
+msgctxt "emoji"
+msgid "⛎"
+msgstr "Ormbäraren\nOrmbäraren stjärnbild"
+
+msgctxt "emoji"
+msgid "🔀"
+msgstr "blanda låtar\nblanda blanda låtar korsade pilar shuffle"
+
+msgctxt "emoji"
+msgid "🔁"
+msgstr "upprepning\nmedurs pil repeat upprepning"
+
+msgctxt "emoji"
+msgid "🔂"
+msgstr "upprepa en låt\nmedurs pil repeat upprepa en låt upprepning"
+
+msgctxt "emoji"
+msgid "▶"
+msgstr "uppspelningsknapp\nknapp knapp för spela play spela uppspelningsknapp"
+
+msgctxt "emoji"
+msgid "⏩"
+msgstr "framåtspolningsknapp\nframåt framåtspolningsknapp knapp knapp för snabbspola framåt snabbspola"
+
+msgctxt "emoji"
+msgid "⏭"
+msgstr "knapp för nästa spår\nknapp knapp för nästa spår nästa spår"
+
+msgctxt "emoji"
+msgid "⏯"
+msgstr "knapp för spela eller pausa\nknapp knapp för spela eller pausa paus play spela"
+
+msgctxt "emoji"
+msgid "◀"
+msgstr "bakåtspolningsknapp\nbakåtspolningsknapp knapp knapp för spola tillbaka spola tillbaka"
+
+msgctxt "emoji"
+msgid "⏪"
+msgstr "knapp för snabbspola tillbaka\ndubbla vänsterpilar knapp för snabbspola tillbaka pilar"
+
+msgctxt "emoji"
+msgid "⏮"
+msgstr "knapp för sista spåret\nknapp knapp för sista spåret sista spåret"
+
+msgctxt "emoji"
+msgid "🔼"
+msgstr "uppåtknapp\ntriangel uppåtknapp uppåtpekande liten triangel"
+
+msgctxt "emoji"
+msgid "⏫"
+msgstr "dubbla uppåtpilar\ndubbla uppåtpilar uppåtpilar"
+
+msgctxt "emoji"
+msgid "🔽"
+msgstr "nedåtknapp\nnedåtknapp nedåtpekande liten triangel triangel"
+
+msgctxt "emoji"
+msgid "⏬"
+msgstr "dubbla nedåtpilar\ndubbla nedåtpilar nedåtpilar"
+
+msgctxt "emoji"
+msgid "⏸"
+msgstr "pausknapp\nknapp knapp för pausa paus pausknapp"
+
+msgctxt "emoji"
+msgid "⏹"
+msgstr "stoppknapp\nknapp knapp för stoppa stopp stoppknapp"
+
+msgctxt "emoji"
+msgid "⏺"
+msgstr "inspelningsknapp\ninspelningsknapp knapp knapp för spela in spela in"
+
+msgctxt "emoji"
+msgid "⏏"
+msgstr "utmatningsknapp\nknapp knapp för mata ut mata ut utmatningsknapp"
+
+msgctxt "emoji"
+msgid "🎦"
+msgstr "bio\nbio bioskylt film"
+
+msgctxt "emoji"
+msgid "🔅"
+msgstr "låg ljusstyrka\nlåg ljusstyrka"
+
+msgctxt "emoji"
+msgid "🔆"
+msgstr "hög ljusstyrka\nhög ljus ljusstyrka"
+
+msgctxt "emoji"
+msgid "📶"
+msgstr "stapel signalstyrka\nantenn kommunikation mobil mottagning signal signalstyrka stapel staplar täckning telefon"
+
+msgctxt "emoji"
+msgid "🛜"
+msgstr "trådlös\nbredband hotspot internet internetdelning nätverk router surfpunkt surfzon trådlös trådlöst Wi-Fi wlan"
+
+msgctxt "emoji"
+msgid "📳"
+msgstr "vibrationsläge\nläge mobil telefon vibrationsläge"
+
+msgctxt "emoji"
+msgid "📴"
+msgstr "avstängd mobil\navstängd avstängd mobil mobil av telefon"
+
+msgctxt "emoji"
+msgid "♀"
+msgstr "kvinnosymbol\nkvinna kvinnlig kvinnosymbol"
+
+msgctxt "emoji"
+msgid "♂"
+msgstr "manssymbol\nman manlig manssymbol"
+
+msgctxt "emoji"
+msgid "⚧"
+msgstr "transgendersymbol\ntransgender transgendersymbol"
+
+msgctxt "emoji"
+msgid "✖"
+msgstr "multiplicera\n× avbryt multiplicera multiplikation multiplikationstecken tecken x"
+
+msgctxt "emoji"
+msgid "➕"
+msgstr "addera\n+ addera matte plus plustecken tecken"
+
+msgctxt "emoji"
+msgid "➖"
+msgstr "subtrahera\n- − matte minus minustecken subtrahera tecken"
+
+msgctxt "emoji"
+msgid "➗"
+msgstr "dividera\n÷ dividera division divisionstecken matte tecken"
+
+msgctxt "emoji"
+msgid "🟰"
+msgstr "fetstilt likamedtecken\nfetstilt likamedtecken likhet matte"
+
+msgctxt "emoji"
+msgid "♾"
+msgstr "oändlighet\nevig oändlighet obegränsad universal"
+
+msgctxt "emoji"
+msgid "‼"
+msgstr "dubbla utropstecken\ndubbla utropstecken två utropstecken"
+
+msgctxt "emoji"
+msgid "⁉"
+msgstr "utropstecken och frågetecken\nfrågetecken utropstecken utropstecken och frågetecken"
+
+msgctxt "emoji"
+msgid "❓"
+msgstr "rött frågetecken\n? fråga frågetecken interpunktion rött frågetecken tecken"
+
+msgctxt "emoji"
+msgid "❔"
+msgstr "vitt frågetecken\nfråga frågetecken vitt frågetecken"
+
+msgctxt "emoji"
+msgid "❕"
+msgstr "vitt utropstecken\nkommatering utropstecken vitt"
+
+msgctxt "emoji"
+msgid "❗"
+msgstr "rött utropstecken\nkommatering rött utropstecken"
+
+msgctxt "emoji"
+msgid "〰"
+msgstr "vågigt tankstreck\ntankstreck vågig vågigt tankstreck"
+
+msgctxt "emoji"
+msgid "💱"
+msgstr "valutaväxling\npengar valuta valutaväxling växelkurs"
+
+msgctxt "emoji"
+msgid "💲"
+msgstr "dollartecken\ndollar dollartecken pengar"
+
+msgctxt "emoji"
+msgid "⚕"
+msgstr "medicinsk symbol\naesculapius medicin medicinsk symbol personal"
+
+msgctxt "emoji"
+msgid "♻"
+msgstr "återvinningssymbol\nåtervinning återvinningssymbol symbol"
+
+msgctxt "emoji"
+msgid "⚜"
+msgstr "fransk lilja\nfleur de lys fransk lilja heraldisk lilja"
+
+msgctxt "emoji"
+msgid "🔱"
+msgstr "treudd\nhav treudd"
+
+msgctxt "emoji"
+msgid "📛"
+msgstr "namnskylt\nnamn namnskylt skylt"
+
+msgctxt "emoji"
+msgid "🔰"
+msgstr "japansk symbol för nybörjare\ngrönt och gult blad japansk symbol för nybörjare"
+
+msgctxt "emoji"
+msgid "⭕"
+msgstr "tung stor cirkel\ncirkel o röd tung stor cirkel vit cirkel med röd kant"
+
+msgctxt "emoji"
+msgid "✅"
+msgstr "vit bockmarkering\nbock vit bockmarkering vit fet bockmarkering"
+
+msgctxt "emoji"
+msgid "☑"
+msgstr "kryssruta med bockmarkering\navbockad bock kryssruta kryssruta med bock kryssruta med bockmarkering"
+
+msgctxt "emoji"
+msgid "✔"
+msgstr "bockmarkering\navbockad bock bockmarkering"
+
+msgctxt "emoji"
+msgid "❌"
+msgstr "rött kryss\nkryss rött kryss X"
+
+msgctxt "emoji"
+msgid "❎"
+msgstr "vitt kryss i ruta\nkryss vitt kryss i ruta X i ruta"
+
+msgctxt "emoji"
+msgid "➰"
+msgstr "ögla\nkurva ögla slinga"
+
+msgctxt "emoji"
+msgid "➿"
+msgstr "dubbel ögla\ndubbel ögla öglor"
+
+msgctxt "emoji"
+msgid "〽"
+msgstr "japansk kommatering\njapansk kommatering"
+
+msgctxt "emoji"
+msgid "✳"
+msgstr "åttauddig spetsig stjärna\nasterisk åttauddig spetsig stjärna"
+
+msgctxt "emoji"
+msgid "✴"
+msgstr "åttauddig stjärna\nåttauddig stjärna"
+
+msgctxt "emoji"
+msgid "❇"
+msgstr "glittra\nglittra gnistra"
+
+msgctxt "emoji"
+msgid "©"
+msgstr "upphovsrättssymbol\ncopyright upphovsrätt upphovsrättssymbol"
+
+msgctxt "emoji"
+msgid "®"
+msgstr "registrerat varumärke\nregistrerat registrerat varumärke"
+
+msgctxt "emoji"
+msgid "™"
+msgstr "skyddat varumärke\nskyddat varumärke varumärke"
+
+msgctxt "emoji"
+msgid "🫟"
+msgstr "stänk\nfärg fläck holi stänk utspill"
+
+msgctxt "emoji"
+msgid "0⃣"
+msgstr "tangent: 0\n0 noll tangent"
+
+msgctxt "emoji"
+msgid "1⃣"
+msgstr "tangent: 1\n1 ett keycap"
+
+msgctxt "emoji"
+msgid "2⃣"
+msgstr "tangent: 2\n2 keycap två"
+
+msgctxt "emoji"
+msgid "3⃣"
+msgstr "tangent: 3\n3 keycap tre"
+
+msgctxt "emoji"
+msgid "4⃣"
+msgstr "tangent: 4\n4 fyra keycap"
+
+msgctxt "emoji"
+msgid "5⃣"
+msgstr "tangent: 5\n5 fem keycap"
+
+msgctxt "emoji"
+msgid "6⃣"
+msgstr "tangent: 6\n6 keycap sex"
+
+msgctxt "emoji"
+msgid "7⃣"
+msgstr "tangent: 7\n7 keycap sju"
+
+msgctxt "emoji"
+msgid "8⃣"
+msgstr "tangent: 8\n8 åtta keycap"
+
+msgctxt "emoji"
+msgid "9⃣"
+msgstr "tangent: 9\n9 keycap nio"
+
+msgctxt "emoji"
+msgid "🔠"
+msgstr "versaler\nABC alfabet stora bokstäver versaler"
+
+msgctxt "emoji"
+msgid "🔡"
+msgstr "gemener\ngemener små bokstäver"
+
+msgctxt "emoji"
+msgid "🔢"
+msgstr "siffror\nnummer siffror"
+
+msgctxt "emoji"
+msgid "🔣"
+msgstr "specialtecken\nspecialtecken symboler"
+
+msgctxt "emoji"
+msgid "🔤"
+msgstr "bokstäver\nABC alfabet bokstäver"
+
+msgctxt "emoji"
+msgid "🅰"
+msgstr "blodgrupp A\nblodgrupp A typ A"
+
+msgctxt "emoji"
+msgid "🆎"
+msgstr "blodgrupp AB\nblodgrupp AB typ AB"
+
+msgctxt "emoji"
+msgid "🅱"
+msgstr "blodgrupp B\nblodgrupp B typ B"
+
+msgctxt "emoji"
+msgid "🆑"
+msgstr "rensa-symbol\nCL-symbol redo rensa-symbol renssymbol"
+
+msgctxt "emoji"
+msgid "🆒"
+msgstr "COOL-knapp\ncool COOL-knapp"
+
+msgctxt "emoji"
+msgid "🆓"
+msgstr "FREE-knapp\nFREE-knapp FRI-knapp gratis gratis-symbol symbol"
+
+msgctxt "emoji"
+msgid "ℹ"
+msgstr "information\ni information informationskälla"
+
+msgctxt "emoji"
+msgid "🆔"
+msgstr "ID-knapp\nID ID-knapp ID-symbol identitet"
+
+msgctxt "emoji"
+msgid "Ⓜ"
+msgstr "m i en cirkel\ncirkel m i en cirkel"
+
+msgctxt "emoji"
+msgid "🆕"
+msgstr "NEW-knapp\nNEW-knapp NY-knapp Nyhet nyhetssymbol symbol"
+
+msgctxt "emoji"
+msgid "🆖"
+msgstr "NG-knapp\ninte bra inte bra-symbol NG-knapp symbol"
+
+msgctxt "emoji"
+msgid "🅾"
+msgstr "blodgrupp 0\nblodgrupp 0 typ 0"
+
+msgctxt "emoji"
+msgid "🆗"
+msgstr "OK-knapp\nOK OK-knapp"
+
+msgctxt "emoji"
+msgid "🅿"
+msgstr "P-knapp\nP-knapp parkering parkeringsplats"
+
+msgctxt "emoji"
+msgid "🆘"
+msgstr "SOS-knapp\nhjälp SOS SOS-knapp SOS-symbol symbol"
+
+msgctxt "emoji"
+msgid "🆙"
+msgstr "UP!-knapp\nUP! UP!-knapp UPP!-knapp"
+
+msgctxt "emoji"
+msgid "🆚"
+msgstr "VS-knapp\nkontra mot symbol vs VS-knapp"
+
+msgctxt "emoji"
+msgid "🈁"
+msgstr "japansk ”här”-knapp\nhär japansk ”här”-knapp katakana katakana för koko"
+
+msgctxt "emoji"
+msgid "🈂"
+msgstr "japansk ”serviceavgift”-knapp\njapansk ”serviceavgift”-knapp katakana katakana för sa serviceavgift"
+
+msgctxt "emoji"
+msgid "🈷"
+msgstr "japansk ”månadsbelopp”-knapp\nideogram ideogram för månad japansk japansk ”månadsbelopp”-knapp månadsbelopp"
+
+msgctxt "emoji"
+msgid "🈶"
+msgstr "japansk ”inte gratis”-knapp\nideogram ideogram för finns inte gratis japansk japansk ”inte gratis”-knapp"
+
+msgctxt "emoji"
+msgid "🈯"
+msgstr "japansk ”reserverad”-knapp\nideogram ideogram för finger japansk japansk ”reserverad”-knapp reserverad"
+
+msgctxt "emoji"
+msgid "🉐"
+msgstr "japansk ”fynd”-knapp\nfynd ideogram ideogram för bonus japansk japansk ”fynd”-knapp"
+
+msgctxt "emoji"
+msgid "🈹"
+msgstr "japansk ”rabatt”-knapp\nideogram ideogram för rabatt japansk japansk ”rabatt”-knapp rabatt"
+
+msgctxt "emoji"
+msgid "🈚"
+msgstr "japansk ”gratis”-knapp\ngratis ideogram ideogram för gratis japansk japansk ”gratis”-knapp"
+
+msgctxt "emoji"
+msgid "🈲"
+msgstr "japansk ”förbjudet”-knapp\nförbjudet ideogram ideogram för förbud japansk japansk ”förbjudet”-knapp"
+
+msgctxt "emoji"
+msgid "🉑"
+msgstr "japansk ”godtagbart”-knapp\ngodtagbart ideogram ideogram för godkänna japansk japansk ”godtagbart”-knapp"
+
+msgctxt "emoji"
+msgid "🈸"
+msgstr "japansk ”användning”-knapp\nanvändning ideogram ideogram för tillämpa japansk japansk ”användning”-knapp"
+
+msgctxt "emoji"
+msgid "🈴"
+msgstr "japansk ”godkänt betyg”-knapp\nanvändning ideogram japansk japansk ”godkänt betyg”-knapp"
+
+msgctxt "emoji"
+msgid "🈳"
+msgstr "japansk ”lediga rum”-knapp\nideogram ideogram för ledig japansk japansk ”lediga rum”-knapp lediga rum"
+
+msgctxt "emoji"
+msgid "㊗"
+msgstr "japansk ”grattis”-knapp\ngrattis ideogram ideogram för grattis japansk japansk ”grattis”-knapp"
+
+msgctxt "emoji"
+msgid "㊙"
+msgstr "japansk ”hemligt”-knapp\nhemligt ideogram ideogram för hemlighet japansk japansk ”hemligt”-knapp"
+
+msgctxt "emoji"
+msgid "🈺"
+msgstr "japansk ”öppet”-knapp\nideogram ideogram för öppet japansk japansk ”öppet”-knapp öppet"
+
+msgctxt "emoji"
+msgid "🈵"
+msgstr "japansk ”fullbelagt”-knapp\nfullbelagt ideogram ideogram för inget ledigt inga lediga rum japansk japansk ”fullbelagt”-knapp"
+
+msgctxt "emoji"
+msgid "🔴"
+msgstr "röd cirkel\ncirkel geometrisk röd"
+
+msgctxt "emoji"
+msgid "🟠"
+msgstr "orange cirkel\ncirkel orange"
+
+msgctxt "emoji"
+msgid "🟡"
+msgstr "gul cirkel\ncirkel gul"
+
+msgctxt "emoji"
+msgid "🟢"
+msgstr "grön cirkel\ncirkel grön"
+
+msgctxt "emoji"
+msgid "🔵"
+msgstr "blå cirkel\nblå cirkel geometrisk"
+
+msgctxt "emoji"
+msgid "🟣"
+msgstr "lila cirkel\ncirkel lila"
+
+msgctxt "emoji"
+msgid "🟤"
+msgstr "brun cirkel\nbrun cirkel"
+
+msgctxt "emoji"
+msgid "⚫"
+msgstr "svart cirkel\ncirkel geometrisk svart cirkel"
+
+msgctxt "emoji"
+msgid "⚪"
+msgstr "vit cirkel\ncirkel geometrisk vit cirkel"
+
+msgctxt "emoji"
+msgid "🟥"
+msgstr "röd kvadrat\nkvadrat röd"
+
+msgctxt "emoji"
+msgid "🟧"
+msgstr "orange kvadrat\nkvadrat orange"
+
+msgctxt "emoji"
+msgid "🟨"
+msgstr "gul kvadrat\ngul kvadrat"
+
+msgctxt "emoji"
+msgid "🟩"
+msgstr "grön kvadrat\ngrön kvadrat"
+
+msgctxt "emoji"
+msgid "🟦"
+msgstr "blå kvadrat\nblå kvadrat"
+
+msgctxt "emoji"
+msgid "🟪"
+msgstr "lila kvadrat\nkvadrat lila"
+
+msgctxt "emoji"
+msgid "🟫"
+msgstr "brun kvadrat\nbrun kvadrat"
+
+msgctxt "emoji"
+msgid "⬛"
+msgstr "stor svart ruta\ngeometrisk ruta stor svart ruta svart"
+
+msgctxt "emoji"
+msgid "⬜"
+msgstr "stor vit ruta\ngeometrisk ruta stor vit ruta"
+
+msgctxt "emoji"
+msgid "◼"
+msgstr "mellanstor svart ruta\ngeometrisk mellanstor svart ruta ruta svart"
+
+msgctxt "emoji"
+msgid "◻"
+msgstr "mellanstor vit ruta\ngeometrisk mellanstor vit ruta ruta vit"
+
+msgctxt "emoji"
+msgid "◾"
+msgstr "mellanliten svart ruta\ngeometrisk medelstor svart ruta mellanliten svart ruta ruta svart"
+
+msgctxt "emoji"
+msgid "◽"
+msgstr "mellanliten vit ruta\ngeometrisk medelstor vit ruta mellanliten vit ruta ruta vit"
+
+msgctxt "emoji"
+msgid "▪"
+msgstr "liten svart ruta\nliten svart ruta ruta svart"
+
+msgctxt "emoji"
+msgid "▫"
+msgstr "liten vit ruta\nliten vit ruta ruta vit"
+
+msgctxt "emoji"
+msgid "🔶"
+msgstr "stor orange diamantform\ndiamant orange stor orange diamantform"
+
+msgctxt "emoji"
+msgid "🔷"
+msgstr "stor blå diamantform\nblå diamant stor blå diamantform"
+
+msgctxt "emoji"
+msgid "🔸"
+msgstr "liten orange diamantform\ndiamant liten orange diamantform orange"
+
+msgctxt "emoji"
+msgid "🔹"
+msgstr "liten blå romb\nblå diamant liten blå diamantform liten blå romb"
+
+msgctxt "emoji"
+msgid "🔺"
+msgstr "uppåtpekande röd triangel\nröd triangel uppåtpekande röd triangel"
+
+msgctxt "emoji"
+msgid "🔻"
+msgstr "nedåtpekande röd triangel\nnedåtpekande röd triangel röd triangel"
+
+msgctxt "emoji"
+msgid "💠"
+msgstr "diamantform med en prick\nblomblad diamant diamantform diamantform med en prick känslor"
+
+msgctxt "emoji"
+msgid "🔘"
+msgstr "alternativknapp\nalternativknapp knapp vit rund knapp med svart kant"
+
+msgctxt "emoji"
+msgid "🔳"
+msgstr "vit fyrkantig knapp\nfyrkant knapp svart fyrkantig knapp med vit kant vit fyrkantig knapp"
+
+msgctxt "emoji"
+msgid "🔲"
+msgstr "svart fyrkantig knapp\nfyrkant knapp svart fyrkantig knapp vit fyrkantig knapp med svart kant"
+
+msgctxt "emoji"
+msgid "🏁"
+msgstr "schackrutig flagga\nflagga flaggor mållinen racing schackrutig sport vinna"
+
+msgctxt "emoji"
+msgid "🚩"
+msgstr "trekantig flagga\nflagga trekantig flagga trekantig röd flagga"
+
+msgctxt "emoji"
+msgid "🎌"
+msgstr "korsade flaggor\nfest flaggor japanska korsade"
+
+msgctxt "emoji"
+msgid "🏴"
+msgstr "svart flagga\nflagga svart flagga"
+
+msgctxt "emoji"
+msgid "🏳"
+msgstr "vit flagga\nflagga vit flagga"
+
+msgctxt "emoji"
+msgid "🏳‍🌈"
+msgstr "regnbågsflagga\nflagga regnbåge regnbågsflagga"
+
+msgctxt "emoji"
+msgid "🏳‍⚧"
+msgstr "transflagga\nflagga ljusblå rosa transflagga transgender vit"
+
+msgctxt "emoji"
+msgid "🏴‍☠"
+msgstr "sjörövarflagga\npirater plundra sjörövarflagga skatter"
+
+msgctxt "emoji"
+msgid "🇦🇨"
+msgstr "flagga: Ascension\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇩"
+msgstr "flagga: Andorra\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇪"
+msgstr "flagga: Förenade Arabemiraten\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇫"
+msgstr "flagga: Afghanistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇬"
+msgstr "flagga: Antigua och Barbuda\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇮"
+msgstr "flagga: Anguilla\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇱"
+msgstr "flagga: Albanien\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇲"
+msgstr "flagga: Armenien\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇴"
+msgstr "flagga: Angola\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇶"
+msgstr "flagga: Antarktis\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇷"
+msgstr "flagga: Argentina\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇸"
+msgstr "flagga: Amerikanska Samoa\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇹"
+msgstr "flagga: Österrike\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇺"
+msgstr "flagga: Australien\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇼"
+msgstr "flagga: Aruba\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇽"
+msgstr "flagga: Åland\nflagga"
+
+msgctxt "emoji"
+msgid "🇦🇿"
+msgstr "flagga: Azerbajdzjan\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇦"
+msgstr "flagga: Bosnien och Hercegovina\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇧"
+msgstr "flagga: Barbados\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇩"
+msgstr "flagga: Bangladesh\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇪"
+msgstr "flagga: Belgien\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇫"
+msgstr "flagga: Burkina Faso\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇬"
+msgstr "flagga: Bulgarien\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇭"
+msgstr "flagga: Bahrain\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇮"
+msgstr "flagga: Burundi\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇯"
+msgstr "flagga: Benin\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇱"
+msgstr "flagga: S:t Barthélemy\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇲"
+msgstr "flagga: Bermuda\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇳"
+msgstr "flagga: Brunei\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇴"
+msgstr "flagga: Bolivia\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇶"
+msgstr "flagga: Karibiska Nederländerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇷"
+msgstr "flagga: Brasilien\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇸"
+msgstr "flagga: Bahamas\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇹"
+msgstr "flagga: Bhutan\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇻"
+msgstr "flagga: Bouvetön\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇼"
+msgstr "flagga: Botswana\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇾"
+msgstr "flagga: Belarus\nflagga"
+
+msgctxt "emoji"
+msgid "🇧🇿"
+msgstr "flagga: Belize\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇦"
+msgstr "flagga: Kanada\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇨"
+msgstr "flagga: Kokosöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇩"
+msgstr "flagga: Kongo-Kinshasa\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇫"
+msgstr "flagga: Centralafrikanska republiken\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇬"
+msgstr "flagga: Kongo-Brazzaville\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇭"
+msgstr "flagga: Schweiz\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇮"
+msgstr "flagga: Elfenbenskusten\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇰"
+msgstr "flagga: Cooköarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇱"
+msgstr "flagga: Chile\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇲"
+msgstr "flagga: Kamerun\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇳"
+msgstr "flagga: Kina\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇴"
+msgstr "flagga: Colombia\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇵"
+msgstr "flagga: Clippertonön\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇶"
+msgstr "flagga: Sark\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇷"
+msgstr "flagga: Costa Rica\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇺"
+msgstr "flagga: Kuba\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇻"
+msgstr "flagga: Kap Verde\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇼"
+msgstr "flagga: Curaçao\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇽"
+msgstr "flagga: Julön\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇾"
+msgstr "flagga: Cypern\nflagga"
+
+msgctxt "emoji"
+msgid "🇨🇿"
+msgstr "flagga: Tjeckien\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇪"
+msgstr "flagga: Tyskland\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇬"
+msgstr "flagga: Diego Garcia\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇯"
+msgstr "flagga: Djibouti\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇰"
+msgstr "flagga: Danmark\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇲"
+msgstr "flagga: Dominica\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇴"
+msgstr "flagga: Dominikanska republiken\nflagga"
+
+msgctxt "emoji"
+msgid "🇩🇿"
+msgstr "flagga: Algeriet\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇦"
+msgstr "flagga: Ceuta och Melilla\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇨"
+msgstr "flagga: Ecuador\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇪"
+msgstr "flagga: Estland\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇬"
+msgstr "flagga: Egypten\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇭"
+msgstr "flagga: Västsahara\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇷"
+msgstr "flagga: Eritrea\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇸"
+msgstr "flagga: Spanien\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇹"
+msgstr "flagga: Etiopien\nflagga"
+
+msgctxt "emoji"
+msgid "🇪🇺"
+msgstr "flagga: Europeiska unionen\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇮"
+msgstr "flagga: Finland\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇯"
+msgstr "flagga: Fiji\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇰"
+msgstr "flagga: Falklandsöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇲"
+msgstr "flagga: Mikronesien\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇴"
+msgstr "flagga: Färöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇫🇷"
+msgstr "flagga: Frankrike\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇦"
+msgstr "flagga: Gabon\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇧"
+msgstr "flagga: Storbritannien\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇩"
+msgstr "flagga: Grenada\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇪"
+msgstr "flagga: Georgien\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇫"
+msgstr "flagga: Franska Guyana\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇬"
+msgstr "flagga: Guernsey\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇭"
+msgstr "flagga: Ghana\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇮"
+msgstr "flagga: Gibraltar\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇱"
+msgstr "flagga: Grönland\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇲"
+msgstr "flagga: Gambia\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇳"
+msgstr "flagga: Guinea\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇵"
+msgstr "flagga: Guadeloupe\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇶"
+msgstr "flagga: Ekvatorialguinea\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇷"
+msgstr "flagga: Grekland\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇸"
+msgstr "flagga: Sydgeorgien och Sydsandwichöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇹"
+msgstr "flagga: Guatemala\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇺"
+msgstr "flagga: Guam\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇼"
+msgstr "flagga: Guinea-Bissau\nflagga"
+
+msgctxt "emoji"
+msgid "🇬🇾"
+msgstr "flagga: Guyana\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇰"
+msgstr "flagga: Hongkong SAR\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇲"
+msgstr "flagga: Heardön och McDonaldöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇳"
+msgstr "flagga: Honduras\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇷"
+msgstr "flagga: Kroatien\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇹"
+msgstr "flagga: Haiti\nflagga"
+
+msgctxt "emoji"
+msgid "🇭🇺"
+msgstr "flagga: Ungern\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇨"
+msgstr "flagga: Kanarieöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇩"
+msgstr "flagga: Indonesien\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇪"
+msgstr "flagga: Irland\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇱"
+msgstr "flagga: Israel\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇲"
+msgstr "flagga: Isle of Man\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇳"
+msgstr "flagga: Indien\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇴"
+msgstr "flagga: Brittiska territoriet i Indiska oceanen\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇶"
+msgstr "flagga: Irak\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇷"
+msgstr "flagga: Iran\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇸"
+msgstr "flagga: Island\nflagga"
+
+msgctxt "emoji"
+msgid "🇮🇹"
+msgstr "flagga: Italien\nflagga"
+
+msgctxt "emoji"
+msgid "🇯🇪"
+msgstr "flagga: Jersey\nflagga"
+
+msgctxt "emoji"
+msgid "🇯🇲"
+msgstr "flagga: Jamaica\nflagga"
+
+msgctxt "emoji"
+msgid "🇯🇴"
+msgstr "flagga: Jordanien\nflagga"
+
+msgctxt "emoji"
+msgid "🇯🇵"
+msgstr "flagga: Japan\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇪"
+msgstr "flagga: Kenya\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇬"
+msgstr "flagga: Kirgizistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇭"
+msgstr "flagga: Kambodja\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇮"
+msgstr "flagga: Kiribati\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇲"
+msgstr "flagga: Komorerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇳"
+msgstr "flagga: S:t Kitts och Nevis\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇵"
+msgstr "flagga: Nordkorea\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇷"
+msgstr "flagga: Sydkorea\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇼"
+msgstr "flagga: Kuwait\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇾"
+msgstr "flagga: Caymanöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇰🇿"
+msgstr "flagga: Kazakstan\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇦"
+msgstr "flagga: Laos\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇧"
+msgstr "flagga: Libanon\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇨"
+msgstr "flagga: S:t Lucia\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇮"
+msgstr "flagga: Liechtenstein\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇰"
+msgstr "flagga: Sri Lanka\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇷"
+msgstr "flagga: Liberia\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇸"
+msgstr "flagga: Lesotho\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇹"
+msgstr "flagga: Litauen\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇺"
+msgstr "flagga: Luxemburg\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇻"
+msgstr "flagga: Lettland\nflagga"
+
+msgctxt "emoji"
+msgid "🇱🇾"
+msgstr "flagga: Libyen\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇦"
+msgstr "flagga: Marocko\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇨"
+msgstr "flagga: Monaco\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇩"
+msgstr "flagga: Moldavien\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇪"
+msgstr "flagga: Montenegro\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇫"
+msgstr "flagga: Saint-Martin\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇬"
+msgstr "flagga: Madagaskar\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇭"
+msgstr "flagga: Marshallöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇰"
+msgstr "flagga: Nordmakedonien\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇱"
+msgstr "flagga: Mali\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇲"
+msgstr "flagga: Myanmar (Burma)\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇳"
+msgstr "flagga: Mongoliet\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇴"
+msgstr "flagga: Macao SAR\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇵"
+msgstr "flagga: Nordmarianerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇶"
+msgstr "flagga: Martinique\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇷"
+msgstr "flagga: Mauretanien\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇸"
+msgstr "flagga: Montserrat\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇹"
+msgstr "flagga: Malta\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇺"
+msgstr "flagga: Mauritius\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇻"
+msgstr "flagga: Maldiverna\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇼"
+msgstr "flagga: Malawi\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇽"
+msgstr "flagga: Mexiko\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇾"
+msgstr "flagga: Malaysia\nflagga"
+
+msgctxt "emoji"
+msgid "🇲🇿"
+msgstr "flagga: Moçambique\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇦"
+msgstr "flagga: Namibia\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇨"
+msgstr "flagga: Nya Kaledonien\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇪"
+msgstr "flagga: Niger\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇫"
+msgstr "flagga: Norfolkön\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇬"
+msgstr "flagga: Nigeria\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇮"
+msgstr "flagga: Nicaragua\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇱"
+msgstr "flagga: Nederländerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇴"
+msgstr "flagga: Norge\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇵"
+msgstr "flagga: Nepal\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇷"
+msgstr "flagga: Nauru\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇺"
+msgstr "flagga: Niue\nflagga"
+
+msgctxt "emoji"
+msgid "🇳🇿"
+msgstr "flagga: Nya Zeeland\nflagga"
+
+msgctxt "emoji"
+msgid "🇴🇲"
+msgstr "flagga: Oman\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇦"
+msgstr "flagga: Panama\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇪"
+msgstr "flagga: Peru\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇫"
+msgstr "flagga: Franska Polynesien\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇬"
+msgstr "flagga: Papua Nya Guinea\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇭"
+msgstr "flagga: Filippinerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇰"
+msgstr "flagga: Pakistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇱"
+msgstr "flagga: Polen\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇲"
+msgstr "flagga: S:t Pierre och Miquelon\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇳"
+msgstr "flagga: Pitcairnöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇷"
+msgstr "flagga: Puerto Rico\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇸"
+msgstr "flagga: Palestinska territorierna\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇹"
+msgstr "flagga: Portugal\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇼"
+msgstr "flagga: Palau\nflagga"
+
+msgctxt "emoji"
+msgid "🇵🇾"
+msgstr "flagga: Paraguay\nflagga"
+
+msgctxt "emoji"
+msgid "🇶🇦"
+msgstr "flagga: Qatar\nflagga"
+
+msgctxt "emoji"
+msgid "🇷🇪"
+msgstr "flagga: Réunion\nflagga"
+
+msgctxt "emoji"
+msgid "🇷🇴"
+msgstr "flagga: Rumänien\nflagga"
+
+msgctxt "emoji"
+msgid "🇷🇸"
+msgstr "flagga: Serbien\nflagga"
+
+msgctxt "emoji"
+msgid "🇷🇺"
+msgstr "flagga: Ryssland\nflagga"
+
+msgctxt "emoji"
+msgid "🇷🇼"
+msgstr "flagga: Rwanda\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇦"
+msgstr "flagga: Saudiarabien\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇧"
+msgstr "flagga: Salomonöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇨"
+msgstr "flagga: Seychellerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇩"
+msgstr "flagga: Sudan\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇪"
+msgstr "flagga: Sverige\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇬"
+msgstr "flagga: Singapore\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇭"
+msgstr "flagga: S:t Helena\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇮"
+msgstr "flagga: Slovenien\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇯"
+msgstr "flagga: Svalbard och Jan Mayen\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇰"
+msgstr "flagga: Slovakien\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇱"
+msgstr "flagga: Sierra Leone\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇲"
+msgstr "flagga: San Marino\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇳"
+msgstr "flagga: Senegal\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇴"
+msgstr "flagga: Somalia\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇷"
+msgstr "flagga: Surinam\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇸"
+msgstr "flagga: Sydsudan\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇹"
+msgstr "flagga: São Tomé och Príncipe\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇻"
+msgstr "flagga: El Salvador\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇽"
+msgstr "flagga: Sint Maarten\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇾"
+msgstr "flagga: Syrien\nflagga"
+
+msgctxt "emoji"
+msgid "🇸🇿"
+msgstr "flagga: Eswatini\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇦"
+msgstr "flagga: Tristan da Cunha\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇨"
+msgstr "flagga: Turks- och Caicosöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇩"
+msgstr "flagga: Tchad\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇫"
+msgstr "flagga: Franska sydterritorierna\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇬"
+msgstr "flagga: Togo\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇭"
+msgstr "flagga: Thailand\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇯"
+msgstr "flagga: Tadzjikistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇰"
+msgstr "flagga: Tokelauöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇱"
+msgstr "flagga: Östtimor\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇲"
+msgstr "flagga: Turkmenistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇳"
+msgstr "flagga: Tunisien\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇴"
+msgstr "flagga: Tonga\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇷"
+msgstr "flagga: Turkiet\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇹"
+msgstr "flagga: Trinidad och Tobago\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇻"
+msgstr "flagga: Tuvalu\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇼"
+msgstr "flagga: Taiwan\nflagga"
+
+msgctxt "emoji"
+msgid "🇹🇿"
+msgstr "flagga: Tanzania\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇦"
+msgstr "flagga: Ukraina\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇬"
+msgstr "flagga: Uganda\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇲"
+msgstr "flagga: USA:s yttre öar\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇳"
+msgstr "flagga: Förenta Nationerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇸"
+msgstr "flagga: USA\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇾"
+msgstr "flagga: Uruguay\nflagga"
+
+msgctxt "emoji"
+msgid "🇺🇿"
+msgstr "flagga: Uzbekistan\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇦"
+msgstr "flagga: Vatikanstaten\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇨"
+msgstr "flagga: S:t Vincent och Grenadinerna\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇪"
+msgstr "flagga: Venezuela\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇬"
+msgstr "flagga: Brittiska Jungfruöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇮"
+msgstr "flagga: Amerikanska Jungfruöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇳"
+msgstr "flagga: Vietnam\nflagga"
+
+msgctxt "emoji"
+msgid "🇻🇺"
+msgstr "flagga: Vanuatu\nflagga"
+
+msgctxt "emoji"
+msgid "🇼🇫"
+msgstr "flagga: Wallis- och Futunaöarna\nflagga"
+
+msgctxt "emoji"
+msgid "🇼🇸"
+msgstr "flagga: Samoa\nflagga"
+
+msgctxt "emoji"
+msgid "🇽🇰"
+msgstr "flagga: Kosovo\nflagga"
+
+msgctxt "emoji"
+msgid "🇾🇪"
+msgstr "flagga: Jemen\nflagga"
+
+msgctxt "emoji"
+msgid "🇾🇹"
+msgstr "flagga: Mayotte\nflagga"
+
+msgctxt "emoji"
+msgid "🇿🇦"
+msgstr "flagga: Sydafrika\nflagga"
+
+msgctxt "emoji"
+msgid "🇿🇲"
+msgstr "flagga: Zambia\nflagga"
+
+msgctxt "emoji"
+msgid "🇿🇼"
+msgstr "flagga: Zimbabwe\nflagga"
+
+msgctxt "emoji"
+msgid "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+msgstr "flagga: England\nflagga"
+
+msgctxt "emoji"
+msgid "🏴󠁧󠁢󠁳󠁣󠁴󠁿"
+msgstr "flagga: Skottland\nflagga"
+
+msgctxt "emoji"
+msgid "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
+msgstr "flagga: Wales\nflagga"
+
+msgctxt "compared emoji"
+msgid "Dog"
+msgstr "Hund"
+
+msgctxt "compared emoji"
+msgid "Cat"
+msgstr "Katt"
+
+msgctxt "compared emoji"
+msgid "Lion"
+msgstr "Lejon"
+
+msgctxt "compared emoji"
+msgid "Horse"
+msgstr "Häst"
+
+msgctxt "compared emoji"
+msgid "Unicorn"
+msgstr "Enhörning"
+
+msgctxt "compared emoji"
+msgid "Pig"
+msgstr "Gris"
+
+msgctxt "compared emoji"
+msgid "Elephant"
+msgstr "Elefant"
+
+msgctxt "compared emoji"
+msgid "Rabbit"
+msgstr "Kanin"
+
+msgctxt "compared emoji"
+msgid "Panda"
+msgstr "Panda"
+
+msgctxt "compared emoji"
+msgid "Rooster"
+msgstr "Tupp"
+
+msgctxt "compared emoji"
+msgid "Penguin"
+msgstr "Pingvin"
+
+msgctxt "compared emoji"
+msgid "Turtle"
+msgstr "Sköldpadda"
+
+msgctxt "compared emoji"
+msgid "Fish"
+msgstr "Fisk"
+
+msgctxt "compared emoji"
+msgid "Octopus"
+msgstr "Bläckfisk"
+
+msgctxt "compared emoji"
+msgid "Butterfly"
+msgstr "Fjäril"
+
+msgctxt "compared emoji"
+msgid "Flower"
+msgstr "Blomma"
+
+msgctxt "compared emoji"
+msgid "Tree"
+msgstr "Träd"
+
+msgctxt "compared emoji"
+msgid "Cactus"
+msgstr "Kaktus"
+
+msgctxt "compared emoji"
+msgid "Mushroom"
+msgstr "Svamp"
+
+msgctxt "compared emoji"
+msgid "Globe"
+msgstr "Jordklot"
+
+msgctxt "compared emoji"
+msgid "Moon"
+msgstr "Måne"
+
+msgctxt "compared emoji"
+msgid "Cloud"
+msgstr "Moln"
+
+msgctxt "compared emoji"
+msgid "Fire"
+msgstr "Eld"
+
+msgctxt "compared emoji"
+msgid "Banana"
+msgstr "Banan"
+
+msgctxt "compared emoji"
+msgid "Apple"
+msgstr "Äpple"
+
+msgctxt "compared emoji"
+msgid "Strawberry"
+msgstr "Jordgubbe"
+
+msgctxt "compared emoji"
+msgid "Corn"
+msgstr "Majs"
+
+msgctxt "compared emoji"
+msgid "Pizza"
+msgstr "Pizza"
+
+msgctxt "compared emoji"
+msgid "Cake"
+msgstr "Tårta"
+
+msgctxt "compared emoji"
+msgid "Heart"
+msgstr "Hjärta"
+
+msgctxt "compared emoji"
+msgid "Smiley"
+msgstr "Smiley"
+
+msgctxt "compared emoji"
+msgid "Robot"
+msgstr "Robot"
+
+msgctxt "compared emoji"
+msgid "Hat"
+msgstr "Hatt"
+
+msgctxt "compared emoji"
+msgid "Glasses"
+msgstr "Glasögon"
+
+msgctxt "compared emoji"
+msgid "Spanner"
+msgstr "Skruvnyckel"
+
+msgctxt "compared emoji"
+msgid "Santa"
+msgstr "Tomte"
+
+msgctxt "compared emoji"
+msgid "Thumbs Up"
+msgstr "Tummen upp"
+
+msgctxt "compared emoji"
+msgid "Umbrella"
+msgstr "Paraply"
+
+msgctxt "compared emoji"
+msgid "Hourglass"
+msgstr "Timglas"
+
+msgctxt "compared emoji"
+msgid "Clock"
+msgstr "Klocka"
+
+msgctxt "compared emoji"
+msgid "Gift"
+msgstr "Present"
+
+msgctxt "compared emoji"
+msgid "Light Bulb"
+msgstr "Lampa"
+
+msgctxt "compared emoji"
+msgid "Book"
+msgstr "Bok"
+
+msgctxt "compared emoji"
+msgid "Pencil"
+msgstr "Penna"
+
+msgctxt "compared emoji"
+msgid "Paperclip"
+msgstr "Gem"
+
+msgctxt "compared emoji"
+msgid "Scissors"
+msgstr "Sax"
+
+msgctxt "compared emoji"
+msgid "Lock"
+msgstr "Lås"
+
+msgctxt "compared emoji"
+msgid "Key"
+msgstr "Nyckel"
+
+msgctxt "compared emoji"
+msgid "Hammer"
+msgstr "Hammare"
+
+msgctxt "compared emoji"
+msgid "Telephone"
+msgstr "Telefon"
+
+msgctxt "compared emoji"
+msgid "Flag"
+msgstr "Flagga"
+
+msgctxt "compared emoji"
+msgid "Train"
+msgstr "Tåg"
+
+msgctxt "compared emoji"
+msgid "Bicycle"
+msgstr "Cykel"
+
+msgctxt "compared emoji"
+msgid "Aeroplane"
+msgstr "Flygplan"
+
+msgctxt "compared emoji"
+msgid "Rocket"
+msgstr "Raket"
+
+msgctxt "compared emoji"
+msgid "Trophy"
+msgstr "Trofé"
+
+msgctxt "compared emoji"
+msgid "Ball"
+msgstr "Boll"
+
+msgctxt "compared emoji"
+msgid "Guitar"
+msgstr "Gitarr"
+
+msgctxt "compared emoji"
+msgid "Trumpet"
+msgstr "Trumpet"
+
+msgctxt "compared emoji"
+msgid "Bell"
+msgstr "Bjällra"
+
+msgctxt "compared emoji"
+msgid "Anchor"
+msgstr "Ankare"
+
+msgctxt "compared emoji"
+msgid "Headphones"
+msgstr "Hörlurar"
+
+msgctxt "compared emoji"
+msgid "Folder"
+msgstr "Mapp"
+
+msgctxt "compared emoji"
+msgid "Pin"
+msgstr "Häftstift"

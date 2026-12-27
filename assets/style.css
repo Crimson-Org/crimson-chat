@@ -1,0 +1,1608 @@
+/* Crimson Chat, a messenger look in the Crimson palette, the same as Crimson IRC's */
+
+/* The user picks --text-size and --text-font, and what is read the most is a little larger. An emoji on its own is a
+ * picture, whose size stays */
+:root {
+	--message-size: calc(var(--text-size) * 1.0625);
+}
+
+/* libadwaita gives each of these the font of the computer again */
+window,
+popover,
+tooltip {
+	font-family: var(--text-font, initial);
+	font-size: var(--text-size);
+}
+
+/* libadwaita gives each of these a size of its own, which is too small to read for secondary text */
+.subtitle,
+.caption,
+.caption-heading,
+.dim-label,
+.monospace {
+	font-size: var(--text-size);
+}
+
+/* The tabs of a dialog have a room of their own, which larger words do not fit */
+viewswitcher {
+	font-size: min(var(--text-size), 16px);
+}
+
+/* Fonts differ in how much room they take over and below their letters */
+.font-name {
+	line-height: 1.5em;
+}
+
+/* Two lines of text need a taller bar than libadwaita's */
+headerbar {
+	min-height: 56px;
+}
+
+headerbar.title-bar {
+	box-shadow: none;
+}
+
+.welcome-page {
+	background-color: var(--chat-wall);
+}
+
+/* The row with the keyboard has the outline, never the whole list, which has it for a moment as a menu opens */
+listview {
+	outline: none;
+}
+
+/* A menu gives its first item the keyboard as it opens, which only shows to someone who uses the keyboard */
+popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
+	background: none;
+}
+
+/* The chat list keeps Telegram's rhythm: a large picture, a bold name, and a quiet second line */
+.chat-list > row {
+	padding: 0;
+}
+
+/* The chat list takes the colours every Crimson app gives its sidebars */
+.chat-column,
+.chat-list {
+	background-color: var(--sidebar-bg-color);
+	color: var(--sidebar-fg-color);
+}
+
+.chat-row {
+	padding: 8px 6px;
+}
+
+.summary-row {
+	padding: 6px 12px;
+}
+
+.chat-name {
+	font-size: calc(var(--text-size) * 1.125);
+	font-weight: bold;
+}
+
+.chat-row.compact {
+	padding: 4px 6px;
+}
+
+/* The user is in none of these yet, so they stay quieter than the chats */
+.chat-row.compact .chat-name {
+	font-size: var(--message-size);
+	font-weight: normal;
+}
+
+/* The rooms to join sit on the bottom edge of the chat list, below a line where the chats end */
+.more-rooms {
+	border-top: 1px solid alpha(currentColor, 0.12);
+}
+
+.more-rooms > button {
+	padding: 10px 18px;
+	border-radius: 0;
+	font-weight: bold;
+}
+
+.more-rooms > button > box {
+	opacity: 0.6;
+}
+
+.chat-preview {
+	font-size: var(--message-size);
+}
+
+.chat-time,
+.chat-preview {
+	opacity: 0.6;
+}
+
+.chat-time {
+	font-size: var(--text-size);
+	font-feature-settings: "tnum";
+}
+
+/* The header row takes no room of its own, so the user's own chats, which have no title, start at the top */
+.chat-list > header {
+	min-height: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.chat-section {
+	padding: 12px 6px 4px 12px;
+}
+
+.chat-section > label {
+	font-weight: bold;
+	opacity: 0.6;
+}
+
+/* Show all reads as a quiet link in the accent colour, at the section title's size */
+.chat-section-more {
+	min-height: 0;
+	padding: 2px 8px;
+	font-weight: bold;
+	color: var(--accent-color);
+}
+
+/* A muted chat still counts its messages, in grey */
+.chat-badge.muted {
+	background: color-mix(in srgb, var(--window-fg-color) 35%, var(--window-bg-color));
+	color: var(--window-bg-color);
+}
+
+.chat-preview.action {
+	color: color-mix(in srgb, var(--accent-color) 35%, var(--sidebar-fg-color));
+}
+
+.chat-preview.draft {
+	color: var(--accent-color);
+}
+
+.chat-preview.typing {
+	color: var(--accent-color);
+	opacity: 1;
+}
+
+.chat-badge {
+	min-width: 12px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--accent-bg-color);
+	color: var(--accent-fg-color);
+	font-size: var(--text-size);
+	font-weight: bold;
+}
+
+/* Messages sit in bubbles, one's own on the right in a color of their own, as in Telegram */
+/* The avatars of who writes hop in the strip below the newest message, which is always there so nothing moves */
+.conversation {
+	background: none;
+	padding-bottom: 28px;
+}
+
+.conversation.gliding {
+	transition: padding-bottom 200ms ease-out;
+}
+
+/* The button of the message put aside never covers the newest message */
+.conversation.has-aside {
+	padding-bottom: calc(16px + var(--floating-button-size) + 20px);
+}
+
+.conversation > row {
+	padding: 0;
+}
+
+.message-row {
+	padding: 8px 14px 0 8px;
+}
+
+/* The first message of an open thread heads it on a band of its own, over the count of replies */
+.message-row.thread-root {
+	padding-top: 12px;
+	margin-bottom: 8px;
+	background: alpha(currentColor, 0.04);
+	box-shadow: inset 0 -1px alpha(currentColor, 0.1);
+}
+
+.thread-head {
+	margin-top: 10px;
+	margin-bottom: 6px;
+	font-weight: bold;
+	background: var(--note-bg);
+	color: var(--note-fg);
+}
+
+/* A sender's run of messages sits close together, and its bubbles keep their round corners only on the outside */
+.message-row.continues {
+	padding-top: 2px;
+}
+
+.message-bubble.continues {
+	border-top-left-radius: var(--bubble-joined);
+}
+
+.message-bubble.continued {
+	border-bottom-left-radius: var(--bubble-joined);
+}
+
+.message-bubble.own.continues {
+	border-top-left-radius: var(--bubble-round);
+	border-top-right-radius: var(--bubble-joined);
+}
+
+.message-bubble.own.continued {
+	border-bottom-left-radius: var(--bubble-round);
+	border-bottom-right-radius: var(--bubble-joined);
+}
+
+/* The last bubble of a run flows into its tail */
+.message-bubble:not(.continued):not(.own) {
+	border-bottom-left-radius: 0;
+}
+
+.message-bubble.own:not(.continued) {
+	border-bottom-right-radius: 0;
+}
+
+.message-tail {
+	color: var(--bubble-other);
+}
+
+.message-tail.own {
+	color: var(--bubble-own);
+}
+
+.message-tail.own > image {
+	-gtk-icon-transform: scaleX(-1);
+}
+
+.message-check {
+	opacity: 0;
+	transition: opacity 200ms;
+}
+
+.selecting .message-check {
+	opacity: 1;
+}
+
+.message-line {
+	transition: transform 200ms;
+}
+
+.selecting .message-line.own {
+	transform: translateX(-36px);
+}
+
+/* The bubble and its tail take the tint through the colours they already share */
+.message-row.selected {
+	--bubble-own: color-mix(in srgb, var(--accent-bg-color) 45%, var(--view-bg-color));
+	--bubble-other: var(--bubble-own);
+}
+
+.message-text {
+	/* The text can be selected but never typed in */
+	caret-color: transparent;
+	font-size: var(--message-size);
+}
+
+.message-text.emoji-only {
+	font-size: 40px;
+}
+
+/* The size that Noto Color Emoji has its pictures in, so they show sharp */
+.bare .message-text.emoji-only {
+	font-size: 109px;
+	filter: drop-shadow(var(--message-shadow));
+}
+
+/* A message that names the user stands out by its edge */
+.message-bubble.mentioned {
+	box-shadow: inset 3px 0 var(--accent-bg-color), var(--message-shadow);
+}
+
+.avatar-button {
+	padding: 0;
+}
+
+/* What lies behind the chats, in the theme's color or in the user's own. The app reads the text color, which shows
+ * nowhere, to cut a pattern out of the same color */
+wall {
+	--theme-wall: var(--chat-wall);
+	--wall-color: var(--own-wall, var(--theme-wall));
+	/* Seen on a wall that is almost black too */
+	--pill-bg: rgba(60, 60, 60, 0.75);
+	--note-bg: transparent;
+	--note-fg: alpha(var(--window-fg-color), 0.55);
+	background-color: var(--wall-color);
+	color: var(--wall-color);
+}
+
+/* The lines glow on a wall that is almost black in a dark theme, while a light one stays as light as it is */
+wall.pattern-wall {
+	--theme-wall: oklch(from var(--chat-wall) calc(l * 1.15 - 0.14) c h);
+}
+
+wall > * {
+	/* Code keeps the look of the theme in the user's own messages too */
+	--code-fg: var(--view-fg-color);
+	--code-accent: var(--accent-color);
+	color: var(--window-fg-color);
+}
+
+wall.blended-messages {
+	--bubble-own: var(--message-color);
+}
+
+/* The colors of a theme may not show on the user's own, so everything on these takes the color of the words */
+wall.blended-messages .message-bubble.tinted {
+	--window-fg-color: var(--message-words);
+	--view-fg-color: var(--message-words);
+	--accent-color: var(--message-words);
+	--accent-bg-color: var(--message-words);
+	--accent-fg-color: var(--message-color);
+	color: var(--message-words);
+}
+
+wall.blended-messages .tinted .message-meta {
+	opacity: 0.8;
+}
+
+wall.blended-messages .tinted .message-meta.error {
+	color: inherit;
+	opacity: 1;
+}
+
+wall.blended-messages .tinted .message-reaction.own {
+	background: color-mix(in srgb, var(--message-words) 12%, transparent);
+}
+
+/* On a color, a pattern or a picture of the user's own, all that lies straight on the wall has a dark pill, which
+ * reads well on any of them */
+wall.own-look {
+	--note-bg: var(--pill-bg);
+	--note-fg: #ffffff;
+}
+
+.plain-wall {
+	background-color: var(--chat-wall);
+}
+
+/* A faint line parts the chat from the list beside it, ending where the composer's own line takes over */
+.content-pane wall > *,
+.content-pane .plain-wall {
+	box-shadow: inset 1px 0 var(--divider);
+}
+
+wall .typing-face {
+	box-shadow: 0 0 0 2px var(--wall-color), var(--message-shadow);
+}
+
+.wall-note {
+	border-radius: 999px;
+}
+
+label.wall-note {
+	padding: 2px 12px;
+}
+
+wall.own-look .wall-note {
+	background: var(--note-bg);
+	color: var(--note-fg);
+}
+
+/* A spinner fills its own box, so its note reaches past it */
+wall.own-look .loading-spinner.wall-note {
+	box-shadow: 0 0 0 8px var(--note-bg);
+}
+
+/* What belongs to a message without a bubble, straight on the wall */
+wall.own-look .bare .message-sender,
+wall.own-look .bare .message-reaction {
+	background: var(--note-bg);
+	color: var(--note-fg);
+}
+
+wall.own-look .bare .message-sender {
+	padding: 0 8px;
+	border-radius: 999px;
+}
+
+wall.own-look .bare .message-reaction.own {
+	background: color-mix(in srgb, var(--accent-bg-color) 50%, var(--note-bg));
+}
+
+.wall-row {
+	padding: 0;
+}
+
+.wall-sample {
+	padding: 6px 12px 14px;
+}
+
+/* A locked message is no message yet, so it reads as a note from the app, never as words someone wrote: centered,
+ * italic and in a dashed frame, and a click opens the guide that unlocks it */
+.message-locked {
+	min-height: 0;
+	background: var(--note-bg);
+	color: var(--note-fg);
+	margin: 4px 0;
+	padding: 4px 12px;
+	border: 1px dashed alpha(currentColor, 0.5);
+	border-radius: 999px;
+	font-style: italic;
+}
+
+.message-bubble {
+	padding: 7px 12px 5px;
+	border-radius: var(--bubble-round);
+	background: var(--bubble-other);
+	box-shadow: var(--message-shadow);
+	margin-right: 64px;
+}
+
+.message-bubble.own {
+	background: var(--bubble-own);
+	margin-right: 0;
+	margin-left: 64px;
+}
+
+.bare {
+	margin: 10px 0;
+}
+
+.bare .message-picture {
+	background: none;
+}
+
+.bare .message-picture-button {
+	filter: drop-shadow(var(--message-shadow));
+}
+
+.bare > .message-bubble {
+	padding: 0 4px;
+	background: none;
+	box-shadow: none;
+}
+
+.bare .message-meta {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--pill-bg);
+	opacity: 1;
+}
+
+.bare .message-meta:not(.error) {
+	color: #ffffff;
+}
+
+.message-avatar {
+	margin-right: 2px;
+}
+
+.message-avatar avatar {
+	border-radius: 999px;
+	box-shadow: var(--message-shadow);
+}
+
+.link-card {
+	min-height: 0;
+	margin: 4px 0 2px;
+	padding: 8px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--accent-bg-color) 8%, transparent);
+	font-weight: normal;
+}
+
+.link-card:hover {
+	background: color-mix(in srgb, var(--accent-bg-color) 14%, transparent);
+}
+
+.link-picture {
+	border-radius: 6px;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.link-picture image {
+	opacity: 0.6;
+}
+
+/* Room for a title and two lines below it */
+.link-page {
+	min-height: calc(var(--text-size) * 3.72);
+}
+
+.link-title {
+	font-size: var(--text-size);
+	line-height: 1.35em;
+	font-weight: bold;
+}
+
+.link-detail {
+	font-size: calc(var(--text-size) * 0.875);
+	line-height: 1.35em;
+	opacity: 0.75;
+}
+
+.message-sender {
+	font-weight: bold;
+	color: var(--accent-color);
+	font-size: var(--text-size);
+}
+
+/* A quote of the message a reply answers, marked by a bar in the accent color */
+.message-reply {
+	margin: 2px 0 4px;
+	padding: 2px 8px;
+	border-left: 3px solid var(--accent-color);
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--accent-bg-color) 8%, transparent);
+}
+
+/* A quote inside the text, with as much room above it as below */
+.message-quote {
+	margin: 10px 0;
+}
+
+/* The tint shows where the box ends in a bubble of the same color */
+.code-box {
+	margin: 10px 0;
+	border-left: 3px solid var(--code-accent, var(--accent-color));
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--code-fg, var(--view-fg-color)) 5%, var(--view-bg-color));
+	color: var(--code-fg, var(--view-fg-color));
+}
+
+.code-header {
+	padding: 2px 2px 0 8px;
+}
+
+.code-header > * {
+	opacity: 0.6;
+}
+
+.code-header > button:hover,
+.code-header > button:focus-visible {
+	opacity: 1;
+}
+
+.code-language {
+	font-size: calc(var(--text-size) * 0.875);
+}
+
+.code-header button {
+	min-width: 28px;
+	min-height: 28px;
+	padding: 0;
+}
+
+.message-code {
+	caret-color: transparent;
+	padding: 0 8px 8px;
+	font-family: monospace;
+	font-size: var(--text-size);
+}
+
+.message-table-scroller {
+	margin: 6px 0;
+}
+
+/* A table stands in lines of the colour of its words, so it fits a bubble of any colour */
+.message-table {
+	border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	border-radius: 8px;
+}
+
+.message-cell {
+	padding: 6px 10px;
+}
+
+.message-cell.below {
+	border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.message-cell.beside {
+	border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.message-cell.table-heading {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.table-heading,
+.message-cell.table-heading .message-text {
+	font-weight: bold;
+}
+
+.table-editor {
+	padding: 12px;
+}
+
+.table-editor placeholder {
+	font-weight: normal;
+}
+
+.table-editor .spare:not(:focus-within) {
+	opacity: 0.5;
+}
+
+.message-reply-sender {
+	font-weight: bold;
+	font-size: var(--text-size);
+	color: var(--accent-color);
+}
+
+.message-reply-text {
+	caret-color: transparent;
+	font-size: var(--text-size);
+	opacity: 0.75;
+}
+
+/* A sticker that waits has no bubble to stand out from the wall */
+.bare .covered .message-picture {
+	background: var(--bubble-other);
+}
+
+/* A picture fills its part of the bubble with rounded corners, on a tint while its bytes arrive */
+.message-picture {
+	margin: 2px 0;
+	border-radius: 10px;
+	background: var(--shade-color);
+}
+
+.message-picture-button {
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 10px;
+	background: none;
+}
+
+.sound-wave {
+	border-radius: 6px;
+}
+
+.sound-wave:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+}
+
+.picture-grid {
+	padding: 0 10px 10px;
+}
+
+.picture-grid > child {
+	padding: 2px;
+}
+
+.picture-grid .message-picture {
+	margin: 0;
+}
+
+.video-badge {
+	padding: 8px;
+	border-radius: 999px;
+}
+
+/* What is on its way to the server is muted, with how far it got in its corner */
+.upload-veil {
+	margin: 2px 0;
+	border-radius: 10px;
+	background: alpha(var(--window-bg-color), 0.5);
+}
+
+.upload-size {
+	margin: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: var(--text-size);
+}
+
+.upload-ring {
+	padding: 0;
+	min-width: 0;
+	min-height: 0;
+}
+
+.upload-ring image {
+	opacity: 0;
+	transition: opacity 150ms;
+}
+
+.upload-area:hover .upload-ring image,
+.upload-ring:focus-visible image {
+	opacity: 1;
+}
+
+/* A file reads as one tile: its kind, name and size, and a way to save it */
+.message-file {
+	margin: 2px 0;
+	padding: 6px 4px 6px 8px;
+	border-radius: 10px;
+	background: var(--shade-color);
+}
+
+.message-file-name {
+	font-weight: bold;
+	font-size: var(--text-size);
+}
+
+.message-file-size {
+	font-size: var(--text-size);
+	opacity: 0.65;
+}
+
+.poll {
+	margin-top: 2px;
+}
+
+.poll-question {
+	font-size: var(--message-size);
+	font-weight: bold;
+}
+
+.poll-answer {
+	padding: 6px 10px;
+	font-size: var(--text-size);
+	font-weight: normal;
+	background: var(--shade-color);
+}
+
+/* The mark sits on the middle of the answer's first line */
+.poll-answer image {
+	margin-top: 3px;
+}
+
+.poll-answer.winner {
+	font-weight: bold;
+}
+
+.message-reactions {
+	margin-top: 4px;
+}
+
+.message-reaction {
+	min-height: 0;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: var(--text-size);
+	background: var(--shade-color);
+}
+
+.message-reaction.own {
+	background: color-mix(in srgb, var(--accent-bg-color) 30%, transparent);
+	box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+
+.message-thread {
+	min-height: 0;
+	margin: 2px 0 0 -8px;
+	padding: 2px 8px;
+	font-size: var(--text-size);
+	font-weight: bold;
+	color: var(--accent-color);
+}
+
+.message-meta {
+	font-size: var(--text-size);
+	opacity: 0.55;
+	font-feature-settings: "tnum";
+}
+
+.message-meta.error {
+	opacity: 1;
+}
+
+/* As plain as the time beside it until the pointer is on it */
+.message-edited {
+	min-height: 0;
+	min-width: 0;
+	padding: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+
+.message-edited:hover,
+.message-edited:active {
+	background: none;
+}
+
+.message-edited:hover label {
+	text-decoration: underline;
+}
+
+.message-version {
+	padding: 10px 12px;
+}
+
+/* The corners stay clear of the text when it takes several lines */
+.message-day,
+.message-marker,
+.message-change,
+.thread-head {
+	padding: 4px 14px;
+	border-radius: 16px;
+	font-size: var(--text-size);
+}
+
+/* Days float as soft pills on the wall */
+.message-day,
+.message-marker {
+	margin: 8px 0;
+	font-weight: bold;
+	background: var(--note-bg);
+	color: var(--note-fg);
+}
+
+/* A band across the chat, so nobody takes it for a day */
+.message-marker.lit {
+	background: oklch(from var(--accent-bg-color) 0.42 c h / 0.8);
+	color: #ffffff;
+}
+
+/* It lies on messages, so it has a pill on every wall */
+.message-day.floating {
+	--note-bg: var(--pill-bg);
+	--note-fg: #ffffff;
+	box-shadow: var(--message-shadow);
+}
+
+button.message-day {
+	min-height: 0;
+}
+
+button.message-day:hover {
+	background: color-mix(in srgb, var(--note-bg), currentColor 15%);
+}
+
+/* Room changes read as quiet lines, so the eye goes to the messages */
+.message-change {
+	margin: 1px 0;
+	background: var(--note-bg);
+	color: var(--note-fg);
+}
+
+/* Code that was copied is a link that was visited */
+.message-text link:visited {
+	color: var(--accent-color);
+}
+
+.code-box link {
+	color: var(--code-accent, var(--accent-color));
+}
+
+.message-change link {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The rail of spaces down the side of the list */
+.rail {
+	background-color: var(--rail-bg);
+	min-width: 76px;
+	border-right: 1px solid var(--divider);
+}
+
+/* More spaces below or above fade out at the rail's edge, rather than stopping at a cut */
+.rail > undershoot.top,
+.rail > undershoot.bottom {
+	min-height: 32px;
+}
+
+.rail > undershoot.top {
+	background: linear-gradient(to bottom, var(--rail-bg), transparent);
+}
+
+.rail > undershoot.bottom {
+	background: linear-gradient(to top, var(--rail-bg), transparent);
+}
+
+.rail.waits-above > undershoot.top {
+	background: linear-gradient(to bottom, color-mix(in srgb, var(--accent-bg-color) 45%, transparent), transparent);
+}
+
+.rail.waits-below > undershoot.bottom {
+	background: linear-gradient(to top, color-mix(in srgb, var(--accent-bg-color) 45%, transparent), transparent);
+}
+
+.rail-list {
+	background: none;
+	padding: 4px 0;
+}
+
+/* Each row is a 62px square, the 54px ring around the picture plus 4px on every side, with 6px to the next one */
+.rail-list > row {
+	padding: 4px 0;
+	margin: 3px 7px;
+	border-radius: 12px;
+	background: none;
+	box-shadow: none;
+}
+
+.rail-list > row:hover,
+.rail-list > row.has-open-popup {
+	background-color: alpha(currentColor, 0.07);
+}
+
+/* The outline follows the picture rather than the whole row */
+.rail-list > row:focus-visible {
+	outline: none;
+}
+
+.rail-list > row:focus-visible .rail-picture {
+	outline: 2px solid var(--accent-color);
+	outline-offset: -1px;
+}
+
+/* Spaces are rounded squares, so they never read as chats, which are round */
+.rail-picture {
+	padding: 3px;
+	border-radius: 17px;
+}
+
+.rail-list avatar {
+	border-radius: 14px;
+}
+
+/* A waiting sign over the rows keeps clear of their text */
+.over-list {
+	min-height: 24px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: var(--popover-bg-color);
+	box-shadow: 0 1px 6px var(--popover-shade-color);
+}
+
+/* Low priority chats stay quiet beside the colorful spaces */
+.low-priority avatar {
+	background: color-mix(in srgb, var(--window-fg-color) 25%, var(--window-bg-color));
+	color: var(--window-fg-color);
+}
+
+/* What a chat is and how many are in it sit on small pills under its name, the kind in the accent colour */
+.room-fact {
+	padding: 4px 12px;
+	border-radius: 999px;
+	background-color: alpha(currentColor, 0.08);
+	font-size: var(--text-size);
+	font-weight: bold;
+}
+
+.room-fact.kind {
+	color: var(--accent-color);
+	background-color: alpha(var(--accent-bg-color), 0.15);
+}
+
+.room-about {
+	margin-top: 6px;
+}
+
+.room-about > label {
+	opacity: 0.7;
+	line-height: 1.4;
+}
+
+/* A space's page and info show its picture in the rail's rounded square */
+.space-page avatar, .space avatar {
+	border-radius: 28px;
+}
+
+/* The room that a status page leaves around its content */
+.card-page {
+	padding: 24px 12px;
+}
+
+row.space-row avatar {
+	border-radius: 12px;
+}
+
+/* The picked space sits on a filled square with a ring, plain without hovering */
+.rail-list > row:selected {
+	background-color: alpha(currentColor, 0.1);
+}
+
+.rail-list > row:selected .rail-picture {
+	box-shadow: inset 0 0 0 2px alpha(currentColor, 0.25);
+}
+
+.rail-list > row:selected avatar {
+	box-shadow: 0 0 4px alpha(black, 0.45);
+}
+
+/* The count of chats waiting in a space, on a ring in the rail's color where it overlaps the picture. A
+ * circle fits two digits, and GTK adds padding outside the minimum size, so any would stretch it */
+.rail-badge {
+	margin: -6px -10px;
+	padding: 2px;
+	border-radius: 999px;
+	background-color: var(--rail-bg);
+}
+
+/* A count in the accent color for a chat that waits for the user alone, and else a quiet dot */
+.rail-count {
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0 2px;
+	border-radius: 999px;
+	background-color: var(--accent-bg-color);
+	color: var(--accent-fg-color);
+	font-size: var(--text-size);
+	font-weight: bold;
+	font-feature-settings: "tnum";
+}
+
+.rail-badge.quiet {
+	margin: -3px -5px;
+	min-width: 12px;
+	min-height: 12px;
+	padding: 0;
+	background-color: color-mix(in srgb, var(--window-fg-color) 45%, var(--window-bg-color));
+	box-shadow: 0 0 0 2px var(--rail-bg);
+}
+
+.writing-hint {
+	color: alpha(currentColor, 0.45);
+}
+
+.composer-target {
+	padding: 8px 12px 0;
+}
+
+/* The files that wait to be sent, each a square with its picture or its kind and name */
+.attachments {
+	padding: 8px 12px 0;
+}
+
+.attachment {
+	padding: 0;
+	border-radius: 12px;
+}
+
+.attachment-name {
+	padding: 0 6px 6px;
+	font-size: var(--text-size);
+	font-weight: normal;
+}
+
+.attachment-play {
+	padding: 8px;
+	border-radius: 999px;
+}
+
+.attachment-remove {
+	min-width: 28px;
+	min-height: 28px;
+	margin: 4px;
+	padding: 0;
+}
+
+.attachment-quality {
+	min-width: 0;
+	min-height: 24px;
+	margin: 4px;
+	padding: 0 8px;
+	border-radius: 999px;
+	font-size: calc(var(--text-size) * 0.8125);
+}
+
+.attachment-quality:not(:checked) {
+	color: rgb(255 255 255 / 75%);
+}
+
+.attachment-quality:checked {
+	background-color: var(--accent-bg-color);
+	color: var(--accent-fg-color);
+}
+
+.message-menu-reaction {
+	min-width: 0;
+	padding: 4px 6px;
+	font-size: 21px;
+}
+
+.message-menu-item {
+	font-weight: normal;
+	padding-right: 24px;
+}
+
+.message-menu-hint {
+	padding: 6px 17px;
+	font-size: var(--text-size);
+}
+
+/* The composer along the bottom, as in Crimson IRC: set off from the chat by a half see-through dark line with a
+ * faint light one under it, which reads as an edge on any theme. What waits to be sent lies on it too, so it never looks
+ * sent */
+.composer-area {
+	background-color: var(--window-bg-color);
+	border-top: 1px solid rgba(0, 0, 0, 0.5);
+	box-shadow: inset 0 1px alpha(#ffffff, 0.12);
+}
+
+.composer-bar {
+	padding: 8px 12px;
+}
+
+/* A notice keeps clear of the message box and of the buttons that take its place */
+.above-composer > toast {
+	margin-bottom: 72px;
+}
+
+.closed-reason {
+	min-height: 44px;
+}
+
+/* The paperclip reaches into the bar's padding, so its picture lines up with the avatars in the chat */
+.composer-attach {
+	min-width: 44px;
+	min-height: 44px;
+	margin-left: -6px;
+}
+
+.composer-record {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.composer-attach image,
+.composer-record image {
+	-gtk-icon-size: 24px;
+}
+
+.composer-frame {
+	min-height: 44px;
+	border-radius: 22px;
+	background-color: alpha(currentColor, 0.07);
+}
+
+/* Its straight edge would cut across the round corners */
+.composer-frame undershoot {
+	background: none;
+	box-shadow: none;
+}
+
+.composer, .long-text textview {
+	background: none;
+}
+
+/* As large as in the chat, so the preview takes the place of the text without a jump */
+.long-text {
+	font-size: var(--message-size);
+}
+
+.length {
+	padding: 8px 24px;
+}
+
+.long-preview {
+	padding: 12px 24px 24px;
+}
+
+button.emoji {
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	font-size: 26px;
+	font-weight: normal;
+}
+
+button.sticker {
+	min-width: 76px;
+	min-height: 76px;
+	padding: 6px;
+}
+
+button.gif {
+	min-width: 109px;
+	min-height: 109px;
+	padding: 4px;
+}
+
+button.sticker picture, button.gif picture {
+	border-radius: 6px;
+}
+
+button.emoji.chosen, button.sticker.chosen, button.gif.chosen {
+	background: alpha(currentColor, 0.15);
+}
+
+button.tile-section {
+	min-width: 35px;
+	padding: 0;
+}
+
+button.section-switch {
+	font-weight: normal;
+}
+
+button.section-switch:not(:checked):not(:hover) {
+	color: alpha(currentColor, 0.7);
+}
+
+.composer-emoji {
+	margin: 5px;
+}
+
+/* Name colors come last, so they win over the accent color of names. They follow libadwaita's fourteen avatar colors,
+ * so a name has the color of its picture. A quote inside one's own tinted bubble keeps the accent color, which no name
+ * color reads well on */
+.sender-1 { color: #1c71d8; }
+.sender-2 { color: #0e7c86; }
+.sender-3 { color: #26a269; }
+.sender-4 { color: #3a7d28; }
+.sender-5 { color: #946c00; }
+.sender-6 { color: #b35d00; }
+.sender-7 { color: #c64600; }
+.sender-8 { color: #c01c28; }
+.sender-9 { color: #b5267e; }
+.sender-10 { color: #9141ac; }
+.sender-11 { color: #613583; }
+.sender-12 { color: #8a6d4a; }
+.sender-13 { color: #865e3c; }
+.sender-14 { color: #3d3846; }
+
+@media (prefers-color-scheme: dark) {
+	.sender-1 { color: #78aeed; }
+	.sender-2 { color: #7ad9f1; }
+	.sender-3 { color: #8de6b1; }
+	.sender-4 { color: #b5e98a; }
+	.sender-5 { color: #f8e45c; }
+	.sender-6 { color: #ffcb62; }
+	.sender-7 { color: #ffa95a; }
+	.sender-8 { color: #f78773; }
+	.sender-9 { color: #e973ab; }
+	.sender-10 { color: #dc8add; }
+	.sender-11 { color: #a99bf0; }
+	.sender-12 { color: #e3cf9c; }
+	.sender-13 { color: #cdab8f; }
+	.sender-14 { color: #deddda; }
+}
+
+.message-bubble.own .message-reply-sender {
+	color: var(--accent-color);
+}
+
+/* A picture shows on dark, as photos do, over the whole screen with a hint of what is behind */
+.viewer {
+	background: none;
+}
+
+.viewer-frame {
+	background: rgb(32 32 32 / 86%);
+	color: white;
+}
+
+.viewer-button,
+.viewer-bar button {
+	min-width: 40px;
+	min-height: 40px;
+}
+
+.viewer-button {
+	margin: 16px;
+	background: rgb(0 0 0 / 45%);
+}
+
+.viewer-button:hover {
+	background: rgb(60 60 60 / 85%);
+}
+
+/* Bright pictures run under the bar */
+.viewer-bar label,
+.viewer-bar image {
+	text-shadow: 0 0 4px rgb(0 0 0 / 80%);
+	-gtk-icon-shadow: 0 0 4px rgb(0 0 0 / 80%);
+}
+
+.viewer-bar {
+	padding: 36px 16px 14px 20px;
+	background: linear-gradient(to top, rgb(0 0 0 / 45%), transparent);
+}
+
+.chat-title {
+	padding: 2px 10px;
+}
+
+/* A title with nothing to open looks like a plain title */
+.chat-title.inert:hover,
+.chat-title.inert:active {
+	background: none;
+}
+
+.chat-title .subtitle {
+	font-weight: normal;
+}
+
+/* The button has its own room around the text */
+.chat-title .title,
+.chat-title .subtitle {
+	padding: 0;
+}
+
+/* The space beside the button belongs to no widget, so the scrollbar under it takes the mouse */
+/* A scrollbar under the mouse is 16 pixels wide with its margin, and nothing may cover it */
+.corner {
+	margin: 0 24px 16px 0;
+}
+
+.corner.gliding {
+	transition: margin 200ms ease-out;
+}
+
+/* Each corner button that stands over another one leaves room for it */
+.corner.raised,
+.corner.second {
+	margin-bottom: calc(16px + var(--floating-button-size) + 20px);
+}
+
+.corner.second.raised {
+	margin-bottom: calc(16px + (var(--floating-button-size) + 20px) * 2);
+}
+
+.corner-button {
+	min-width: var(--floating-button-size);
+	min-height: var(--floating-button-size);
+	box-shadow: var(--message-shadow);
+}
+
+.counting-button {
+	margin-top: 16px;
+}
+
+/* Messages out of sight count on top of the button that goes to them */
+.corner-count {
+	margin-top: 4px;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0 4px;
+	border-radius: 999px;
+	background-color: var(--accent-bg-color);
+	color: var(--accent-fg-color);
+	font-size: var(--text-size);
+	font-weight: bold;
+}
+
+button.flat.accent {
+	color: var(--accent-color);
+}
+
+/* As long as the fade of what shows in its place */
+.emoji-panel > contents {
+	transition: filter 150ms;
+}
+
+.emoji-panel > arrow {
+	transition: background-color 150ms, border-color 150ms;
+}
+
+/* Without opacity of its own, GTK would not draw what is in it, which the preview shows */
+.emoji-panel.invisible > contents {
+	filter: opacity(0);
+}
+
+.emoji-panel.invisible > arrow {
+	background-color: transparent;
+	border-color: transparent;
+}
+
+/* Looks as the popover does */
+.preview-panel {
+	padding: 8px;
+	border-radius: 14px;
+	background: var(--popover-bg-color);
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 14%);
+}
+
+.emoji-panel button.held {
+	background: var(--accent-bg-color);
+}
+
+/* The panel and the window lie in the dark behind a tile in full size */
+.preview-front {
+	background: rgb(0 0 0 / 60%);
+}
+
+.preview-front picture {
+	border-radius: 12px;
+}
+
+.preview-emoji {
+	font-size: 160px;
+}
+
+.emoji-offer {
+	font-size: 20px;
+}
+
+/* The lines stand over the names of the people, whose buttons have a padding of their own */
+.hover-card-line {
+	padding: 2px 10px;
+}
+
+.hover-card button {
+	min-height: 0;
+	padding: 4px 10px;
+}
+
+.hover-card button > box {
+	font-weight: normal;
+}
+
+.word-popup row {
+	border-radius: 8px;
+	padding: 6px 10px;
+}
+
+.pinned-bar {
+	border-radius: 0;
+	padding: 6px 16px;
+	font-weight: normal;
+	background: var(--view-bg-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* A highlight fades in and stays until the user had the time to see it, such as the line over the new messages, and the
+ * glow across the chat of a message that they jumped to */
+.message-row {
+	transition: background 2000ms;
+}
+
+.message-marker {
+	transition: background 2000ms, color 2000ms;
+}
+
+/* A row that comes in sight with its highlight has no look to change from, so the highlight brings its start along */
+@keyframes glow-in {
+	from {
+		background-color: transparent;
+	}
+}
+
+.message-row.reached,
+.message-marker.lit {
+	animation: glow-in 500ms;
+	transition: none;
+}
+
+.conversation > row:focus-visible {
+	outline: none;
+}
+
+/* The message that the user jumped to, or that has the keyboard, which a click never gives it. GTK hides its own sign
+ * after some seconds, which would lose the user's place */
+.message-row.reached,
+.conversation > row:focus > .message-row {
+	background: color-mix(in srgb, var(--accent-bg-color) 25%, transparent);
+}
+
+/* It shows at once where the keyboard went, and only fades away */
+.conversation > row:focus > .message-row {
+	transition: none;
+}
+
+.verification-emoji {
+	font-size: 40px;
+}
+
+.picture-choice > .picture-button {
+	padding: 0;
+	border-radius: 9999px;
+	background: none;
+	box-shadow: none;
+}
+
+.picture-choice > .picture-badge {
+	opacity: 0;
+	transition: opacity 200ms ease;
+}
+
+.picture-choice:hover > .picture-badge,
+.picture-choice:focus-within > .picture-badge {
+	opacity: 1;
+}
+
+/* The card or panel around a list of people draws the background */
+.people-list {
+	--status-ring: var(--card-bg-color);
+	background: none;
+}
+
+.people-heading {
+	font-weight: bold;
+	opacity: 0.6;
+}
+
+/* Its ring parts the dot from the picture it lies on */
+.status-dot {
+	min-width: 10px;
+	min-height: 10px;
+	border-radius: 999px;
+	background-color: #30a46c;
+	box-shadow: 0 0 0 2px var(--status-ring);
+}
+
+label.active-status,
+.active-status .subtitle {
+	color: color-mix(in srgb, #30a46c 75%, currentColor);
+	opacity: 1;
+}
+
+/* The members beside the chat take the colours of the chat list, across from it */
+.members-panel {
+	background-color: var(--sidebar-bg-color);
+	color: var(--sidebar-fg-color);
+}
+
+/* The first and last members keep the same gap from the ends of the list as from its sides */
+.members-panel .people-list {
+	--status-ring: var(--sidebar-bg-color);
+	padding: 6px 0;
+}
+
+.members-panel .people-list > header {
+	padding: 12px 12px 4px;
+}
+
+.members-panel .people-list > row {
+	margin: 0 6px;
+	padding: 7px 6px;
+	border-radius: 10px;
+}
+
+/* The tiles of a map are light in every theme, and so is what lies on them */
+.map {
+	background: #e0dfdf;
+}
+
+.map-credit {
+	padding: 0 6px;
+	border-top-left-radius: 6px;
+	background: rgb(255 255 255 / 80%);
+	color: #333;
+	font-size: calc(var(--text-size) * 0.8125);
+	font-weight: normal;
+}
+
+.map-note {
+	margin-top: 10px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: rgb(255 255 255 / 80%);
+	color: #333;
+	font-weight: normal;
+}
+
+.map-credit link {
+	color: #0b57d0;
+}
+
+.place-pin {
+	-gtk-icon-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+/* A picture of someone stands out from the map by a white ring */
+.place-face {
+	border: 3px solid white;
+	border-radius: 999px;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+}
+
+.live-badge {
+	margin: 8px;
+	padding: 1px 10px;
+	border-radius: 999px;
+	background: #d6173c;
+	color: white;
+	font-size: var(--text-size);
+	font-weight: bold;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+}
+
+.stop-sharing {
+	margin: 8px;
+	padding: 2px 14px;
+	min-height: 0;
+	border-radius: 999px;
+}

@@ -1,0 +1,3242 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Crimson Chat package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Crimson Chat\n"
+"Report-Msgid-Bugs-To: https://github.com/Crimson-Org/crimson-chat/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid "Show Crimson Chat"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Create Account"
+msgstr ""
+
+msgid "Continue in Your Browser"
+msgstr ""
+
+msgid "Finish signing in on the page that opened."
+msgstr ""
+
+msgid ""
+"The browser could not open.\n"
+"Open it and try again."
+msgstr ""
+
+msgid "Open the Page Again"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Signing in..."
+msgstr ""
+
+msgid "Chats"
+msgstr ""
+
+msgid "Rooms"
+msgstr ""
+
+msgid "Some rooms could not be loaded"
+msgstr ""
+
+msgid "No chats yet"
+msgstr ""
+
+msgid "No rooms in this space yet"
+msgstr ""
+
+msgid "You have not joined any rooms yet"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "No chats or people found"
+msgstr ""
+
+msgid "Public rooms"
+msgstr ""
+
+msgid "Your chats"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "Spaces"
+msgstr ""
+
+msgid "Space"
+msgstr ""
+
+msgid "Show all"
+msgstr ""
+
+msgid "Show fewer"
+msgstr ""
+
+msgctxt "text"
+msgid "Show all"
+msgstr ""
+
+msgid "Show less"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "[LINK...]"
+msgstr ""
+
+msgid "Start hidden in the tray"
+msgstr ""
+
+msgid "More rooms in this space"
+msgstr ""
+
+msgid "More Rooms in This Space"
+msgstr ""
+
+msgid "No more rooms to join"
+msgstr ""
+
+msgid "Loading more rooms"
+msgstr ""
+
+msgid "Searching"
+msgstr ""
+
+msgid "Person"
+msgstr ""
+
+msgid "Send Message"
+msgstr ""
+
+msgid "Public room"
+msgstr ""
+
+msgid "Pick a chat to read it"
+msgstr ""
+
+msgid "Find Chats"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "New Room"
+msgstr ""
+
+msgid "New Space"
+msgstr ""
+
+msgid "Low Priority Chats"
+msgstr ""
+
+msgid "No low priority chats"
+msgstr ""
+
+msgid "Right-click a chat to move it here."
+msgstr ""
+
+msgid "Only the people you invite can join."
+msgstr ""
+
+#, c-format
+msgid "Everyone in %s can join."
+msgstr ""
+
+msgid ""
+"A home for your rooms.\n"
+"Only the people you invite can join."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Creating..."
+msgstr ""
+
+msgid "Room Info"
+msgstr ""
+
+msgid "Chat Info"
+msgstr ""
+
+msgid "Mark as Read"
+msgstr ""
+
+msgid "Space Info"
+msgstr ""
+
+msgid "Newest Messages"
+msgstr ""
+
+msgid "Next Mention"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Asking to Join"
+msgstr ""
+
+msgid "Admins"
+msgstr ""
+
+msgid "Moderators"
+msgstr ""
+
+msgid "Invited"
+msgstr ""
+
+msgid "Banned"
+msgstr ""
+
+#, c-format
+msgid "%s, %u invited"
+msgid_plural "%s, %u invited"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Invite People"
+msgstr ""
+
+msgid "Invite"
+msgstr ""
+
+msgctxt "one person"
+msgid "Invited"
+msgstr ""
+
+msgid "Name or user ID"
+msgstr ""
+
+msgid "Type a name or a user ID."
+msgstr ""
+
+msgid ""
+"Nobody found.\n"
+"Try a full user ID, such as @name:matrix.org."
+msgstr ""
+
+msgid "Leave"
+msgstr ""
+
+msgid "Leave Chat"
+msgstr ""
+
+#, c-format
+msgid "You are no longer in %s"
+msgstr ""
+
+#, c-format
+msgid "%s removed you from %s"
+msgstr ""
+
+#, c-format
+msgid "%s banned you from %s"
+msgstr ""
+
+#, c-format
+msgid "%s took back your invite to %s"
+msgstr ""
+
+#, c-format
+msgid "%s declined your request to join %s"
+msgstr ""
+
+#, c-format
+msgid "Reason: %s"
+msgstr ""
+
+msgid "Leave Room"
+msgstr ""
+
+msgid "Leave Chat?"
+msgstr ""
+
+msgid "Leave Room?"
+msgstr ""
+
+msgid "Leave Space"
+msgstr ""
+
+msgid "Leave Space?"
+msgstr ""
+
+msgid "You will stay in the rooms you joined."
+msgstr ""
+
+msgid ""
+"You are the last member, so the space will be gone for good.\n"
+"You will stay in the rooms you joined."
+msgstr ""
+
+msgid "You are the last member, so the room will be gone for good."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+#, c-format
+msgid "%s, and %u more change"
+msgid_plural "%s, and %u more changes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Reply in thread"
+msgstr ""
+
+msgid "Caption"
+msgstr ""
+
+#. Short for high quality, on a small button over a picture
+msgid "HQ"
+msgstr ""
+
+msgid ""
+"Send this picture exactly as it is, including where it was taken.\n"
+"Without HQ, it is sent smaller and without that place.\n"
+"Right-click to change all pictures."
+msgstr ""
+
+msgid "Send in Full Quality"
+msgstr ""
+
+msgid "Send All in Full Quality"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+#. How dates are written, such as 3 May, 3 May 2026 and 17:06 on 3 May
+#, no-c-format
+msgid "%-d %B"
+msgstr ""
+
+#, no-c-format
+msgid "%-d %B %Y"
+msgstr ""
+
+#, no-c-format
+msgid "%-d %b"
+msgstr ""
+
+#, no-c-format
+msgid "%-d %b %Y"
+msgstr ""
+
+#, no-c-format
+msgid "%H:%M on %-d %B"
+msgstr ""
+
+#, no-c-format
+msgid "%H:%M on %-d %B %Y"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid "Sign Out?"
+msgstr ""
+
+msgid ""
+"Your chats stay on the server.\n"
+"To read old messages on a new computer, you need your recovery key."
+msgstr ""
+
+msgid ""
+"This is your only signed-in device.\n"
+"If you sign out, you can never read your old messages again."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "About Crimson Chat"
+msgstr ""
+
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+msgid "Find a Chat"
+msgstr ""
+
+msgid "Previous Chat"
+msgstr ""
+
+msgid "Next Chat"
+msgstr ""
+
+msgid "Go to the Messages"
+msgstr ""
+
+msgid "Show or Hide the Members"
+msgstr ""
+
+msgid "Larger Text"
+msgstr ""
+
+msgid "Smaller Text"
+msgstr ""
+
+msgid "Normal Text Size"
+msgstr ""
+
+msgid "Close the Window"
+msgstr ""
+
+msgid "Send the Message"
+msgstr ""
+
+msgid "Put the Message Aside or Bring It Back"
+msgstr ""
+
+msgid "Put Aside"
+msgstr ""
+
+msgid "Bring Back"
+msgstr ""
+
+msgid "Bring back the message you put aside"
+msgstr ""
+
+#, c-format
+msgid "Bring back \"%s\""
+msgstr ""
+
+#, c-format
+msgid "Swap with \"%s\""
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+msgid "Longer Message"
+msgstr ""
+
+#, c-format
+msgid "About %s character left"
+msgid_plural "About %s characters left"
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
+msgid "About %s character too long"
+msgid_plural "About %s characters too long"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"You are no longer in this chat.\n"
+"Copy your text if you want to keep it."
+msgstr ""
+
+msgctxt "message"
+msgid "Preview"
+msgstr ""
+
+msgid "The file is in the message field of this chat, ready to send."
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Headings"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Italic"
+msgstr ""
+
+msgid "Strikethrough"
+msgstr ""
+
+#: src/engine/src/markup.rs
+msgid "Spoiler"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Bulleted List"
+msgstr ""
+
+msgid "Numbered List"
+msgstr ""
+
+msgid "Quote"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+msgid "Normal Text"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Subheading"
+msgstr ""
+
+msgid "Add Link"
+msgstr ""
+
+msgid "Change Link"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Add Table"
+msgstr ""
+
+msgid "Change Table"
+msgstr ""
+
+msgid "Column"
+msgstr ""
+
+msgid "Fix Spelling"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Reset Theme"
+msgstr ""
+
+msgid "Reset the Theme?"
+msgstr ""
+
+msgid ""
+"The style, themes, font and look of your chats go back to how they were when "
+"you first opened the app."
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Grain"
+msgstr ""
+
+msgid "Solid"
+msgstr ""
+
+msgid "Pattern"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Background Color"
+msgstr ""
+
+msgid "Use the Theme's Color"
+msgstr ""
+
+msgid "Pattern Size"
+msgstr ""
+
+msgid "Pattern Strength"
+msgstr ""
+
+msgid "Line Colors"
+msgstr ""
+
+msgid "From the bottom left to the top right"
+msgstr ""
+
+msgid "Bottom Left"
+msgstr ""
+
+msgid "Top Right"
+msgstr ""
+
+msgid "Choose..."
+msgstr ""
+
+msgid "I changed the background!"
+msgstr ""
+
+msgid "How do you like it?"
+msgstr ""
+
+msgid "Love it!"
+msgstr ""
+
+msgid "Use the First Colors"
+msgstr ""
+
+msgid "Color Gradient on Your Messages"
+msgstr ""
+
+msgid "Message Colors"
+msgstr ""
+
+msgid "From the bottom to the top"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Show in Chats"
+msgstr ""
+
+msgid "People Joining and Leaving"
+msgstr ""
+
+msgid "New Names of People"
+msgstr ""
+
+msgid "New Pictures of People"
+msgstr ""
+
+msgid "New Name or Picture of the Room"
+msgstr ""
+
+msgid "Pinned Messages Changing"
+msgstr ""
+
+msgid "Changed Permissions and Settings"
+msgstr ""
+
+msgid "Deleted Messages"
+msgstr ""
+
+msgid "Deletions with a reason always show"
+msgstr ""
+
+msgid "Send with Enter"
+msgstr ""
+
+msgid "Ctrl+Enter always sends"
+msgstr ""
+
+msgid "Spell Check"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "No languages"
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid ""
+"Choose the languages you write in.\n"
+"New ones are downloaded from LibreOffice."
+msgstr ""
+
+msgid "Find a language"
+msgstr ""
+
+msgid "No languages found"
+msgstr ""
+
+#, c-format
+msgid "Could not download the dictionary for %s"
+msgstr ""
+
+#, c-format
+msgid "Downloading the dictionary for %s"
+msgstr ""
+
+msgid "Could not download the dictionary"
+msgstr ""
+
+msgid "Add to Dictionary"
+msgstr ""
+
+msgid "No Corrections Found"
+msgstr ""
+
+msgid "Low Priority Chats in Sidebar"
+msgstr ""
+
+msgid "Hide Room Suggestions in Chat List"
+msgstr ""
+
+msgid "You still find them in Space Info"
+msgstr ""
+
+msgid "Tray"
+msgstr ""
+
+msgid "Keep Running When Closed"
+msgstr ""
+
+msgid "Start with the Computer"
+msgstr ""
+
+msgid "Show a Dot For"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Messages to Me"
+msgstr ""
+
+msgid "All Messages"
+msgstr ""
+
+msgid "This Computer"
+msgstr ""
+
+msgid "Show Notifications"
+msgstr ""
+
+msgid "Show the Message Text"
+msgstr ""
+
+#: src/engine/src/notifications.rs
+msgid "New message"
+msgstr ""
+
+msgid "Your message was not sent"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s\n"
+"Your text waits in the chat."
+msgstr ""
+
+msgid "Sounds"
+msgstr ""
+
+msgid "Play Sounds"
+msgstr ""
+
+msgid "Message Sound"
+msgstr ""
+
+msgid "Mention Sound"
+msgstr ""
+
+msgid "Also for direct chats and invites"
+msgstr ""
+
+msgid "Sound in the Open Chat"
+msgstr ""
+
+#, c-format
+msgid "%d%%"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Drop"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+msgid "Chirp"
+msgstr ""
+
+msgid "Pluck"
+msgstr ""
+
+msgid "Knock"
+msgstr ""
+
+msgid "Glass"
+msgstr ""
+
+msgid "Choose a File..."
+msgstr ""
+
+msgid "Choose a Sound"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Notify Me About"
+msgstr ""
+
+msgid "The same on all your devices."
+msgstr ""
+
+msgid "Direct Chats"
+msgstr ""
+
+msgid "Mentions of Me"
+msgstr ""
+
+msgid "Mentions of Everyone"
+msgstr ""
+
+msgid "Invites"
+msgstr ""
+
+msgid "Keywords"
+msgstr ""
+
+msgid "Messages with these words always notify."
+msgstr ""
+
+msgid "Add a Keyword"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove All"
+msgstr ""
+
+msgid "Chats With Their Own Setting"
+msgstr ""
+
+msgid "Use the Default"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Only Mentions"
+msgstr ""
+
+msgid "Show Picture"
+msgstr ""
+
+msgid "Show Video"
+msgstr ""
+
+msgid "Hide Picture"
+msgstr ""
+
+msgid "Hide Video"
+msgstr ""
+
+msgid "Open This Link?"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid "Others Can See"
+msgstr ""
+
+msgid "When I Am Online"
+msgstr ""
+
+msgid "When I Have Read a Message"
+msgstr ""
+
+msgid "When I Am Typing"
+msgstr ""
+
+msgid "Pictures and Videos From Others"
+msgstr ""
+
+msgid "Show Them"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Not in Public Rooms"
+msgstr ""
+
+msgid "When I Click Them"
+msgstr ""
+
+msgid "Pictures in Invites"
+msgstr ""
+
+msgid "Links"
+msgstr ""
+
+msgid "Preview Links"
+msgstr ""
+
+msgid "Your server opens links to get their title and picture"
+msgstr ""
+
+msgid "In Encrypted Chats Too"
+msgstr ""
+
+msgid "Your server will see the links you send and receive"
+msgstr ""
+
+msgid "Other Services"
+msgstr ""
+
+msgid "Find Rooms on Other Servers"
+msgstr ""
+
+msgid "MatrixRooms.info will see your searches and which server you use"
+msgstr ""
+
+msgid "Show GIFs"
+msgstr ""
+
+msgid "KLIPY will see your searches and the GIFs you load"
+msgstr ""
+
+msgid "Show Maps"
+msgstr ""
+
+msgid "OpenStreetMap will see the places you look at"
+msgstr ""
+
+msgid "The map could not be loaded"
+msgstr ""
+
+#. The name OpenStreetMap, as a link
+#, c-format
+msgid "© %s contributors"
+msgstr ""
+
+#: src/engine/src/places.rs
+msgid "Location"
+msgstr ""
+
+msgid "Click the map to place a pin"
+msgstr ""
+
+#, c-format
+msgid "Live until %s"
+msgstr ""
+
+msgid "Live"
+msgstr ""
+
+#, c-format
+msgid "Updated %s"
+msgstr ""
+
+msgid "Waiting for the location..."
+msgstr ""
+
+msgid "No location was sent"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "Live location ended"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Stop sharing your location?"
+msgstr ""
+
+msgid "You can only start again on your phone."
+msgstr ""
+
+msgid "Open in Browser"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Back to the Location"
+msgstr ""
+
+msgid "Others Can"
+msgstr ""
+
+msgid "Invite Me to Chats"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Follow System"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Restart to Change Language"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Light Theme"
+msgstr ""
+
+msgid "Dark Theme"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+#. Translators: the font that the app uses until the user picks another one. Open Sans is its name
+msgid "Open Sans (Default)"
+msgstr ""
+
+#. Translators: in the list of fonts, the one that the computer uses
+msgid "System Font"
+msgstr ""
+
+msgid "Font Size"
+msgstr ""
+
+msgid "Emoji Skin Color"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Password, Email and More"
+msgstr ""
+
+msgid "Opens your server's page"
+msgstr ""
+
+msgid "Change Password"
+msgstr ""
+
+msgid "Your other devices are signed out."
+msgstr ""
+
+msgid "Old Password"
+msgstr ""
+
+msgid "New Password"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Reactions"
+msgstr ""
+
+msgid "Custom emoji"
+msgstr ""
+
+#, c-format
+msgid "Show all %u"
+msgstr ""
+
+msgid "Old Messages"
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "Unlocked"
+msgstr ""
+
+msgid "Show Key"
+msgstr ""
+
+msgid "Main Menu"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Connecting..."
+msgstr ""
+
+msgid "Offline, retrying"
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "Your account is suspended, so you can only read"
+msgstr ""
+
+msgid "Contact Server"
+msgstr ""
+
+msgid "You"
+msgstr ""
+
+msgid "Still sending"
+msgstr ""
+
+msgid "Cancel Sending"
+msgstr ""
+
+#, c-format
+msgid "Not sent: %s"
+msgstr ""
+
+#. The start of a message that is not sent yet
+#, c-format
+msgid "Draft: %s"
+msgstr ""
+
+msgid ""
+"This message could not be sent.\n"
+"Click here to send it again or delete it."
+msgstr ""
+
+msgid "Waiting for the message above that could not be sent."
+msgstr ""
+
+msgid "You are invited"
+msgstr ""
+
+#, c-format
+msgid "Invite from %s"
+msgstr ""
+
+msgctxt "noun"
+msgid "Invite"
+msgstr ""
+
+msgid "Direct chat"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Last seen just now"
+msgstr ""
+
+#, c-format
+msgid "Last seen %d min ago"
+msgstr ""
+
+#, c-format
+msgid "Last seen today at %s"
+msgstr ""
+
+#, c-format
+msgid "Last seen yesterday at %s"
+msgstr ""
+
+#, c-format
+msgid "Last seen %s"
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Only you"
+msgstr ""
+
+msgid "typing..."
+msgstr ""
+
+#, c-format
+msgid "%s is typing..."
+msgstr ""
+
+#, c-format
+msgid "%s and %s are typing..."
+msgstr ""
+
+#, c-format
+msgid "%u person is typing..."
+msgid_plural "%u people are typing..."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
+msgid "%s member"
+msgid_plural "%s members"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Encrypted chat"
+msgstr ""
+
+msgid "Encrypted"
+msgstr ""
+
+msgid "Not encrypted"
+msgstr ""
+
+#, c-format
+msgid "%s invited you to this chat."
+msgstr ""
+
+msgid "You are invited to this chat."
+msgstr ""
+
+#, c-format
+msgid "%s invited you to this space."
+msgstr ""
+
+msgid "You are invited to this space."
+msgstr ""
+
+msgid "Join"
+msgstr ""
+
+msgid "Decline"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "You have to join this room to see its messages."
+msgstr ""
+
+msgid "Join to write in this room."
+msgstr ""
+
+msgid "Ask to Join"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You asked to join"
+msgstr ""
+
+msgid "Someone in the room has to let you in."
+msgstr ""
+
+msgid "Cancel Request"
+msgstr ""
+
+msgid "Let In"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Threads"
+msgstr ""
+
+msgid "No Threads"
+msgstr ""
+
+msgid "Pictures and Files"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "No Pictures"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "No Files"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "Voice message"
+msgstr ""
+
+msgid "Who Can Join"
+msgstr ""
+
+msgid "Invited people"
+msgstr ""
+
+msgid "People you let in"
+msgstr ""
+
+#, c-format
+msgid "Everyone in %s"
+msgstr ""
+
+msgid "Everyone in its space"
+msgstr ""
+
+msgid "Anyone"
+msgstr ""
+
+msgid "New Members Can Read"
+msgstr ""
+
+msgid "All, without joining"
+msgstr ""
+
+msgid "All messages"
+msgstr ""
+
+msgid "Since their invite"
+msgstr ""
+
+msgid "Since they joined"
+msgstr ""
+
+msgid "Public Address"
+msgstr ""
+
+msgid "Show in Public Search"
+msgstr ""
+
+msgid "Who Can"
+msgstr ""
+
+msgid "Write Messages"
+msgstr ""
+
+msgid "Share Live Location"
+msgstr ""
+
+msgid "Mention Everyone"
+msgstr ""
+
+msgid "Pin Messages"
+msgstr ""
+
+msgid "Change Name and Picture"
+msgstr ""
+
+msgid "Delete Messages of Others"
+msgstr ""
+
+msgid "Remove People"
+msgstr ""
+
+msgid "Ban People"
+msgstr ""
+
+msgid "Add and Remove Rooms"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Turn On Encryption"
+msgstr ""
+
+msgid "Turn on encryption?"
+msgstr ""
+
+msgid "It cannot be turned off again."
+msgstr ""
+
+msgid "Turn On"
+msgstr ""
+
+msgid "Upgrade Room"
+msgstr ""
+
+msgid "Upgrade this room?"
+msgstr ""
+
+msgid ""
+"This makes a new room with the latest fixes.\n"
+"Everyone here gets an invite to it.\n"
+"Old messages stay in the old room.\n"
+"This cannot be undone."
+msgstr ""
+
+msgid ""
+"This makes a new room with the latest fixes.\n"
+"Everyone here has to join it.\n"
+"Old messages stay in the old room.\n"
+"This cannot be undone."
+msgstr ""
+
+msgid "Upgrade"
+msgstr ""
+
+msgid "Upgrading..."
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Checking..."
+msgstr ""
+
+msgid "Unlock Old Messages"
+msgstr ""
+
+msgid "Paste your recovery key to read your old messages."
+msgstr ""
+
+msgid "Lost Your Key?"
+msgstr ""
+
+msgid "Get a new key?"
+msgstr ""
+
+msgid ""
+"You only get locked messages back if another of your devices can still read "
+"them.\n"
+"\n"
+"You will have to confirm your other devices again."
+msgstr ""
+
+msgid "Get New Key"
+msgstr ""
+
+msgid "Approve the new key in your browser."
+msgstr ""
+
+msgid "Making the new key..."
+msgstr ""
+
+msgid "Recovery key"
+msgstr ""
+
+msgid "Old messages unlocked"
+msgstr ""
+
+msgid "Recovery Key"
+msgstr ""
+
+msgid ""
+"Keep it somewhere safe.\n"
+"You need it to read old messages on a new computer."
+msgstr ""
+
+msgid ""
+"Your recovery key is not saved on this computer.\n"
+"If you make a new one, the old one stops working."
+msgstr ""
+
+msgid "Make New Key"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Copy Key"
+msgstr ""
+
+msgid "Recovery key copied"
+msgstr ""
+
+msgid "New messages"
+msgstr ""
+
+msgid "edited"
+msgstr ""
+
+msgid "Show Edits"
+msgstr ""
+
+msgid "Edits"
+msgstr ""
+
+#, c-format
+msgid "Edited at %s"
+msgstr ""
+
+msgid "This Message Is Gone"
+msgstr ""
+
+msgid "🔒 Locked message"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+#. Sends "waves hello" as what the user does, so it reads "Anna waves hello"
+msgid "Send as Action"
+msgstr ""
+
+msgid "Emoji"
+msgstr ""
+
+msgid "Search Emoji"
+msgstr ""
+
+msgid "Stickers"
+msgstr ""
+
+msgid "Search Stickers"
+msgstr ""
+
+msgid "No stickers found"
+msgstr ""
+
+msgid ""
+"Right-click a sticker in a chat to keep it here, or make one from a picture."
+msgstr ""
+
+msgid "My Stickers"
+msgstr ""
+
+msgid "Use Everywhere"
+msgstr ""
+
+msgid "Add Sticker"
+msgstr ""
+
+msgid "Add to My Stickers"
+msgstr ""
+
+msgid "Remove from My Stickers"
+msgstr ""
+
+msgid "No emoji found"
+msgstr ""
+
+msgid "GIFs"
+msgstr ""
+
+msgid "Search KLIPY"
+msgstr ""
+
+msgid "No GIFs found"
+msgstr ""
+
+msgid ""
+"The GIFs could not be loaded.\n"
+"Try again later."
+msgstr ""
+
+msgid "Recently Used"
+msgstr ""
+
+msgid "Smileys"
+msgstr ""
+
+msgctxt "emoji"
+msgid "People"
+msgstr ""
+
+msgid "Animals and Nature"
+msgstr ""
+
+msgid "Food and Drink"
+msgstr ""
+
+msgid "Travel and Places"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Objects"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "Flags"
+msgstr ""
+
+msgid "Attach"
+msgstr ""
+
+msgid "Send Files"
+msgstr ""
+
+msgid "New Poll"
+msgstr ""
+
+msgid "Send a Location"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+#, c-format
+msgid "Answer %u"
+msgstr ""
+
+msgid "Allow Several Answers"
+msgstr ""
+
+msgid "Hide Votes Until It Ends"
+msgstr ""
+
+msgid "End Poll"
+msgstr ""
+
+msgid "You cannot write in this chat."
+msgstr ""
+
+msgid "This room has moved."
+msgstr ""
+
+msgid "Open the New Room"
+msgstr ""
+
+msgid "Open the Old Room"
+msgstr ""
+
+msgid "Confirm this device to write in encrypted chats."
+msgstr ""
+
+msgid "Confirm This Device"
+msgstr ""
+
+#. The name of a person
+#, c-format
+msgid "%s is no longer confirmed."
+msgstr ""
+
+msgid "Confirm Again"
+msgstr ""
+
+msgid "Write Anyway"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "This picture could not be loaded."
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Rotate"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Go to Message"
+msgstr ""
+
+#: src/engine/src/markup.rs
+msgid "Copy"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Save As..."
+msgstr ""
+
+msgid "Show All Pictures"
+msgstr ""
+
+msgid "This video cannot be played."
+msgstr ""
+
+msgid "Playback position"
+msgstr ""
+
+msgid "This sound cannot be played."
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "The file could not be read."
+msgstr ""
+
+#, c-format
+msgid ""
+"%s is too large.\n"
+"Your server allows files up to %s."
+msgstr ""
+
+msgid ""
+"This picture could not be used.\n"
+"Try another one."
+msgstr ""
+
+msgid "Record a Voice Message"
+msgstr ""
+
+msgid "Delete the Recording"
+msgstr ""
+
+msgid "No microphone was found."
+msgstr ""
+
+msgid "This computer cannot record sound."
+msgstr ""
+
+#, c-format
+msgid "Sent at %s"
+msgstr ""
+
+#, c-format
+msgid "Seen by %u"
+msgstr ""
+
+msgid "Seen By"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Choose Picture"
+msgstr ""
+
+msgid "Remove Picture"
+msgstr ""
+
+msgid "Your Address"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Member"
+msgstr ""
+
+#: src/engine/src/levels.rs
+msgid "Moderator"
+msgstr ""
+
+#: src/engine/src/levels.rs
+msgid "Admin"
+msgstr ""
+
+#, c-format
+msgid "Make %s an admin?"
+msgstr ""
+
+msgid "Admins cannot remove each other."
+msgstr ""
+
+msgid "Make Admin"
+msgstr ""
+
+msgid "Remove from Room"
+msgstr ""
+
+#, c-format
+msgid "Remove %s?"
+msgstr ""
+
+msgid "They can come back if someone invites them again."
+msgstr ""
+
+msgid "Ban"
+msgstr ""
+
+#, c-format
+msgid "Ban %s?"
+msgstr ""
+
+msgid "They cannot come back until you unban them."
+msgstr ""
+
+msgid "Unban"
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+#, c-format
+msgid "Block %s?"
+msgstr ""
+
+msgid ""
+"You will not see their messages or invites.\n"
+"They will not know that you blocked them."
+msgstr ""
+
+msgid ""
+"You will not see their messages or invites.\n"
+"They will not know that you blocked them.\n"
+"This also declines the invite."
+msgstr ""
+
+msgid "Unblock"
+msgstr ""
+
+msgid "Blocked People"
+msgstr ""
+
+msgid "Report"
+msgstr ""
+
+msgid "Report Room"
+msgstr ""
+
+msgid "Report Space"
+msgstr ""
+
+#, c-format
+msgid "Report %s?"
+msgstr ""
+
+msgid "Report this message?"
+msgstr ""
+
+msgid "The report goes to your server's admins."
+msgstr ""
+
+msgid "Report this invite?"
+msgstr ""
+
+msgid ""
+"The report goes to your server's admins.\n"
+"This also declines the invite."
+msgstr ""
+
+msgid "What is wrong? (optional)"
+msgstr ""
+
+msgid "Devices"
+msgstr ""
+
+msgid "This device"
+msgstr ""
+
+msgid "Not seen yet"
+msgstr ""
+
+msgid "Not confirmed"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+#, c-format
+msgid "Sign out %s?"
+msgstr ""
+
+msgid "Finish the sign out in your browser."
+msgstr ""
+
+msgid "Use Another Device"
+msgstr ""
+
+msgid "Is this you?"
+msgstr ""
+
+msgid "Compare emoji with your other device?"
+msgstr ""
+
+#, c-format
+msgid "Compare emoji with %s?"
+msgstr ""
+
+msgid "Not Me"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Look at Your Other Device"
+msgstr ""
+
+msgid "Accept the request there."
+msgstr ""
+
+msgid "Compare the Emoji"
+msgstr ""
+
+msgid "Check that both devices show the same emoji."
+msgstr ""
+
+msgid "The emoji will show in a moment."
+msgstr ""
+
+msgid "They Differ"
+msgstr ""
+
+msgid "They Match"
+msgstr ""
+
+msgid "Almost Done"
+msgstr ""
+
+msgid "Confirm on your other device too."
+msgstr ""
+
+msgid "Device Confirmed"
+msgstr ""
+
+msgid "Both devices can now read your messages."
+msgstr ""
+
+msgid "Not Confirmed"
+msgstr ""
+
+#. Each %s of these is the name of a person
+#, c-format
+msgid "Is It Really %s?"
+msgstr ""
+
+#, c-format
+msgid "%s wants to compare emoji with you."
+msgstr ""
+
+msgid "Not Now"
+msgstr ""
+
+#, c-format
+msgid "Waiting for %s"
+msgstr ""
+
+msgid "They have to accept the request in your chat."
+msgstr ""
+
+#, c-format
+msgid ""
+"Ask %s which emoji they see, in person or on a call.\n"
+"They must match yours."
+msgstr ""
+
+#, c-format
+msgid "%s has to confirm too."
+msgstr ""
+
+#, c-format
+msgid "%s Is Confirmed"
+msgstr ""
+
+msgid "You compared emoji, so you know it is them."
+msgstr ""
+
+#, c-format
+msgid ""
+"You and %s did not finish comparing emoji.\n"
+"You can try again."
+msgstr ""
+
+msgid "Compare Emoji"
+msgstr ""
+
+msgid ""
+"This shows that it is really them, and that nobody else can read your "
+"encrypted chat.\n"
+"They get a request in your chat.\n"
+"Then you tell each other which emoji you see, in person or on a call."
+msgstr ""
+
+msgid "Send Request"
+msgstr ""
+
+msgid "In Common"
+msgstr ""
+
+msgid "No chats in common"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid ""
+"The emoji were not compared.\n"
+"You can try again."
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Reply"
+msgstr ""
+
+msgid "Reply in Thread"
+msgstr ""
+
+msgid "Forward"
+msgstr ""
+
+#. The number of messages
+#, c-format
+msgid "Forward %u"
+msgstr ""
+
+msgid "Forward To"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Share With"
+msgstr ""
+
+msgid "Search Messages"
+msgstr ""
+
+msgid "Go to a Date"
+msgstr ""
+
+msgid "Words in the message"
+msgstr ""
+
+msgid "The search failed"
+msgstr ""
+
+msgid ""
+"The server did not answer.\n"
+"Try again in a moment."
+msgstr ""
+
+msgid "No messages found"
+msgstr ""
+
+msgid "Scroll up in the chat to search older messages."
+msgstr ""
+
+msgid "Find a chat"
+msgstr ""
+
+msgid "Find a person"
+msgstr ""
+
+msgid "Nobody found"
+msgstr ""
+
+msgid "Pin"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
+msgid "Pinned message"
+msgstr ""
+
+#, c-format
+msgid "Pinned message %u of %u"
+msgstr ""
+
+msgid "Copy Link"
+msgstr ""
+
+msgid ""
+"This message could not be shown.\n"
+"It may be deleted, or you may be offline."
+msgstr ""
+
+msgid "Link copied"
+msgstr ""
+
+msgid "Send Again"
+msgstr ""
+
+msgid "Try Again"
+msgstr ""
+
+msgid "More Emoji"
+msgstr ""
+
+msgid "Mark as Unread"
+msgstr ""
+
+msgid "Pin to Top"
+msgstr ""
+
+msgid "Unpin from Top"
+msgstr ""
+
+msgid "Move to Low Priority"
+msgstr ""
+
+msgid "Remove from Low Priority"
+msgstr ""
+
+msgid "Copy Text"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+#. The number of messages
+#, c-format
+msgid "Delete %u"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Delete this message?"
+msgstr ""
+
+msgid "It is deleted for everyone in the chat."
+msgstr ""
+
+#, c-format
+msgid "Delete %u message?"
+msgid_plural "Delete %u messages?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "They are deleted for everyone in the chat."
+msgstr ""
+
+msgid "Reason (optional)"
+msgstr ""
+
+msgid "You can only delete your own messages here."
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Copy Selected as Text"
+msgstr ""
+
+msgid "Forward Selected"
+msgstr ""
+
+msgid "Delete Selected"
+msgstr ""
+
+msgid "Clear Selection"
+msgstr ""
+
+#, c-format
+msgid "Reply to %s"
+msgstr ""
+
+msgid "Edit message"
+msgstr ""
+
+msgid "Thread"
+msgstr ""
+
+#, c-format
+msgid "%u reply"
+msgid_plural "%u replies"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: a locale in your language, such as de_DE.UTF-8, best of a country where the week starts on Monday
+msgid "en_GB.UTF-8"
+msgstr ""
+
+msgid "Print the version"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Arcade"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Doodles"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Garden"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Sea"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Space"
+msgstr ""
+
+#: src/engine/src/access.rs src/engine/src/identity.rs src/engine/src/packs.rs
+#: src/engine/src/spaces.rs
+msgid ""
+"The change was not saved.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/access.rs
+msgid "Applies to new messages only"
+msgstr ""
+
+#: src/engine/src/access.rs
+msgid "Use only letters, digits and hyphens."
+msgstr ""
+
+#: src/engine/src/access.rs
+msgid "Another room has this address."
+msgstr ""
+
+#: src/engine/src/access.rs src/engine/src/lib.rs src/engine/src/timeline.rs
+msgid "This chat is not available."
+msgstr ""
+
+#: src/engine/src/access.rs
+msgid ""
+"The request was not sent.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/account.rs
+msgid ""
+"The server's page could not be found.\n"
+"Try again in a moment."
+msgstr ""
+
+#: src/engine/src/account.rs src/engine/src/hiding.rs
+msgid ""
+"The setting could not be saved.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/account.rs
+msgid "Password changed"
+msgstr ""
+
+#. The server asks again only when the password was wrong
+#: src/engine/src/account.rs
+msgid "The old password is wrong."
+msgstr ""
+
+#: src/engine/src/account.rs
+msgid ""
+"You did not confirm the new password.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/account.rs
+msgid ""
+"The password could not be changed.\n"
+"Try another one."
+msgstr ""
+
+#: src/engine/src/create.rs
+msgid ""
+"It could not be created.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/create.rs
+msgid "The room was created, but it could not be added to the space."
+msgstr ""
+
+#: src/engine/src/devices.rs
+msgid ""
+"The device could not be signed out.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/devices.rs
+msgid ""
+"You did not confirm the sign out.\n"
+"Try again."
+msgstr ""
+
+#. The server asks again only when the password was wrong
+#: src/engine/src/devices.rs src/engine/src/recovery.rs
+msgid "The password is wrong."
+msgstr ""
+
+#: src/engine/src/directory.rs
+msgid ""
+"This link could not be opened.\n"
+"The room may be private or gone."
+msgstr ""
+
+#: src/engine/src/directory.rs
+msgid "This link does not work."
+msgstr ""
+
+#: src/engine/src/directory.rs
+msgid ""
+"The chat could not be started.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "{name} wrote a message on an unconfirmed device"
+msgstr ""
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "You wrote a message on an unconfirmed device"
+msgstr ""
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "{name} wrote a message, but is no longer confirmed"
+msgstr ""
+
+#: src/engine/src/distrust.rs
+#, rust-format
+msgid "You wrote a message, but are no longer confirmed"
+msgstr ""
+
+#: src/engine/src/edits.rs
+msgid "Some edits could not be loaded."
+msgstr ""
+
+#. The first line says what failed, and the others give advice that does not help here
+#: src/engine/src/events.rs
+#, rust-format
+msgid ""
+"{failure}\n"
+"Your account is suspended."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid "Only invited people can join this room."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid "No room has this address."
+msgstr ""
+
+#: src/engine/src/lib.rs src/engine/src/sign_in.rs
+msgid ""
+"Too many attempts.\n"
+"Wait a minute and try again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"Could not join the room.\n"
+"Check your connection and try again."
+msgstr ""
+
+#. / The server no longer knows the session, so the account is gone from this device
+#: src/engine/src/lib.rs
+msgid ""
+"Your session ended.\n"
+"Sign in again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid "The sign in could not be saved."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The sign in could not be saved.\n"
+"Sign in again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The chats could not be loaded.\n"
+"Restart the app."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The chat list stopped updating.\n"
+"Restart the app."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The saved sign in could not be read.\n"
+"Sign in again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The saved account could not be opened.\n"
+"Restart the app."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The old account could not be cleared.\n"
+"Restart the app."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The sign in could not be saved.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid "This thread is not available."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"The newest messages could not be shown.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid ""
+"That day could not be opened.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/lib.rs
+msgid "The old account could not be removed."
+msgstr ""
+
+#: src/engine/src/markup.rs
+#, rust-format
+msgid "Spoiler: {reason}"
+msgstr ""
+
+#: src/engine/src/markup.rs
+msgid "Click to show the spoiler"
+msgstr ""
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid "Saved to {path}"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid ""
+"The file could not be saved.\n"
+"Try another folder."
+msgstr ""
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid ""
+"{name} cannot be made smaller.\n"
+"Turn on HQ on the picture to send it as it is."
+msgstr ""
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid ""
+"{name} is too large.\n"
+"Your server allows files up to {size}."
+msgstr ""
+
+#. / Reads the file, or tells why it cannot go out
+#: src/engine/src/media.rs
+msgid "This kind of file cannot be sent."
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid ""
+"The file could not be sent.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "GIF"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "Photo"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "Video"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "Audio"
+msgstr ""
+
+#: src/engine/src/media.rs
+#, rust-format
+msgid "{kind}: {caption}"
+msgstr ""
+
+#: src/engine/src/members.rs
+msgid "Everyone here"
+msgstr ""
+
+#: src/engine/src/members.rs
+msgid ""
+"The invite could not be sent.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/notification_rules.rs
+msgid ""
+"The notifications could not be changed.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/people.rs
+msgid ""
+"That did not work.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/people.rs
+msgid "Report sent"
+msgstr ""
+
+#: src/engine/src/people.rs
+msgid "Your server does not take reports."
+msgstr ""
+
+#: src/engine/src/pinned.rs src/engine/src/rooms.rs
+msgid "Sticker"
+msgstr ""
+
+#: src/engine/src/places.rs
+msgid ""
+"Your location is still shared.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/places.rs
+msgid "The location could not be sent."
+msgstr ""
+
+#. / The poll as one line, such as in the chat list
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "Poll: {question}"
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "Ended without votes"
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "No votes yet, results show at the end"
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "No votes yet"
+msgstr ""
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "Ended, {count} person voted"
+msgid_plural "Ended, {count} people voted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "{count} person voted, results show at the end"
+msgid_plural "{count} people voted, results show at the end"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/polls.rs
+#, rust-format
+msgid "{count} person voted"
+msgid_plural "{count} people voted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/polls.rs
+msgid "A poll needs 1 to 20 answers."
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "The poll could not be sent."
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "The vote could not be sent."
+msgstr ""
+
+#: src/engine/src/polls.rs
+msgid "The poll could not be ended."
+msgstr ""
+
+#: src/engine/src/preview.rs src/engine/src/rooms.rs
+msgid "Encrypted message"
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This is not the recovery key of this account.\n"
+"If you made a newer key, use that one."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This key has a typo.\n"
+"Check each group of four characters."
+msgstr ""
+
+#: src/engine/src/recovery.rs src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"Could not reach the server.\n"
+"Try again in a moment."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+#, rust-format
+msgid ""
+"The system keyring did not open.\n"
+"Open it and try again."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"Confirm this device first.\n"
+"You can do that on another device where you are signed in."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"The new key could not be created.\n"
+"Try again in a moment."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"You did not approve the new key in time.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your reaction in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your edit in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your vote in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your change in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid ""
+"{failure}\n"
+"The text is too long."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "Your message in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid "A message in {name} was not deleted."
+msgstr ""
+
+#: src/engine/src/refused.rs
+#, rust-format
+msgid ""
+"{change}\n"
+"Send or delete the message that failed before it."
+msgstr ""
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "{count} person"
+msgid_plural "{count} people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "{names}, and {count} other"
+msgid_plural "{names}, and {count} others"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/room_names.rs
+#, rust-format
+msgid "Empty Room (was {names})"
+msgstr ""
+
+#: src/engine/src/room_names.rs
+msgid "Empty Room"
+msgstr ""
+
+#. / The place where a live share is now as a link to a map of it, or as words alone while it has none
+#: src/engine/src/rooms.rs src/engine/src/timeline.rs
+#, rust-format
+msgid "Live location"
+msgstr ""
+
+#: src/engine/src/rooms.rs
+msgid ""
+"Could not leave the chat.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/rooms.rs
+msgid ""
+"The chat could not be changed.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/saved.rs
+#, rust-format
+msgid "Saved Messages"
+msgstr ""
+
+#: src/engine/src/saved.rs
+#, rust-format
+msgid "Your own saved messages"
+msgstr ""
+
+#: src/engine/src/saved.rs
+msgid "Saved Messages could not be opened."
+msgstr ""
+
+#: src/engine/src/sending.rs
+#, rust-format
+msgid ""
+"{person} is no longer confirmed.\n"
+"Your message in {name} was not sent."
+msgstr ""
+
+#: src/engine/src/sending.rs
+msgid ""
+"Confirm this device first.\n"
+"Then you can write in encrypted chats."
+msgstr ""
+
+#: src/engine/src/sending.rs
+#, rust-format
+msgid ""
+"{name} is no longer confirmed.\n"
+"Open the chat to confirm them again."
+msgstr ""
+
+#: src/engine/src/share.rs src/engine/src/timeline.rs
+msgid "The link could not be created."
+msgstr ""
+
+#: src/engine/src/share.rs
+msgid "The link could not be shared."
+msgstr ""
+
+#: src/engine/src/share.rs
+msgid "Shared"
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"No Matrix server answers at {server}.\n"
+"Check the name and your internet connection."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"The account could not be prepared.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid "{server} does not let apps sign in."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid "This account was closed."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Could not sign in.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid "The username or password is wrong."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid "Signing in was cancelled on the server's page."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+#, rust-format
+msgid ""
+"You did not finish signing in.\n"
+"Try again."
+msgstr ""
+
+#. / The page the browser shows once the server sends the user back, so they know to return to the app
+#: src/engine/src/sign_in.rs
+msgid "You are signed in"
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Go back to Crimson Chat.\n"
+"You can close this page."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid ""
+"Could not sign in.\n"
+"Restart the app and try again."
+msgstr ""
+
+#: src/engine/src/spaces.rs
+msgid ""
+"The space could not be moved.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "The sticker could not be added."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "This picture cannot be a sticker."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "This sticker is already in My Stickers."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "Added to My Stickers"
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "The sticker could not be removed."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} joined"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You joined"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} left"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You left"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was invited"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were invited"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was removed"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were removed"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was banned"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were banned"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} was let back in"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You were let back in"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} declined the invite"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You declined the invite"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} is no longer invited"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You are no longer invited"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} asked to join"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} no longer asks to join"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You no longer ask to join"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{change}: {reason}"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} sent something this app cannot show"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You sent something this app cannot show"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed their picture"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} is now called {new}"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You are now called {new}"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} moved the room here from an old one"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You moved the room here from an old one"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} created the room"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You created the room"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} renamed the room"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You renamed the room"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the description"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You changed the description"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the picture"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You changed the picture"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} moved the room to a new one"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You moved the room to a new one"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} turned on encryption"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed who can join"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed who can read older messages"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed what members may do"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the pinned messages"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed the address of the chat"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed which servers can take part"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} invited someone by email"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed which space the chat is in"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} changed a setting of the chat"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} called"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You called"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} wrote a message that was deleted"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} asked to compare emoji"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You asked to compare emoji"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "Asked to compare emoji"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid ""
+"The chat could not be marked as read.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid ""
+"The chat could not be opened.\n"
+"Try again."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be forwarded."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "This message cannot be forwarded."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "Message forwarded"
+msgstr ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{count} message forwarded"
+msgid_plural "{count} messages forwarded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{sent} of {count} message forwarded"
+msgid_plural "{sent} of {count} messages forwarded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/timeline.rs src/engine/src/unsent.rs
+msgid "The message could not be sent."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be deleted."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "Some messages could not be deleted."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The message could not be changed."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The reaction could not be sent."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The pinned messages could not be changed."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "This sticker was removed."
+msgstr ""
+
+#: src/engine/src/timeline.rs
+msgid "The sticker could not be sent."
+msgstr ""
+
+#: src/engine/src/unsent.rs
+msgid "The message could not be sent again."
+msgstr ""
+
+#: src/engine/src/unsent.rs
+msgid "The message was already sent."
+msgstr ""
+
+#: src/engine/src/unsent.rs
+msgid "The message could not be stopped."
+msgstr ""
+
+#: src/engine/src/upgrade.rs
+msgid ""
+"The room could not be upgraded.\n"
+"Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/upgrade.rs
+#, rust-format
+msgid "{count} person could not be invited to the new room of {name}."
+msgid_plural "{count} people could not be invited to the new room of {name}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Crimson Chat"
+msgstr ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Chat with friends and communities on Matrix"
+msgstr ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+msgid "matrix;chat;messenger;element;"
+msgstr ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid ""
+"A Matrix client as easy as Telegram, with your chats beside the open "
+"conversation and encryption that works without your help."
+msgstr ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
+msgid "Crimson"
+msgstr ""
