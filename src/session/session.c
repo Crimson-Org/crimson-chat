@@ -2282,6 +2282,11 @@ void ask_for_link(Session *session, CrimsonRoom *subject) {
 }
 
 
+void let_in_by_link(Session *session, const char *room_id) {
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'let-in-by-link'>, 'room': <%s>}", room_id));
+}
+
+
 void resolve_unsent(Session *session, const char *transaction, gboolean is_retry) {
 	engine_send(session->engine, g_variant_new_parsed("{'command': <'resolve-unsent'>, 'transaction': <%s>, "
 		"'is-retry': <%b>}", transaction, is_retry));

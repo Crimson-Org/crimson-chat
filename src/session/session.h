@@ -630,6 +630,8 @@ gboolean is_pinned(Session *session, const char *event_id);
 void share(Session *session, CrimsonRoom *subject, const char *room_id);
 /* Asks for that link, which message_link brings */
 void ask_for_link(Session *session, CrimsonRoom *subject);
+/* Lets anyone with the link into the chat, and then brings the link the same way */
+void let_in_by_link(Session *session, const char *room_id);
 /* Asks for the link to the message, which message_link brings */
 void link_message(Session *session, const char *event_id);
 /* Lists the messages of the chat that hold the words in found, which changes also when none do */

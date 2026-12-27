@@ -269,6 +269,19 @@ msgstr ""
 "Ingen hittades.\n"
 "Prova ett helt användar-ID, till exempel @namn:matrix.org."
 
+msgid "Invite via Link"
+msgstr "Bjud in via länk"
+
+msgid "Let people join via link?"
+msgstr "Låt folk gå med via länk?"
+
+msgid ""
+"Anyone with the link can join.\n"
+"You can change this in Permissions."
+msgstr ""
+"Alla som har länken kan gå med.\n"
+"Du kan ändra det i Behörigheter."
+
 msgid "Leave"
 msgstr "Lämna"
 

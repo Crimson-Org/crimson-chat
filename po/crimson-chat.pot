@@ -264,6 +264,17 @@ msgid ""
 "Try a full user ID, such as @name:matrix.org."
 msgstr ""
 
+msgid "Invite via Link"
+msgstr ""
+
+msgid "Let people join via link?"
+msgstr ""
+
+msgid ""
+"Anyone with the link can join.\n"
+"You can change this in Permissions."
+msgstr ""
+
 msgid "Leave"
 msgstr ""
 

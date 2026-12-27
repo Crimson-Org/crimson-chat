@@ -3,6 +3,7 @@
 #include "conversation/place-card.h"
 #include "conversation/place-view.h"
 #include "lang/en.h"
+#include "rooms/asked-room.h"
 #include "widgets/questions.h"
 
 static const double STREETS = 15;
@@ -28,35 +29,19 @@ static void click_card(GtkButton *button, PlaceCard *card) {
 }
 
 
-/* The chat may be another by the time the user answers */
-typedef struct {
-	Session *session;
-	char *room_id;
-} Sharing;
-
-
 static void stop_shared(const char *text, gpointer data) {
-	Sharing *sharing = data;
+	AskedRoom *asked = data;
 
-	stop_sharing(sharing->session, sharing->room_id);
-}
-
-
-static void free_sharing(gpointer data) {
-	Sharing *sharing = data;
-
-	g_free(sharing->room_id);
-	g_free(sharing);
+	stop_sharing(asked->session, asked->room_id);
 }
 
 
 static void click_stop(GtkButton *button, PlaceCard *card) {
-	Sharing *sharing = g_new(Sharing, 1);
-
-	*sharing = (Sharing){card->session, g_strdup(card->session->open_room_id)};
 	const Question question = {.title = TEXT_STOP_SHARING_TITLE, .description = TEXT_STOP_SHARING_DESCRIPTION,
 		.accept = TEXT_STOP};
-	ask_question(GTK_WIDGET(button), &question, stop_shared, sharing, free_sharing);
+
+	ask_question(GTK_WIDGET(button), &question, stop_shared,
+		create_asked_room(card->session, card->session->open_room_id), free_asked_room);
 }
 
 

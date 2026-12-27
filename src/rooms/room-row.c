@@ -1,6 +1,5 @@
 #include "media/avatars.h"
 #include "rooms/room-row.h"
-#include "rooms/room.h"
 
 
 GtkWidget *create_picture_row(const char *name, const char *picture) {
@@ -13,6 +12,21 @@ GtkWidget *create_picture_row(const char *name, const char *picture) {
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), name);
 	adw_action_row_set_title_lines(ADW_ACTION_ROW(row), 1);
 	adw_action_row_add_prefix(ADW_ACTION_ROW(row), avatar);
+	return row;
+}
+
+
+/* A long ID breaks after its colon first, and never gets a hyphen, which would look like a part of it */
+GtkWidget *create_person_row(CrimsonRoom *person) {
+	GtkWidget *row = create_picture_row(person->name, person->avatar);
+	g_auto(GStrv) parts = g_strsplit(person->id, ":", 2);
+	g_autofree char *breakable = g_strjoinv(":\u200B", parts);
+	g_autofree char *name = g_markup_escape_text(person->name, -1);
+	g_autofree char *id = g_markup_printf_escaped("<span insert_hyphens=\"false\">%s</span>", breakable);
+
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), name);
+	adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(row), TRUE);
+	adw_action_row_set_subtitle(ADW_ACTION_ROW(row), id);
 	return row;
 }
 

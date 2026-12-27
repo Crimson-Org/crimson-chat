@@ -26,6 +26,7 @@ use crate::{
 	levels::{self, Right, Role},
 	room_names::name_room,
 	rooms::send_membership_failure,
+	share,
 	spaces::find_spaces,
 	texts::gettext,
 	upgrade,
@@ -196,6 +197,13 @@ pub async fn set_entry(room: Room, entry: Entry, events: EventSink) {
 	let spaces = find_spaces(&room).await.iter().map(|space| space.room_id().to_owned()).collect();
 	let result = room.privacy_settings().update_join_rule(write_rule(entry, spaces)).await;
 	report(&room, result.map_err(|error| error.to_string()), &events).await;
+}
+
+pub async fn let_in_by_link(room: Room, events: EventSink) {
+	match room.privacy_settings().update_join_rule(JoinRule::Public).await {
+		Ok(()) => share::copy_link(room.client(), room.room_id().to_string(), events).await,
+		Err(error) => report(&room, Err(error.to_string()), &events).await,
+	}
 }
 
 pub async fn set_history(room: Room, history: History, events: EventSink) {

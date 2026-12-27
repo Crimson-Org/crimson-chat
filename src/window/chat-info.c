@@ -3,6 +3,7 @@
 #include "common/widgets/loading.h"
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
+#include "rooms/asked-room.h"
 #include "rooms/people-list.h"
 #include "rooms/room-card.h"
 #include "rooms/room-row.h"
@@ -32,7 +33,7 @@ struct ChatInfo {
 	AdwDialog *dialog;
 	CrimsonRoom *room;
 	AdwNavigationView *pages;
-	GtkWidget *search, *invitee_pages, *notifications, *members, *person, *invite;
+	GtkWidget *search, *link, *invitee_pages, *notifications, *members, *person, *invite;
 	RoomCard card;
 	/* Opens the page that changes the name, picture and description */
 	GtkWidget *edit;
@@ -49,12 +50,6 @@ struct ChatInfo {
 	gboolean is_showing_mode;
 };
 
-/* What a question about a report asks about, since the info may close before the answer */
-typedef struct {
-	Session *session;
-	char *room_id;
-} RoomReport;
-
 
 static void click_invite(GtkButton *button, ChatInfo *info) {
 	invite_person(info->session, g_object_get_data(G_OBJECT(button), "person"));
@@ -64,11 +59,10 @@ static void click_invite(GtkButton *button, ChatInfo *info) {
 static GtkWidget *create_invitee_row(gpointer item, gpointer data) {
 	ChatInfo *info = data;
 	CrimsonRoom *person = item;
-	GtkWidget *row = create_picture_row(person->name, person->avatar);
+	GtkWidget *row = create_person_row(person);
 	InviteState state = get_invite_state(info->session, person->id);
 	GtkWidget *button = gtk_button_new_with_label(TEXT_INVITE_PERSON);
 
-	adw_action_row_set_subtitle(ADW_ACTION_ROW(row), person->id);
 	/* A sent invite says so quietly in place of its button */
 	if (state == INVITE_SENT) {
 		GtkWidget *sent = gtk_label_new(TEXT_INVITE_SENT);
@@ -124,6 +118,42 @@ static void follow_search(GtkSearchEntry *search, ChatInfo *info) {
 }
 
 
+static void open_by_link(const char *text, gpointer data) {
+	AskedRoom *asked = data;
+
+	let_in_by_link(asked->session, asked->room_id);
+}
+
+
+/* A link is of no use to people whom the chat does not let in */
+static void click_invite_via_link(AdwButtonRow *row, ChatInfo *info) {
+	const Question question = {.title = TEXT_LET_IN_BY_LINK_TITLE, .description = TEXT_LET_IN_BY_LINK_DESCRIPTION,
+		.accept = TEXT_COPY_LINK, .is_harmless = TRUE};
+
+	if (is_open_to_anyone(&info->session->access))
+		ask_for_link(info->session, info->room);
+	else
+		ask_question(GTK_WIDGET(info->dialog), &question, open_by_link,
+			create_asked_room(info->session, info->room->id), free_asked_room);
+}
+
+
+static GtkWidget *create_link_card(ChatInfo *info) {
+	GtkWidget *card = adw_preferences_group_new();
+	GtkWidget *row = adw_button_row_new();
+
+	adw_button_row_set_start_icon_name(ADW_BUTTON_ROW(row), "crimson-link-symbolic");
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), TEXT_INVITE_VIA_LINK);
+	g_signal_connect(row, "activated", G_CALLBACK(click_invite_via_link), info);
+	adw_preferences_group_add(ADW_PREFERENCES_GROUP(card), row);
+	gtk_widget_set_margin_top(card, SPACING_NORMAL);
+	gtk_widget_set_margin_start(card, SPACING_NORMAL);
+	gtk_widget_set_margin_end(card, SPACING_NORMAL);
+	gtk_widget_set_visible(card, FALSE);
+	return card;
+}
+
+
 static AdwNavigationPage *create_invite_page(ChatInfo *info) {
 	GtkWidget *view = adw_toolbar_view_new();
 	GtkWidget *content = gtk_box_new(GTK_ORIENTATION_VERTICAL, SPACING_NORMAL);
@@ -136,6 +166,8 @@ static AdwNavigationPage *create_invite_page(ChatInfo *info) {
 	g_signal_connect(info->search, "search-changed", G_CALLBACK(follow_search), info);
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(view), adw_header_bar_new());
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(view), info->search);
+	info->link = create_link_card(info);
+	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(view), info->link);
 
 	adw_status_page_set_description(ADW_STATUS_PAGE(none), TEXT_NO_INVITEES);
 	gtk_widget_add_css_class(none, "compact");
@@ -197,26 +229,16 @@ static void click_leave(AdwButtonRow *row, ChatInfo *info) {
 }
 
 
-static void free_report(gpointer data) {
-	RoomReport *report = data;
-
-	g_free(report->room_id);
-	g_free(report);
-}
-
-
 static void send_report(const char *reason, gpointer data) {
-	RoomReport *report = data;
+	AskedRoom *asked = data;
 
-	report_room(report->session, report->room_id, reason);
+	report_room(asked->session, asked->room_id, reason);
 }
 
 
 static void click_report(AdwButtonRow *row, ChatInfo *info) {
-	RoomReport *report = g_new(RoomReport, 1);
-
-	*report = (RoomReport){info->session, g_strdup(info->room->id)};
-	ask_to_report(GTK_WIDGET(info->dialog), info->room->name, send_report, report, free_report);
+	ask_to_report(GTK_WIDGET(info->dialog), info->room->name, send_report,
+		create_asked_room(info->session, info->room->id), free_asked_room);
 }
 
 
@@ -374,6 +396,7 @@ void update_chat_access(ChatInfo *info) {
 	gtk_widget_set_visible(info->access, !info->room->is_direct && (access->can_change_entry
 		|| access->can_change_history || access->can_change_address || access->can_change_rights));
 	gtk_widget_set_visible(info->share, info->room->is_open || (access->entry && !g_str_equal(access->entry, "invited")));
+	gtk_widget_set_visible(info->link, is_open_to_anyone(access) || access->can_change_entry);
 	gtk_widget_set_visible(info->chats, access->can_change_chats);
 	show_access(info->access_editor, access);
 	/* A name that the server refused goes back too */

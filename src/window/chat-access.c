@@ -1,4 +1,5 @@
 #include "lang/en.h"
+#include "rooms/asked-room.h"
 #include "widgets/questions.h"
 #include "widgets/saved-entry.h"
 #include "window/chat-access.h"
@@ -19,12 +20,6 @@ struct AccessEditor {
 	char *shown_address;
 	gboolean is_saving_address;
 };
-
-/* The room that an accepted question is about, kept apart from the page, which may close first */
-typedef struct {
-	Session *session;
-	char *room_id;
-} AskedRoom;
 
 
 static void free_editor(gpointer data) {
@@ -104,17 +99,8 @@ static void follow_right(AdwComboRow *row, GParamSpec *spec, AccessEditor *edito
 }
 
 
-static void free_asked_room(gpointer data) {
-	g_free(((AskedRoom *)data)->room_id);
-	g_free(data);
-}
-
-
 static void ask_about_room(AccessEditor *editor, const Question *question, QuestionAccepted accepted) {
-	AskedRoom *asked = g_new(AskedRoom, 1);
-
-	*asked = (AskedRoom){editor->session, g_strdup(editor->room_id)};
-	ask_question(editor->view, question, accepted, asked, free_asked_room);
+	ask_question(editor->view, question, accepted, create_asked_room(editor->session, editor->room_id), free_asked_room);
 }
 
 
@@ -223,11 +209,16 @@ static void show_upgrade(AccessEditor *editor, const ChatAccess *access) {
 }
 
 
-/* An address and the public search only help a chat that others can join or ask to join */
+gboolean is_open_to_anyone(const ChatAccess *access) {
+	return access->entry && (g_str_equal(access->entry, "anyone") || g_str_equal(access->entry, "asking"));
+}
+
+
+/* An address and the public search only help a chat that is open to anyone */
 void show_access(AccessEditor *editor, const ChatAccess *access) {
 	/* The old room, which lies below the dialog, offers the new one once that is there */
 	gboolean has_moved = editor->is_upgrading && !access->is_upgrading && !access->can_upgrade;
-	gboolean is_found = access->entry && (g_str_equal(access->entry, "anyone") || g_str_equal(access->entry, "asking"));
+	gboolean is_found = is_open_to_anyone(access);
 
 	if (!access->entry)
 		return;

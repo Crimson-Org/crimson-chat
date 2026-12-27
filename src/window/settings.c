@@ -620,10 +620,9 @@ static void click_unblock(GtkButton *button, Settings *settings) {
 
 static GtkWidget *create_blocked_row(gpointer item, gpointer data) {
 	CrimsonRoom *person = item;
-	GtkWidget *row = create_picture_row(person->name, person->avatar);
+	GtkWidget *row = create_person_row(person);
 	GtkWidget *unblock = create_suffix_button(TEXT_UNBLOCK, G_CALLBACK(click_unblock), data);
 
-	adw_action_row_set_subtitle(ADW_ACTION_ROW(row), person->id);
 	g_object_set_data_full(G_OBJECT(unblock), "person", g_strdup(person->id), g_free);
 	adw_action_row_add_suffix(ADW_ACTION_ROW(row), unblock);
 	return row;
@@ -721,7 +720,6 @@ static void fill_account_page(Settings *settings, AdwPreferencesPage *page) {
 	settings->account = adw_action_row_new();
 	/* It only shows the account, so the keyboard never stops on it */
 	gtk_widget_set_focusable(settings->account, FALSE);
-	adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(settings->account), FALSE);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->account), TEXT_USER_ID);
 	gtk_widget_add_css_class(settings->account, "property");
 	adw_action_row_set_subtitle_selectable(ADW_ACTION_ROW(settings->account), TRUE);
@@ -834,9 +832,11 @@ static void show_account(Settings *settings) {
 	Session *session = settings->session;
 	gboolean is_locked = session->needs_recovery;
 	const char *name = session->display_name[0] ? session->display_name : session->user_id;
+	/* A hyphen where a long ID breaks would look like a part of it */
+	g_autofree char *id = g_markup_printf_escaped("<span insert_hyphens=\"false\">%s</span>", session->user_id);
 
 	show_identity(settings->editor, name, "", session->avatar);
-	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->account), session->user_id);
+	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->account), id);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->old_messages),
 		is_locked ? TEXT_OLD_MESSAGES : TEXT_RECOVERY_KEY_TITLE);
 	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->old_messages),
