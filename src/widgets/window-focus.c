@@ -79,7 +79,8 @@ static void follow_click(GtkGestureClick *click, int count, double x, double y, 
 
 
 /* When the screen of the last holder is gone, the new one starts at its place of rest. So does the row that stands in for a
- * message that changed after a click in its text */
+ * message that changed after a click in its text. A dialog that closes gives the keyboard back to what had it before,
+ * also when the next dialog is open already, which then takes it */
 static gboolean settle_focus(gpointer data) {
 	GtkWindow *window = data;
 	WindowFocus *focus = get_window_focus(window);
@@ -89,7 +90,7 @@ static gboolean settle_focus(gpointer data) {
 	gboolean is_stand_in = is_gone && !focus->is_moved && !is_text(holder);
 
 	g_set_weak_pointer(&focus->holder, holder);
-	if (dialog && !holder)
+	if (dialog && !(holder && gtk_widget_is_ancestor(holder, GTK_WIDGET(dialog))))
 		gtk_widget_grab_focus(GTK_WIDGET(dialog));
 	if (!dialog && (is_gone || !focus->is_moved) && (!holder || (!is_in_menu(holder) && (GTK_IS_BUTTON(holder) || is_stand_in))))
 		focus->rest(focus->data);

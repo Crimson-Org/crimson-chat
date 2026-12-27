@@ -734,7 +734,6 @@ static void fill_account_page(Settings *settings, AdwPreferencesPage *page) {
 		G_CALLBACK(open_password), settings);
 
 	settings->old_messages = adw_action_row_new();
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->old_messages), TEXT_OLD_MESSAGES);
 	settings->unlock_button = create_suffix_button(TEXT_UNLOCK, G_CALLBACK(click_unlock), settings);
 	gtk_widget_add_css_class(settings->unlock_button, "suggested-action");
 	settings->key_button = create_suffix_button(TEXT_SHOW_KEY, G_CALLBACK(click_show_key), settings);
@@ -838,7 +837,10 @@ static void show_account(Settings *settings) {
 
 	show_identity(settings->editor, name, "", session->avatar);
 	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->account), session->user_id);
-	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->old_messages), is_locked ? TEXT_LOCKED : TEXT_UNLOCKED);
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->old_messages),
+		is_locked ? TEXT_OLD_MESSAGES : TEXT_RECOVERY_KEY_TITLE);
+	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->old_messages),
+		is_locked ? TEXT_LOCKED : TEXT_RECOVERY_KEY_PURPOSE);
 	gtk_widget_set_visible(settings->manage, session->has_account_page);
 	gtk_widget_set_visible(settings->password, session->can_change_password);
 	gtk_widget_set_visible(settings->unlock_button, is_locked);

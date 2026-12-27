@@ -1,9 +1,10 @@
 #include <adwaita.h>
 
-#include "common/widgets/loading.h"
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
 #include "widgets/dialog-toasts.h"
+#include "widgets/pill-button.h"
+#include "widgets/wrapped-label.h"
 #include "window/new-room.h"
 
 struct NewRoomPrompt {
@@ -11,7 +12,7 @@ struct NewRoomPrompt {
 	/* The dialog while it is open, or NULL, with the widgets inside it */
 	AdwDialog *dialog;
 	AdwEntryRow *name;
-	GtkWidget *problem, *button, *button_label, *spinner;
+	GtkWidget *problem, *button;
 	gboolean is_space;
 	char *space_id;
 };
@@ -22,8 +23,7 @@ static void set_busy(NewRoomPrompt *prompt, gboolean is_busy) {
 
 	gtk_widget_set_sensitive(GTK_WIDGET(prompt->name), !is_busy);
 	gtk_widget_set_sensitive(prompt->button, !is_busy && name[0]);
-	gtk_widget_set_visible(prompt->spinner, is_busy);
-	gtk_label_set_text(GTK_LABEL(prompt->button_label), is_busy ? TEXT_CREATING : TEXT_CREATE);
+	set_button_busy(prompt->button, is_busy);
 }
 
 
@@ -61,21 +61,11 @@ static void forget_dialog(AdwDialog *dialog, NewRoomPrompt *prompt) {
 }
 
 
-static GtkWidget *create_wrapped_label(const char *text) {
-	GtkWidget *label = gtk_label_new(text);
-
-	gtk_label_set_wrap(GTK_LABEL(label), TRUE);
-	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_CENTER);
-	return label;
-}
-
-
 static GtkWidget *create_dialog_content(NewRoomPrompt *prompt, const char *space_name) {
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, SPACING_LARGE);
 	g_autofree char *about = prompt->is_space ? g_strdup(TEXT_NEW_SPACE_DESCRIPTION)
 		: space_name ? g_strdup_printf(TEXT_NEW_ROOM_IN_SPACE, space_name) : g_strdup(TEXT_NEW_ROOM_DESCRIPTION);
 	GtkWidget *fields = gtk_list_box_new();
-	GtkWidget *button_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SNUG);
 
 	prompt->name = ADW_ENTRY_ROW(adw_entry_row_new());
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(prompt->name), TEXT_NAME);
@@ -87,16 +77,7 @@ static GtkWidget *create_dialog_content(NewRoomPrompt *prompt, const char *space
 	gtk_widget_add_css_class(prompt->problem, "error");
 	gtk_widget_set_visible(prompt->problem, FALSE);
 
-	prompt->spinner = create_loading_spinner();
-	gtk_widget_set_visible(prompt->spinner, FALSE);
-	prompt->button_label = gtk_label_new(TEXT_CREATE);
-	gtk_box_append(GTK_BOX(button_box), prompt->spinner);
-	gtk_box_append(GTK_BOX(button_box), prompt->button_label);
-	prompt->button = gtk_button_new();
-	gtk_button_set_child(GTK_BUTTON(prompt->button), button_box);
-	gtk_widget_add_css_class(prompt->button, "suggested-action");
-	gtk_widget_add_css_class(prompt->button, "pill");
-	gtk_widget_set_halign(prompt->button, GTK_ALIGN_CENTER);
+	prompt->button = create_busy_button(TEXT_CREATE, "suggested-action");
 	gtk_widget_set_sensitive(prompt->button, FALSE);
 
 	gtk_box_append(GTK_BOX(box), create_wrapped_label(about));

@@ -29,6 +29,9 @@ msgstr "Fortsätt i webbläsaren"
 msgid "Finish signing in on the page that opened."
 msgstr "Logga in på sidan som öppnades."
 
+msgid "Finish your account on the page that opened."
+msgstr "Gör klart kontot på sidan som öppnades."
+
 msgid ""
 "The browser could not open.\n"
 "Open it and try again."
@@ -63,6 +66,9 @@ msgstr "Vissa rum kunde inte hämtas"
 msgid "No chats yet"
 msgstr "Inga chattar än"
 
+msgid "Find a friend or a group to talk to."
+msgstr "Hitta en vän eller en grupp att prata med."
+
 msgid "No rooms in this space yet"
 msgstr "Inga rum i utrymmet än"
 
@@ -74,6 +80,21 @@ msgstr "Sök"
 
 msgid "No chats or people found"
 msgstr "Inga chattar eller personer hittades"
+
+msgid ""
+"To find a friend, type their full user ID, such as @name:matrix.org.\n"
+"They see it in their settings."
+msgstr ""
+"För att hitta en vän, skriv vännens hela användar-ID, till exempel "
+"@namn:matrix.org.\n"
+"Det står i vännens inställningar."
+
+msgid ""
+"You are offline.\n"
+"The search only finds your own chats now."
+msgstr ""
+"Du är offline.\n"
+"Sökningen hittar bara dina egna chattar nu."
 
 msgid "Public rooms"
 msgstr "Offentliga rum"
@@ -179,9 +200,6 @@ msgstr "Namn"
 
 msgid "Create"
 msgstr "Skapa"
-
-msgid "Creating..."
-msgstr "Skapar..."
 
 msgid "Room Info"
 msgstr "Rumsinfo"
@@ -1117,9 +1135,6 @@ msgstr "Gamla meddelanden"
 msgid "Locked"
 msgstr "Låsta"
 
-msgid "Unlocked"
-msgstr "Upplåsta"
-
 msgid "Show Key"
 msgstr "Visa återställningsnyckeln"
 
@@ -1448,15 +1463,29 @@ msgstr "Uppgraderar..."
 msgid "Unlock"
 msgstr "Lås upp"
 
-msgid "Checking..."
-msgstr "Kontrollerar..."
-
 msgid "Unlock Old Messages"
 msgstr "Lås upp gamla meddelanden"
 
-msgid "Paste your recovery key to read your old messages."
+msgid "Enter the recovery key of your account."
+msgstr "Ange kontots återställningsnyckel."
+
+msgid "The easiest way is your other device."
+msgstr "Det enklaste är att använda din andra enhet."
+
+msgid "Or enter your recovery key."
+msgstr "Eller ange din återställningsnyckel."
+
+msgid "This message is locked"
+msgstr "Meddelandet är låst"
+
+msgid ""
+"This device did not get the key for it.\n"
+"Open your chats on a device that can read it.\n"
+"The message may then unlock here too."
 msgstr ""
-"Klistra in din återställningsnyckel för att läsa dina gamla meddelanden."
+"Den här enheten har inte fått nyckeln till det.\n"
+"Öppna dina chattar på en enhet som kan läsa det.\n"
+"Då kan meddelandet låsas upp här också."
 
 msgid "Lost Your Key?"
 msgstr "Har du tappat bort nyckeln?"
@@ -1475,6 +1504,13 @@ msgstr ""
 "\n"
 "Du måste bekräfta dina andra enheter igen."
 
+msgid ""
+"Locked messages stay locked.\n"
+"You can read and write new ones."
+msgstr ""
+"Låsta meddelanden förblir låsta.\n"
+"Du kan läsa och skriva nya."
+
 msgid "Get New Key"
 msgstr "Skaffa ny nyckel"
 
@@ -1484,14 +1520,17 @@ msgstr "Godkänn den nya nyckeln i webbläsaren."
 msgid "Making the new key..."
 msgstr "Skapar den nya nyckeln..."
 
-msgid "Recovery key"
-msgstr "Återställningsnyckel"
+msgid "Recovery key or phrase"
+msgstr "Återställningsnyckel eller fras"
 
 msgid "Old messages unlocked"
 msgstr "Gamla meddelanden är upplåsta"
 
 msgid "Recovery Key"
 msgstr "Återställningsnyckel"
+
+msgid "Opens old messages on a new device"
+msgstr "Öppnar gamla meddelanden på en ny enhet"
 
 msgid ""
 "Keep it somewhere safe.\n"
@@ -1674,8 +1713,8 @@ msgstr "Öppna det nya rummet"
 msgid "Open the Old Room"
 msgstr "Öppna det gamla rummet"
 
-msgid "Confirm this device to write in encrypted chats."
-msgstr "Bekräfta den här enheten för att skriva i krypterade chattar."
+msgid "Confirm this device to read and write here."
+msgstr "Bekräfta den här enheten för att läsa och skriva här."
 
 msgid "Confirm This Device"
 msgstr "Bekräfta den här enheten"
@@ -1791,8 +1830,8 @@ msgstr "Välj bild"
 msgid "Remove Picture"
 msgstr "Ta bort bilden"
 
-msgid "Your Address"
-msgstr "Din adress"
+msgid "Your User ID"
+msgstr "Ditt användar-ID"
 
 msgid "Role"
 msgstr "Roll"
@@ -1924,21 +1963,32 @@ msgstr "Logga ut %s?"
 msgid "Finish the sign out in your browser."
 msgstr "Slutför utloggningen i webbläsaren."
 
-msgid "Use Another Device"
-msgstr "Använd en annan enhet"
+msgid "Use Your Other Device"
+msgstr "Använd din andra enhet"
 
 msgid "Is this you?"
 msgstr "Är det här du?"
 
-msgid "Compare emoji with your other device?"
-msgstr "Jämföra emojier med din andra enhet?"
+msgid ""
+"Another device is signed in to your account.\n"
+"If it is yours, compare emoji to confirm it."
+msgstr ""
+"En annan enhet är inloggad på ditt konto.\n"
+"Om den är din, jämför emojier för att bekräfta den."
 
 #, c-format
-msgid "Compare emoji with %s?"
-msgstr "Jämföra emojier med %s?"
+msgid ""
+"%s is signed in to your account.\n"
+"If it is yours, compare emoji to confirm it."
+msgstr ""
+"%s är inloggad på ditt konto.\n"
+"Om den är din, jämför emojier för att bekräfta den."
 
 msgid "Not Me"
 msgstr "Inte jag"
+
+msgid "You can sign the device out in Settings."
+msgstr "Du kan logga ut enheten i Inställningar."
 
 msgid "Continue"
 msgstr "Fortsätt"
@@ -1946,8 +1996,8 @@ msgstr "Fortsätt"
 msgid "Look at Your Other Device"
 msgstr "Titta på din andra enhet"
 
-msgid "Accept the request there."
-msgstr "Godkänn begäran där."
+msgid "Open your chats there to accept."
+msgstr "Öppna dina chattar där för att godkänna."
 
 msgid "Compare the Emoji"
 msgstr "Jämför emojierna"
@@ -2027,6 +2077,10 @@ msgstr ""
 
 msgid "Compare Emoji"
 msgstr "Jämför emojier"
+
+#, c-format
+msgid "Compare emoji with %s?"
+msgstr "Jämföra emojier med %s?"
 
 msgid ""
 "This shows that it is really them, and that nobody else can read your "
@@ -2741,10 +2795,28 @@ msgstr ""
 #: src/engine/src/recovery.rs
 msgid ""
 "This key has a typo.\n"
-"Check each group of four characters."
+"A whole key has 12 groups of four characters."
 msgstr ""
 "Det är ett skrivfel i nyckeln.\n"
-"Kontrollera varje grupp med fyra tecken."
+"En hel nyckel har 12 grupper med fyra tecken."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This is not your recovery key or phrase.\n"
+"A key has 12 groups of four characters.\n"
+"Your password does not work here."
+msgstr ""
+"Det här är inte din återställningsnyckel eller fras.\n"
+"En nyckel har 12 grupper med fyra tecken.\n"
+"Ditt lösenord fungerar inte här."
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This account has no recovery key.\n"
+"Choose \"Lost Your Key?\" to make one."
+msgstr ""
+"Kontot har ingen återställningsnyckel.\n"
+"Välj ”Har du tappat bort nyckeln?” för att skapa en."
 
 #: src/engine/src/recovery.rs src/engine/src/sign_in.rs
 #, rust-format
@@ -2944,6 +3016,14 @@ msgstr ""
 
 #: src/engine/src/sign_in.rs
 msgid ""
+"This is not the name of a server.\n"
+"A server has a name such as matrix.org."
+msgstr ""
+"Det här är inte namnet på en server.\n"
+"En server har ett namn som matrix.org."
+
+#: src/engine/src/sign_in.rs
+msgid ""
 "The account could not be prepared.\n"
 "Try again."
 msgstr ""
@@ -2968,8 +3048,13 @@ msgstr ""
 "Kontrollera anslutningen och försök igen."
 
 #: src/engine/src/sign_in.rs
-msgid "The username or password is wrong."
-msgstr "Användarnamnet eller lösenordet är fel."
+#, rust-format
+msgid ""
+"The username or password is wrong.\n"
+"Check that {server} is your server."
+msgstr ""
+"Användarnamnet eller lösenordet är fel.\n"
+"Kontrollera att {server} är din server."
 
 #: src/engine/src/sign_in.rs
 msgid "Signing in was cancelled on the server's page."
@@ -2984,18 +3069,14 @@ msgstr ""
 "Du slutförde inte inloggningen.\n"
 "Försök igen."
 
-#. / The page the browser shows once the server sends the user back, so they know to return to the app
+#. / The page the browser shows once the server sends the user back, signed in or not, so they know to return to the app
 #: src/engine/src/sign_in.rs
-msgid "You are signed in"
-msgstr "Du är inloggad"
+msgid "Go back to Crimson Chat"
+msgstr "Gå tillbaka till Crimson Chat"
 
 #: src/engine/src/sign_in.rs
-msgid ""
-"Go back to Crimson Chat.\n"
-"You can close this page."
-msgstr ""
-"Gå tillbaka till Crimson Chat.\n"
-"Du kan stänga den här sidan."
+msgid "You can close this page."
+msgstr "Du kan stänga den här sidan."
 
 #: src/engine/src/sign_in.rs
 msgid ""

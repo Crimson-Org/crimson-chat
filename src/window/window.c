@@ -139,7 +139,7 @@ struct Window {
 	CrimsonRoom *shown_room;
 	/* The status of the other person when it is a direct chat, or NULL */
 	CrimsonStatus *other_status;
-	GtkWidget *space_rail, *empty_page, *empty_action, *space_invite, *list_waiting, *list_waiting_text;
+	GtkWidget *space_rail, *empty_page, *empty_action, *no_results, *space_invite, *list_waiting, *list_waiting_text;
 	/* The day of the year the dates on screen were named on */
 	int shown_day;
 };
@@ -302,7 +302,7 @@ static void describe_empty_list(Window *window) {
 	adw_status_page_set_title(ADW_STATUS_PAGE(window->empty_page), is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS_TITLE
 		: can_join ? TEXT_IN_NO_SPACE_ROOM_TITLE : session->shown_space_id ? TEXT_NO_SPACE_ROOMS_TITLE : TEXT_NO_CHATS_TITLE);
 	adw_status_page_set_description(ADW_STATUS_PAGE(window->empty_page),
-		is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS : NULL);
+		is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS : can_join || session->shown_space_id ? NULL : TEXT_NO_CHATS);
 	gtk_widget_set_visible(window->empty_action, !is_low_priority);
 	gtk_button_set_label(GTK_BUTTON(window->empty_action), session->shown_space_id ? TEXT_NEW_ROOM : TEXT_FIND_CHATS);
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(window->empty_action),
@@ -372,6 +372,8 @@ static void show_chat_list_state(Window *window) {
 	if (is_more_coming)
 		gtk_label_set_text(GTK_LABEL(window->list_waiting_text), is_searching ? TEXT_SEARCHING : TEXT_LISTING_ROOMS);
 	describe_empty_list(window);
+	adw_status_page_set_description(ADW_STATUS_PAGE(window->no_results),
+		session->state == SESSION_OFFLINE ? TEXT_SEARCH_OFFLINE : TEXT_HOW_TO_FIND_PERSON);
 	if (window->tray)
 		show_tray_dot(window);
 	follow_recovery_need(window->recovery);
@@ -538,7 +540,8 @@ void withdraw_thread_notice(const char *room_id, const char *thread_id) {
 }
 
 
-/* With no chat open, the pane shows the picked space, so the user sees where they are */
+/* With no chat open, the pane shows the picked space, so the user sees where they are, or what to do when the list
+ * does not say it already */
 static void show_empty_pane(Window *window) {
 	g_autoptr(CrimsonRoom) space = find_shown_space(window->session);
 
@@ -546,7 +549,8 @@ static void show_empty_pane(Window *window) {
 		show_room_card(&window->space, space, NULL);
 		gtk_widget_set_visible(window->space_invite, space->can_invite);
 	}
-	gtk_stack_set_visible_child_name(GTK_STACK(window->content_pages), space ? "space" : "none");
+	gtk_stack_set_visible_child_name(GTK_STACK(window->content_pages), space ? "space"
+		: has_own_chats(window->session) && !is_search_open(window) ? "hint" : "none");
 }
 
 
@@ -1264,12 +1268,17 @@ static void low_priority_action(GSimpleAction *action, GVariant *parameter, gpoi
 
 /* A thread goes back to its chat, a preview to its Join page, any other page to the one before it or the list, and the
  * low priority chats to the list before them */
+/* Dialogs open one at a time, and nothing moves behind one, so the shortcuts wait while one is open */
+static gboolean has_open_dialog(Window *window) {
+	return adw_application_window_get_visible_dialog(window->window) != NULL;
+}
+
+
 static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
-
 	CrimsonPanes *panes = CRIMSON_PANES(window->panes);
 
-	if (end_selection(window->conversation))
+	if (has_open_dialog(window) || end_selection(window->conversation))
 		return;
 	if (window->session->open_thread_id)
 		slide_chat_pane(window, NULL, GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT);
@@ -1288,6 +1297,8 @@ static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
 
 
 static void answer_sign_out(AdwAlertDialog *dialog, const char *response, Window *window) {
+	if (g_str_equal(response, "show-key"))
+		request_recovery_key(window->session);
 	if (!g_str_equal(response, "sign-out"))
 		return;
 	show_open_room(window, NULL);
@@ -1298,10 +1309,15 @@ static void answer_sign_out(AdwAlertDialog *dialog, const char *response, Window
 /* Asks before signing out, and warns when the older messages could not be opened again */
 static void sign_out_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
+	const Session *session = window->session;
 	AdwDialog *dialog = adw_alert_dialog_new(TEXT_SIGN_OUT_TITLE,
-		window->session->sign_out_loses_history ? TEXT_SIGN_OUT_LOSES_HISTORY : TEXT_SIGN_OUT_KEEPS_HISTORY);
+		session->sign_out_loses_history ? TEXT_SIGN_OUT_LOSES_HISTORY : TEXT_SIGN_OUT_KEEPS_HISTORY);
 
-	adw_alert_dialog_add_responses(ADW_ALERT_DIALOG(dialog), "cancel", TEXT_CANCEL, "sign-out", TEXT_SIGN_OUT, NULL);
+	adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "cancel", TEXT_CANCEL);
+	/* Only a device that has the keys can show or make the one that opens them */
+	if (session->is_unlocked)
+		adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "show-key", TEXT_SHOW_KEY);
+	adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "sign-out", TEXT_SIGN_OUT);
 	adw_alert_dialog_set_response_appearance(ADW_ALERT_DIALOG(dialog), "sign-out", ADW_RESPONSE_DESTRUCTIVE);
 	adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "cancel");
 	adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
@@ -1472,7 +1488,7 @@ void show_recovery_key(Window *window, const char *key) {
 	if (key[0]) {
 		GtkWidget *label = gtk_label_new(key);
 		gtk_label_set_wrap(GTK_LABEL(label), TRUE);
-		gtk_widget_add_css_class(label, "monospace");
+		gtk_widget_add_css_class(label, "recovery-key");
 		adw_alert_dialog_set_extra_child(ADW_ALERT_DIALOG(dialog), label);
 		adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "copy", TEXT_COPY_KEY);
 		adw_alert_dialog_set_response_appearance(ADW_ALERT_DIALOG(dialog), "copy", ADW_RESPONSE_SUGGESTED);
@@ -1792,7 +1808,7 @@ static void show_browser_failure(gpointer window) {
 
 void open_web_page(Window *window, const char *address) {
 	open_in_browser(address, show_browser_failure, window);
-	follow_opened_page(window->recovery);
+	follow_opened_page(window->recovery, address);
 }
 
 
@@ -2240,7 +2256,8 @@ static GtkWidget *create_sidebar(Window *window) {
 	gtk_box_append(GTK_BOX(list_page), list_overlay);
 	gtk_box_append(GTK_BOX(list_page), window->more_rooms);
 	gtk_stack_add_named(GTK_STACK(window->chat_pages), list_page, "list");
-	gtk_stack_add_named(GTK_STACK(window->chat_pages), create_no_results_page(), "no-results");
+	window->no_results = create_no_results_page();
+	gtk_stack_add_named(GTK_STACK(window->chat_pages), window->no_results, "no-results");
 	GtkWidget *spinner = create_loading_spinner();
 	gtk_widget_set_halign(spinner, GTK_ALIGN_CENTER);
 	gtk_widget_set_valign(spinner, GTK_ALIGN_CENTER);
@@ -2339,7 +2356,8 @@ static GtkWidget *create_content(Window *window) {
 
 	window->content_pages = gtk_stack_new();
 	gtk_stack_set_transition_type(GTK_STACK(window->content_pages), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
-	gtk_stack_add_named(GTK_STACK(window->content_pages), create_hint_page(), "none");
+	gtk_stack_add_named(GTK_STACK(window->content_pages), adw_bin_new(), "none");
+	gtk_stack_add_named(GTK_STACK(window->content_pages), create_hint_page(), "hint");
 	gtk_stack_add_named(GTK_STACK(window->content_pages), create_invite_page(window), "invite");
 	gtk_stack_add_named(GTK_STACK(window->content_pages), create_space_page(window), "space");
 	gtk_stack_add_named(GTK_STACK(window->content_pages), create_wall_spinner(), "waiting");
@@ -2457,12 +2475,6 @@ static void open_found_message(CrimsonMessage *message, gpointer data) {
 }
 
 
-/* Dialogs open one at a time, so their shortcuts wait while one is open */
-static gboolean has_open_dialog(Window *window) {
-	return adw_application_window_get_visible_dialog(window->window) != NULL;
-}
-
-
 static void search_messages_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
 
@@ -2490,7 +2502,10 @@ static void go_to_messages_action(GSimpleAction *action, GVariant *parameter, gp
 
 
 static void step_chat_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	step_listed_chat(((Window *)data)->chat_list, g_variant_get_int32(parameter));
+	Window *window = data;
+
+	if (!has_open_dialog(window))
+		step_listed_chat(window->chat_list, g_variant_get_int32(parameter));
 }
 
 
@@ -2498,6 +2513,8 @@ static void search_action(GSimpleAction *action, GVariant *parameter, gpointer d
 	Window *window = data;
 	CrimsonPanes *panes = CRIMSON_PANES(window->panes);
 
+	if (has_open_dialog(window))
+		return;
 	/* The search is in the list, which an open chat covers in a narrow window */
 	if (crimson_panes_get_collapsed(panes) && crimson_panes_get_show_content(panes))
 		show_open_room(window, NULL);

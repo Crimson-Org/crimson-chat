@@ -18,8 +18,7 @@ tooltip {
 .subtitle,
 .caption,
 .caption-heading,
-.dim-label,
-.monospace {
+.dim-label {
 	font-size: var(--text-size);
 }
 
@@ -574,6 +573,10 @@ wall.own-look .bare .message-reaction.own {
 	min-width: 28px;
 	min-height: 28px;
 	padding: 0;
+}
+
+.recovery-key {
+	font-family: monospace;
 }
 
 .message-code {
@@ -1605,4 +1608,13 @@ label.active-status,
 	padding: 2px 14px;
 	min-height: 0;
 	border-radius: 999px;
+}
+
+/* The theme fades a disabled button, and a spinner in it once more */
+.busy:disabled {
+	filter: none;
+}
+
+.busy:disabled image.spinner {
+	opacity: 1;
 }

@@ -35,6 +35,9 @@ msgstr ""
 msgid "Finish signing in on the page that opened."
 msgstr ""
 
+msgid "Finish your account on the page that opened."
+msgstr ""
+
 msgid ""
 "The browser could not open.\n"
 "Open it and try again."
@@ -67,6 +70,9 @@ msgstr ""
 msgid "No chats yet"
 msgstr ""
 
+msgid "Find a friend or a group to talk to."
+msgstr ""
+
 msgid "No rooms in this space yet"
 msgstr ""
 
@@ -77,6 +83,16 @@ msgid "Search"
 msgstr ""
 
 msgid "No chats or people found"
+msgstr ""
+
+msgid ""
+"To find a friend, type their full user ID, such as @name:matrix.org.\n"
+"They see it in their settings."
+msgstr ""
+
+msgid ""
+"You are offline.\n"
+"The search only finds your own chats now."
 msgstr ""
 
 msgid "Public rooms"
@@ -180,9 +196,6 @@ msgid "Name"
 msgstr ""
 
 msgid "Create"
-msgstr ""
-
-msgid "Creating..."
 msgstr ""
 
 msgid "Room Info"
@@ -1099,9 +1112,6 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-msgid "Unlocked"
-msgstr ""
-
 msgid "Show Key"
 msgstr ""
 
@@ -1420,13 +1430,25 @@ msgstr ""
 msgid "Unlock"
 msgstr ""
 
-msgid "Checking..."
-msgstr ""
-
 msgid "Unlock Old Messages"
 msgstr ""
 
-msgid "Paste your recovery key to read your old messages."
+msgid "Enter the recovery key of your account."
+msgstr ""
+
+msgid "The easiest way is your other device."
+msgstr ""
+
+msgid "Or enter your recovery key."
+msgstr ""
+
+msgid "This message is locked"
+msgstr ""
+
+msgid ""
+"This device did not get the key for it.\n"
+"Open your chats on a device that can read it.\n"
+"The message may then unlock here too."
 msgstr ""
 
 msgid "Lost Your Key?"
@@ -1442,6 +1464,11 @@ msgid ""
 "You will have to confirm your other devices again."
 msgstr ""
 
+msgid ""
+"Locked messages stay locked.\n"
+"You can read and write new ones."
+msgstr ""
+
 msgid "Get New Key"
 msgstr ""
 
@@ -1451,13 +1478,16 @@ msgstr ""
 msgid "Making the new key..."
 msgstr ""
 
-msgid "Recovery key"
+msgid "Recovery key or phrase"
 msgstr ""
 
 msgid "Old messages unlocked"
 msgstr ""
 
 msgid "Recovery Key"
+msgstr ""
+
+msgid "Opens old messages on a new device"
 msgstr ""
 
 msgid ""
@@ -1633,7 +1663,7 @@ msgstr ""
 msgid "Open the Old Room"
 msgstr ""
 
-msgid "Confirm this device to write in encrypted chats."
+msgid "Confirm this device to read and write here."
 msgstr ""
 
 msgid "Confirm This Device"
@@ -1746,7 +1776,7 @@ msgstr ""
 msgid "Remove Picture"
 msgstr ""
 
-msgid "Your Address"
+msgid "Your User ID"
 msgstr ""
 
 msgid "Role"
@@ -1872,20 +1902,27 @@ msgstr ""
 msgid "Finish the sign out in your browser."
 msgstr ""
 
-msgid "Use Another Device"
+msgid "Use Your Other Device"
 msgstr ""
 
 msgid "Is this you?"
 msgstr ""
 
-msgid "Compare emoji with your other device?"
+msgid ""
+"Another device is signed in to your account.\n"
+"If it is yours, compare emoji to confirm it."
 msgstr ""
 
 #, c-format
-msgid "Compare emoji with %s?"
+msgid ""
+"%s is signed in to your account.\n"
+"If it is yours, compare emoji to confirm it."
 msgstr ""
 
 msgid "Not Me"
+msgstr ""
+
+msgid "You can sign the device out in Settings."
 msgstr ""
 
 msgid "Continue"
@@ -1894,7 +1931,7 @@ msgstr ""
 msgid "Look at Your Other Device"
 msgstr ""
 
-msgid "Accept the request there."
+msgid "Open your chats there to accept."
 msgstr ""
 
 msgid "Compare the Emoji"
@@ -1970,6 +2007,10 @@ msgid ""
 msgstr ""
 
 msgid "Compare Emoji"
+msgstr ""
+
+#, c-format
+msgid "Compare emoji with %s?"
 msgstr ""
 
 msgid ""
@@ -2606,7 +2647,20 @@ msgstr ""
 #: src/engine/src/recovery.rs
 msgid ""
 "This key has a typo.\n"
-"Check each group of four characters."
+"A whole key has 12 groups of four characters."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This is not your recovery key or phrase.\n"
+"A key has 12 groups of four characters.\n"
+"Your password does not work here."
+msgstr ""
+
+#: src/engine/src/recovery.rs
+msgid ""
+"This account has no recovery key.\n"
+"Choose \"Lost Your Key?\" to make one."
 msgstr ""
 
 #: src/engine/src/recovery.rs src/engine/src/sign_in.rs
@@ -2781,6 +2835,12 @@ msgstr ""
 
 #: src/engine/src/sign_in.rs
 msgid ""
+"This is not the name of a server.\n"
+"A server has a name such as matrix.org."
+msgstr ""
+
+#: src/engine/src/sign_in.rs
+msgid ""
 "The account could not be prepared.\n"
 "Try again."
 msgstr ""
@@ -2801,7 +2861,10 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/sign_in.rs
-msgid "The username or password is wrong."
+#, rust-format
+msgid ""
+"The username or password is wrong.\n"
+"Check that {server} is your server."
 msgstr ""
 
 #: src/engine/src/sign_in.rs
@@ -2815,15 +2878,13 @@ msgid ""
 "Try again."
 msgstr ""
 
-#. / The page the browser shows once the server sends the user back, so they know to return to the app
+#. / The page the browser shows once the server sends the user back, signed in or not, so they know to return to the app
 #: src/engine/src/sign_in.rs
-msgid "You are signed in"
+msgid "Go back to Crimson Chat"
 msgstr ""
 
 #: src/engine/src/sign_in.rs
-msgid ""
-"Go back to Crimson Chat.\n"
-"You can close this page."
+msgid "You can close this page."
 msgstr ""
 
 #: src/engine/src/sign_in.rs

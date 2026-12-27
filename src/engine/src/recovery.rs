@@ -255,21 +255,32 @@ pub async fn follow_recovery(client: Client, events: EventSink, setup: Setup) {
 enum UnlockFailure {
 	WrongKey,
 	Mistyped,
+	/// Something else than a key, such as the password of the account
+	NotAKey,
+	/// The account names no key that can be read, such as after an app turned recovery off
+	NoKey,
 	/// Anything else, such as no connection, with the detail for the log
 	Other(String),
 }
 
 impl UnlockFailure {
-	fn from_recovery(error: &RecoveryError) -> Self {
+	/// Why the typed text did not work as a key
+	fn from_recovery(error: &RecoveryError, typed: &str) -> Self {
 		match error {
-			RecoveryError::SecretStorage(SecretStorageError::SecretStorageKey(DecodeError::Mac(_))) => Self::WrongKey,
-			RecoveryError::SecretStorage(SecretStorageError::SecretStorageKey(_)) => Self::Mistyped,
+			RecoveryError::SecretStorage(SecretStorageError::SecretStorageKey(error)) => Self::from_decode(error, typed),
+			RecoveryError::SecretStorage(SecretStorageError::MissingKeyInfo { .. } | SecretStorageError::Json(_)) => {
+				Self::NoKey
+			}
 			error => Self::Other(error.to_string()),
 		}
 	}
 
-	fn from_decode(error: &DecodeError) -> Self {
+	fn from_decode(error: &DecodeError, typed: &str) -> Self {
+		/// Every key starts with the same two bytes, which its text shows as these letters
+		const KEY_START: &str = "Es";
+
 		match error {
+			_ if !typed.starts_with(KEY_START) => Self::NotAKey,
 			DecodeError::Mac(_) => Self::WrongKey,
 			_ => Self::Mistyped,
 		}
@@ -278,7 +289,9 @@ impl UnlockFailure {
 	fn message(&self) -> String {
 		match self {
 			Self::WrongKey => gettext("This is not the recovery key of this account.\nIf you made a newer key, use that one."),
-			Self::Mistyped => gettext("This key has a typo.\nCheck each group of four characters."),
+			Self::Mistyped => gettext("This key has a typo.\nA whole key has 12 groups of four characters."),
+			Self::NotAKey => gettext("This is not your recovery key or phrase.\nA key has 12 groups of four characters.\nYour password does not work here."),
+			Self::NoKey => gettext("This account has no recovery key.\nChoose \"Lost Your Key?\" to make one."),
 			Self::Other(_) => gettext(UNREACHABLE),
 		}
 	}
@@ -310,7 +323,7 @@ async fn find_working_key(client: &Client, events: &EventSink) -> Result<Option<
 
 	match encryption.secret_storage().open_secret_store(&key).await {
 		Ok(_) => Ok(Some(key)),
-		Err(error) => match UnlockFailure::from_recovery(&RecoveryError::SecretStorage(error)) {
+		Err(error) => match UnlockFailure::from_recovery(&RecoveryError::SecretStorage(error), &key) {
 			UnlockFailure::Other(detail) => Err(events.plain(gettext(UNREACHABLE), detail)),
 			_ => Ok(None),
 		},
@@ -413,7 +426,7 @@ async fn restart(client: &Client, password: String, mut called_off: oneshot::Rec
 	-> Result<Restart, String> {
 	let recovery = client.encryption().recovery();
 	let mut result = Ok(());
-	let is_locked = recovery.state() == RecoveryState::Incomplete || !has_identity(client).await;
+	let is_locked = recovery.state() != RecoveryState::Enabled || !has_identity(client).await;
 	if is_locked && !is_called_off(&mut called_off) {
 		result = reset_identity(client, password, &mut called_off, events).await;
 	}
@@ -478,22 +491,41 @@ async fn read_sign_out_risk(client: &Client, events: &EventSink) -> bool {
 		})
 }
 
-/// Keeps the app told whether signing out would lose the older messages, again after each change to recovery or to
-/// the devices, so Sign Out can ask at once
-pub async fn follow_sign_out_risk(client: Client, events: EventSink) {
+/// Whether the user is signed in on another device that can confirm this one and hand it the keys
+async fn has_confirmer(client: &Client, events: &EventSink) -> bool {
+	let (Some(user), Some(this)) = (client.user_id(), client.device_id()) else { return false };
+
+	match client.encryption().get_user_devices(user).await {
+		Ok(devices) => devices.devices().any(|device| device.device_id() != this && device.is_cross_signed_by_owner()),
+		Err(error) => {
+			events.log(&format!("the user's devices could not be listed: {error}"));
+			false
+		}
+	}
+}
+
+/// Keeps the app told whether signing out would lose the older messages, and whether another device can confirm this one,
+/// again after each change to recovery or to the devices, so the app can ask at once
+pub async fn follow_devices_and_recovery(client: Client, events: EventSink) {
 	let states = client.encryption().recovery().state_stream().map(|_| ());
 	let devices = match client.encryption().devices_stream().await {
 		Ok(devices) => devices.map(|_| ()),
 		Err(error) => return events.log(&format!("the user's devices cannot be followed: {error}")),
 	};
 	let mut changes = futures_util::stream::select(states, devices);
-	let mut sent = None;
+	let (mut sent_confirmer, mut sent_risk) = (None, None);
 
 	while changes.next().await.is_some() {
-		let loses_history = read_sign_out_risk(&client, &events).await;
-		if sent != Some(loses_history) {
-			events.send(json!({"event": "sign-out-risk", "loses-history": loses_history}));
-			sent = Some(loses_history);
+		// This device knows the others itself, while the risk waits for the server
+		let confirmer = Some(has_confirmer(&client, &events).await);
+		if sent_confirmer != confirmer {
+			events.send(json!({"event": "own-devices", "has-confirmer": confirmer}));
+			sent_confirmer = confirmer;
+		}
+		let risk = Some(read_sign_out_risk(&client, &events).await);
+		if sent_risk != risk {
+			events.send(json!({"event": "own-devices", "loses-history": risk}));
+			sent_risk = risk;
 		}
 	}
 }
@@ -546,7 +578,7 @@ async fn repair_key_record(client: &Client, key: &str) -> Result<(), UnlockFailu
 	let raw: Raw<SecretStorageKeyEventContent> =
 		Raw::new(&record).map_err(|error| UnlockFailure::Other(error.to_string()))?.cast_unchecked();
 	let content = raw.deserialize_with_type(&record_type).map_err(|error| UnlockFailure::Other(error.to_string()))?;
-	let storage_key = SecretStorageKey::from_account_data(key, content).map_err(|error| UnlockFailure::from_decode(&error))?;
+	let storage_key = SecretStorageKey::from_account_data(key, content).map_err(|error| UnlockFailure::from_decode(&error, key))?;
 
 	let mut proof = None;
 	for secret_name in PROOF_SECRETS {
@@ -573,9 +605,9 @@ async fn recover_with_key(client: &Client, key: &str, events: &EventSink) -> Res
 	if result.as_ref().is_err_and(is_unreadable_record) {
 		repair_key_record(client, key).await?;
 		events.log("repaired the key record, whose check value had a length the spec does not allow");
-		return recovery.recover(key).await.map_err(|error| UnlockFailure::from_recovery(&error));
+		return recovery.recover(key).await.map_err(|error| UnlockFailure::from_recovery(&error, key));
 	}
-	result.map_err(|error| UnlockFailure::from_recovery(&error))
+	result.map_err(|error| UnlockFailure::from_recovery(&error, key))
 }
 
 fn log_failure(events: &EventSink, failure: &UnlockFailure) {

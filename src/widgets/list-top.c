@@ -7,28 +7,39 @@ struct ListTop {
 	GtkAdjustment *scroll;
 	/* The list stays at its top until the user scrolls */
 	gboolean is_held;
+	/* It was filled anew, and the user has not touched it since */
+	gboolean is_fresh;
 	guint timer;
 };
 
 
-void go_to_list_top(ListTop *top) {
+static void hold_top(ListTop *top) {
 	top->is_held = TRUE;
 	gtk_adjustment_set_value(top->scroll, gtk_adjustment_get_lower(top->scroll));
 }
 
 
+void go_to_list_top(ListTop *top) {
+	top->is_fresh = TRUE;
+	hold_top(top);
+}
+
+
 void leave_list_top(ListTop *top) {
 	top->is_held = FALSE;
+	top->is_fresh = FALSE;
 }
 
 
 static gboolean return_to_top(gpointer data) {
 	ListTop *top = data;
+	/* The keyboard would enter a new list at the row that came first, even when others came above it since */
+	GtkListScrollFlags flags = top->is_fresh ? GTK_LIST_SCROLL_FOCUS : GTK_LIST_SCROLL_NONE;
 
 	top->timer = 0;
 	if (g_list_model_get_n_items(top->rows) > 0)
-		gtk_list_view_scroll_to(top->view, 0, GTK_LIST_SCROLL_NONE, NULL);
-	go_to_list_top(top);
+		gtk_list_view_scroll_to(top->view, 0, flags, NULL);
+	hold_top(top);
 	return G_SOURCE_REMOVE;
 }
 
@@ -62,7 +73,7 @@ static gboolean let_user_scroll(GtkEventControllerLegacy *controller, GdkEvent *
 	GdkEventType type = gdk_event_get_event_type(event);
 
 	if (type == GDK_SCROLL || type == GDK_BUTTON_PRESS || type == GDK_TOUCH_BEGIN || type == GDK_KEY_PRESS)
-		top->is_held = FALSE;
+		leave_list_top(top);
 	return GDK_EVENT_PROPAGATE;
 }
 

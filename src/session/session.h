@@ -288,6 +288,10 @@ struct Session {
 	char *avatar;
 	/* This device lacks the keys of older messages, and only the user's recovery key can open them */
 	gboolean needs_recovery;
+	/* This device has every key that the recovery key opens */
+	gboolean is_unlocked;
+	/* The user is signed in on another device, which can confirm this one */
+	gboolean has_confirmer;
 	/* The size of the largest file that the server takes, or 0 while that is not known */
 	gint64 upload_limit;
 	/* Signing out would leave the older messages with no way to open them, since recovery is off on the only device */
@@ -298,7 +302,7 @@ struct Session {
 	char *checked_server, *server_problem;
 	ServerKind server_kind;
 	gboolean can_create_account;
-	/* The server's sign in page while the app waits for the browser to come back from it, or NULL */
+	/* The server's sign in page while the app waits for the browser to come back from it, empty once it did, or NULL */
 	char *sign_in_page;
 	/* The chats that the chat list shows, of CrimsonRoom, in the same order */
 	GListStore *rooms;

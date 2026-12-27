@@ -82,7 +82,7 @@ async fn describe_devices(client: &Client, events: &EventSink) -> Option<Value> 
 				"name": device.display_name.as_deref().unwrap_or(device.device_id.as_str()),
 				"seen": device.last_seen_ts.map(describe_time).unwrap_or_default(),
 				"is-this": device.device_id == this,
-				"is-verified": key.as_ref().is_some_and(|key| key.is_verified_with_cross_signing()),
+				"is-verified": key.as_ref().is_some_and(|key| key.is_cross_signed_by_owner()),
 				"can-verify": key.is_some(),
 			})
 		})
@@ -394,7 +394,10 @@ impl Comparison {
 				}
 				Change::Emoji(SasState::Cancelled(reason)) | Change::Request(VerificationRequestState::Cancelled(reason)) => {
 					self.events.log(&format!("the comparison stopped: {}", reason.reason()));
-					self.send_step(if *reason.cancel_code() == CancelCode::Accepted { "closed" } else { "cancelled" });
+					// The user did nothing here, so the end is no news
+					let is_unseen = is_asked && !is_answered;
+					let is_quiet = is_unseen || *reason.cancel_code() == CancelCode::Accepted;
+					self.send_step(if is_quiet { "closed" } else { "cancelled" });
 					return Ok(());
 				}
 				Change::Over => return Ok(()),

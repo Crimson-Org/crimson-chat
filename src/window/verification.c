@@ -4,15 +4,19 @@
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
 #include "widgets/dialog-toasts.h"
+#include "widgets/pill-button.h"
+#include "widgets/wrapped-label.h"
 #include "window/verification.h"
 
 struct VerificationPrompt {
 	Session *session;
 	/* The dialog while it is open, or NULL, with the widgets inside it */
 	AdwDialog *dialog;
-	GtkWidget *title, *description, *emoji, *spinner, *no, *yes;
+	GtkWidget *content, *title, *description, *emoji, *spinner, *no, *yes;
 	/* The comparison ended, so closing the dialog stops nothing */
 	gboolean is_over;
+	/* It asks whether a device of the account is the user's own */
+	gboolean asks_if_own;
 };
 
 /* What the dialog says at one step, to the other device and to another person. A button without a label is hidden */
@@ -29,7 +33,12 @@ typedef struct {
 
 
 static void click_no(GtkButton *button, VerificationPrompt *prompt) {
+	GtkWidget *window = GTK_WIDGET(gtk_widget_get_root(GTK_WIDGET(button)));
+	gboolean is_stranger = prompt->asks_if_own;
+
 	adw_dialog_close(prompt->dialog);
+	if (is_stranger)
+		gtk_widget_activate_action(window, "win.show-toast", "s", TEXT_VERIFY_NOT_ME_ADVICE);
 }
 
 
@@ -48,33 +57,14 @@ static void forget_dialog(AdwDialog *dialog, VerificationPrompt *prompt) {
 }
 
 
-static GtkWidget *create_wrapped_label(const char *css_class) {
-	GtkWidget *label = gtk_label_new(NULL);
-
-	gtk_label_set_wrap(GTK_LABEL(label), TRUE);
-	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_CENTER);
-	if (css_class)
-		gtk_widget_add_css_class(label, css_class);
-	return label;
-}
-
-
-static GtkWidget *create_pill(GCallback clicked, VerificationPrompt *prompt) {
-	GtkWidget *button = gtk_button_new();
-
-	gtk_widget_add_css_class(button, "pill");
-	g_signal_connect(button, "clicked", clicked, prompt);
-	return button;
-}
-
-
 static void open_dialog(VerificationPrompt *prompt, GtkWidget *parent) {
 	const int DIALOG_WIDTH = 440;
 	GtkWidget *view = adw_toolbar_view_new();
-	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, SPACING_LARGE);
+	GtkWidget *box = prompt->content = gtk_box_new(GTK_ORIENTATION_VERTICAL, SPACING_LARGE);
 	GtkWidget *buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_NORMAL);
 
-	prompt->title = create_wrapped_label("title-2");
+	prompt->title = create_wrapped_label(NULL);
+	gtk_widget_add_css_class(prompt->title, "title-2");
 	prompt->description = create_wrapped_label(NULL);
 	prompt->emoji = adw_wrap_box_new();
 	adw_wrap_box_set_justify(ADW_WRAP_BOX(prompt->emoji), ADW_JUSTIFY_NONE);
@@ -83,9 +73,10 @@ static void open_dialog(VerificationPrompt *prompt, GtkWidget *parent) {
 	adw_wrap_box_set_line_spacing(ADW_WRAP_BOX(prompt->emoji), SPACING_NORMAL);
 	prompt->spinner = create_loading_spinner();
 	gtk_widget_set_halign(prompt->spinner, GTK_ALIGN_CENTER);
-	prompt->no = create_pill(G_CALLBACK(click_no), prompt);
-	prompt->yes = create_pill(G_CALLBACK(click_yes), prompt);
-	gtk_widget_add_css_class(prompt->yes, "suggested-action");
+	prompt->no = create_pill_button(NULL, NULL);
+	prompt->yes = create_pill_button(NULL, "suggested-action");
+	g_signal_connect(prompt->no, "clicked", G_CALLBACK(click_no), prompt);
+	g_signal_connect(prompt->yes, "clicked", G_CALLBACK(click_yes), prompt);
 	gtk_box_append(GTK_BOX(buttons), prompt->no);
 	gtk_box_append(GTK_BOX(buttons), prompt->yes);
 	gtk_widget_set_halign(buttons, GTK_ALIGN_CENTER);
@@ -96,6 +87,7 @@ static void open_dialog(VerificationPrompt *prompt, GtkWidget *parent) {
 	gtk_box_append(GTK_BOX(box), buttons);
 	/* A dialog has a least height, which the shortest step does not fill */
 	gtk_widget_set_valign(box, GTK_ALIGN_CENTER);
+	gtk_widget_set_focusable(box, TRUE);
 	gtk_widget_set_margin_start(box, SPACING_LARGE);
 	gtk_widget_set_margin_end(box, SPACING_LARGE);
 	gtk_widget_set_margin_bottom(box, SPACING_LARGE);
@@ -207,15 +199,19 @@ void show_verification_step(VerificationPrompt *prompt, GtkWidget *parent) {
 		open_dialog(prompt, parent);
 	const StepTexts *texts = person[0] ? &step.person : &step.device;
 	gboolean is_question = g_str_equal(step_name, "asked");
-	gboolean names_device = is_question && !person[0] && name[0];
+	prompt->asks_if_own = is_question && !person[0];
 	show_text(prompt->title, texts->title, name);
 	/* Anyone can take any name, so the question also shows the ID, which nobody else can have */
-	show_text(prompt->description, names_device ? TEXT_VERIFY_ASKED_BY : texts->description,
+	show_text(prompt->description, prompt->asks_if_own && name[0] ? TEXT_VERIFY_ASKED_BY : texts->description,
 		is_question && person[0] ? person : name);
 	gtk_widget_set_visible(prompt->spinner, step.is_waiting);
 	show_button(prompt->no, texts->no);
 	show_button(prompt->yes, step.yes);
 	show_emoji(prompt);
+	/* Enter goes on, but never cancels, says that emoji match before the user looked at them, or answers a question that
+	 * came while the user typed a message */
+	gboolean needs_thought = is_question || g_str_equal(step_name, "emoji");
+	adw_dialog_set_focus(prompt->dialog, step.yes && !needs_thought ? prompt->yes : prompt->content);
 }
 
 

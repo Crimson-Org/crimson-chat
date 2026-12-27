@@ -67,7 +67,8 @@ static void forget_account(Session *session) {
 	g_strfreev(rules->keywords);
 	*rules = (NotificationRules){.keywords = g_new0(char *, 1), .chats = rules->chats};
 	session->person_rights = (PersonRights){0};
-	session->has_loaded_rooms = session->needs_recovery = session->sign_out_loses_history = FALSE;
+	session->has_loaded_rooms = session->needs_recovery = session->is_unlocked = FALSE;
+	session->has_confirmer = session->sign_out_loses_history = FALSE;
 	session->wants_attention = session->has_unread = session->is_searching_directory = session->is_listing_space = FALSE;
 	session->has_account_page = session->can_change_password = session->confirms_on_page = FALSE;
 	session->can_refuse_invites = session->takes_invites = session->is_suspended = FALSE;
@@ -1196,6 +1197,7 @@ static void apply_recovery(Session *session, GVariantDict *event) {
 		return;
 	g_message("recovery: %s", state);
 	session->needs_recovery = g_str_equal(state, "incomplete");
+	session->is_unlocked = g_str_equal(state, "enabled");
 	report_change(session);
 }
 
@@ -1219,8 +1221,9 @@ static void apply_recovery_failure(Session *session, GVariantDict *event) {
 }
 
 
-static void apply_sign_out_risk(Session *session, GVariantDict *event) {
+static void apply_own_devices(Session *session, GVariantDict *event) {
 	g_variant_dict_lookup(event, "loses-history", "b", &session->sign_out_loses_history);
+	g_variant_dict_lookup(event, "has-confirmer", "b", &session->has_confirmer);
 }
 
 
@@ -1421,7 +1424,7 @@ static const EventHandler HANDLERS[] = {
 	{"recovery-done", apply_recovery_done},
 	{"recovery-failed", apply_recovery_failure},
 	{"recovery-key", apply_recovery_key},
-	{"sign-out-risk", apply_sign_out_risk},
+	{"own-devices", apply_own_devices},
 	{"media", apply_media},
 	{"media-failed", apply_media_failure},
 	{"link", apply_link},

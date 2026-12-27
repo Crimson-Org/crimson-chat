@@ -237,6 +237,15 @@ impl Directory {
 	}
 }
 
+/// How many of the typed words the chat does not name, since some servers also find chats that hold only one of them
+fn count_missing_words(chunk: &PublicRoomsChunk, text: &str) -> usize {
+	let alias = chunk.canonical_alias.as_ref().map(|alias| alias.as_str());
+	let parts = [chunk.name.as_deref(), alias, chunk.topic.as_deref()].map(Option::unwrap_or_default);
+	let words = parts.join(" ").to_lowercase();
+
+	text.to_lowercase().split_whitespace().filter(|word| !words.contains(word)).count()
+}
+
 /// What the directory lists, of one kind of room at a time, since one list of both would rank the many chats over the
 /// few spaces
 async fn find_listed(client: &Client, directory: &Directory, kind: RoomTypeFilter) -> HttpResult<Vec<PublicRoomsChunk>> {
@@ -259,7 +268,10 @@ async fn find_listed(client: &Client, directory: &Directory, kind: RoomTypeFilte
 		None => client.public_rooms_filtered(request).await?,
 	};
 
-	Ok(response.chunk)
+	let mut chunks = response.chunk;
+	chunks.sort_by_key(|chunk| count_missing_words(chunk, &directory.text));
+
+	Ok(chunks)
 }
 
 /// The spaces and then the chats of every directory, each once. One that does not answer leaves the others
