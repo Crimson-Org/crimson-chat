@@ -157,6 +157,11 @@ header .window {
 	text-wrap: balance;
 }
 
+.version {
+	margin-top: 12px;
+	font-size: 0.8em;
+}
+
 .hint {
 	max-width: 26em;
 	margin-top: 24px;
