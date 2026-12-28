@@ -20,7 +20,7 @@ use crate::{
 	directory::{describe_person, find_people},
 	events::EventSink,
 	levels::Role,
-	patience::{Patience, is_final},
+	patience::{Patience, explain_silence, is_final},
 	room_names::describe_name,
 	rooms::find_avatar,
 	texts::gettext,
@@ -327,13 +327,17 @@ pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text:
 
 /// Answers with an "invite-answered" event, and the member list shows the invited person once the server has it
 pub async fn invite(room: Room, person: String, events: EventSink) {
-	let result = match UserId::parse(&person) {
-		Ok(id) => room.invite_user_by_id(&id).await.map_err(|error| error.to_string()),
-		Err(error) => Err(error.to_string()),
+	let failure = gettext("The invite could not be sent.\nCheck your connection and try again.");
+	let reason = match UserId::parse(&person) {
+		Ok(id) => match explain_silence(&room.client(), &id, &failure).await {
+			Some(message) => Some(message),
+			None => room.invite_user_by_id(&id).await.err().map(|error| events.plain(failure, error)),
+		},
+		Err(error) => Some(events.plain(failure, error)),
 	};
-	if let Err(error) = &result {
-		events.notice_failure(gettext("The invite could not be sent.\nCheck your connection and try again."), error);
-	}
 	let room_id = room.room_id().as_str();
-	events.send(json!({"event": "invite-answered", "room": room_id, "person": person, "failed": result.is_err()}));
+	events.send(json!({"event": "invite-answered", "room": room_id, "person": person, "failed": reason.is_some()}));
+	if let Some(reason) = reason {
+		events.notice(reason);
+	}
 }

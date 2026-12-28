@@ -2576,6 +2576,7 @@ msgstr ""
 msgid "Everyone here"
 msgstr ""
 
+#. / Answers with an "invite-answered" event, and the member list shows the invited person once the server has it
 #: src/engine/src/members.rs
 msgid ""
 "The invite could not be sent.\n"
@@ -2586,6 +2587,13 @@ msgstr ""
 msgid ""
 "The notifications could not be changed.\n"
 "Check your connection and try again."
+msgstr ""
+
+#: src/engine/src/patience.rs
+#, rust-format
+msgid ""
+"{failure}\n"
+"{server} is not answering."
 msgstr ""
 
 #: src/engine/src/people.rs

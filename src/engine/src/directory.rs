@@ -24,6 +24,7 @@ use crate::{
 	badges::is_left_behind,
 	events::EventSink,
 	media::describe_avatar,
+	patience::explain_silence,
 	rooms::{describe_room, send_membership_failure},
 	search::find_everywhere,
 	texts::gettext,
@@ -393,14 +394,20 @@ pub async fn start_chat(client: Client, person: String, events: EventSink) {
 	let Ok(id) = UserId::parse(&person) else {
 		return events.log(&format!("a direct chat named no person: {person}"));
 	};
+	let failure = gettext("The chat could not be started.\nCheck your connection and try again.");
 	let room = match client.get_dm_room(&id) {
 		Some(room) => Ok(room),
-		None => client.create_dm(&id).await,
+		None => {
+			if let Some(message) = explain_silence(&client, &id, &failure).await {
+				return send_membership_failure(&events, &person, &message);
+			}
+			client.create_dm(&id).await
+		}
 	};
 	match room {
 		Ok(room) => events.send(json!({"event": "chat-started", "person": person, "room": room.room_id().as_str()})),
 		Err(error) => {
-			let message = events.plain(gettext("The chat could not be started.\nCheck your connection and try again."), error);
+			let message = events.plain(failure, error);
 			send_membership_failure(&events, &person, &message);
 		}
 	}
