@@ -58,6 +58,7 @@
 #define TEXT_NEW _("New")
 #define TEXT_NEW_ROOM _("New Room")
 #define TEXT_NEW_SPACE _("New Space")
+#define TEXT_COPY_LINK_TO_ME _("Copy Link to Me")
 #define TEXT_LOW_PRIORITY_CHATS _("Low Priority Chats")
 #define TEXT_NO_LOW_PRIORITY_CHATS_TITLE _("No low priority chats")
 #define TEXT_NO_LOW_PRIORITY_CHATS _("Right-click a chat to move it here.")

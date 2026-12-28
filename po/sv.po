@@ -172,6 +172,9 @@ msgstr "Nytt rum"
 msgid "New Space"
 msgstr "Nytt utrymme"
 
+msgid "Copy Link to Me"
+msgstr "Kopiera länk till mig"
+
 msgid "Low Priority Chats"
 msgstr "Lågprioriterade chattar"
 

@@ -1591,6 +1591,13 @@ static void new_space_action(GSimpleAction *action, GVariant *parameter, gpointe
 }
 
 
+static void copy_own_link_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	Window *window = data;
+
+	ask_for_link(window->session, window->session->user_id);
+}
+
+
 /* The pane beside the list always belongs to the picked space, so picking one closes a chat from elsewhere */
 static void choose_space(const char *space_id, gpointer data) {
 	Window *window = data;
@@ -2050,6 +2057,7 @@ static GtkWidget *create_main_menu(void) {
 	g_menu_append(making, TEXT_FIND_CHATS, "win.search");
 	g_menu_append(making, TEXT_NEW_ROOM, "win.new-group");
 	g_menu_append(making, TEXT_NEW_SPACE, "win.new-space");
+	g_menu_append(making, TEXT_COPY_LINK_TO_ME, "win.copy-own-link");
 	g_menu_append(lists, TEXT_LOW_PRIORITY_CHATS, "win.low-priority");
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(lists));
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(making));
@@ -2583,6 +2591,7 @@ static void add_window_actions(Window *window) {
 		{"unlock-messages", unlock_messages_action, NULL, NULL, NULL, {0}},
 		{"new-group", new_group_action, NULL, NULL, NULL, {0}},
 		{"new-space", new_space_action, NULL, NULL, NULL, {0}},
+		{"copy-own-link", copy_own_link_action, NULL, NULL, NULL, {0}},
 		{"chat-info", chat_info_action, NULL, NULL, NULL, {0}},
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},
 		{"show-pictures", show_pictures_action, NULL, NULL, NULL, {0}},

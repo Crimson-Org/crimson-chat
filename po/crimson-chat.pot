@@ -171,6 +171,9 @@ msgstr ""
 msgid "New Space"
 msgstr ""
 
+msgid "Copy Link to Me"
+msgstr ""
+
 msgid "Low Priority Chats"
 msgstr ""
 
