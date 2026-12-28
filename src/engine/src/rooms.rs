@@ -24,7 +24,7 @@ use crate::{
 	events::EventSink,
 	hiding,
 	markup::{link_plain, preview_plain},
-	media::{add_avatar, describe_message},
+	media::{describe_avatar, describe_message},
 	people::{name_member, name_person},
 	polls,
 	reads::is_latest_read,
@@ -328,7 +328,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"members": room.joined_members_count() as i64,
 		"invited": room.invited_members_count() as i64,
 	});
-	add_avatar(&mut described, avatar.as_deref());
+	described["avatar"] = json!(describe_avatar(avatar.as_deref()));
 	if is_saved {
 		saved::dress(room, &mut described).await;
 	}
@@ -431,7 +431,7 @@ pub async fn find_targets(client: &Client, text: &str, events: &EventSink) {
 		if can_write(&room).await {
 			let avatar = find_avatar(&room, room.is_direct().await.unwrap_or(false)).await;
 			let mut target = json!({"id": room.room_id().as_str(), "name": name_room(&room)});
-			add_avatar(&mut target, avatar.as_deref());
+			target["avatar"] = json!(describe_avatar(avatar.as_deref()));
 			targets.push(target);
 		}
 		if targets.len() == SHOWN {

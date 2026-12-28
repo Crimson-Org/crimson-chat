@@ -6,6 +6,7 @@
 #include "conversation/meta-layout.h"
 #include "conversation/pictured-label.h"
 #include "lang/en.h"
+#include "widgets/copied-text.h"
 #include "widgets/covered-label.h"
 #include "widgets/css-class.h"
 #include "widgets/side-scroller.h"
@@ -69,7 +70,7 @@ static gboolean follow_text_link(GtkLabel *label, const char *address, MessageTe
 		/* GTK keeps the hand of the link that is gone until this */
 		gtk_label_set_selectable(label, TRUE);
 	} else if (g_str_has_prefix(address, "copy:")) {
-		copy_code(GTK_WIDGET(label), address + strlen("copy:"));
+		copy_with_toast(GTK_WIDGET(label), address + strlen("copy:"));
 	} else {
 		gtk_widget_activate_action(GTK_WIDGET(label), "win.open-link", "s", address);
 	}

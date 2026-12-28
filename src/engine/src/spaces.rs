@@ -31,7 +31,7 @@ use crate::{
 	arrange::arrange,
 	directory,
 	events::EventSink,
-	media::add_avatar,
+	media::describe_avatar,
 	patience::{Patience, is_final},
 	room_names::name_room,
 	rooms::{PickedList, RoomFilter, find_avatar},
@@ -124,7 +124,7 @@ pub async fn find_space_chats(client: Client, space: Room, text: String, events:
 		}
 		let is_inside = holds_room(&space, room.room_id()).await;
 		let mut chat = json!({"id": room.room_id().as_str(), "name": name, "is-in-space": is_inside});
-		add_avatar(&mut chat, find_avatar(&room, false).await.as_deref());
+		chat["avatar"] = json!(describe_avatar(find_avatar(&room, false).await.as_deref()));
 		chats.push(((!is_inside, name.to_lowercase()), chat));
 	}
 	chats.sort_by(|(first, _), (second, _)| first.cmp(second));
@@ -238,7 +238,7 @@ async fn publish(client: &Client, filters: &[SpaceFilter], room_filter: &watch::
 			"topic": topic, "about": crate::markup::link_plain(topic), "members": room.num_joined_members as i64,
 			"is-open": matches!(room.join_rule, Some(JoinRuleSummary::Public)),
 			"invited": invited as i64, "is-space": true, "can-invite": can_invite});
-		add_avatar(&mut described_space, room.avatar_url.as_deref());
+		described_space["avatar"] = json!(describe_avatar(room.avatar_url.as_deref()));
 		described.push(described_space);
 	}
 	let space_rooms: HashMap<OwnedRoomId, Vec<OwnedRoomId>> =
@@ -301,7 +301,7 @@ fn describe_room(client: &Client, room: &SpaceRoom) -> Value {
 	described["is-in-space"] = json!(true);
 	described["takes-requests"] = json!(directory::has_to_ask(client, room.join_rule.as_ref()));
 	described["can-preview"] = json!(room.world_readable == Some(true));
-	add_avatar(&mut described, room.avatar_url.as_deref());
+	described["avatar"] = json!(describe_avatar(room.avatar_url.as_deref()));
 	described
 }
 

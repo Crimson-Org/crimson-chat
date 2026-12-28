@@ -34,18 +34,11 @@ static GtkWidget *create_encryption_fact(RoomCard *card) {
 }
 
 
-static void click_picture(GtkButton *button, gpointer data) {
-	CrimsonRoom *room = g_object_get_data(G_OBJECT(button), "room");
-
-	open_avatar(GTK_WIDGET(button), room->name, room->whole_avatar);
-}
-
-
 void set_card_compact(RoomCard *card, gboolean is_compact) {
 	const char *title_classes[] = {is_compact ? "title-2" : "title-1", NULL};
 
 	gtk_box_set_spacing(GTK_BOX(card->box), is_compact ? SPACING_NORMAL : SPACING_LARGE);
-	adw_avatar_set_size(card->avatar, is_compact ? COMPACT_AVATAR_SIZE : AVATAR_SIZE);
+	adw_avatar_set_size(ADW_AVATAR(gtk_button_get_child(GTK_BUTTON(card->picture_button))), is_compact ? COMPACT_AVATAR_SIZE : AVATAR_SIZE);
 	gtk_widget_set_css_classes(GTK_WIDGET(card->title), title_classes);
 	crimson_folded_text_set_lines(card->about, is_compact ? COMPACT_ABOUT_LINES : ABOUT_LINES);
 }
@@ -53,15 +46,7 @@ void set_card_compact(RoomCard *card, gboolean is_compact) {
 
 void create_room_card(RoomCard *card, gboolean is_compact) {
 	card->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-	card->avatar = ADW_AVATAR(adw_avatar_new(AVATAR_SIZE, NULL, TRUE));
-	card->picture_button = gtk_button_new();
-	gtk_button_set_child(GTK_BUTTON(card->picture_button), GTK_WIDGET(card->avatar));
-	gtk_widget_set_halign(card->picture_button, GTK_ALIGN_CENTER);
-	gtk_widget_set_tooltip_text(card->picture_button, TEXT_SHOW_PICTURE);
-	gtk_widget_add_css_class(card->picture_button, "flat");
-	gtk_widget_add_css_class(card->picture_button, "circular");
-	gtk_widget_add_css_class(card->picture_button, "avatar-button");
-	g_signal_connect(card->picture_button, "clicked", G_CALLBACK(click_picture), NULL);
+	card->picture_button = create_avatar_button(AVATAR_SIZE);
 	card->title = GTK_LABEL(gtk_label_new(NULL));
 	card->server = GTK_LABEL(gtk_label_new(NULL));
 	gtk_label_set_wrap(card->server, TRUE);
@@ -97,10 +82,7 @@ void show_room_card(RoomCard *card, CrimsonRoom *room, const char *note) {
 	g_autofree char *members = describe_members(room);
 	const char *about = note ? note : room->about;
 
-	g_object_set_data_full(G_OBJECT(card->picture_button), "room", g_object_ref(room), g_object_unref);
-	gtk_widget_set_can_target(card->picture_button, room->whole_avatar[0] != '\0');
-	gtk_widget_set_focusable(card->picture_button, room->whole_avatar[0] != '\0');
-	show_large_avatar(card->avatar, room);
+	show_avatar_button(card->picture_button, room->name, room->avatar);
 	gtk_label_set_text(card->title, room->name);
 	gtk_label_set_text(card->server, room->server);
 	gtk_widget_set_visible(GTK_WIDGET(card->server), room->server[0] != '\0');

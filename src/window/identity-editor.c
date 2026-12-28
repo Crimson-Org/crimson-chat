@@ -10,8 +10,7 @@
 struct IdentityEditor {
 	const IdentityEvents *events;
 	gpointer data;
-	GtkWidget *group, *avatar, *badge, *name, *description;
-	gboolean has_picture;
+	GtkWidget *group, *picture, *remove, *name, *description;
 	/* What each row last showed, so a row the user changed is known */
 	char *shown_name, *shown_description;
 };
@@ -85,11 +84,8 @@ static void click_choose(GtkButton *button, IdentityEditor *editor) {
 }
 
 
-static void click_badge(GtkButton *button, IdentityEditor *editor) {
-	if (editor->has_picture)
-		editor->events->change_picture("", editor->data);
-	else
-		click_choose(button, editor);
+static void click_remove(GtkButton *button, IdentityEditor *editor) {
+	editor->events->change_picture("", editor->data);
 }
 
 
@@ -133,26 +129,33 @@ static void free_editor(gpointer data) {
 }
 
 
-/* The picture itself is the button that changes it, and the badge in its corner removes it, or adds the first one */
+static GtkWidget *create_badge(IdentityEditor *editor, const char *icon, const char *tooltip, GtkAlign side, GCallback clicked) {
+	GtkWidget *badge = gtk_button_new_from_icon_name(icon);
+
+	gtk_widget_set_tooltip_text(badge, tooltip);
+	gtk_widget_add_css_class(badge, "osd");
+	gtk_widget_add_css_class(badge, "circular");
+	gtk_widget_add_css_class(badge, "picture-badge");
+	gtk_widget_set_halign(badge, side);
+	gtk_widget_set_valign(badge, GTK_ALIGN_END);
+	g_signal_connect(badge, "clicked", clicked, editor);
+	return badge;
+}
+
+
+/* A click on the picture opens it, and the badges in its corners change it and take it away */
 static GtkWidget *create_picture_choice(IdentityEditor *editor) {
 	const int AVATAR_SIZE = 112;
 	GtkWidget *overlay = gtk_overlay_new();
-	GtkWidget *change = gtk_button_new();
+	GtkWidget *choose = create_badge(editor, "camera-photo-symbolic", TEXT_CHOOSE_PICTURE, GTK_ALIGN_END,
+		G_CALLBACK(click_choose));
 
-	editor->avatar = adw_avatar_new(AVATAR_SIZE, NULL, TRUE);
-	gtk_button_set_child(GTK_BUTTON(change), editor->avatar);
-	gtk_widget_set_tooltip_text(change, TEXT_CHOOSE_PICTURE);
-	gtk_widget_add_css_class(change, "picture-button");
-	g_signal_connect(change, "clicked", G_CALLBACK(click_choose), editor);
-	editor->badge = gtk_button_new();
-	gtk_widget_add_css_class(editor->badge, "osd");
-	gtk_widget_add_css_class(editor->badge, "circular");
-	gtk_widget_add_css_class(editor->badge, "picture-badge");
-	gtk_widget_set_halign(editor->badge, GTK_ALIGN_END);
-	gtk_widget_set_valign(editor->badge, GTK_ALIGN_END);
-	g_signal_connect(editor->badge, "clicked", G_CALLBACK(click_badge), editor);
-	gtk_overlay_set_child(GTK_OVERLAY(overlay), change);
-	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), editor->badge);
+	editor->picture = create_avatar_button(AVATAR_SIZE);
+	editor->remove = create_badge(editor, "user-trash-symbolic", TEXT_REMOVE_PICTURE, GTK_ALIGN_START,
+		G_CALLBACK(click_remove));
+	gtk_overlay_set_child(GTK_OVERLAY(overlay), editor->picture);
+	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), editor->remove);
+	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), choose);
 	gtk_widget_add_css_class(overlay, "picture-choice");
 	gtk_widget_set_halign(overlay, GTK_ALIGN_CENTER);
 	return overlay;
@@ -194,11 +197,8 @@ static void show_entry(GtkWidget *row, char **shown, const char *text) {
 
 
 void show_identity(IdentityEditor *editor, const char *name, const char *description, const char *avatar) {
-	show_avatar(ADW_AVATAR(editor->avatar), name, avatar);
-	editor->has_picture = avatar[0] != '\0';
-	gtk_button_set_icon_name(GTK_BUTTON(editor->badge),
-		editor->has_picture ? "user-trash-symbolic" : "image-x-generic-symbolic");
-	gtk_widget_set_tooltip_text(editor->badge, editor->has_picture ? TEXT_REMOVE_PICTURE : TEXT_CHOOSE_PICTURE);
+	show_avatar_button(editor->picture, name, avatar);
+	gtk_widget_set_visible(editor->remove, avatar[0] != '\0');
 	show_entry(editor->name, &editor->shown_name, name);
 	if (editor->description)
 		show_entry(editor->description, &editor->shown_description, description);

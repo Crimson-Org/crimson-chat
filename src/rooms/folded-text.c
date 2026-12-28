@@ -125,7 +125,7 @@ static void crimson_folded_text_init(CrimsonFoldedText *text) {
 	gtk_label_set_ellipsize(GTK_LABEL(text->start), PANGO_ELLIPSIZE_END);
 	text->toggle = gtk_button_new();
 	gtk_widget_add_css_class(text->toggle, "flat");
-	gtk_widget_add_css_class(text->toggle, "chat-section-more");
+	gtk_widget_add_css_class(text->toggle, "quiet-link");
 	gtk_widget_set_halign(text->toggle, GTK_ALIGN_CENTER);
 	g_signal_connect_swapped(text->toggle, "clicked", G_CALLBACK(click_toggle), text);
 	gtk_widget_set_parent(text->toggle, GTK_WIDGET(text));

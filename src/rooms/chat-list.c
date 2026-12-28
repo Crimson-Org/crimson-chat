@@ -49,7 +49,7 @@ struct ChatList {
 	GtkListView *view;
 	/* The chat open beside the list, kept by ID since the engine replaces a chat's row whenever it changes */
 	char *selected_id;
-	guint selection_timer;
+	guint settle_timer;
 	Session *session;
 	/* The bound rows, whose second line follows who types */
 	GHashTable *rows;
@@ -57,6 +57,7 @@ struct ChatList {
 	CrimsonRoom *pressed;
 	double pressed_x, pressed_y;
 	ChatChosen chosen;
+	SectionOpened section_opened;
 	RoomMenuAsked menu_asked;
 	gpointer data;
 };
@@ -258,7 +259,7 @@ static void show_row_state(ChatList *list, ChatRow *row) {
 		: is_draft ? g_strdup_printf(TEXT_DRAFT_LINE, room->draft) : describe_preview(room);
 	g_autofree char *single_line = g_strdelimit(g_strdup(preview), "\n\r", ' ');
 	/* Times follow the clock too, so Today's moves on to a weekday after midnight */
-	g_autofree char *time = describe_time(room->time);
+	g_autofree char *time = is_yourself(list->session, room) ? g_strdup(TEXT_YOU) : describe_time(room->time);
 
 	gtk_label_set_text(row->time, time);
 	gtk_widget_set_visible(row->state, shows_state(room, is_draft));
@@ -308,17 +309,19 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, ChatL
 	ChatRow *row = g_object_get_data(G_OBJECT(item), "row");
 	CrimsonRoom *room = gtk_list_item_get_item(item);
 	g_autofree char *badge = describe_badge(room);
+	gboolean is_you = is_yourself(list->session, room);
 
 	g_hash_table_add(list->rows, row);
 	show_opacity(list, gtk_list_item_get_child(item), gtk_list_item_get_position(item));
 	show_avatar(row->avatar, room->name, room->avatar);
 	gtk_label_set_text(row->name, room->name);
+	set_css_class(GTK_WIDGET(row->name), "accent", is_you);
 	show_row_state(list, row);
 	gtk_widget_set_visible(row->pin, room->is_favourite);
 	gtk_label_set_text(row->badge, badge ? badge : "");
 	gtk_widget_set_visible(GTK_WIDGET(row->badge), badge != NULL);
 	/* An invite's time is when the app learned of it, which says nothing */
-	gtk_widget_set_visible(row->moment, !room->is_invite && !room->is_asked && room->time > 0);
+	gtk_widget_set_visible(row->moment, is_you || (!room->is_invite && !room->is_asked && room->time > 0));
 	if (list->is_compact)
 		show_member_count(row, room);
 }
@@ -351,14 +354,13 @@ static void show_header(ChatList *list, GtkListHeader *header) {
 	GtkWidget *box = gtk_list_header_get_child(header);
 	GtkWidget *label = gtk_widget_get_first_child(box);
 	GtkWidget *more = gtk_widget_get_last_child(box);
-	gboolean is_titled = section && section->title && (list->is_searching || section->is_always_titled);
-	gboolean is_open = section && section == list->open_section;
+	gboolean is_titled = section && section->title && section != list->open_section
+		&& (list->is_searching || section->is_always_titled);
 
 	gtk_label_set_text(GTK_LABEL(label), is_titled ? section->title : "");
 	gtk_widget_set_visible(box, is_titled);
 	show_opacity(list, box, start);
-	gtk_button_set_label(GTK_BUTTON(more), is_open ? TEXT_SHOW_FEWER : TEXT_SHOW_ALL);
-	gtk_widget_set_visible(more, section && list->is_searching && (is_open || count_rooms(section) > SEARCH_SECTION_ROWS));
+	gtk_widget_set_visible(more, section && list->is_searching && count_rooms(section) > SEARCH_SECTION_ROWS);
 }
 
 
@@ -377,27 +379,28 @@ static void open_section(ChatList *list, ChatSection *section) {
 	size_sections(list);
 	show_headers(list);
 	go_to_list_top(list->top);
+	if (list->section_opened)
+		list->section_opened(list->data);
 }
 
 
 static void click_more(GtkButton *button, GtkListHeader *header) {
 	ChatList *list = g_object_get_data(G_OBJECT(button), "chat-list");
-	ChatSection *section = find_section_at(list, gtk_list_header_get_start(header));
 
-	open_section(list, section == list->open_section ? NULL : section);
+	open_section(list, find_section_at(list, gtk_list_header_get_start(header)));
 }
 
 
 static void set_up_header(GtkSignalListItemFactory *factory, GtkListHeader *header, ChatList *list) {
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
 	GtkWidget *label = gtk_label_new(NULL);
-	GtkWidget *more = gtk_button_new();
+	GtkWidget *more = gtk_button_new_with_label(TEXT_SHOW_ALL);
 
 	gtk_label_set_xalign(GTK_LABEL(label), 0);
 	gtk_widget_set_hexpand(label, TRUE);
 	gtk_widget_add_css_class(box, "chat-section");
 	gtk_widget_add_css_class(more, "flat");
-	gtk_widget_add_css_class(more, "chat-section-more");
+	gtk_widget_add_css_class(more, "quiet-link");
 	gtk_widget_set_valign(more, GTK_ALIGN_CENTER);
 	/* The button sits in a header that the list may replace, which must never hold the keyboard */
 	gtk_widget_set_focus_on_click(more, FALSE);
@@ -420,39 +423,43 @@ static void unbind_header(GtkSignalListItemFactory *factory, GtkListHeader *head
 }
 
 
-static gboolean show_selection(gpointer data) {
+static gboolean settle_list(gpointer data) {
 	ChatList *list = data;
 	guint count = g_list_model_get_n_items(G_LIST_MODEL(list->selection));
 
 	guint selected = GTK_INVALID_LIST_POSITION;
 
-	list->selection_timer = 0;
+	list->settle_timer = 0;
 	for (guint index = 0; list->selected_id && selected == GTK_INVALID_LIST_POSITION && index < count; index++) {
 		g_autoptr(CrimsonRoom) room = g_list_model_get_item(G_LIST_MODEL(list->selection), index);
 		if (g_str_equal(room->id, list->selected_id) && !room->found_event[0])
 			selected = index;
 	}
 	gtk_single_selection_set_selected(list->selection, selected);
+	/* The view misplaces a header when rows join the end of a section and the next one is out of sight */
+	if (count > 0)
+		gtk_section_model_sections_changed(GTK_SECTION_MODEL(list->selection), 0, count);
+	show_headers(list);
 	return G_SOURCE_REMOVE;
 }
 
 
 /* The sections, their sorting and the selection each take in a change in turn, and rows read before the last of them
- * is done may be missing. So the selection waits until all are, which is still before the next frame */
-static void show_selection_soon(ChatList *list) {
-	if (!list->selection_timer)
-		list->selection_timer = g_idle_add_full(G_PRIORITY_HIGH_IDLE, show_selection, list, NULL);
+ * is done may be missing. So the selection and the headers wait until all are, which is still before the next frame */
+static void settle_soon(ChatList *list) {
+	if (!list->settle_timer)
+		list->settle_timer = g_idle_add_full(G_PRIORITY_HIGH_IDLE, settle_list, list, NULL);
 }
 
 
 static void follow_rooms(GListModel *rooms, guint position, guint removed, guint added, ChatList *list) {
-	show_selection_soon(list);
+	settle_soon(list);
 }
 
 
 static void free_chat_list(gpointer data) {
 	ChatList *list = data;
-	g_clear_handle_id(&list->selection_timer, g_source_remove);
+	g_clear_handle_id(&list->settle_timer, g_source_remove);
 	g_signal_handlers_disconnect_by_data(list->selection, list);
 	g_object_unref(list->selection);
 	for (guint index = 0; index < list->sections->len; index++) {
@@ -479,7 +486,7 @@ static void activate_row(GtkListView *view, guint position, ChatList *list) {
 
 /* The open chat is marked again once the arrow keys no longer look for another */
 static void leave_list(GtkEventControllerFocus *focus, ChatList *list) {
-	show_selection_soon(list);
+	settle_soon(list);
 }
 
 
@@ -556,7 +563,7 @@ void select_listed_chat(GtkWidget *widget, const char *room_id) {
 
 	g_free(list->selected_id);
 	list->selected_id = g_strdup(room_id);
-	show_selection_soon(list);
+	settle_soon(list);
 	show_listed_states(widget);
 }
 
@@ -622,7 +629,7 @@ static void follow_section(GListModel *rooms, guint position, guint removed, gui
 		fade_section(0, section);
 		adw_animation_play(section->fade);
 	}
-	show_headers(section->list);
+	settle_soon(section->list);
 }
 
 
@@ -645,6 +652,21 @@ void add_chat_section(GtkWidget *widget, GListModel *rooms, const char *title, g
 	g_object_unref(section->slice);
 	g_signal_connect(rooms, "items-changed", G_CALLBACK(follow_section), section);
 	size_sections(list);
+}
+
+
+OpenSection get_open_section(GtkWidget *widget) {
+	ChatList *list = g_object_get_data(G_OBJECT(widget), "chat-list");
+	ChatSection *section = list->open_section;
+
+	return section ? (OpenSection){section->title, count_rooms(section), section->is_always_titled} : (OpenSection){0};
+}
+
+
+void follow_chat_sections(GtkWidget *widget, SectionOpened opened) {
+	ChatList *list = g_object_get_data(G_OBJECT(widget), "chat-list");
+
+	list->section_opened = opened;
 }
 
 

@@ -12,6 +12,7 @@
 #include "rooms/room-row.h"
 #include "spelling/languages.h"
 #include "wall/chat-wall.h"
+#include "widgets/copied-text.h"
 #include "widgets/listed-group.h"
 #include "widgets/questions.h"
 #include "widgets/setting-rows.h"
@@ -700,6 +701,11 @@ static void change_own_picture(const char *path, gpointer data) {
 }
 
 
+static void click_copy_id(GtkButton *button, Settings *settings) {
+	copy_with_toast(GTK_WIDGET(button), settings->session->user_id);
+}
+
+
 static void open_manage(AdwActionRow *row, Settings *settings) {
 	open_account_page(settings->session);
 }
@@ -716,13 +722,13 @@ static void fill_account_page(Settings *settings, AdwPreferencesPage *page) {
 	settings->editor = add_identity_editor(page, &EVENTS, settings, &account_group);
 	GtkWidget *messages_group = add_group(page, NULL, NULL);
 	GtkWidget *sign_out = adw_button_row_new();
+	GtkWidget *copy_id = create_icon_button("edit-copy-symbolic", TEXT_COPY, G_CALLBACK(click_copy_id), settings);
 
 	settings->account = adw_action_row_new();
-	/* It only shows the account, so the keyboard never stops on it */
-	gtk_widget_set_focusable(settings->account, FALSE);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->account), TEXT_USER_ID);
 	gtk_widget_add_css_class(settings->account, "property");
-	adw_action_row_set_subtitle_selectable(ADW_ACTION_ROW(settings->account), TRUE);
+	adw_action_row_add_suffix(ADW_ACTION_ROW(settings->account), copy_id);
+	adw_action_row_set_activatable_widget(ADW_ACTION_ROW(settings->account), copy_id);
 	adw_preferences_group_add(account_group, settings->account);
 
 	settings->manage = add_opening_row(account_group, TEXT_MANAGE_ACCOUNT, "adw-external-link-symbolic",

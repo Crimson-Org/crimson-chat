@@ -313,13 +313,6 @@ pub unsafe extern "C" fn picture_find_whole(request: *const c_char) -> *mut c_ch
 	find_whole(&unsafe { read_text(request) }).to_glib_full()
 }
 
-/// Gives an item both sizes of its picture: the scaled one, and the whole one to look at
-pub fn add_avatar(item: &mut Value, url: Option<&MxcUri>) {
-	item["avatar"] = json!(describe_avatar(url));
-	item["whole-avatar"] = json!(url.filter(|url| url.is_valid())
-		.map_or_else(String::new, |url| describe_request(&MediaSource::Plain(url.to_owned()), MediaFormat::File)));
-}
-
 /// A server cannot scale every picture, so one it does not scale comes whole. A file that waits to be sent is asked for
 /// by its path
 async fn fetch(client: &Client, request: &str) -> Result<Vec<u8>, String> {

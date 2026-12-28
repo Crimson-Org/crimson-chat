@@ -1,3 +1,4 @@
+#include "lang/en.h"
 #include "media/avatars.h"
 #include "media/media-cache.h"
 #include "media/viewer.h"
@@ -110,14 +111,37 @@ void show_avatar(AdwAvatar *avatar, const char *name, const char *request) {
 }
 
 
-void show_large_avatar(AdwAvatar *avatar, CrimsonRoom *room) {
-	name_avatar(avatar, room->name);
-	show_media_over(cache, GTK_WIDGET(avatar), room->whole_avatar, room->avatar);
+static void open_avatar(GtkWidget *button, gpointer data) {
+	view_picture(button, source, cache, g_object_get_data(G_OBJECT(button), "name"),
+		g_object_get_data(G_OBJECT(button), "whole"));
 }
 
 
-void open_avatar(GtkWidget *parent, const char *name, const char *request) {
-	view_picture(parent, source, cache, name, request);
+GtkWidget *create_avatar_button(int size) {
+	GtkWidget *button = gtk_button_new();
+
+	gtk_button_set_child(GTK_BUTTON(button), adw_avatar_new(size, NULL, TRUE));
+	gtk_widget_set_halign(button, GTK_ALIGN_CENTER);
+	gtk_accessible_update_property(GTK_ACCESSIBLE(button), GTK_ACCESSIBLE_PROPERTY_LABEL, TEXT_SHOW_PICTURE, -1);
+	gtk_widget_add_css_class(button, "flat");
+	gtk_widget_add_css_class(button, "circular");
+	gtk_widget_add_css_class(button, "avatar-button");
+	g_signal_connect(button, "clicked", G_CALLBACK(open_avatar), NULL);
+	return button;
+}
+
+
+void show_avatar_button(GtkWidget *button, const char *name, const char *request) {
+	GtkWidget *avatar = gtk_button_get_child(GTK_BUTTON(button));
+	gboolean has_picture = request[0] != '\0';
+	char *whole = picture_find_whole(request);
+
+	g_object_set_data_full(G_OBJECT(button), "name", g_strdup(name), g_free);
+	g_object_set_data_full(G_OBJECT(button), "whole", whole, g_free);
+	gtk_widget_set_can_target(button, has_picture);
+	gtk_widget_set_focusable(button, has_picture);
+	name_avatar(ADW_AVATAR(avatar), name);
+	show_media_over(cache, avatar, whole, request);
 }
 
 

@@ -36,7 +36,7 @@ static void set_problem(Session *session, const char *problem) {
 
 /* Nothing of the account that signed out shows to the next one */
 static void forget_account(Session *session) {
-	GListStore *lists[] = {session->rooms, session->open_rooms, session->people, session->directory, session->found_messages, session->spaces,
+	GListStore *lists[] = {session->rooms, session->open_rooms, session->people, session->yourself, session->directory, session->found_messages, session->spaces,
 		session->space_rooms, session->space_preview, session->messages, session->invitees,
 		session->info_rooms, session->space_chats, session->browsed,
 		session->person, session->shared_rooms, session->devices, session->blocked, session->pinned, session->found, session->targets,
@@ -275,6 +275,11 @@ static void apply_spaces(Session *session, GVariantDict *event) {
 
 gboolean shows_low_priority(Session *session) {
 	return g_strcmp0(session->shown_space_id, LOW_PRIORITY_LIST) == 0;
+}
+
+
+gboolean is_yourself(Session *session, CrimsonRoom *room) {
+	return room->is_person && g_strcmp0(room->id, session->user_id) == 0;
 }
 
 
@@ -1494,6 +1499,7 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 	session->rooms = g_list_store_new(CRIMSON_TYPE_ROOM);
 	session->open_rooms = g_list_store_new(CRIMSON_TYPE_ROOM);
 	session->people = g_list_store_new(CRIMSON_TYPE_ROOM);
+	session->yourself = g_list_store_new(CRIMSON_TYPE_ROOM);
 	session->spaces = g_list_store_new(CRIMSON_TYPE_ROOM);
 	session->space_badges = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 	session->space_rooms = g_list_store_new(CRIMSON_TYPE_ROOM);
@@ -1940,12 +1946,43 @@ void filter_rooms(Session *session, const char *text) {
 }
 
 
+static gboolean is_same_name(const char *first, const char *second) {
+	g_autofree char *first_folded = g_utf8_casefold(first, -1), *second_folded = g_utf8_casefold(second, -1);
+
+	return g_str_equal(first_folded, second_folded);
+}
+
+
+/* The user goes by their name, their ID with or without its server, and the link to them */
+static gboolean names_yourself(Session *session, const char *text) {
+	g_autofree char *typed = g_strstrip(g_strdup(text)), *linked = read_person_link(typed);
+	const char *id = linked ? linked : typed, *own_id = session->user_id + strlen("@");
+	g_autofree char *username = g_strndup(own_id, strcspn(own_id, ":"));
+
+	if (is_same_name(id, session->display_name))
+		return TRUE;
+	id += g_str_has_prefix(id, "@");
+	return is_same_name(id, own_id) || is_same_name(id, username);
+}
+
+
+static void find_yourself(Session *session, const char *text) {
+	g_list_store_remove_all(session->yourself);
+	if (!text || !names_yourself(session, text))
+		return;
+	const char *name = session->display_name[0] ? session->display_name : session->user_id;
+	g_autoptr(CrimsonRoom) person = crimson_person_new(session->user_id, name, session->avatar);
+	g_list_store_append(session->yourself, person);
+}
+
+
 void search_directory(Session *session, const char *text) {
 	g_free(session->search_text);
 	session->search_text = g_strdup(text);
 	session->is_searching_directory = text != NULL;
 	/* What the last text found leaves at once, so nothing on screen changes under the user once the answer comes */
 	g_list_store_remove_all(session->people);
+	find_yourself(session, text);
 	g_list_store_remove_all(session->directory);
 	g_list_store_remove_all(session->found_messages);
 	if (text)

@@ -32,8 +32,6 @@ struct _CrimsonRoom {
 	char *about;
 	/* The request of its picture for show_avatar, empty when it has none */
 	char *avatar;
-	/* The request of the whole picture for open_avatar */
-	char *whole_avatar;
 	/* Milliseconds since 1970 of the latest message, or 0 */
 	gint64 time;
 	gint64 unread, mentions, members, invited;
@@ -99,6 +97,8 @@ gboolean is_unused(CrimsonRoom *room);
 char *describe_typing(GPtrArray *people, gboolean is_direct);
 /* The same with every one of them named */
 char *name_typing(GPtrArray *people);
+/* The ID of the person that the link leads to, or NULL for a link to anything else */
+char *read_person_link(const char *link);
 /* A person as far as a message tells about them */
 CrimsonRoom *crimson_person_new(const char *id, const char *name, const char *avatar);
 /* Reads the a{sv} the engine sends for a room */

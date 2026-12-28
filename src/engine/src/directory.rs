@@ -23,7 +23,7 @@ use serde_json::{Value, json};
 use crate::{
 	badges::is_left_behind,
 	events::EventSink,
-	media::add_avatar,
+	media::describe_avatar,
 	rooms::{describe_room, send_membership_failure},
 	search::find_everywhere,
 	texts::gettext,
@@ -92,7 +92,7 @@ fn parse_person(text: &str) -> Option<OwnedUserId> {
 
 pub fn describe_person(id: &UserId, name: Option<&str>, avatar: Option<&MxcUri>) -> Value {
 	let mut person = json!({"id": id.as_str(), "name": name.unwrap_or(id.localpart()), "preview": id.as_str(), "is-person": true});
-	add_avatar(&mut person, avatar);
+	person["avatar"] = json!(describe_avatar(avatar));
 	person
 }
 
@@ -187,7 +187,7 @@ fn describe_chunk(chunk: &PublicRoomsChunk) -> Value {
 	// The directory leaves out which spaces let their members straight in, and a request works for those too
 	described["takes-requests"] = json!(matches!(chunk.join_rule, JoinRuleKind::Knock | JoinRuleKind::KnockRestricted));
 	described["can-preview"] = json!(chunk.world_readable);
-	add_avatar(&mut described, chunk.avatar_url.as_deref());
+	described["avatar"] = json!(describe_avatar(chunk.avatar_url.as_deref()));
 	described
 }
 
@@ -209,7 +209,7 @@ fn describe_preview(client: &Client, preview: &RoomPreview, via: &[OwnedServerNa
 		preview.num_joined_members, via, preview.room_type.as_ref());
 	described["takes-requests"] = json!(has_to_ask(client, preview.join_rule.as_ref()));
 	described["can-preview"] = json!(preview.is_world_readable == Some(true));
-	add_avatar(&mut described, preview.avatar_url.as_deref());
+	described["avatar"] = json!(describe_avatar(preview.avatar_url.as_deref()));
 	described
 }
 

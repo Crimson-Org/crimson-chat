@@ -18,7 +18,6 @@ static void finalize_room(GObject *object) {
 	g_free(room->topic);
 	g_free(room->about);
 	g_free(room->avatar);
-	g_free(room->whole_avatar);
 	g_free(room->found_event);
 	g_free(room->found_thread);
 	g_strfreev(room->via);
@@ -50,7 +49,6 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->topic = read_text(&fields, "topic");
 	room->about = read_text(&fields, "about");
 	room->avatar = read_text(&fields, "avatar");
-	room->whole_avatar = read_text(&fields, "whole-avatar");
 	room->found_event = read_text(&fields, "found-event");
 	room->found_thread = read_text(&fields, "found-thread");
 	room->is_open = read_flag(&fields, "is-open");
@@ -214,6 +212,22 @@ char *describe_seen(gint64 milliseconds) {
 	if (g_str_equal(day, TEXT_YESTERDAY))
 		return g_strdup_printf(TEXT_SEEN_YESTERDAY, clock);
 	return g_strdup_printf(TEXT_SEEN_ON, day);
+}
+
+
+char *read_person_link(const char *link) {
+	const char *PREFIXES[] = {"https://matrix.to/#/", "matrix:u/"};
+
+	for (guint index = 0; index < G_N_ELEMENTS(PREFIXES); index++) {
+		if (!g_str_has_prefix(link, PREFIXES[index]))
+			continue;
+		const char *start = link + strlen(PREFIXES[index]);
+		g_autofree char *id = g_uri_unescape_segment(start, start + strcspn(start, "?/"), NULL);
+		if (id && index == 0)
+			return id[0] == '@' ? g_steal_pointer(&id) : NULL;
+		return id ? g_strconcat("@", id, NULL) : NULL;
+	}
+	return NULL;
 }
 
 

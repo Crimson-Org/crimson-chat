@@ -117,6 +117,17 @@ msgstr "Visa alla"
 msgid "Show fewer"
 msgstr "Visa färre"
 
+#, c-format
+msgid "Results in %s: %u"
+msgstr "Resultat i %s: %u"
+
+msgid "Search all"
+msgstr "Sök i allt"
+
+#, c-format
+msgid "Nothing found in %s"
+msgstr "Inget hittades i %s"
+
 msgctxt "text"
 msgid "Show all"
 msgstr "Visa allt"
@@ -151,6 +162,9 @@ msgstr "Söker"
 msgid "Person"
 msgstr "Person"
 
+msgid "How others see you"
+msgstr "Så ser andra dig"
+
 msgid "Send Message"
 msgstr "Skicka meddelande"
 
@@ -171,6 +185,9 @@ msgstr "Nytt rum"
 
 msgid "New Space"
 msgstr "Nytt utrymme"
+
+msgid "Invite a Friend"
+msgstr "Bjud in en vän"
 
 msgid "Copy Link to Me"
 msgstr "Kopiera länk till mig"

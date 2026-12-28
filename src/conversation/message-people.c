@@ -147,7 +147,7 @@ static void add_show_all(GtkWidget *card, guint count, Question *question) {
 	g_autofree char *text = g_strdup_printf(TEXT_SHOW_ALL_PEOPLE, count);
 	GtkWidget *button = create_card_button(gtk_label_new(text));
 
-	gtk_widget_add_css_class(button, "chat-section-more");
+	gtk_widget_add_css_class(button, "quiet-link");
 	g_signal_connect_data(button, "clicked", G_CALLBACK(click_show_all), question, free_question, 0);
 	gtk_box_append(GTK_BOX(card), button);
 }

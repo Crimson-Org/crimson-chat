@@ -8,9 +8,7 @@
 /* A chat, space or person on a page of its own: its picture, its name, what it is and how many are in it, and a
  * few lines about it */
 typedef struct {
-	/* The picture opens large when clicked */
 	GtkWidget *box, *facts, *picture_button, *lock;
-	AdwAvatar *avatar;
 	GtkLabel *title, *server, *kind, *members, *encryption;
 	CrimsonFoldedText *about;
 } RoomCard;

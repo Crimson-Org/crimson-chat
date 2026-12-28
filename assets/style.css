@@ -139,8 +139,8 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	opacity: 0.6;
 }
 
-/* Show all reads as a quiet link in the accent colour, at the section title's size */
-.chat-section-more {
+/* Show all and Invite a Friend read as quiet links in the accent colour, at the section title's size */
+.quiet-link {
 	min-height: 0;
 	padding: 2px 8px;
 	font-weight: bold;
@@ -1497,20 +1497,13 @@ button.flat.accent {
 	font-size: 40px;
 }
 
-.picture-choice > .picture-button {
-	padding: 0;
-	border-radius: 9999px;
-	background: none;
-	box-shadow: none;
-}
-
 .picture-choice > .picture-badge {
 	opacity: 0;
 	transition: opacity 200ms ease;
 }
 
 .picture-choice:hover > .picture-badge,
-.picture-choice:focus-within > .picture-badge {
+.picture-choice > .picture-badge:focus-visible {
 	opacity: 1;
 }
 

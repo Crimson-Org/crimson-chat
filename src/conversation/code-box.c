@@ -1,16 +1,11 @@
 #include "conversation/code-box.h"
 #include "lang/en.h"
 #include "source/code-colours.h"
-
-
-void copy_code(GtkWidget *widget, const char *code) {
-	gdk_clipboard_set_text(gtk_widget_get_clipboard(widget), code);
-	gtk_widget_activate_action(widget, "win.show-toast", "s", TEXT_COPIED);
-}
+#include "widgets/copied-text.h"
 
 
 static void copy_label(GtkWidget *button, GtkLabel *code) {
-	copy_code(button, gtk_label_get_text(code));
+	copy_with_toast(button, gtk_label_get_text(code));
 }
 
 

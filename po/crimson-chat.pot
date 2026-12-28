@@ -116,6 +116,17 @@ msgstr ""
 msgid "Show fewer"
 msgstr ""
 
+#, c-format
+msgid "Results in %s: %u"
+msgstr ""
+
+msgid "Search all"
+msgstr ""
+
+#, c-format
+msgid "Nothing found in %s"
+msgstr ""
+
 msgctxt "text"
 msgid "Show all"
 msgstr ""
@@ -150,6 +161,9 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
+msgid "How others see you"
+msgstr ""
+
 msgid "Send Message"
 msgstr ""
 
@@ -169,6 +183,9 @@ msgid "New Room"
 msgstr ""
 
 msgid "New Space"
+msgstr ""
+
+msgid "Invite a Friend"
 msgstr ""
 
 msgid "Copy Link to Me"

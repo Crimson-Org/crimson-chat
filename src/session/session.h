@@ -311,6 +311,8 @@ struct Session {
 	/* People the user has no direct chat with and public chats the user is not in that match the search text, of
 	 * CrimsonRoom, as the server ranks them */
 	GListStore *people, *directory;
+	/* The user themselves, while the search names them */
+	GListStore *yourself;
 	/* The top-level spaces the user is in, of CrimsonRoom, which the chat list can show one at a time */
 	GListStore *spaces;
 	/* The space the chat list shows, LOW_PRIORITY_LIST, or NULL for the chats in no space */
@@ -498,6 +500,8 @@ struct Session {
 Session *create_session(const SessionEvents *events, gpointer data);
 /* Whether an account finished signing in, so its chats and settings show */
 gboolean is_signed_in(const Session *session);
+/* Whether the row is the user's own profile */
+gboolean is_yourself(Session *session, CrimsonRoom *room);
 /* Asks how the server signs people in, and server_kind follows once the engine answers, which reports a change */
 void check_server(Session *session, const char *server);
 void sign_in(Session *session, const char *server, const char *user, const char *password);
