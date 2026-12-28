@@ -67,8 +67,8 @@ void withdraw_notices(const char *room_id);
 void withdraw_thread_notice(const char *room_id, const char *thread_id);
 /* Opens what the waiting page waits for, unless the user went elsewhere, or tells why it could not open */
 void show_found_chat(Window *window, const FoundChat *found);
-/* Whether the server shows the messages of the chat on the Join page */
-void allow_preview(Window *window, const char *room_id, gboolean can_preview);
+/* Goes back from the preview to the Join page */
+void close_preview(Window *window);
 /* Opens a new group or space, or tells why it could not be made */
 void show_created_room(Window *window, const char *room_id, const char *space_id, gboolean is_space,
 	const char *reason);

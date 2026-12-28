@@ -1329,9 +1329,6 @@ msgstr "Tacka nej"
 msgid "Preview"
 msgstr "Titta in"
 
-msgid "You have to join this room to see its messages."
-msgstr "Du måste gå med i rummet för att se meddelandena."
-
 msgid "Join to write in this room."
 msgstr "Gå med för att skriva i rummet."
 
@@ -2826,6 +2823,14 @@ msgstr "Omröstningen kunde inte avslutas."
 msgid "Encrypted message"
 msgstr "Krypterat meddelande"
 
+#: src/engine/src/preview.rs
+msgid "You have to join this room to see its messages."
+msgstr "Du måste gå med i rummet för att se meddelandena."
+
+#: src/engine/src/preview.rs
+msgid "The preview could not be loaded."
+msgstr "Meddelandena kunde inte hämtas."
+
 #: src/engine/src/recovery.rs
 msgid ""
 "This is not the recovery key of this account.\n"
@@ -3035,7 +3040,7 @@ msgstr ""
 "{name} är inte längre bekräftad.\n"
 "Öppna chatten för att bekräfta personen igen."
 
-#: src/engine/src/share.rs src/engine/src/timeline.rs
+#: src/engine/src/share.rs
 msgid "The link could not be created."
 msgstr "Länken kunde inte skapas."
 

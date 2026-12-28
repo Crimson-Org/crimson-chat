@@ -884,6 +884,11 @@ button.message-day:hover {
 	color: var(--note-fg);
 }
 
+/* An underline jumps up and down around each emoji in a link */
+link {
+	text-decoration: none;
+}
+
 /* Code that was copied is a link that was visited */
 .message-text link:visited {
 	color: var(--accent-color);
@@ -895,7 +900,6 @@ button.message-day:hover {
 
 .message-change link {
 	color: inherit;
-	text-decoration: none;
 }
 
 /* The rail of spaces down the side of the list */

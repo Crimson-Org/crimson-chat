@@ -212,7 +212,6 @@ static const char *describe_trouble(Session *session) {
 static void show_open_room(Window *window, CrimsonRoom *room);
 static void leave_page(Window *window);
 static void show_chat_header(Window *window, CrimsonRoom *room);
-static void close_preview(Window *window);
 static GtkWidget *get_front_window(Window *window);
 static void choose_space(const char *space_id, gpointer data);
 static void show_empty_pane(Window *window);
@@ -557,23 +556,6 @@ static void show_invite(Window *window, CrimsonRoom *room) {
 }
 
 
-/* The button waits in its place until the server answers, so Join never moves */
-static void ask_for_preview(Window *window, CrimsonRoom *room) {
-	gtk_widget_set_sensitive(window->preview_button, FALSE);
-	gtk_widget_set_tooltip_text(window->preview_button, NULL);
-	if (gtk_widget_get_visible(window->preview_button))
-		check_preview(window->session, room->id);
-}
-
-
-void allow_preview(Window *window, const char *room_id, gboolean can_preview) {
-	if (!window->shows_invite || g_strcmp0(room_id, window->selected_room_id) != 0)
-		return;
-	gtk_widget_set_sensitive(window->preview_button, can_preview);
-	gtk_widget_set_tooltip_text(window->preview_button, can_preview ? NULL : TEXT_PREVIEW_NOT_ALLOWED);
-}
-
-
 /* One notification for each chat and each thread, which its newest message replaces and opening the chat takes away */
 static char *describe_notification_id(const char *room_id, const char *thread_id) {
 	return g_strdup_printf("chat:%s %s", room_id, thread_id);
@@ -704,7 +686,6 @@ static void open_page(Window *window, const Page *page) {
 	preview_space(session, window->shows_invite && room->is_space ? room->id : NULL);
 	if (window->shows_invite) {
 		show_invite(window, room);
-		ask_for_preview(window, room);
 		keep_scroll(window->invite_scroll, page->scroll);
 	}
 	set_invite_waiting(window, FALSE);
@@ -1157,7 +1138,7 @@ static void click_preview(GtkButton *button, Window *window) {
 }
 
 
-static void close_preview(Window *window) {
+void close_preview(Window *window) {
 	hold_page_still(window);
 	close_open_viewer();
 	open_room(window->session, NULL, NULL);

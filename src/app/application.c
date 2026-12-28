@@ -284,11 +284,11 @@ static void follow_found_chat(Session *changed, const FoundChat *found, gpointer
 }
 
 
-static void follow_preview_check(Session *changed, const char *room_id, gboolean can_preview, gpointer data) {
+static void follow_failed_preview(Session *changed, gpointer data) {
 	Window *window = get_main_window();
 
 	if (window)
-		allow_preview(window, room_id, can_preview);
+		close_preview(window);
 }
 
 
@@ -404,7 +404,7 @@ static void start_up(GApplication *application) {
 		.access_changed = follow_access,
 		.room_created = follow_created_room,
 		.chat_found = follow_found_chat,
-		.preview_checked = follow_preview_check,
+		.preview_failed = follow_failed_preview,
 		.dictionary_loaded = follow_loaded_dictionary,
 	};
 	static const GActionEntry ENTRIES[] = {

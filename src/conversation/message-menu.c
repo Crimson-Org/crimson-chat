@@ -395,7 +395,7 @@ void show_message_menu(GtkWidget *row, double x, double y, CrimsonMessage *messa
 		{TEXT_PIN, pin, can_pin},
 		{TEXT_UNPIN, unpin, can_unpin},
 		{TEXT_COPY_TEXT, copy_text, has_text},
-		{TEXT_COPY_LINK, copy_link, is_member},
+		{TEXT_COPY_LINK, copy_link, NULL},
 		{TEXT_KEEP_STICKER, keep_sticker, has_sticker},
 		{TEXT_SAVE, save_file, has_file},
 		{TEXT_SHOW_PICTURE, show_pictures, has_hidden_picture},

@@ -25,6 +25,7 @@ use crate::{
 	events::EventSink,
 	hiding,
 	media::{describe_avatar, describe_file_of, describe_message, describe_sticker},
+	patience::is_final,
 	picture_rules::{PictureConfig, PictureRules},
 	polls,
 	ready_row::{ReadyRow, describe_changes},
@@ -59,26 +60,17 @@ struct Preview {
 	sent: Vec<ReadyRow>,
 }
 
-async fn load_page(client: &Client, room: &OwnedRoomId, from: Option<&str>, limit: u32) -> HttpResult<MessagesResponse> {
+async fn load_page(client: &Client, room: &OwnedRoomId, from: Option<&str>) -> HttpResult<MessagesResponse> {
+	// A server may have to ask others for old messages, and answers sooner when it needs fewer
+	const PAGE: u32 = 40;
 	let mut filter = RoomEventFilter::default();
 	filter.types = Some(MESSAGE_TYPES.into_iter().chain(["m.reaction"]).map(str::to_owned).collect());
 	filter.lazy_load_options = LazyLoadOptions::Enabled { include_redundant_members: false };
 	let mut request = MessagesRequest::backward(room.clone()).from(from.map(str::to_owned));
-	request.limit = UInt::from(limit);
+	request.limit = UInt::from(PAGE);
 	request.filter = filter;
 
 	client.send(request).await
-}
-
-/// Tells in a "preview-checked" event whether the server shows the chat before the user joins. A server that nobody in
-/// the chat uses has no messages of it, whatever the chat allows
-pub async fn check_preview(client: Client, room: OwnedRoomId, events: EventSink) {
-	let page = load_page(&client, &room, None, 1).await;
-
-	if let Err(error) = &page {
-		events.log(&format!("a chat cannot be previewed: {error}"));
-	}
-	events.send(json!({"event": "preview-checked", "room": room.as_str(), "can-preview": page.is_ok()}));
 }
 
 /// The message that this one answers, or the first one of its thread
@@ -94,10 +86,8 @@ fn find_answered(message: &RoomMessageEventContent) -> Option<&OwnedEventId> {
 }
 
 impl Preview {
-	async fn load_more(&mut self) -> HttpResult<()> {
-		// A server may have to ask others for old messages, and answers sooner when it needs fewer
-		const PAGE: u32 = 40;
-		let page = load_page(&self.client, &self.room, self.from.as_deref(), PAGE).await?;
+	async fn load_more(&mut self) -> matrix_sdk::Result<()> {
+		let page = load_page(&self.client, &self.room, self.from.as_deref()).await?;
 
 		for state in &page.state {
 			if let Ok(AnyStateEvent::RoomMember(member)) = state.deserialize()
@@ -248,7 +238,8 @@ impl Preview {
 	}
 }
 
-/// Shows the newest messages of the chat as the open chat's rows, and older ones on request
+/// Shows the newest messages of the chat as the open chat's rows, and older ones on request. A "preview-failed" event
+/// tells that none came, as from a server that nobody in the chat uses, whatever the chat allows
 pub async fn preview_chat(client: Client, room: OwnedRoomId, open: i64, mut requests: UnboundedReceiver<Request>,
 	events: EventSink) {
 	const PAGE_ROWS: usize = 40;
@@ -261,6 +252,15 @@ pub async fn preview_chat(client: Client, room: OwnedRoomId, open: i64, mut requ
 		let mut has_failed = false;
 		while !preview.is_complete && !has_failed && preview.messages.len() < wanted {
 			if let Err(error) = preview.load_more().await {
+				if preview.from.is_none() {
+					let reason = if is_final(&error) {
+						gettext("You have to join this room to see its messages.")
+					} else {
+						gettext("The preview could not be loaded.")
+					};
+					events.send(json!({"event": "preview-failed", "open": open}));
+					return events.notice_failure(reason, error);
+				}
 				events.log(&format!("the messages of a previewed chat did not load: {error}"));
 				has_failed = true;
 			}

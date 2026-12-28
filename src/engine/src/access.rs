@@ -201,7 +201,7 @@ pub async fn set_entry(room: Room, entry: Entry, events: EventSink) {
 
 pub async fn let_in_by_link(room: Room, events: EventSink) {
 	match room.privacy_settings().update_join_rule(JoinRule::Public).await {
-		Ok(()) => share::copy_link(room.client(), room.room_id().to_string(), Vec::new(), events).await,
+		Ok(()) => share::copy_link(room.client(), room.room_id().to_string(), Vec::new(), String::new(), events).await,
 		Err(error) => report(&room, Err(error.to_string()), &events).await,
 	}
 }

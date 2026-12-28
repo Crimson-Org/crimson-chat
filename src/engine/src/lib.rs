@@ -192,8 +192,6 @@ enum Command {
 	LeaveWindow { room: String, thread: String },
 	/// Loads the message that a draft of the open chat answers or replaces, which a late "draft" event brings
 	LoadTarget { event_id: OwnedEventId, open: i64 },
-	/// Asks in a "preview-checked" event whether the server shows the messages of a chat the user is not in
-	CheckPreview { room: String },
 	/// Shows the messages of a chat the user is not in, in place of the open chat
 	OpenPreview { room: String, open: i64 },
 	/// Loads a page of older messages into the open chat
@@ -265,8 +263,6 @@ enum Command {
 	StopSharing { room: String },
 	/// Pins a message of the open chat for everyone, or takes the pin away
 	SetPinned { event_id: String, is_pinned: bool },
-	/// Asks for the link to a message of the open chat, which a "message-link" event brings
-	LinkMessage { event_id: String },
 	/// Sends a message of the open chat to another chat too
 	Forward { event_ids: Vec<String>, room: String },
 	/// Answers a message of any chat or thread, such as from its notification, and marks it read. When the user has to do
@@ -278,12 +274,9 @@ enum Command {
 	FindTargets { text: String },
 	/// The ID is of a person, a chat or a space, and an empty room stands for Saved Messages
 	Share { id: String, name: String, room: String },
-	/// The ID is of a person, a chat or a space, or the address of a chat, which a "message-link" event answers
-	CopyLink {
-		id: String,
-		#[serde(default)]
-		via: Vec<String>,
-	},
+	/// The ID is of a person, a chat or a space, or the address of a chat. With an event ID the link is to that message of
+	/// the chat. A "message-link" event answers
+	CopyLink { id: String, via: Vec<String>, event_id: String },
 	/// Lets anyone with the link into a chat, and then answers as `CopyLink` does
 	LetInByLink { room: String },
 	/// Finds the messages of a chat that hold the words, which a "found-messages" event brings
@@ -519,7 +512,6 @@ struct Worker {
 	/// The same for the space whose info is open, when the list shows another
 	info_rooms: LatestTask,
 	space_preview: LatestTask,
-	preview_check: LatestTask,
 	/// Shows the chat that the user reads before they join, and gets its requests for older rows
 	preview: LatestTask,
 	preview_requests: Option<UnboundedSender<shown_rows::Request>>,
@@ -870,7 +862,6 @@ impl Worker {
 				Command::LoadTarget { event_id, open } => self.act_on_chat("missing messages", |timeline, events| {
 					drafts::load_missing(timeline, drafts::MissingTarget { event_id, open }, events)
 				}),
-				Command::CheckPreview { room } => self.check_preview(room),
 				Command::OpenPreview { room, open } => self.open_preview(room, open).await,
 				Command::LoadOlder => self.request_rows(shown_rows::Request::Older),
 				Command::LoadNewer => self.request_rows(shown_rows::Request::Newer),
@@ -987,7 +978,6 @@ impl Worker {
 				Command::SetPinned { event_id, is_pinned } => {
 					self.change_message(timeline::MessageChange::SetPinned(is_pinned), event_id)
 				}
-				Command::LinkMessage { event_id } => self.change_message(timeline::MessageChange::Link, event_id),
 				Command::Forward { event_ids, room } => {
 					// No room stands for Saved Messages before that chat exists
 					let target = self.find_room(&room);
@@ -1013,8 +1003,8 @@ impl Worker {
 						}
 					}
 				}
-				Command::CopyLink { id, via } => {
-					self.act_on_account(|client, events| share::copy_link(client, id, parse_servers(&via), events))
+				Command::CopyLink { id, via, event_id } => {
+					self.act_on_account(|client, events| share::copy_link(client, id, parse_servers(&via), event_id, events))
 				}
 				Command::LetInByLink { room } => self.act_on_room(&room, "entry", access::let_in_by_link),
 				Command::FindMessages { room, text } => {
@@ -1472,12 +1462,6 @@ impl Worker {
 				}
 			}
 		});
-	}
-
-	fn check_preview(&mut self, room: String) {
-		if let (Some(client), Ok(room)) = (self.client(), RoomId::parse(&room)) {
-			self.preview_check.replace(preview::check_preview(client, room, self.events.clone()));
-		}
 	}
 
 	async fn open_preview(&mut self, room: String, open: i64) {
@@ -1964,7 +1948,6 @@ impl Worker {
 		self.info_rooms.abort();
 		self.joinable_rooms.abort();
 		self.space_preview.abort();
-		self.preview_check.abort();
 		self.signing_in.end().await;
 		if let Some(active) = self.active.take() {
 			active.stop(&self.events).await;
@@ -2077,7 +2060,6 @@ pub unsafe extern "C" fn engine_new(folder: *const c_char, callback: EventCallba
 		joinable_rooms: LatestTask::default(),
 		info_rooms: LatestTask::default(),
 		space_preview: LatestTask::default(),
-		preview_check: LatestTask::default(),
 		preview: LatestTask::default(),
 		preview_requests: None,
 		server_check: LatestTask::default(),

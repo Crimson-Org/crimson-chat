@@ -1302,9 +1302,6 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-msgid "You have to join this room to see its messages."
-msgstr ""
-
 msgid "Join to write in this room."
 msgstr ""
 
@@ -2678,6 +2675,14 @@ msgstr ""
 msgid "Encrypted message"
 msgstr ""
 
+#: src/engine/src/preview.rs
+msgid "You have to join this room to see its messages."
+msgstr ""
+
+#: src/engine/src/preview.rs
+msgid "The preview could not be loaded."
+msgstr ""
+
 #: src/engine/src/recovery.rs
 msgid ""
 "This is not the recovery key of this account.\n"
@@ -2854,7 +2859,7 @@ msgid ""
 "Open the chat to confirm them again."
 msgstr ""
 
-#: src/engine/src/share.rs src/engine/src/timeline.rs
+#: src/engine/src/share.rs
 msgid "The link could not be created."
 msgstr ""
 

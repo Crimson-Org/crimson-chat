@@ -17,7 +17,7 @@ use crate::{
 };
 
 /// Hides the words with an alpha that no others have, by which the app finds where to draw the cover
-const COVER: [&str; 2] = ["<span fgalpha=\"1\" underline=\"none\">", "</span></a>"];
+const COVER: [&str; 2] = ["<span fgalpha=\"1\">", "</span></a>"];
 
 /// Stands on both sides of what a line of text hides, and shows nothing where no cover is drawn
 const COVER_MARK: char = '\u{2063}';
@@ -345,8 +345,7 @@ impl Writer {
 		// The parser of the markup reads a line break or tab in an address as a space
 		let code = markup_escape_text(&read_code(children.clone())).replace('\n', "&#10;").replace('\t', "&#9;");
 		let hint = markup_escape_text(&gettext("Copy"));
-		self.write_linked(&format!("<a href=\"copy:{code}\" title=\"{hint}\"><span underline=\"none\"><tt>"),
-			"</tt></span></a>", children);
+		self.write_linked(&format!("<a href=\"copy:{code}\" title=\"{hint}\"><tt>"), "</tt></a>", children);
 	}
 
 	/// Signs around a block of code hide nothing, so each line of a covered one is code of its own
@@ -783,9 +782,9 @@ pub fn link_plain(text: &str) -> String {
 	write_typed(text).text
 }
 
-/// The name of a place as a link to its map. The pin stays out of the link, whose underline it would push down
+/// The name of a place as a link to its map
 pub fn from_place(text: &str, address: &str) -> Markup {
-	let markup = format!("📍 <a href=\"{}\">{}</a>", markup_escape_text(address), markup_escape_text(text));
+	let markup = format!("<a href=\"{}\">📍 {}</a>", markup_escape_text(address), markup_escape_text(text));
 
 	Markup { shown: vec![Block { markup, ..Block::default() }], revealed: Vec::new(), link: None }
 }

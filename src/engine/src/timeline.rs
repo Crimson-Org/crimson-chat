@@ -1089,8 +1089,6 @@ pub fn follow_timeline(timeline: Arc<Timeline>, thread: Option<OwnedEventId>, op
 pub enum MessageChange {
 	ToggleReaction(String),
 	SetPinned(bool),
-	/// Asks for its link
-	Link,
 }
 
 /// What a message says, without what it answered, or None for one that nobody can send on
@@ -1313,12 +1311,6 @@ pub async fn change_message(timeline: Arc<Timeline>, event_id: String, change: M
 			let room = timeline.room();
 			let result = if is_pinned { room.pin_event(id).await } else { room.unpin_event(id).await };
 			(result.map(drop).map_err(Into::into), gettext("The pinned messages could not be changed."))
-		}
-		MessageChange::Link => {
-			let TimelineEventItemId::EventId(id) = &item else { return };
-			let link = timeline.room().matrix_to_event_permalink(id.clone()).await;
-			let result = link.map(|link| events.send(json!({"event": "message-link", "link": link.to_string()})));
-			(result.map_err(Into::into), gettext("The link could not be created."))
 		}
 	};
 	if let Err(error) = result {

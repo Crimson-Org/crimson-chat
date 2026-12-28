@@ -396,14 +396,9 @@ static void apply_seen(Session *session, GVariantDict *event) {
 }
 
 
-static void apply_preview_checked(Session *session, GVariantDict *event) {
-	const char *room_id = "";
-	gboolean can_preview = FALSE;
-
-	g_variant_dict_lookup(event, "room", "&s", &room_id);
-	g_variant_dict_lookup(event, "can-preview", "b", &can_preview);
-	if (session->events->preview_checked)
-		session->events->preview_checked(session, room_id, can_preview, session->data);
+static void apply_preview_failed(Session *session, GVariantDict *event) {
+	if (is_open_room(session, event) && session->events->preview_failed)
+		session->events->preview_failed(session, session->data);
 }
 
 
@@ -1424,7 +1419,7 @@ static const EventHandler HANDLERS[] = {
 	{"badges", apply_badges},
 	{"space-rooms", apply_space_rooms},
 	{"space-preview", apply_space_preview},
-	{"preview-checked", apply_preview_checked},
+	{"preview-failed", apply_preview_failed},
 	{"recovery", apply_recovery},
 	{"recovery-done", apply_recovery_done},
 	{"recovery-failed", apply_recovery_failure},
@@ -1715,11 +1710,6 @@ void open_room(Session *session, const char *room_id, const char *thread_id) {
 	replace_open_chat(session, room_id, thread_id, NULL);
 	engine_send(session->engine, g_variant_new_parsed("{'command': <'open-room'>, 'room': <%s>, 'thread': <%s>, "
 		"'open': <%x>}", room_id ? room_id : "", thread_id ? thread_id : "", session->open_count));
-}
-
-
-void check_preview(Session *session, const char *room_id) {
-	engine_send(session->engine, g_variant_new_parsed("{'command': <'check-preview'>, 'room': <%s>}", room_id));
 }
 
 
@@ -2276,11 +2266,6 @@ gboolean is_pinned(Session *session, const char *event_id) {
 }
 
 
-void link_message(Session *session, const char *event_id) {
-	engine_send(session->engine, g_variant_new_parsed("{'command': <'link-message'>, 'event-id': <%s>}", event_id));
-}
-
-
 void find_messages(Session *session, const char *room_id, const char *text) {
 	g_set_str(&session->found_text, text);
 	session->is_finding = text[0] != '\0';
@@ -2314,11 +2299,23 @@ void share(Session *session, CrimsonRoom *subject, const char *room_id) {
 }
 
 
-void ask_for_link(Session *session, const char *id, const char *const *via) {
+static void request_link(Session *session, const char *id, const char *const *via, const char *event_id) {
 	const char *const NONE[] = {NULL};
 
-	engine_send(session->engine, g_variant_new_parsed("{'command': <'copy-link'>, 'id': <%s>, 'via': <%^as>}",
-		id, via ? via : NONE));
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'copy-link'>, 'id': <%s>, 'via': <%^as>, "
+		"'event-id': <%s>}", id, via ? via : NONE, event_id));
+}
+
+
+void ask_for_link(Session *session, const char *id, const char *const *via) {
+	request_link(session, id, via, "");
+}
+
+
+void link_message(Session *session, const char *event_id) {
+	CrimsonRoom *previewed = session->previewed_room;
+
+	request_link(session, session->open_room_id, previewed ? (const char *const *)previewed->via : NULL, event_id);
 }
 
 

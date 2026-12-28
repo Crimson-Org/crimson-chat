@@ -593,43 +593,54 @@ static void add_key_buttons(Composer *composer, AdwWrapBox *bar) {
 }
 
 
-/* A chat that moved leads to the new one, and a preview to the chat itself */
-static GtkWidget *create_closed_bar(Composer *composer) {
-	const int JOINING_SIZE = 32;
-	GtkWidget *bar = adw_wrap_box_new();
+/* A join waits for the server while its button rests */
+static GtkWidget *create_joining(Composer *composer) {
+	GtkWidget *joining = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_ROOMY);
 	GtkWidget *spinner = create_loading_spinner();
-	GtkWidget *spinner_space = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 
 	composer->join = gtk_button_new();
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(composer->join), "win.join-chat");
 	gtk_widget_add_css_class(composer->join, "suggested-action");
+	g_object_bind_property(composer->join, "sensitive", spinner, "visible",
+		G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
+	gtk_box_append(GTK_BOX(joining), composer->join);
+	gtk_box_append(GTK_BOX(joining), spinner);
+	gtk_widget_set_margin_start(joining, SPACING_ROOMY);
+	gtk_widget_set_valign(joining, GTK_ALIGN_CENTER);
+	/* It takes all the room beside the words, so its button stands right next to them */
+	gtk_widget_set_hexpand(joining, TRUE);
+	return joining;
+}
+
+
+/* A chat that moved leads to the new one, and a preview to the chat itself */
+static GtkWidget *create_closed_bar(Composer *composer) {
+	GtkWidget *bar = gtk_center_box_new();
+	GtkWidget *words = adw_wrap_box_new();
+
 	composer->closed_reason = gtk_label_new(NULL);
 	gtk_label_set_wrap(GTK_LABEL(composer->closed_reason), TRUE);
+	gtk_label_set_natural_wrap_mode(GTK_LABEL(composer->closed_reason), GTK_NATURAL_WRAP_NONE);
 	gtk_label_set_justify(GTK_LABEL(composer->closed_reason), GTK_JUSTIFY_CENTER);
 	composer->new_chat = gtk_button_new_with_label(TEXT_OPEN_NEW_ROOM);
 	/* The action takes a link, so the button gets a target before its action, which GTK checks at once */
 	gtk_actionable_set_action_target(GTK_ACTIONABLE(composer->new_chat), "s", "");
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(composer->new_chat), "win.open-link");
 	gtk_widget_add_css_class(composer->new_chat, "suggested-action");
-	adw_wrap_box_set_child_spacing(ADW_WRAP_BOX(bar), SPACING_ROOMY);
-	adw_wrap_box_set_line_spacing(ADW_WRAP_BOX(bar), SPACING_SMALL);
-	adw_wrap_box_set_align(ADW_WRAP_BOX(bar), 0.5);
-	adw_wrap_box_append(ADW_WRAP_BOX(bar), composer->closed_reason);
-	adw_wrap_box_append(ADW_WRAP_BOX(bar), composer->new_chat);
-	adw_wrap_box_append(ADW_WRAP_BOX(bar), composer->join);
-	add_key_buttons(composer, ADW_WRAP_BOX(bar));
-	/* A join waits for the server while its button rests, and the sign of it keeps its room so nothing moves */
-	composer->joining = spinner_space;
-	gtk_widget_set_size_request(spinner_space, JOINING_SIZE, -1);
-	gtk_box_append(GTK_BOX(spinner_space), spinner);
-	g_object_bind_property(composer->join, "sensitive", spinner, "visible",
-		G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
-	adw_wrap_box_append(ADW_WRAP_BOX(bar), spinner_space);
+	adw_wrap_box_set_child_spacing(ADW_WRAP_BOX(words), SPACING_ROOMY);
+	adw_wrap_box_set_line_spacing(ADW_WRAP_BOX(words), SPACING_SMALL);
+	adw_wrap_box_set_align(ADW_WRAP_BOX(words), 0.5);
+	adw_wrap_box_append(ADW_WRAP_BOX(words), composer->closed_reason);
+	adw_wrap_box_append(ADW_WRAP_BOX(words), composer->new_chat);
+	add_key_buttons(composer, ADW_WRAP_BOX(words));
 	/* The words are as high as the message box they replace, so the chat above never moves, while the buttons keep their
 	 * own height */
 	gtk_widget_add_css_class(composer->closed_reason, "closed-reason");
-	for (GtkWidget *part = gtk_widget_get_first_child(bar); part; part = gtk_widget_get_next_sibling(part))
+	for (GtkWidget *part = gtk_widget_get_first_child(words); part; part = gtk_widget_get_next_sibling(part))
 		gtk_widget_set_valign(part, GTK_ALIGN_CENTER);
+	composer->joining = create_joining(composer);
+	gtk_center_box_set_center_widget(GTK_CENTER_BOX(bar), words);
+	gtk_center_box_set_end_widget(GTK_CENTER_BOX(bar), composer->joining);
 	gtk_widget_add_css_class(bar, "composer-bar");
 	return bar;
 }
@@ -651,7 +662,6 @@ static void explain_closed_bar(Composer *composer) {
 	gtk_actionable_set_action_target(GTK_ACTIONABLE(composer->new_chat), "s", new_chat ? new_chat : "");
 	gtk_widget_set_visible(composer->new_chat, new_chat != NULL);
 	gtk_button_set_label(GTK_BUTTON(composer->join), previewed && previewed->takes_requests ? TEXT_ASK_TO_JOIN : TEXT_JOIN);
-	gtk_widget_set_visible(composer->join, previewed != NULL);
 	gtk_widget_set_visible(composer->joining, previewed != NULL);
 }
 

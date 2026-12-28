@@ -424,7 +424,6 @@
 #define TEXT_JOIN _("Join")
 #define TEXT_DECLINE _("Decline")
 #define TEXT_PREVIEW _("Preview")
-#define TEXT_PREVIEW_NOT_ALLOWED _("You have to join this room to see its messages.")
 #define TEXT_JOIN_TO_WRITE _("Join to write in this room.")
 #define TEXT_ASK_TO_JOIN _("Ask to Join")
 #define TEXT_ASKED _("You asked to join")

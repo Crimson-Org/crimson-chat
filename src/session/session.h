@@ -246,8 +246,8 @@ typedef struct {
 		const char *reason, gpointer data);
 	/* The answer to open_saved_messages or open_link */
 	void (*chat_found)(Session *session, const FoundChat *found, gpointer data);
-	/* The answer to check_preview */
-	void (*preview_checked)(Session *session, const char *room_id, gboolean can_preview, gpointer data);
+	/* No messages came of the chat that open_preview opened, and a notice tells why */
+	void (*preview_failed)(Session *session, gpointer data);
 	void (*chat_lost)(Session *session, const LostChat *lost, gpointer data);
 	/* The user read the message that notify told of last in the chat or thread, or joined the chat after an invite, also on
 	 * another device */
@@ -512,8 +512,6 @@ void cancel_sign_in(Session *session);
 void sign_out(Session *session);
 /* Opens a chat, or the thread of its message with the event ID thread_id, or closes the open one for NULL */
 void open_room(Session *session, const char *room_id, const char *thread_id);
-/* Asks the server whether it shows the messages of a chat the user is not in, which preview_checked tells */
-void check_preview(Session *session, const char *room_id);
 /* Opens a chat that the user is not in, to read only */
 void open_preview(Session *session, CrimsonRoom *room);
 /* Asks for a page of older messages, unless one is on its way or the chat has no more */
