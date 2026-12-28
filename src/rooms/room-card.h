@@ -9,7 +9,7 @@
  * few lines about it */
 typedef struct {
 	GtkWidget *box, *facts, *picture_button, *lock, *address_button;
-	GtkLabel *title, *address, *server, *kind, *members, *encryption;
+	GtkLabel *title, *address, *kind, *members, *encryption;
 	CrimsonFoldedText *about;
 } RoomCard;
 

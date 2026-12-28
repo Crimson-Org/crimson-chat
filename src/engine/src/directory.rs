@@ -172,7 +172,7 @@ pub fn describe(id: &str, name: Option<&str>, alias: Option<&str>, topic: Option
 		"is-public": true,
 		"is-space": room_type == Some(&RoomType::Space),
 		"via": via,
-		"server": alias.and_then(|alias| alias.split_once(':')).map_or("", |(_, server)| server),
+		"address": alias.unwrap_or_default(),
 	})
 }
 
@@ -301,13 +301,21 @@ async fn find_in_directories(client: &Client, directories: &[Directory], events:
 	chunks.into_iter().map(describe_chunk).collect()
 }
 
+/// A server that cannot reach the one of the chat would be asked again for minutes
+async fn look_up(client: &Client, address: &Address) -> matrix_sdk::Result<RoomPreview> {
+	const LONGEST_WAIT: Duration = Duration::from_secs(15);
+
+	tokio::time::timeout(LONGEST_WAIT, client.get_room_preview(&address.id, address.via.clone())).await
+		.unwrap_or(Err(matrix_sdk::Error::Timeout))
+}
+
 /// Finds the one chat, space or person that a link or an address names, and answers with a "chat-found" event: the room
 /// when the user is in it or invited, else what it is in "found", or else the reason
 pub async fn open_link(client: Client, link: String, events: EventSink) {
 	let known = known_room(&client, &link);
 	let found = match (&known, Address::parse(&link), parse_person(&link)) {
 		(Some(_), _, _) => None,
-		(None, Some(address), _) => match client.get_room_preview(&address.id, address.via.clone()).await {
+		(None, Some(address), _) => match look_up(&client, &address).await {
 			Ok(preview) => Some(describe_preview(&client, &preview, &address.via)),
 			Err(error) => {
 				let message = events.plain(gettext("This link could not be opened.\nThe room may be private or gone."), error);
@@ -343,7 +351,7 @@ async fn find_rooms(client: &Client, text: &str, is_everywhere: bool, events: &E
 	let Some(address) = Address::parse(text) else {
 		return find_in_directories(client, &Directory::choose(text, is_everywhere), events).await;
 	};
-	match client.get_room_preview(&address.id, address.via.clone()).await {
+	match look_up(client, &address).await {
 		Ok(preview) if preview.state.is_none_or(|state| state == RoomState::Left) => {
 			vec![describe_preview(client, &preview, &address.via)]
 		}

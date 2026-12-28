@@ -278,7 +278,12 @@ enum Command {
 	FindTargets { text: String },
 	/// The ID is of a person, a chat or a space, and an empty room stands for Saved Messages
 	Share { id: String, name: String, room: String },
-	CopyLink { id: String },
+	/// The ID is of a person, a chat or a space, or the address of a chat, which a "message-link" event answers
+	CopyLink {
+		id: String,
+		#[serde(default)]
+		via: Vec<String>,
+	},
 	/// Lets anyone with the link into a chat, and then answers as `CopyLink` does
 	LetInByLink { room: String },
 	/// Finds the messages of a chat that hold the words, which a "found-messages" event brings
@@ -1008,7 +1013,9 @@ impl Worker {
 						}
 					}
 				}
-				Command::CopyLink { id } => self.act_on_account(|client, events| share::copy_link(client, id, events)),
+				Command::CopyLink { id, via } => {
+					self.act_on_account(|client, events| share::copy_link(client, id, parse_servers(&via), events))
+				}
 				Command::LetInByLink { room } => self.act_on_room(&room, "entry", access::let_in_by_link),
 				Command::FindMessages { room, text } => {
 					if let Some(room) = self.find_room(&room) {

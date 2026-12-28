@@ -131,7 +131,7 @@ static void click_invite_via_link(AdwButtonRow *row, ChatInfo *info) {
 		.accept = TEXT_COPY_LINK, .is_harmless = TRUE};
 
 	if (is_open_to_anyone(&info->session->access))
-		ask_for_link(info->session, info->room->id);
+		ask_for_link(info->session, info->room->id, NULL);
 	else
 		ask_question(GTK_WIDGET(info->dialog), &question, open_by_link,
 			create_asked_room(info->session, info->room->id), free_asked_room);

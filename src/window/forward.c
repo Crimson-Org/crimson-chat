@@ -28,7 +28,7 @@ static void finish_prompt(ForwardPrompt *prompt) {
 
 
 static void click_copy_link(GtkButton *button, ForwardPrompt *prompt) {
-	ask_for_link(prompt->session, prompt->subject->id);
+	ask_for_link(prompt->session, prompt->subject->id, NULL);
 	finish_prompt(prompt);
 }
 

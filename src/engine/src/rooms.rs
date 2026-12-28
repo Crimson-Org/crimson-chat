@@ -146,9 +146,9 @@ impl RoomFilter {
 		self.space_rooms.keys().cloned().collect()
 	}
 
-	/// Every chat the user is in or invited to, but no joined spaces, which show in the rail beside the list. A
-	/// picked space lists its rooms, and no space the chats in none, both without the low priority chats. A search looks
-	/// through every chat
+	/// Every chat the user is in or invited to. A picked space lists its rooms, and no space the chats in none, both
+	/// without the low priority chats. A search looks through every chat. Joined spaces show in the rail beside the list,
+	/// so only a search for something lists them
 	fn build(&self) -> filters::BoxedFilterFn {
 		let text = self.text.trim();
 		let mut all: Vec<filters::BoxedFilterFn> = vec![
@@ -157,11 +157,13 @@ impl RoomFilter {
 			Box::new(|room: &RoomListItem| room.is_state_partially_or_fully_synced()),
 			// A chat that moved makes way for the new one once the user is in it
 			Box::new(filters::new_filter_deduplicate_versions()),
-			Box::new(filters::new_filter_any(vec![
+		];
+		if !self.is_searching || text.is_empty() {
+			all.push(Box::new(filters::new_filter_any(vec![
 				Box::new(filters::new_filter_not(Box::new(filters::new_filter_space()))),
 				Box::new(filters::new_filter_invite()),
-			])),
-		];
+			])));
+		}
 		if let Some(named) = &self.named {
 			all.push(Box::new(filters::new_filter_identifiers(vec![named.clone()])));
 		} else if self.is_searching {
@@ -320,6 +322,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"is-asked": room.state() == RoomState::Knocked,
 		"is-space": room.is_space(),
 		"is-open": room.is_public().unwrap_or(false),
+		"address": room.canonical_alias().map(|alias| alias.to_string()).unwrap_or_default(),
 		"topic": topic,
 		"about": link_plain(&topic),
 		"is-encrypted": room.encryption_state().is_encrypted(),

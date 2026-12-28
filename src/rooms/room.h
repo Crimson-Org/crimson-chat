@@ -53,8 +53,8 @@ struct _CrimsonRoom {
 	/* The user joins it only once someone in it lets them in, and is_asked once they asked */
 	gboolean takes_requests, is_asked;
 	char **via;
-	/* The server that its public address names, or empty */
-	char *server;
+	/* The address that a chat goes by, such as #pizza:example.org, or empty */
+	char *address;
 	/* Anyone may read it before they join */
 	gboolean can_preview;
 	/* The space that its list is about holds it */

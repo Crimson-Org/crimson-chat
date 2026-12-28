@@ -34,7 +34,7 @@ static GtkWidget *create_encryption_fact(RoomCard *card) {
 }
 
 
-/* The user ID of a person, which copies a link to them */
+/* The user ID of a person or the address of a chat that anyone may join, which copies a link to it */
 static GtkWidget *create_address_button(RoomCard *card) {
 	GtkWidget *button = gtk_button_new();
 	GtkWidget *content = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
@@ -50,7 +50,7 @@ static GtkWidget *create_address_button(RoomCard *card) {
 	gtk_widget_add_css_class(button, "card-address");
 	gtk_widget_set_halign(button, GTK_ALIGN_CENTER);
 	gtk_widget_set_tooltip_text(button, TEXT_COPY_LINK);
-	gtk_actionable_set_action_target(GTK_ACTIONABLE(button), "s", "");
+	gtk_actionable_set_action_target(GTK_ACTIONABLE(button), "(sas)", "", NULL);
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(button), "win.copy-link");
 	return button;
 }
@@ -70,14 +70,6 @@ void create_room_card(RoomCard *card, gboolean is_compact) {
 	card->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	card->picture_button = create_avatar_button(AVATAR_SIZE);
 	card->title = GTK_LABEL(gtk_label_new(NULL));
-	card->server = GTK_LABEL(gtk_label_new(NULL));
-	gtk_label_set_wrap(card->server, TRUE);
-	gtk_label_set_wrap_mode(card->server, PANGO_WRAP_WORD_CHAR);
-	gtk_label_set_justify(card->server, GTK_JUSTIFY_CENTER);
-	gtk_widget_add_css_class(GTK_WIDGET(card->server), "dim-label");
-	GtkWidget *name = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-	gtk_box_append(GTK_BOX(name), GTK_WIDGET(card->title));
-	gtk_box_append(GTK_BOX(name), GTK_WIDGET(card->server));
 	card->address_button = create_address_button(card);
 	card->kind = create_fact("kind");
 	card->members = create_fact(NULL);
@@ -93,7 +85,7 @@ void create_room_card(RoomCard *card, gboolean is_compact) {
 	adw_wrap_box_append(ADW_WRAP_BOX(card->facts), create_encryption_fact(card));
 	gtk_widget_add_css_class(GTK_WIDGET(card->about), "room-about");
 	gtk_box_append(GTK_BOX(card->box), card->picture_button);
-	gtk_box_append(GTK_BOX(card->box), name);
+	gtk_box_append(GTK_BOX(card->box), GTK_WIDGET(card->title));
 	gtk_box_append(GTK_BOX(card->box), card->address_button);
 	gtk_box_append(GTK_BOX(card->box), card->facts);
 	gtk_box_append(GTK_BOX(card->box), GTK_WIDGET(card->about));
@@ -105,14 +97,13 @@ void create_room_card(RoomCard *card, gboolean is_compact) {
 void show_room_card(RoomCard *card, CrimsonRoom *room, const char *note) {
 	g_autofree char *members = describe_members(room);
 	const char *about = note ? note : room->about;
+	const char *person = room->is_person ? room->id : room->other, *address = person[0] ? person : room->address;
 
 	show_avatar_button(card->picture_button, room->name, room->avatar);
 	gtk_label_set_text(card->title, room->name);
-	gtk_label_set_text(card->server, room->server);
-	gtk_widget_set_visible(GTK_WIDGET(card->server), room->server[0] != '\0');
-	gtk_label_set_text(card->address, room->id);
-	gtk_actionable_set_action_target(GTK_ACTIONABLE(card->address_button), "s", room->id);
-	gtk_widget_set_visible(card->address_button, room->is_person);
+	gtk_label_set_text(card->address, address[0] ? address : TEXT_COPY_LINK);
+	gtk_actionable_set_action_target(GTK_ACTIONABLE(card->address_button), "(s^as)", address[0] ? address : room->id, room->via);
+	gtk_widget_set_visible(card->address_button, person[0] || room->is_open);
 	gtk_label_set_text(card->kind, describe_kind(room));
 	gtk_label_set_text(card->members, members);
 	gtk_widget_set_visible(card->facts, !room->is_person && !room->is_invite && !room->is_asked);

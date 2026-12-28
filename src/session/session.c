@@ -2314,8 +2314,11 @@ void share(Session *session, CrimsonRoom *subject, const char *room_id) {
 }
 
 
-void ask_for_link(Session *session, const char *id) {
-	engine_send(session->engine, g_variant_new_parsed("{'command': <'copy-link'>, 'id': <%s>}", id));
+void ask_for_link(Session *session, const char *id, const char *const *via) {
+	const char *const NONE[] = {NULL};
+
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'copy-link'>, 'id': <%s>, 'via': <%^as>}",
+		id, via ? via : NONE));
 }
 
 

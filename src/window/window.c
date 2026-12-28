@@ -1264,7 +1264,9 @@ static void choose_chat(CrimsonRoom *room, gpointer data) {
 		open_saved_messages(window->session);
 		return;
 	}
-	if (is_own_chat(room))
+	if (is_own_chat(room) && room->is_space)
+		choose_rail_space(room->id, window);
+	else if (is_own_chat(room))
 		show_open_room(window, room);
 	else
 		look_at(window, room);
@@ -1325,14 +1327,14 @@ static void low_priority_action(GSimpleAction *action, GVariant *parameter, gpoi
 }
 
 
-/* A thread goes back to its chat, a preview to its Join page, any other page to the one before it or the list, and the
- * low priority chats to the list before them */
 /* Dialogs open one at a time, and nothing moves behind one, so the shortcuts wait while one is open */
 static gboolean has_open_dialog(Window *window) {
 	return adw_application_window_get_visible_dialog(window->window) != NULL;
 }
 
 
+/* A thread goes back to its chat, a preview to its Join page, any other page to the one before it or the list, and the
+ * low priority chats to the list before them */
 static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
 	CrimsonPanes *panes = CRIMSON_PANES(window->panes);
@@ -1652,12 +1654,17 @@ static void new_space_action(GSimpleAction *action, GVariant *parameter, gpointe
 
 
 static void copy_own_link(Window *window) {
-	ask_for_link(window->session, window->session->user_id);
+	ask_for_link(window->session, window->session->user_id, NULL);
 }
 
 
 static void copy_link_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	ask_for_link(((Window *)data)->session, g_variant_get_string(parameter, NULL));
+	Window *window = data;
+	const char *id = NULL;
+	g_autofree const char **via = NULL;
+
+	g_variant_get(parameter, "(&s^a&s)", &id, &via);
+	ask_for_link(window->session, id, via);
 }
 
 
@@ -1771,6 +1778,23 @@ static void add_notification_mode_action(Window *window, GtkWidget *menu, Crimso
 }
 
 
+static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, double y, gpointer data) {
+	g_autoptr(GMenu) menu = g_menu_new();
+	g_autoptr(GMenuItem) info = create_chat_menu_item(TEXT_SPACE_INFO, "win.space-info", space->id);
+	g_autoptr(GMenuItem) invite = create_chat_menu_item(TEXT_INVITE_PEOPLE, "win.invite-to-space", space->id);
+	g_autoptr(GMenuItem) share = create_chat_menu_item(TEXT_SHARE, "win.share-space", space->id);
+	g_autoptr(GMenuItem) leave = create_chat_menu_item(TEXT_LEAVE_SPACE, "win.leave-chat", space->id);
+
+	g_menu_append_item(menu, info);
+	if (space->can_invite)
+		g_menu_append_item(menu, invite);
+	if (space->is_open)
+		g_menu_append_item(menu, share);
+	g_menu_append_item(menu, leave);
+	open_popover_at(create_menu_popover(menu), widget, x, y);
+}
+
+
 /* A chat the user is in offers Mark as Read or Unread, a pin that keeps it on top, which of its messages notify, and Leave */
 static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, double y, gpointer data) {
 	Window *window = data;
@@ -1780,6 +1804,10 @@ static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, doubl
 
 	if (room->is_invite || room->is_public || room->is_person || is_unused(room))
 		return;
+	if (room->is_space) {
+		show_space_menu(room, widget, x, y, data);
+		return;
+	}
 	gboolean is_unread = room->unread > 0 || room->mentions > 0 || room->is_marked_unread;
 	g_autoptr(GMenuItem) read = create_chat_menu_item(is_unread ? TEXT_MARK_READ : TEXT_MARK_UNREAD,
 		is_unread ? "win.mark-chat-read" : "win.mark-chat-unread", room->id);
@@ -1806,23 +1834,6 @@ static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, doubl
 	popover = create_menu_popover(menu);
 	add_notification_mode_action(window, popover, room);
 	open_popover_at(popover, widget, x, y);
-}
-
-
-static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, double y, gpointer data) {
-	g_autoptr(GMenu) menu = g_menu_new();
-	g_autoptr(GMenuItem) info = create_chat_menu_item(TEXT_SPACE_INFO, "win.space-info", space->id);
-	g_autoptr(GMenuItem) invite = create_chat_menu_item(TEXT_INVITE_PEOPLE, "win.invite-to-space", space->id);
-	g_autoptr(GMenuItem) share = create_chat_menu_item(TEXT_SHARE, "win.share-space", space->id);
-	g_autoptr(GMenuItem) leave = create_chat_menu_item(TEXT_LEAVE_SPACE, "win.leave-chat", space->id);
-
-	g_menu_append_item(menu, info);
-	if (space->can_invite)
-		g_menu_append_item(menu, invite);
-	if (space->is_open)
-		g_menu_append_item(menu, share);
-	g_menu_append_item(menu, leave);
-	open_popover_at(create_menu_popover(menu), widget, x, y);
 }
 
 
@@ -2690,7 +2701,7 @@ static void add_window_actions(Window *window) {
 		{"unlock-messages", unlock_messages_action, NULL, NULL, NULL, {0}},
 		{"new-group", new_group_action, NULL, NULL, NULL, {0}},
 		{"new-space", new_space_action, NULL, NULL, NULL, {0}},
-		{"copy-link", copy_link_action, "s", NULL, NULL, {0}},
+		{"copy-link", copy_link_action, "(sas)", NULL, NULL, {0}},
 		{"copy-own-link", copy_own_link_action, NULL, NULL, NULL, {0}},
 		{"chat-info", chat_info_action, NULL, NULL, NULL, {0}},
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},

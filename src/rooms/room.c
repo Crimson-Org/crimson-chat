@@ -21,7 +21,7 @@ static void finalize_room(GObject *object) {
 	g_free(room->found_event);
 	g_free(room->found_thread);
 	g_strfreev(room->via);
-	g_free(room->server);
+	g_free(room->address);
 	G_OBJECT_CLASS(crimson_room_parent_class)->finalize(object);
 }
 
@@ -76,7 +76,7 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->is_asked = read_flag(&fields, "is-asked");
 	room->can_preview = read_flag(&fields, "can-preview");
 	room->via = read_texts(&fields, "via");
-	room->server = read_text(&fields, "server");
+	room->address = read_text(&fields, "address");
 	room->is_person = read_flag(&fields, "is-person");
 	room->is_in_space = read_flag(&fields, "is-in-space");
 	room->group = (MemberGroup)CLAMP(read_number(&fields, "group"), 0, MEMBER_GROUPS - 1);

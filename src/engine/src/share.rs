@@ -2,23 +2,30 @@
 
 use matrix_sdk::{
 	Client, Room,
-	ruma::{RoomId, UserId, events::room::message::RoomMessageEventContent},
+	ruma::{OwnedServerName, RoomAliasId, RoomId, UserId, events::room::message::RoomMessageEventContent},
 };
 use serde_json::json;
 
 use crate::{events::EventSink, saved, sending::find_block, texts::gettext};
 
-async fn find_link(client: &Client, id: &str) -> Option<String> {
+/// The servers know a chat that the user is not in
+async fn find_link(client: &Client, id: &str, via: Vec<OwnedServerName>) -> Option<String> {
 	if let Ok(person) = UserId::parse(id) {
 		return Some(person.matrix_to_uri().to_string());
 	}
-	let room = client.get_room(&RoomId::parse(id).ok()?)?;
-	room.matrix_to_permalink().await.ok().map(|link| link.to_string())
+	if let Ok(address) = RoomAliasId::parse(id) {
+		return Some(address.matrix_to_uri().to_string());
+	}
+	let id = RoomId::parse(id).ok()?;
+	if !via.is_empty() {
+		return Some(id.matrix_to_uri_via(via).to_string());
+	}
+	client.get_room(&id)?.matrix_to_permalink().await.ok().map(|link| link.to_string())
 }
 
 /// Answers with a "message-link" event
-pub async fn copy_link(client: Client, id: String, events: EventSink) {
-	match find_link(&client, &id).await {
+pub async fn copy_link(client: Client, id: String, via: Vec<OwnedServerName>, events: EventSink) {
+	match find_link(&client, &id, via).await {
 		Some(link) => events.send(json!({"event": "message-link", "link": link})),
 		None => events.notice(gettext("The link could not be created.")),
 	}
@@ -42,7 +49,7 @@ pub async fn share(client: Client, id: String, name: String, room: Option<Room>,
 			return events.notice_failure(gettext("The link could not be shared."), error);
 		}
 	};
-	let Some(link) = find_link(&client, &id).await else {
+	let Some(link) = find_link(&client, &id, Vec::new()).await else {
 		return events.notice(gettext("The link could not be shared."));
 	};
 	if let Some(block) = find_block(&room, &events).await {

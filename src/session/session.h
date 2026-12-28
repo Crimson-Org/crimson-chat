@@ -632,8 +632,9 @@ void set_pinned(Session *session, const char *event_id, gboolean is_pinned);
 gboolean is_pinned(Session *session, const char *event_id);
 /* Sends the link of a person, a chat or a space to the chat room_id */
 void share(Session *session, CrimsonRoom *subject, const char *room_id);
-/* Asks for the link of the person, chat or space with that ID, which message_link brings */
-void ask_for_link(Session *session, const char *id);
+/* Asks for the link of the person, chat or space with that ID or address, which message_link brings. The servers know a
+ * chat that the user is not in, and are NULL otherwise */
+void ask_for_link(Session *session, const char *id, const char *const *via);
 /* Lets anyone with the link into the chat, and then brings the link the same way */
 void let_in_by_link(Session *session, const char *room_id);
 /* Asks for the link to the message, which message_link brings */

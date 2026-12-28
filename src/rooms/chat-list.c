@@ -213,6 +213,8 @@ static char *describe_preview(CrimsonRoom *room) {
 		return room->sender[0] ? g_strdup_printf(TEXT_INVITED_YOU, room->sender) : g_strdup(TEXT_INVITED);
 	if (room->is_asked)
 		return g_strdup(TEXT_ASKED);
+	if (room->is_space)
+		return describe_find(room);
 	if (room->failed)
 		return g_strdup_printf(TEXT_NOT_SENT_LINE, room->preview);
 	/* Only the latest message shows by its state that it is the user's own */
@@ -320,8 +322,8 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, ChatL
 	gtk_widget_set_visible(row->pin, room->is_favourite);
 	gtk_label_set_text(row->badge, badge ? badge : "");
 	gtk_widget_set_visible(GTK_WIDGET(row->badge), badge != NULL);
-	/* An invite's time is when the app learned of it, which says nothing */
-	gtk_widget_set_visible(row->moment, is_you || (!room->is_invite && !room->is_asked && room->time > 0));
+	/* An invite's time is when the app learned of it, which says nothing, and nobody writes in a space */
+	gtk_widget_set_visible(row->moment, is_you || (!room->is_invite && !room->is_asked && !room->is_space && room->time > 0));
 	if (list->is_compact)
 		show_member_count(row, room);
 }
