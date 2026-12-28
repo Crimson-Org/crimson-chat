@@ -134,8 +134,6 @@ struct Window {
 	GPtrArray *earlier_pages;
 	GtkAdjustment *invite_scroll;
 	gboolean shows_invite;
-	/* From the search opening until the user looks for something in it */
-	gboolean offers_invite;
 	/* The chat, invite, public chat or person shown beside the list, as it was last listed, since a search may hide it
 	 * and only the search lists hold public chats and people */
 	CrimsonRoom *shown_room;
@@ -336,11 +334,22 @@ static gboolean says_beside_list(Window *window) {
 }
 
 
+/* Only a search that the user has not begun offers it. The line slides while the search is open, and is there from the
+ * start when that opens */
+static void show_invite_link(Window *window, gboolean is_begun) {
+	gboolean is_open = is_search_open(window);
+
+	gtk_revealer_set_reveal_child(GTK_REVEALER(window->invite_friend), is_open && !is_begun);
+	gtk_widget_set_visible(window->invite_friend, is_open);
+}
+
+
 /* An open section says that the search only looks in it, with the way back to all of them */
 static void show_section_line(Window *window, OpenSection section, gboolean has_results) {
 	g_autofree char *results = has_results ? g_strdup_printf(TEXT_RESULTS_IN, section.title, section.count) : NULL;
 
 	gtk_widget_set_visible(window->section_line, section.title != NULL);
+	set_css_class(window->chat_column, "in-section", section.title != NULL);
 	if (!section.title)
 		return;
 	gtk_label_set_text(GTK_LABEL(window->section_title), results ? results : section.title);
@@ -407,7 +416,7 @@ static void show_chat_list_state(Window *window) {
 		: is_searching || section.title ? "no-results" : "list";
 	gboolean is_empty = !has_chats && !is_waiting && !is_searching;
 
-	gtk_widget_set_visible(window->invite_friend, window->offers_invite);
+	show_invite_link(window, is_searching || section.title);
 	gtk_widget_set_visible(window->empty_page, is_empty && !says_beside_list(window));
 	gtk_widget_set_visible(window->chat_list, has_rows || !is_empty);
 	gtk_widget_set_vexpand(window->chat_list, !is_empty);
@@ -507,10 +516,8 @@ static void show_chat_header(Window *window, CrimsonRoom *room) {
 }
 
 
-/* A person shows their user ID and an invite who sent it, while a chat to join shows its topic */
+/* An invite shows who sent it, while a chat to join shows its topic */
 static char *describe_join(CrimsonRoom *room) {
-	if (room->is_person)
-		return g_markup_escape_text(room->id, -1);
 	if (room->is_asked)
 		return g_strdup(TEXT_ASKED_DESCRIPTION);
 	if (!room->is_invite)
@@ -1244,7 +1251,6 @@ static void look_at(Window *window, CrimsonRoom *room) {
 static void follow_open_section(gpointer data) {
 	Window *window = data;
 
-	window->offers_invite = FALSE;
 	show_chat_list_state(window);
 }
 
@@ -1252,8 +1258,6 @@ static void follow_open_section(gpointer data) {
 static void choose_chat(CrimsonRoom *room, gpointer data) {
 	Window *window = data;
 
-	window->offers_invite = FALSE;
-	gtk_widget_set_visible(window->invite_friend, FALSE);
 	if (is_unused(room)) {
 		show_waiting_page(window, SAVED_MESSAGES_REQUEST, room->name, TEXT_ONLY_YOU);
 		select_listed_chat(window->chat_list, room->id);
@@ -1649,6 +1653,11 @@ static void new_space_action(GSimpleAction *action, GVariant *parameter, gpointe
 
 static void copy_own_link(Window *window) {
 	ask_for_link(window->session, window->session->user_id);
+}
+
+
+static void copy_link_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	ask_for_link(((Window *)data)->session, g_variant_get_string(parameter, NULL));
 }
 
 
@@ -2145,7 +2154,6 @@ static void search(Window *window) {
 	const char *text = gtk_editable_get_text(GTK_EDITABLE(window->search));
 	gboolean is_open = is_search_open(window);
 
-	window->offers_invite = window->offers_invite && is_open && !*text;
 	set_chat_list_searching(window->chat_list, is_open);
 	filter_rooms(window->session, is_open ? text : NULL);
 	search_directory(window->session, is_open ? text : NULL);
@@ -2159,7 +2167,6 @@ static void change_search(GtkSearchEntry *entry, Window *window) {
 
 
 static void follow_search_title(GtkStack *stack, GParamSpec *spec, Window *window) {
-	window->offers_invite = is_search_open(window);
 	search(window);
 }
 
@@ -2218,16 +2225,16 @@ static GtkWidget *create_list_waiting_sign(Window *window) {
 
 
 static GtkWidget *create_invite_link(Window *window) {
-	GtkWidget *link = gtk_button_new_with_label(TEXT_INVITE_FRIEND);
+	GtkWidget *link = gtk_button_new_with_label(TEXT_INVITE_FRIEND), *revealer = gtk_revealer_new();
 
 	gtk_widget_add_css_class(link, "flat");
 	gtk_widget_add_css_class(link, "quiet-link");
 	gtk_widget_set_halign(link, GTK_ALIGN_START);
 	gtk_widget_set_margin_top(link, SPACING_NORMAL);
 	gtk_widget_set_margin_start(link, SPACING_SMALL);
-	gtk_widget_set_visible(link, FALSE);
 	g_signal_connect_swapped(link, "clicked", G_CALLBACK(copy_own_link), window);
-	return link;
+	gtk_revealer_set_child(GTK_REVEALER(revealer), link);
+	return revealer;
 }
 
 
@@ -2247,6 +2254,7 @@ static GtkWidget *create_section_line(Window *window) {
 	gtk_label_set_wrap(GTK_LABEL(title), TRUE);
 	gtk_widget_set_hexpand(title, TRUE);
 	gtk_widget_add_css_class(line, "chat-section");
+	gtk_widget_add_css_class(line, "over-section");
 	gtk_widget_add_css_class(close, "flat");
 	gtk_widget_add_css_class(close, "quiet-link");
 	gtk_widget_set_valign(close, GTK_ALIGN_CENTER);
@@ -2682,6 +2690,7 @@ static void add_window_actions(Window *window) {
 		{"unlock-messages", unlock_messages_action, NULL, NULL, NULL, {0}},
 		{"new-group", new_group_action, NULL, NULL, NULL, {0}},
 		{"new-space", new_space_action, NULL, NULL, NULL, {0}},
+		{"copy-link", copy_link_action, "s", NULL, NULL, {0}},
 		{"copy-own-link", copy_own_link_action, NULL, NULL, NULL, {0}},
 		{"chat-info", chat_info_action, NULL, NULL, NULL, {0}},
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},

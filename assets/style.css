@@ -139,6 +139,15 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	opacity: 0.6;
 }
 
+/* The title of an open section stands over the list, in the same place as the titles in it */
+.over-section {
+	margin-top: 6px;
+}
+
+.in-section .chat-list {
+	padding-top: 0;
+}
+
 /* Show all and Invite a Friend read as quiet links in the accent colour, at the section title's size */
 .quiet-link {
 	min-height: 0;
@@ -988,6 +997,14 @@ button.message-day:hover {
 
 .room-about {
 	margin-top: 6px;
+}
+
+.card-address {
+	font-weight: normal;
+}
+
+.card-address > box {
+	opacity: 0.7;
 }
 
 .room-about > label {

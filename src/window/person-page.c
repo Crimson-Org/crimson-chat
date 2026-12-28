@@ -217,8 +217,7 @@ static void show_person(PersonPage *page) {
 
 	if (is_known)
 		g_set_object(&page->person, known);
-	g_autofree char *id = g_markup_escape_text(page->person->id, -1);
-	show_room_card(&page->card, page->person, id);
+	show_room_card(&page->card, page->person, NULL);
 	page->is_showing = TRUE;
 	adw_combo_row_set_selected(ADW_COMBO_ROW(page->role), is_known ? (guint)rights->role : ROLE_MEMBER);
 	page->is_showing = FALSE;
