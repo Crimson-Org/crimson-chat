@@ -756,7 +756,7 @@ msgstr ""
 msgid "Add to Dictionary"
 msgstr ""
 
-msgid "No Corrections Found"
+msgid "No corrections found"
 msgstr ""
 
 msgid "Low Priority Chats in Sidebar"
@@ -1334,7 +1334,7 @@ msgstr ""
 msgid "Threads"
 msgstr ""
 
-msgid "No Threads"
+msgid "No threads"
 msgstr ""
 
 msgid "Pictures and Files"
@@ -1343,13 +1343,13 @@ msgstr ""
 msgid "Pictures"
 msgstr ""
 
-msgid "No Pictures"
+msgid "No pictures"
 msgstr ""
 
 msgid "Files"
 msgstr ""
 
-msgid "No Files"
+msgid "No files"
 msgstr ""
 
 #: src/engine/src/media.rs
@@ -1568,7 +1568,7 @@ msgstr ""
 msgid "Edited at %s"
 msgstr ""
 
-msgid "This Message Is Gone"
+msgid "This message is gone"
 msgstr ""
 
 msgid "🔒 Locked message"
