@@ -56,7 +56,7 @@ pub async fn stop_sharing(room: Room, events: EventSink) {
 	match room.stop_live_location_share().await {
 		Ok(_) | Err(BeaconError::NotLive) => {}
 		Err(error) => {
-			events.notice_failure(gettext("Your location is still shared.\nCheck your connection and try again."), error);
+			events.notice(events.explain(gettext("Your location is still shared."), error));
 		}
 	}
 }

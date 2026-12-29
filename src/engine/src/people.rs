@@ -236,7 +236,7 @@ async fn follow_rights(client: &Client, room: Option<Room>, user: &UserId, asked
 
 fn report_failure(result: matrix_sdk::Result<()>, events: &EventSink) {
 	if let Err(error) = result {
-		events.notice_failure(gettext("That did not work.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("That did not work."), error));
 	}
 }
 

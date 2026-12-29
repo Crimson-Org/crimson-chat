@@ -228,7 +228,7 @@ pub async fn choose_everywhere(chat: Room, pack: (String, String), is_everywhere
 	let Ok(room) = RoomId::parse(&room) else { return };
 
 	if let Err(error) = set_everywhere(&chat.client(), room, &key, is_everywhere).await {
-		events.notice_failure(gettext("The change was not saved.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The change was not saved."), error));
 		events.send(describe_packs(&chat, open).await);
 	}
 }

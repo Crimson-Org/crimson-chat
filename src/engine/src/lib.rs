@@ -700,13 +700,14 @@ fn parse_servers(names: &[String]) -> Vec<OwnedServerName> {
 	names.iter().filter_map(|name| ServerName::parse(name).ok()).collect()
 }
 
-fn describe_join_error(error: &matrix_sdk::Error) -> String {
-	match error.client_api_error_kind() {
+fn describe_join_error(error: &matrix_sdk::Error, events: &EventSink) -> String {
+	let reason = match error.client_api_error_kind() {
 		Some(ErrorKind::Forbidden { .. }) => gettext("Only invited people can join this room."),
 		Some(ErrorKind::NotFound) => gettext("No room has this address."),
 		Some(ErrorKind::LimitExceeded { .. }) => gettext("Too many attempts.\nWait a minute and try again."),
-		_ => gettext("Could not join the room.\nCheck your connection and try again."),
-	}
+		_ => return events.explain(gettext("Could not join the room."), error),
+	};
+	events.plain(reason, error)
 }
 
 /// The server no longer knows the session, so the account is gone from this device
@@ -1522,7 +1523,7 @@ impl Worker {
 			match found {
 				Ok(message) => answer["event-id"] = json!(message.map(|id| id.to_string()).unwrap_or_default()),
 				Err(error) => {
-					events.notice_failure(gettext("That day could not be opened.\nCheck your connection and try again."), error);
+					events.notice(events.explain(gettext("That day could not be opened."), error));
 				}
 			}
 			events.send(answer);
@@ -1675,7 +1676,7 @@ impl Worker {
 		let via = parse_servers(&via);
 		self.spawn_action(async move {
 			if let Err(error) = client.join_room_by_id_or_alias(&id, &via).await {
-				rooms::send_membership_failure(&events, &room, &events.plain(describe_join_error(&error), &error));
+				rooms::send_membership_failure(&events, &room, &describe_join_error(&error, &events));
 			}
 		});
 	}

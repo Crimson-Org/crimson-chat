@@ -886,7 +886,7 @@ async fn send_receipts(room: &Room, is_private: bool) -> Result<(), Box<dyn std:
 /// Marks a chat read from the chat list, without opening it
 pub async fn mark_room_read(room: Room, is_private: bool, events: EventSink) {
 	if let Err(error) = send_receipts(&room, is_private).await {
-		events.notice_failure(gettext("The chat could not be marked as read.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The chat could not be marked as read."), error));
 	}
 }
 

@@ -164,7 +164,7 @@ pub async fn change_account(client: Client, choice: PictureConfig, events: Event
 		}
 	});
 	if let Err(error) = saved {
-		events.notice_failure(gettext("The setting could not be saved.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The setting could not be saved."), error));
 		tell(&events);
 	}
 }

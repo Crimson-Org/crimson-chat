@@ -47,7 +47,7 @@ pub async fn create_room(client: Client, name: String, is_space: bool, space: St
 	let room = match client.create_room(request).await {
 		Ok(room) => room,
 		Err(error) => {
-			let message = events.plain(gettext("It could not be created.\nCheck your connection and try again."), error);
+			let message = events.explain(gettext("It could not be created."), error);
 			return events.send(json!({"event": "room-created", "room": "", "message": message}));
 		}
 	};

@@ -142,7 +142,7 @@ pub async fn set_in_space(client: Client, space: Room, room: String, is_inside: 
 		false => service.remove_child_from_space(id, space_id).await,
 	};
 	if let Err(error) = result {
-		events.notice_failure(gettext("The change was not saved.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The change was not saved."), error));
 		find_space_chats(client, space, text, events).await;
 	}
 }
@@ -210,7 +210,7 @@ pub async fn save_order(client: Client, space: OwnedRoomId, order: Vec<OwnedRoom
 	}
 	for (place, text) in arrange(&texts, place) {
 		if let Err(error) = write_order(&client, &order[place], &text).await {
-			events.notice_failure(gettext("The space could not be moved.\nCheck your connection and try again."), error);
+			events.notice(events.explain(gettext("The space could not be moved."), error));
 			moved.send_replace(MovedSpaces::default());
 			return;
 		}

@@ -64,7 +64,7 @@ pub async fn set_takes_invites(client: Client, takes_invites: bool, events: Even
 
 	config.default_action = (!takes_invites).then_some(InvitePermissionAction::Block);
 	if let Err(error) = client.account().set_invite_permission_config(config).await {
-		events.notice_failure(gettext("The setting could not be saved.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The setting could not be saved."), error));
 		events.send(json!({"event": "account", "takes-invites": !takes_invites}));
 	}
 }

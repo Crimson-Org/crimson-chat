@@ -106,7 +106,7 @@ pub async fn follow_devices(client: Client, events: EventSink) {
 }
 
 fn report_lost_connection(events: &EventSink, error: impl std::fmt::Display) {
-	events.notice_failure(gettext("The device could not be signed out.\nCheck your connection and try again."), error);
+	events.notice(events.explain(gettext("The device could not be signed out."), error));
 }
 
 /// Signs another device out, on the server's own page about the device where it has one, or else once the user confirms it

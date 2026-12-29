@@ -2278,9 +2278,7 @@ msgstr ""
 
 #: src/engine/src/access.rs src/engine/src/identity.rs src/engine/src/packs.rs
 #: src/engine/src/spaces.rs
-msgid ""
-"The change was not saved.\n"
-"Check your connection and try again."
+msgid "The change was not saved."
 msgstr ""
 
 #: src/engine/src/access.rs
@@ -2300,9 +2298,7 @@ msgid "This chat is not available."
 msgstr ""
 
 #: src/engine/src/access.rs
-msgid ""
-"The request was not sent.\n"
-"Check your connection and try again."
+msgid "The request was not sent."
 msgstr ""
 
 #: src/engine/src/account.rs
@@ -2312,9 +2308,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/account.rs src/engine/src/hiding.rs
-msgid ""
-"The setting could not be saved.\n"
-"Check your connection and try again."
+msgid "The setting could not be saved."
 msgstr ""
 
 #: src/engine/src/account.rs
@@ -2339,9 +2333,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/create.rs
-msgid ""
-"It could not be created.\n"
-"Check your connection and try again."
+msgid "It could not be created."
 msgstr ""
 
 #: src/engine/src/create.rs
@@ -2349,9 +2341,7 @@ msgid "The room was created, but it could not be added to the space."
 msgstr ""
 
 #: src/engine/src/devices.rs
-msgid ""
-"The device could not be signed out.\n"
-"Check your connection and try again."
+msgid "The device could not be signed out."
 msgstr ""
 
 #: src/engine/src/devices.rs
@@ -2376,9 +2366,7 @@ msgid "This link does not work."
 msgstr ""
 
 #: src/engine/src/directory.rs
-msgid ""
-"The chat could not be started.\n"
-"Check your connection and try again."
+msgid "The chat could not be started."
 msgstr ""
 
 #: src/engine/src/distrust.rs
@@ -2413,6 +2401,14 @@ msgid ""
 "Your account is suspended."
 msgstr ""
 
+#: src/engine/src/events.rs
+msgid "Your server does not allow this."
+msgstr ""
+
+#: src/engine/src/events.rs
+msgid "Check your connection."
+msgstr ""
+
 #: src/engine/src/lib.rs
 msgid "Only invited people can join this room."
 msgstr ""
@@ -2428,9 +2424,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/lib.rs
-msgid ""
-"Could not join the room.\n"
-"Check your connection and try again."
+msgid "Could not join the room."
 msgstr ""
 
 #. / The server no longer knows the session, so the account is gone from this device
@@ -2497,9 +2491,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/lib.rs
-msgid ""
-"That day could not be opened.\n"
-"Check your connection and try again."
+msgid "That day could not be opened."
 msgstr ""
 
 #: src/engine/src/lib.rs
@@ -2546,9 +2538,7 @@ msgid "This kind of file cannot be sent."
 msgstr ""
 
 #: src/engine/src/media.rs
-msgid ""
-"The file could not be sent.\n"
-"Check your connection and try again."
+msgid "The file could not be sent."
 msgstr ""
 
 #: src/engine/src/media.rs
@@ -2578,15 +2568,11 @@ msgstr ""
 
 #. / Answers with an "invite-answered" event, and the member list shows the invited person once the server has it
 #: src/engine/src/members.rs
-msgid ""
-"The invite could not be sent.\n"
-"Check your connection and try again."
+msgid "The invite could not be sent."
 msgstr ""
 
 #: src/engine/src/notification_rules.rs
-msgid ""
-"The notifications could not be changed.\n"
-"Check your connection and try again."
+msgid "The notifications could not be changed."
 msgstr ""
 
 #: src/engine/src/patience.rs
@@ -2597,9 +2583,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/people.rs
-msgid ""
-"That did not work.\n"
-"Check your connection and try again."
+msgid "That did not work."
 msgstr ""
 
 #: src/engine/src/people.rs
@@ -2615,9 +2599,7 @@ msgid "Sticker"
 msgstr ""
 
 #: src/engine/src/places.rs
-msgid ""
-"Your location is still shared.\n"
-"Check your connection and try again."
+msgid "Your location is still shared."
 msgstr ""
 
 #: src/engine/src/places.rs
@@ -2822,15 +2804,11 @@ msgid "Live location"
 msgstr ""
 
 #: src/engine/src/rooms.rs
-msgid ""
-"Could not leave the chat.\n"
-"Check your connection and try again."
+msgid "Could not leave the chat."
 msgstr ""
 
 #: src/engine/src/rooms.rs
-msgid ""
-"The chat could not be changed.\n"
-"Check your connection and try again."
+msgid "The chat could not be changed."
 msgstr ""
 
 #: src/engine/src/saved.rs
@@ -2908,9 +2886,7 @@ msgid "This account was closed."
 msgstr ""
 
 #: src/engine/src/sign_in.rs
-msgid ""
-"Could not sign in.\n"
-"Check your connection and try again."
+msgid "Could not sign in."
 msgstr ""
 
 #: src/engine/src/sign_in.rs
@@ -2947,9 +2923,7 @@ msgid ""
 msgstr ""
 
 #: src/engine/src/spaces.rs
-msgid ""
-"The space could not be moved.\n"
-"Check your connection and try again."
+msgid "The space could not be moved."
 msgstr ""
 
 #: src/engine/src/stickers.rs
@@ -3237,9 +3211,7 @@ msgid "Asked to compare emoji"
 msgstr ""
 
 #: src/engine/src/timeline.rs
-msgid ""
-"The chat could not be marked as read.\n"
-"Check your connection and try again."
+msgid "The chat could not be marked as read."
 msgstr ""
 
 #: src/engine/src/timeline.rs
@@ -3319,9 +3291,7 @@ msgid "The message could not be stopped."
 msgstr ""
 
 #: src/engine/src/upgrade.rs
-msgid ""
-"The room could not be upgraded.\n"
-"Check your connection and try again."
+msgid "The room could not be upgraded."
 msgstr ""
 
 #: src/engine/src/upgrade.rs

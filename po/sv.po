@@ -2360,12 +2360,8 @@ msgstr "Rymden"
 
 #: src/engine/src/access.rs src/engine/src/identity.rs src/engine/src/packs.rs
 #: src/engine/src/spaces.rs
-msgid ""
-"The change was not saved.\n"
-"Check your connection and try again."
-msgstr ""
-"Ändringen sparades inte.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The change was not saved."
+msgstr "Ändringen sparades inte."
 
 #: src/engine/src/access.rs
 msgid "Applies to new messages only"
@@ -2384,12 +2380,8 @@ msgid "This chat is not available."
 msgstr "Chatten är inte tillgänglig."
 
 #: src/engine/src/access.rs
-msgid ""
-"The request was not sent.\n"
-"Check your connection and try again."
-msgstr ""
-"Begäran skickades inte.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The request was not sent."
+msgstr "Begäran skickades inte."
 
 #: src/engine/src/account.rs
 msgid ""
@@ -2400,12 +2392,8 @@ msgstr ""
 "Försök igen om en stund."
 
 #: src/engine/src/account.rs src/engine/src/hiding.rs
-msgid ""
-"The setting could not be saved.\n"
-"Check your connection and try again."
-msgstr ""
-"Inställningen kunde inte sparas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The setting could not be saved."
+msgstr "Inställningen kunde inte sparas."
 
 #: src/engine/src/account.rs
 msgid "Password changed"
@@ -2433,24 +2421,16 @@ msgstr ""
 "Prova ett annat."
 
 #: src/engine/src/create.rs
-msgid ""
-"It could not be created.\n"
-"Check your connection and try again."
-msgstr ""
-"Det kunde inte skapas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "It could not be created."
+msgstr "Det kunde inte skapas."
 
 #: src/engine/src/create.rs
 msgid "The room was created, but it could not be added to the space."
 msgstr "Rummet skapades, men det kunde inte läggas till i utrymmet."
 
 #: src/engine/src/devices.rs
-msgid ""
-"The device could not be signed out.\n"
-"Check your connection and try again."
-msgstr ""
-"Enheten kunde inte loggas ut.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The device could not be signed out."
+msgstr "Enheten kunde inte loggas ut."
 
 #: src/engine/src/devices.rs
 msgid ""
@@ -2478,12 +2458,8 @@ msgid "This link does not work."
 msgstr "Länken fungerar inte."
 
 #: src/engine/src/directory.rs
-msgid ""
-"The chat could not be started.\n"
-"Check your connection and try again."
-msgstr ""
-"Chatten kunde inte startas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The chat could not be started."
+msgstr "Chatten kunde inte startas."
 
 #: src/engine/src/distrust.rs
 #, rust-format
@@ -2519,6 +2495,14 @@ msgstr ""
 "{failure}\n"
 "Ditt konto är avstängt."
 
+#: src/engine/src/events.rs
+msgid "Your server does not allow this."
+msgstr "Din server tillåter inte det här."
+
+#: src/engine/src/events.rs
+msgid "Check your connection."
+msgstr "Kontrollera anslutningen."
+
 #: src/engine/src/lib.rs
 msgid "Only invited people can join this room."
 msgstr "Bara inbjudna personer kan gå med i rummet."
@@ -2536,12 +2520,8 @@ msgstr ""
 "Vänta en minut och försök igen."
 
 #: src/engine/src/lib.rs
-msgid ""
-"Could not join the room.\n"
-"Check your connection and try again."
-msgstr ""
-"Du kunde inte gå med i rummet.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "Could not join the room."
+msgstr "Du kunde inte gå med i rummet."
 
 #. / The server no longer knows the session, so the account is gone from this device
 #: src/engine/src/lib.rs
@@ -2625,12 +2605,8 @@ msgstr ""
 "Försök igen."
 
 #: src/engine/src/lib.rs
-msgid ""
-"That day could not be opened.\n"
-"Check your connection and try again."
-msgstr ""
-"Den dagen kunde inte öppnas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "That day could not be opened."
+msgstr "Den dagen kunde inte öppnas."
 
 #: src/engine/src/lib.rs
 msgid "The old account could not be removed."
@@ -2682,12 +2658,8 @@ msgid "This kind of file cannot be sent."
 msgstr "Den här typen av fil kan inte skickas."
 
 #: src/engine/src/media.rs
-msgid ""
-"The file could not be sent.\n"
-"Check your connection and try again."
-msgstr ""
-"Filen kunde inte skickas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The file could not be sent."
+msgstr "Filen kunde inte skickas."
 
 #: src/engine/src/media.rs
 msgid "GIF"
@@ -2716,20 +2688,12 @@ msgstr "Alla här"
 
 #. / Answers with an "invite-answered" event, and the member list shows the invited person once the server has it
 #: src/engine/src/members.rs
-msgid ""
-"The invite could not be sent.\n"
-"Check your connection and try again."
-msgstr ""
-"Inbjudan kunde inte skickas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The invite could not be sent."
+msgstr "Inbjudan kunde inte skickas."
 
 #: src/engine/src/notification_rules.rs
-msgid ""
-"The notifications could not be changed.\n"
-"Check your connection and try again."
-msgstr ""
-"Notiserna kunde inte ändras.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The notifications could not be changed."
+msgstr "Notiserna kunde inte ändras."
 
 #: src/engine/src/patience.rs
 #, rust-format
@@ -2741,12 +2705,8 @@ msgstr ""
 "{server} svarar inte."
 
 #: src/engine/src/people.rs
-msgid ""
-"That did not work.\n"
-"Check your connection and try again."
-msgstr ""
-"Det fungerade inte.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "That did not work."
+msgstr "Det fungerade inte."
 
 #: src/engine/src/people.rs
 msgid "Report sent"
@@ -2761,12 +2721,8 @@ msgid "Sticker"
 msgstr "Klistermärke"
 
 #: src/engine/src/places.rs
-msgid ""
-"Your location is still shared.\n"
-"Check your connection and try again."
-msgstr ""
-"Din plats delas fortfarande.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "Your location is still shared."
+msgstr "Din plats delas fortfarande."
 
 #: src/engine/src/places.rs
 msgid "The location could not be sent."
@@ -2995,20 +2951,12 @@ msgid "Live location"
 msgstr "Plats i realtid"
 
 #: src/engine/src/rooms.rs
-msgid ""
-"Could not leave the chat.\n"
-"Check your connection and try again."
-msgstr ""
-"Det gick inte att lämna chatten.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "Could not leave the chat."
+msgstr "Det gick inte att lämna chatten."
 
 #: src/engine/src/rooms.rs
-msgid ""
-"The chat could not be changed.\n"
-"Check your connection and try again."
-msgstr ""
-"Chatten kunde inte ändras.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The chat could not be changed."
+msgstr "Chatten kunde inte ändras."
 
 #: src/engine/src/saved.rs
 #, rust-format
@@ -3097,12 +3045,8 @@ msgid "This account was closed."
 msgstr "Kontot är avslutat."
 
 #: src/engine/src/sign_in.rs
-msgid ""
-"Could not sign in.\n"
-"Check your connection and try again."
-msgstr ""
-"Det gick inte att logga in.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "Could not sign in."
+msgstr "Det gick inte att logga in."
 
 #: src/engine/src/sign_in.rs
 #, rust-format
@@ -3144,12 +3088,8 @@ msgstr ""
 "Starta om appen och försök igen."
 
 #: src/engine/src/spaces.rs
-msgid ""
-"The space could not be moved.\n"
-"Check your connection and try again."
-msgstr ""
-"Utrymmet kunde inte flyttas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The space could not be moved."
+msgstr "Utrymmet kunde inte flyttas."
 
 #: src/engine/src/stickers.rs
 msgid "The sticker could not be added."
@@ -3436,12 +3376,8 @@ msgid "Asked to compare emoji"
 msgstr "Bad om att få jämföra emojier"
 
 #: src/engine/src/timeline.rs
-msgid ""
-"The chat could not be marked as read.\n"
-"Check your connection and try again."
-msgstr ""
-"Chatten kunde inte markeras som läst.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The chat could not be marked as read."
+msgstr "Chatten kunde inte markeras som läst."
 
 #: src/engine/src/timeline.rs
 msgid ""
@@ -3522,12 +3458,8 @@ msgid "The message could not be stopped."
 msgstr "Meddelandet kunde inte stoppas."
 
 #: src/engine/src/upgrade.rs
-msgid ""
-"The room could not be upgraded.\n"
-"Check your connection and try again."
-msgstr ""
-"Rummet kunde inte uppgraderas.\n"
-"Kontrollera anslutningen och försök igen."
+msgid "The room could not be upgraded."
+msgstr "Rummet kunde inte uppgraderas."
 
 #: src/engine/src/upgrade.rs
 #, rust-format

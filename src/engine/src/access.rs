@@ -181,7 +181,7 @@ pub async fn follow_access(room: Room, events: EventSink) {
 /// The page already shows what the user chose, so after a failure it hears what still counts
 pub async fn report(room: &Room, result: Result<(), String>, events: &EventSink) {
 	if let Err(error) = result {
-		let message = events.plain(gettext("The change was not saved.\nCheck your connection and try again."), error);
+		let message = events.explain(gettext("The change was not saved."), error);
 		refuse(room, message, events).await;
 	}
 }
@@ -286,7 +286,7 @@ pub async fn ask_to_join(client: Client, room: String, via: Vec<OwnedServerName>
 		return send_membership_failure(&events, &room, &gettext("This chat is not available."));
 	};
 	if let Err(error) = client.knock(id, None, via).await {
-		let message = events.plain(gettext("The request was not sent.\nCheck your connection and try again."), error);
+		let message = events.explain(gettext("The request was not sent."), error);
 		send_membership_failure(&events, &room, &message);
 	}
 }

@@ -124,7 +124,7 @@ pub async fn upgrade(room: Room, events: EventSink) {
 	}
 	if let Err(error) = ask(&room, version, &events).await {
 		asked().send_if_modified(|asked| asked.remove(room.room_id()));
-		events.notice_failure(gettext("The room could not be upgraded.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The room could not be upgraded."), error));
 	}
 }
 

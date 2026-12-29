@@ -13,7 +13,7 @@ async fn read_picture(path: &str) -> std::io::Result<Vec<u8>> {
 
 fn report(result: Result<(), String>, events: &EventSink) {
 	if let Err(error) = result {
-		events.notice_failure(gettext("The change was not saved.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The change was not saved."), error));
 	}
 }
 

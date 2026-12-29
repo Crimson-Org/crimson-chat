@@ -394,7 +394,7 @@ pub async fn start_chat(client: Client, person: String, events: EventSink) {
 	let Ok(id) = UserId::parse(&person) else {
 		return events.log(&format!("a direct chat named no person: {person}"));
 	};
-	let failure = gettext("The chat could not be started.\nCheck your connection and try again.");
+	let failure = gettext("The chat could not be started.");
 	let room = match client.get_dm_room(&id) {
 		Some(room) => Ok(room),
 		None => {
@@ -407,7 +407,7 @@ pub async fn start_chat(client: Client, person: String, events: EventSink) {
 	match room {
 		Ok(room) => events.send(json!({"event": "chat-started", "person": person, "room": room.room_id().as_str()})),
 		Err(error) => {
-			let message = events.plain(failure, error);
+			let message = events.explain(failure, error);
 			send_membership_failure(&events, &person, &message);
 		}
 	}

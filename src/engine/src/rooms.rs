@@ -389,14 +389,14 @@ pub async fn leave_alone(room: &Room) -> matrix_sdk::Result<()> {
 
 pub async fn leave(room: Room, events: EventSink) {
 	if let Err(error) = leave_alone(&room).await {
-		let message = events.plain(gettext("Could not leave the chat.\nCheck your connection and try again."), error);
+		let message = events.explain(gettext("Could not leave the chat."), error);
 		send_membership_failure(&events, room.room_id().as_str(), &message);
 	}
 }
 
 fn report_failure(result: matrix_sdk::Result<()>, events: &EventSink) {
 	if let Err(error) = result {
-		events.notice_failure(gettext("The chat could not be changed.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The chat could not be changed."), error));
 	}
 }
 

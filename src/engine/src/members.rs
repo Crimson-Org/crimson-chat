@@ -327,11 +327,11 @@ pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text:
 
 /// Answers with an "invite-answered" event, and the member list shows the invited person once the server has it
 pub async fn invite(room: Room, person: String, events: EventSink) {
-	let failure = gettext("The invite could not be sent.\nCheck your connection and try again.");
+	let failure = gettext("The invite could not be sent.");
 	let reason = match UserId::parse(&person) {
 		Ok(id) => match explain_silence(&room.client(), &id, &failure).await {
 			Some(message) => Some(message),
-			None => room.invite_user_by_id(&id).await.err().map(|error| events.plain(failure, error)),
+			None => room.invite_user_by_id(&id).await.err().map(|error| events.explain(failure, error)),
 		},
 		Err(error) => Some(events.plain(failure, error)),
 	};

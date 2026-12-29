@@ -5,7 +5,7 @@ use std::{ffi::c_void, panic::Location, sync::Arc};
 use glib::translate::ToGlibPtr;
 use serde_json::{Value, json};
 
-use crate::{suspension::{is_refusal, note_refusal}, texts::gettext_f, variant::to_variant};
+use crate::{suspension::{is_refusal, note_refusal}, texts::{gettext, gettext_f}, variant::to_variant};
 
 /// Called from the engine's own threads with an event that is only lent for the call, so the app takes a reference
 /// and moves it to its main loop itself
@@ -58,6 +58,20 @@ impl EventSink {
 		note_refusal();
 		// The first line says what failed, and the others give advice that does not help here
 		gettext_f("{failure}\nYour account is suspended.", &[("failure", message.lines().next().unwrap_or_default())])
+	}
+
+	/// What failed, with what stood in the way. The library wraps the server's answer in many kinds of errors, and the text
+	/// of each names the status
+	#[track_caller]
+	pub fn explain(&self, failure: String, error: impl std::fmt::Display) -> String {
+		const FORBIDDEN: &str = "[403 / ";
+		let error = error.to_string();
+		let reason = if error.contains(FORBIDDEN) {
+			gettext("Your server does not allow this.")
+		} else {
+			gettext("Check your connection.")
+		};
+		self.plain(format!("{failure}\n{reason}"), error)
 	}
 
 	#[track_caller]

@@ -37,7 +37,7 @@ pub async fn explain_silence(client: &Client, person: &UserId, failure: &str) ->
 		return None;
 	}
 	Some(gettext_f("{failure}\n{server} is not answering.",
-		&[("failure", failure.lines().next().unwrap_or_default()), ("server", person.server_name().as_str())]))
+		&[("failure", failure), ("server", person.server_name().as_str())]))
 }
 
 /// Waits before each new try, twice as long each time

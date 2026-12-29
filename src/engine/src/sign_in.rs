@@ -129,7 +129,7 @@ fn describe_error(error: &matrix_sdk::Error, events: &EventSink) -> String {
 	match error.client_api_error_kind() {
 		Some(ErrorKind::UserDeactivated) => gettext("This account was closed."),
 		Some(ErrorKind::LimitExceeded { .. }) => gettext("Too many attempts.\nWait a minute and try again."),
-		_ => events.plain(gettext("Could not sign in.\nCheck your connection and try again."), error),
+		_ => events.explain(gettext("Could not sign in."), error),
 	}
 }
 

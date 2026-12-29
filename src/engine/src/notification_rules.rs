@@ -155,7 +155,7 @@ pub async fn change_rule(client: Client, settings: NotificationSettings, change:
 		RuleChange::Keyword { word, is_added: false } => settings.remove_keyword(&word).await,
 	};
 	if let Err(error) = result {
-		events.notice_failure(gettext("The notifications could not be changed.\nCheck your connection and try again."), error);
+		events.notice(events.explain(gettext("The notifications could not be changed."), error));
 	}
 	events.send(describe_rules(&client, &settings).await);
 }

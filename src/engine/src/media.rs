@@ -633,7 +633,7 @@ async fn queue(room: &Room, (mut file, content): (OutgoingFile, Content), transa
 	};
 
 	room.send_queue().send_attachment(content.name, content.mime, content.data, config).await
-		.map_err(|error| events.plain(gettext("The file could not be sent.\nCheck your connection and try again."), error))
+		.map_err(|error| events.explain(gettext("The file could not be sent."), error))
 }
 
 /// A file to send as the app reads it, which comes as None when the app cannot read it, or the user took it back
