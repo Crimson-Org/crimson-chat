@@ -317,6 +317,11 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	box-shadow: inset 3px 0 var(--accent-bg-color), var(--message-shadow);
 }
 
+/* The edge ends where the tail begins, which covers the rest and a pixel more, so none shows through at any scale */
+.message-bubble.mentioned + .message-tail {
+	box-shadow: 4px 0 var(--bubble-other);
+}
+
 .avatar-button {
 	padding: 0;
 }
