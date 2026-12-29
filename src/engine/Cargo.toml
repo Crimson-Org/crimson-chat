@@ -10,9 +10,10 @@ path = "src/lib.rs"
 crate-type = ["staticlib"]
 
 [dependencies]
-matrix-sdk = { version = "0.21", features = ["sso-login", "experimental-search"] }
-matrix-sdk-common = "0.21"
-matrix-sdk-ui = { version = "0.21", features = ["experimental-search"] }
+# No release has https://github.com/matrix-org/matrix-rust-sdk/pull/7418, which keeps sent messages in their order
+matrix-sdk = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "9d1a09c7908597a9f5180804d3ebe147d0a7f0b3", features = ["sso-login", "experimental-search"] }
+matrix-sdk-common = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "9d1a09c7908597a9f5180804d3ebe147d0a7f0b3" }
+matrix-sdk-ui = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "9d1a09c7908597a9f5180804d3ebe147d0a7f0b3", features = ["experimental-search"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync"] }
 futures-util = "0.3"
 linkify = "0.10"
@@ -28,7 +29,7 @@ glib = "0.22.11"
 unicode-segmentation = "1"
 similar = { version = "3", default-features = false, features = ["std"] }
 oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
-matrix-sdk-crypto = { version = "0.21", default-features = false }
+matrix-sdk-crypto = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "9d1a09c7908597a9f5180804d3ebe147d0a7f0b3", default-features = false }
 image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "tiff", "webp"] }
 
 [lints.rust]

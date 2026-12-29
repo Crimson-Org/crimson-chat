@@ -66,7 +66,7 @@ static const TextChoice TEXTS[] = {
 };
 static const NumberChoice NUMBERS[] = {
 	{"tray-dot", G_STRUCT_OFFSET(Preferences, tray_dot), TRAY_DOT_WANTED, TRAY_DOT_NOTHING, TRAY_DOT_ANY},
-	{"volume", G_STRUCT_OFFSET(Preferences, volume), 80, 0, 100},
+	{"volume", G_STRUCT_OFFSET(Preferences, volume), 50, 0, 100},
 	{"skin-tone", G_STRUCT_OFFSET(Preferences, skin_tone), NO_SKIN_TONE, NO_SKIN_TONE, SKIN_TONES - 1},
 	{"chats-place", G_STRUCT_OFFSET(Preferences, chats_place), 0, 0, G_MAXINT},
 	{"low-priority-place", G_STRUCT_OFFSET(Preferences, low_priority_place), 1, 0, G_MAXINT},

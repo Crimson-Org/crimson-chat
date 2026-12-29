@@ -2401,8 +2401,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48b2589a660de0aa75c36938000b19f598491ffe29ed42c7de90855f06691c81"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "anymap3",
  "as_variant",
@@ -2458,8 +2457,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-base"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d313721ceed151768d6a787cdc5431509f0c76528c56ccb0c264ea26f7080bb"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "as_variant",
  "async-trait",
@@ -2487,8 +2485,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-common"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c115a4fed5b3942b16f54588c5d377e1cf7ab87f65e6504b962d512f30968ebb"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "eyeball-im",
  "futures-core",
@@ -2511,8 +2508,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-crypto"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a15e651f32c7b4d45350eae2a6cb8c0f60100c3712f48f7b68c1934c5081e433"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "aes",
  "as_variant",
@@ -2550,8 +2546,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-indexeddb"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25cf593dc31c547ab5d98450b44f3a169ed456c4ba954a8dd73cad28c1333e4a"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -2561,7 +2556,7 @@ dependencies = [
  "hkdf",
  "itertools 0.15.0",
  "js-sys",
- "matrix-sdk-base",
+ "matrix-sdk-common",
  "matrix-sdk-crypto",
  "matrix-sdk-store-encryption",
  "matrix_indexed_db_futures",
@@ -2584,8 +2579,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-search"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a9fcd7c2ccb33a9f06ab08f6d7e3c51ebee9cfa02da34e31430364af71442a2d"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "aes",
  "ctr",
@@ -2604,8 +2598,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-sqlite"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1aa372f21bc5c30dbd187ebb30f931f86919275d61d1e20105b15ec9b6ddf83"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "as_variant",
  "async-trait",
@@ -2615,6 +2608,7 @@ dependencies = [
  "fs4 1.1.1",
  "itertools 0.15.0",
  "matrix-sdk-base",
+ "matrix-sdk-common",
  "matrix-sdk-crypto",
  "matrix-sdk-store-encryption",
  "num_cpus",
@@ -2634,13 +2628,11 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-store-encryption"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f60428048425cbf288984ce773f0da0ffe5e1ccd6124740ae444236f69c1de22"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "base64 0.23.1",
  "blake3",
  "chacha20poly1305",
- "getrandom 0.4.4",
  "hkdf",
  "hmac",
  "pbkdf2",
@@ -2657,8 +2649,7 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-ui"
 version = "0.21.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16fd6421459b4fb86a563f15075ad6bccb76404c7588b4240e0bb39ea731efac"
+source = "git+https://github.com/matrix-org/matrix-rust-sdk?rev=9d1a09c7908597a9f5180804d3ebe147d0a7f0b3#9d1a09c7908597a9f5180804d3ebe147d0a7f0b3"
 dependencies = [
  "as_variant",
  "async-rx",

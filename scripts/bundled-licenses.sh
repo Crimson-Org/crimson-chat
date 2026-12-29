@@ -13,7 +13,7 @@ cargo tree --manifest-path src/engine/Cargo.toml --edges normal --prefix none --
 	| sort -u > "$staging/crates"
 while IFS='|' read -r crate license address; do
 	# The engine itself is the only crate that comes from a folder
-	case $crate in *"("*"/"*) continue ;; esac
+	case $crate in *"(/"*) continue ;; esac
 	name=${crate%% *}
 	version=${crate#* v}
 	version=${version%% *}
