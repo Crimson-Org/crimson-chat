@@ -2,6 +2,10 @@
 
 #include <gtk/gtk.h>
 
+/* Around one line, it makes the message box as high as the buttons beside it. The voice bar has it too, so the box can
+ * give way to it without a jump */
+#define COMPOSER_TEXT_MARGIN 11
+
 /* A finished recording: its file, its length in milliseconds and its loudness along the way, from 0 to 1 */
 typedef struct {
 	const char *path;

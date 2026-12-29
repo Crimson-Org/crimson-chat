@@ -198,6 +198,17 @@ impl Distrust {
 	}
 }
 
+/// A chat opens only once it knows, for each locked message in it, whether the server holds a key backup. The SDK keeps the
+/// answer, so with one from the start such a chat opens without a connection too
+pub async fn find_backup(client: Client, events: EventSink) {
+	let mut patience = Patience::new();
+
+	while let Err(error) = client.encryption().backups().exists_on_server().await {
+		events.log(&format!("it is not known yet whether a key backup exists: {error}"));
+		patience.wait().await;
+	}
+}
+
 /// Reports each recovery state, and acts on the two that need it until recovery is on, so the user never has to
 pub async fn follow_recovery(client: Client, events: EventSink, setup: Setup) {
 	const LONGEST_WAIT: Duration = Duration::from_secs(600);

@@ -1270,6 +1270,7 @@ impl Worker {
 			tokio::spawn(reads::follow_reads(client.clone(), self.events.clone())),
 			tokio::spawn(follow_session_changes(client.clone(), self.events.clone(), self.commands.clone())),
 			tokio::spawn(recovery::follow_recovery(client.clone(), self.events.clone(), recovery_setup.clone())),
+			tokio::spawn(recovery::find_backup(client.clone(), self.events.clone())),
 			tokio::spawn(recovery::follow_devices_and_recovery(client.clone(), self.events.clone())),
 			tokio::spawn(spaces::follow_spaces(client.clone(), room_filter.clone(), moved_spaces.clone(), self.events.clone())),
 			tokio::spawn(emoji::follow_recent(client.clone(), self.events.clone())),

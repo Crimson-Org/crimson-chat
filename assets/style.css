@@ -1540,6 +1540,15 @@ button.flat.accent {
 	background: none;
 }
 
+/* The same lines as between the rows of every other card */
+.people-list.separators > row {
+	border-color: var(--card-shade-color);
+}
+
+.people-list.separators > row:last-child {
+	border-bottom: none;
+}
+
 .people-heading {
 	font-weight: bold;
 	opacity: 0.6;

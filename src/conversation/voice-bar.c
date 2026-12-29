@@ -143,9 +143,10 @@ VoiceBar *create_voice_bar(const VoiceEvents *events, gpointer data) {
 	gtk_widget_add_css_class(drop, "circular");
 	gtk_widget_add_css_class(drop, "composer-attach");
 	g_signal_connect_swapped(drop, "clicked", G_CALLBACK(drop_voice), bar);
-	bar->time = create_label("message-text");
+	bar->time = create_label("numeric");
 	gtk_label_set_wrap(GTK_LABEL(bar->time), FALSE);
-	gtk_widget_add_css_class(bar->time, "numeric");
+	gtk_widget_set_margin_top(bar->time, COMPOSER_TEXT_MARGIN);
+	gtk_widget_set_margin_bottom(bar->time, COMPOSER_TEXT_MARGIN);
 	gtk_widget_set_valign(bar->time, GTK_ALIGN_CENTER);
 	bar->wave = create_wave();
 	set_wave_progress(bar->wave, 1);

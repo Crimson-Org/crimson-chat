@@ -503,8 +503,6 @@ static WritingField *create_field(Composer *composer) {
 
 
 static GtkWidget *create_box(Composer *composer) {
-	/* Centres one line in the box, whose height matches the buttons beside it */
-	const int TEXT_MARGIN = 11;
 	GtkWidget *bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
 	GtkWidget *scroller = gtk_scrolled_window_new();
 	GtkWidget *view, *send = gtk_button_new_from_icon_name("crimson-send-symbolic");
@@ -513,8 +511,8 @@ static GtkWidget *create_box(Composer *composer) {
 	view = get_writing_view(composer->field);
 	composer->buffer = gtk_text_view_get_buffer(GTK_TEXT_VIEW(view));
 	gtk_widget_add_css_class(view, "composer");
-	gtk_text_view_set_top_margin(GTK_TEXT_VIEW(view), TEXT_MARGIN);
-	gtk_text_view_set_bottom_margin(GTK_TEXT_VIEW(view), TEXT_MARGIN);
+	gtk_text_view_set_top_margin(GTK_TEXT_VIEW(view), COMPOSER_TEXT_MARGIN);
+	gtk_text_view_set_bottom_margin(GTK_TEXT_VIEW(view), COMPOSER_TEXT_MARGIN);
 	gtk_text_view_set_left_margin(GTK_TEXT_VIEW(view), SPACING_ROOMY);
 	gtk_text_view_set_right_margin(GTK_TEXT_VIEW(view), EMOJI_BUTTON_ROOM);
 	g_signal_connect(composer->buffer, "changed",
