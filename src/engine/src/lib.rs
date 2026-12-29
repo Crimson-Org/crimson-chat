@@ -98,7 +98,7 @@ use matrix_sdk::{
 	AuthSession, Client, ClientBuildError, ClientBuilder, RefreshTokenError, SessionChange, SqliteCryptoStore,
 	SqliteEventCacheStore, SqliteMediaStore, SqliteStateStore, SqliteStoreConfig, Synchronous, ThreadingSupport,
 	authentication::oauth::{OAuthError, error::{BasicErrorResponseType, RequestTokenError}},
-	config::StoreConfig,
+	config::{RequestConfig, StoreConfig},
 	encryption::{BackupDownloadStrategy, EncryptionSettings},
 	notification_settings::NotificationSettings,
 	search_index::SearchIndexStoreKind,
@@ -673,6 +673,9 @@ async fn client_builder(store: &Path, passphrase: &str) -> Result<ClientBuilder,
 		// A chat whose newest events are no messages still shows its last message
 		.with_enable_automatic_back_pagination(true)
 		.handle_refresh_tokens()
+		// The keys of new messages wait until the library has looked up everyone's devices, and it would try that for 15
+		// minutes on a busy server
+		.request_config(RequestConfig::short_retry())
 		// A device that its owner never confirmed may be anyone's, so it neither gets messages nor passes as its owner.
 		// Older messages from a backup do not say which device wrote them
 		.with_room_key_recipient_strategy(CollectStrategy::IdentityBasedStrategy)

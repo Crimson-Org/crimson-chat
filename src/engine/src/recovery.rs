@@ -300,7 +300,7 @@ impl UnlockFailure {
 const UNREACHABLE: &str = marked("Could not reach the server.\nTry again in a moment.");
 const KEYRING_CLOSED: &str = marked("The system keyring did not open.\nOpen it and try again.");
 
-/// Asks once whether the server answers, since the SDK repeats its own requests for minutes while a server is busy
+/// Asks once whether the server answers, since the SDK tries its own requests several times
 async fn ask_server(client: &Client, events: &EventSink) -> Result<(), String> {
 	const LONGEST_WAIT: Duration = Duration::from_secs(10);
 	let hurried = RequestConfig::new().timeout(LONGEST_WAIT).disable_retry();
