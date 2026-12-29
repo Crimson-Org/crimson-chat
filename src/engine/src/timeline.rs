@@ -1,8 +1,9 @@
 //! The open chat: its messages as the timeline of matrix-sdk-ui shows them, sent to the app as splices like the
 //! chat list. Only the open chat has a timeline, so its room stays subscribed in the sliding sync while it is open.
 
-use std::{collections::HashMap, sync::Arc};
+use std::{collections::HashMap, sync::Arc, time::Duration};
 
+use futures_util::{StreamExt, pin_mut};
 use matrix_sdk::{
 	Room, RoomState,
 	deserialized_responses::TimelineEvent,
@@ -838,7 +839,6 @@ async fn is_line_in_thread(chat: &Timeline) -> bool {
 /// Puts the line where the user stopped reading. Returns the part of the chat around it when the chat has not loaded it
 pub async fn find_new(chat: &Timeline, read: Vec<OwnedEventId>)
 	-> Result<Option<Arc<Timeline>>, Box<dyn std::error::Error + Send + Sync>> {
-	const PAGE_EVENTS: u16 = 100;
 	let mut failure = "no receipt is for a message of the chat".into();
 	for read in read {
 		if chat.item_by_event_id(&read).await.is_some() {
@@ -849,7 +849,7 @@ pub async fn find_new(chat: &Timeline, read: Vec<OwnedEventId>)
 			let shown = find_shown(chat.room(), &read).await?;
 			if is_line_in_thread(chat).await {
 				// A part leaves out all threads, and the server never moves the line back out of one
-				while chat.item_by_event_id(&shown).await.is_none() && !chat.paginate_backwards(PAGE_EVENTS).await? {}
+				load_back_to(chat, &shown).await?;
 				put_line(chat, &shown).await?;
 				return Ok(None);
 			}
@@ -977,23 +977,41 @@ pub enum Found {
 	Nowhere,
 }
 
+/// Loads the timeline back to the message, and returns whether it has it. A page counts as loaded a moment before the
+/// timeline has its messages, so the last one gets some time to bring them
+async fn load_back_to(timeline: &Timeline, target: &EventId) -> Result<bool, matrix_sdk_ui::timeline::Error> {
+	const PAGE_EVENTS: u16 = 100;
+	const LONGEST_WAIT: Duration = Duration::from_secs(2);
+	let (_, changes) = timeline.subscribe().await;
+	let mut has_all = false;
+
+	pin_mut!(changes);
+	while timeline.item_by_event_id(target).await.is_none() {
+		if !has_all {
+			has_all = timeline.paginate_backwards(PAGE_EVENTS).await?;
+		} else if !matches!(tokio::time::timeout(LONGEST_WAIT, changes.next()).await, Ok(Some(_))) {
+			return Ok(false);
+		}
+	}
+	Ok(true)
+}
+
 /// Finds the message in the open timeline, or else what stands around it on the server. A thread has no such parts, so
 /// it loads up to the message
 pub async fn find_message(timeline: Arc<Timeline>, thread: Option<OwnedEventId>, target: OwnedEventId,
 	events: &EventSink) -> Found {
-	const PAGE: u16 = 100;
-	let mut can_load = thread.is_some();
-	while timeline.item_by_event_id(&target).await.is_none() {
-		if !can_load {
-			break;
-		}
-		can_load = matches!(timeline.paginate_backwards(PAGE).await, Ok(false));
+	if thread.is_some() {
+		return match load_back_to(&timeline, &target).await {
+			Ok(true) => Found::Loaded,
+			Ok(false) => Found::Nowhere,
+			Err(error) => {
+				events.log(&format!("a thread did not load up to a message: {error}"));
+				Found::Nowhere
+			}
+		};
 	}
 	if timeline.item_by_event_id(&target).await.is_some() {
 		return Found::Loaded;
-	}
-	if thread.is_some() {
-		return Found::Nowhere;
 	}
 	match open_around(timeline.room().clone(), target).await {
 		Ok(timeline) => Found::Apart(timeline),

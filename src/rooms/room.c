@@ -61,6 +61,7 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->failed = read_flag(&fields, "failed");
 	room->is_read = read_flag(&fields, "is-read");
 	room->is_direct = read_flag(&fields, "is-direct");
+	room->is_saved = read_flag(&fields, "is-saved");
 	room->is_favourite = read_flag(&fields, "is-favourite");
 	room->is_low_priority = read_flag(&fields, "is-low-priority");
 	room->is_action = read_flag(&fields, "is-action");
@@ -90,6 +91,8 @@ const char *describe_kind(CrimsonRoom *room) {
 		return TEXT_DIRECT_CHAT;
 	if (room->is_space)
 		return TEXT_SPACE;
+	if (!is_group(room))
+		return TEXT_ONLY_YOU;
 	return room->is_open ? TEXT_PUBLIC_ROOM : TEXT_ROOM;
 }
 
@@ -115,6 +118,11 @@ const char *name_member_group(MemberGroup group) {
 
 gboolean is_only_user(CrimsonRoom *room) {
 	return room->members == 1 && !room->invited;
+}
+
+
+gboolean is_group(CrimsonRoom *room) {
+	return !room->is_direct && !(room->is_saved && is_only_user(room));
 }
 
 

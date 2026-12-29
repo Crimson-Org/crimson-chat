@@ -360,6 +360,9 @@ msgstr ""
 msgid "You are the last member, so the room will be gone for good."
 msgstr "Du är den sista medlemmen, så rummet försvinner för gott."
 
+msgid "Your saved messages and stickers will be gone for good."
+msgstr "Dina sparade meddelanden och klistermärken försvinner för gott."
+
 msgid "Today"
 msgstr "I dag"
 

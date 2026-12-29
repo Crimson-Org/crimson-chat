@@ -38,6 +38,8 @@ struct _CrimsonRoom {
 	/* The latest message is the user's own, and how far it has come */
 	gboolean is_own, is_sending, failed, is_read;
 	gboolean is_direct, is_invite, is_space;
+	/* Saved Messages, where the user keeps things for themselves */
+	gboolean is_saved;
 	/* Both are FALSE until the app knows which it is */
 	gboolean is_encrypted, is_plain;
 	/* The preview tells what someone did, such as called or joined, rather than what they wrote */
@@ -93,6 +95,8 @@ char *describe_seen(gint64 milliseconds);
 char *describe_members(CrimsonRoom *room);
 /* Whether nobody else is in the chat or invited to it, as in Saved Messages */
 gboolean is_only_user(CrimsonRoom *room);
+/* Whether a chat is for a group of people, unlike a direct chat, and Saved Messages until somebody else is in it */
+gboolean is_group(CrimsonRoom *room);
 /* Whether the row stands for a Saved Messages that is not a chat yet */
 gboolean is_unused(CrimsonRoom *room);
 /* Who writes in a chat, as CrimsonRoom, where a direct chat has only the other person to name */

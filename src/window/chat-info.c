@@ -208,9 +208,10 @@ static void answer_leave(AdwAlertDialog *dialog, const char *response, ChatInfo 
 void ask_to_leave(ChatInfo *info, GtkWidget *parent, CrimsonRoom *room) {
 	gboolean is_last = !room->is_direct && room->members <= 1;
 	const char *title = room->is_space ? TEXT_LEAVE_SPACE_TITLE
-		: room->is_direct ? TEXT_LEAVE_CHAT_TITLE : TEXT_LEAVE_ROOM_TITLE;
-	const char *description = room->is_space ? (is_last ? TEXT_LEAVE_LAST_SPACE_DESCRIPTION
-		: TEXT_LEAVE_SPACE_DESCRIPTION) : is_last ? TEXT_LEAVE_LAST_DESCRIPTION : NULL;
+		: is_group(room) ? TEXT_LEAVE_ROOM_TITLE : TEXT_LEAVE_CHAT_TITLE;
+	const char *loss = room->is_space ? TEXT_LEAVE_LAST_SPACE_DESCRIPTION
+		: is_group(room) ? TEXT_LEAVE_LAST_DESCRIPTION : TEXT_LEAVE_SAVED_DESCRIPTION;
+	const char *description = is_last ? loss : room->is_space ? TEXT_LEAVE_SPACE_DESCRIPTION : NULL;
 	AdwDialog *dialog = adw_alert_dialog_new(title, description);
 
 	g_object_set_data_full(G_OBJECT(dialog), "room", g_object_ref(room), g_object_unref);
@@ -299,8 +300,8 @@ static CrimsonRoom *find_other(ChatInfo *info) {
 
 static void show_kind(ChatInfo *info) {
 	show_room_card(&info->card, info->room, NULL);
-	gtk_widget_set_visible(info->edit, info->member_list->can_edit && !info->room->is_direct);
-	gtk_widget_set_visible(info->invite, info->member_list->can_invite && !info->room->is_direct);
+	gtk_widget_set_visible(info->edit, info->member_list->can_edit && is_group(info->room));
+	gtk_widget_set_visible(info->invite, info->member_list->can_invite && is_group(info->room));
 	g_autoptr(CrimsonRoom) other = find_other(info);
 	gtk_widget_set_visible(info->person, other != NULL);
 }
@@ -386,7 +387,7 @@ void update_chat_access(ChatInfo *info) {
 
 	if (!info->dialog)
 		return;
-	gtk_widget_set_visible(info->access, !info->room->is_direct && (access->can_change_entry
+	gtk_widget_set_visible(info->access, is_group(info->room) && (access->can_change_entry
 		|| access->can_change_history || access->can_change_address || access->can_change_rights));
 	gtk_widget_set_visible(info->link, is_open_to_anyone(access) || access->can_change_entry);
 	gtk_widget_set_visible(info->chats, access->can_change_chats);
@@ -410,13 +411,21 @@ static void click_person(AdwActionRow *row, ChatInfo *info) {
 }
 
 
+/* The chat opens under its messages, since what the user does with one happens in the open chat */
+static void show_history(ChatInfo *info, const char *tag) {
+	if (g_strcmp0(info->session->open_room_id, info->room->id) != 0)
+		gtk_widget_activate_action(GTK_WIDGET(info->dialog), "app.open-chat", "s", info->room->id);
+	adw_navigation_view_push_by_tag(info->pages, tag);
+}
+
+
 static void click_files(AdwActionRow *row, ChatInfo *info) {
-	adw_navigation_view_push_by_tag(info->pages, "files");
+	show_history(info, "files");
 }
 
 
 static void click_threads(AdwActionRow *row, ChatInfo *info) {
-	adw_navigation_view_push_by_tag(info->pages, "threads");
+	show_history(info, "threads");
 }
 
 
@@ -494,7 +503,7 @@ static GtkWidget *add_page_row(AdwPreferencesGroup *group, const char *title, GC
 
 
 const char *get_info_title(CrimsonRoom *room) {
-	return room->is_space ? TEXT_SPACE_INFO : room->is_direct ? TEXT_CHAT_INFO : TEXT_ROOM_INFO;
+	return room->is_space ? TEXT_SPACE_INFO : is_group(room) ? TEXT_ROOM_INFO : TEXT_CHAT_INFO;
 }
 
 
@@ -516,7 +525,7 @@ static AdwNavigationPage *create_info_page(ChatInfo *info) {
 	/* A space sends nothing of its own, since its chats each have their own notifications */
 	gtk_widget_set_visible(info->notifications, !info->room->is_space);
 
-	/* A direct chat is the two of them, so it lists nobody and invites nobody */
+	/* A direct chat is the two of them, so it lists nobody and invites nobody, and neither does Saved Messages */
 	info->person = add_page_row(settings, TEXT_PROFILE, G_CALLBACK(click_person), info);
 	info->members = add_page_row(settings, TEXT_MEMBERS_TITLE, G_CALLBACK(click_members), info);
 	/* A space has no messages of its own */
@@ -535,11 +544,11 @@ static AdwNavigationPage *create_info_page(ChatInfo *info) {
 	g_signal_connect(invite_row, "activated", G_CALLBACK(click_invite_people), info);
 	info->invite = invite_row;
 	adw_preferences_group_add(settings, invite_row);
-	gtk_widget_set_visible(info->members, !info->room->is_direct);
+	gtk_widget_set_visible(info->members, is_group(info->room));
 	adw_preferences_page_add(page, settings);
 
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(leave_row), info->room->is_space ? TEXT_LEAVE_SPACE
-		: info->room->is_direct ? TEXT_LEAVE_CHAT : TEXT_LEAVE_ROOM);
+		: is_group(info->room) ? TEXT_LEAVE_ROOM : TEXT_LEAVE_CHAT);
 	gtk_widget_add_css_class(leave_row, "destructive-action");
 	g_signal_connect(leave_row, "activated", G_CALLBACK(click_leave), info);
 	adw_preferences_group_add(leaving, leave_row);
@@ -547,7 +556,7 @@ static AdwNavigationPage *create_info_page(ChatInfo *info) {
 		: TEXT_REPORT_ROOM);
 	g_signal_connect(report_row, "activated", G_CALLBACK(click_report), info);
 	/* The page of the other person in a direct chat reports them */
-	gtk_widget_set_visible(report_row, !info->room->is_direct);
+	gtk_widget_set_visible(report_row, is_group(info->room));
 	adw_preferences_group_add(leaving, report_row);
 	adw_preferences_page_add(page, leaving);
 
@@ -611,8 +620,8 @@ void return_to_more_rooms(ChatInfo *info, GtkWidget *parent, CrimsonRoom *space,
 }
 
 
-void close_chat_info(ChatInfo *info) {
-	if (info->dialog)
+void close_chat_info(ChatInfo *info, const char *kept_id) {
+	if (info->dialog && g_strcmp0(info->room->id, kept_id) != 0)
 		adw_dialog_close(info->dialog);
 }
 

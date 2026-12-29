@@ -26,8 +26,8 @@ void return_to_more_rooms(ChatInfo *info, GtkWidget *parent, CrimsonRoom *space,
 void ask_to_leave(ChatInfo *info, GtkWidget *parent, CrimsonRoom *room);
 /* Shows how the chat now notifies, after it changed here or on another device */
 void update_chat_notifications(ChatInfo *info);
-/* Closes the info, such as when the user goes to a message under it */
-void close_chat_info(ChatInfo *info);
+/* Closes the info, such as when the user goes to a message under it, unless it is about the chat of this ID */
+void close_chat_info(ChatInfo *info, const char *kept_id);
 /* Hands over a picture that the info may have asked for */
 void show_media_of_info(ChatInfo *info, const char *request, GBytes *bytes);
 /* Shows how the chat is set now, once that is known or changed */

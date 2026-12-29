@@ -351,6 +351,9 @@ msgstr ""
 msgid "You are the last member, so the room will be gone for good."
 msgstr ""
 
+msgid "Your saved messages and stickers will be gone for good."
+msgstr ""
+
 msgid "Today"
 msgstr ""
 

@@ -315,6 +315,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"unread": room.num_unread_messages() as i64,
 		"mentions": room.num_unread_mentions() as i64,
 		"is-direct": is_direct,
+		"is-saved": is_saved,
 		"other": find_other(room).filter(|_| is_direct).map(|person| person.to_string()).unwrap_or_default(),
 		"is-favourite": room.is_favourite(),
 		"is-low-priority": is_low_priority(room),

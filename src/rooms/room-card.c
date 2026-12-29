@@ -107,7 +107,7 @@ void show_room_card(RoomCard *card, CrimsonRoom *room, const char *note) {
 	gtk_label_set_text(card->kind, describe_kind(room));
 	gtk_label_set_text(card->members, members);
 	gtk_widget_set_visible(card->facts, !room->is_person && !room->is_invite && !room->is_asked);
-	gtk_widget_set_visible(GTK_WIDGET(card->members), !room->is_direct);
+	gtk_widget_set_visible(GTK_WIDGET(card->members), is_group(room));
 	gtk_image_set_from_icon_name(GTK_IMAGE(card->lock), room->is_encrypted ? "crimson-encrypted-symbolic" : "crimson-plain-symbolic");
 	gtk_widget_set_visible(card->lock, (room->is_encrypted || room->is_plain) && !room->is_space);
 	gtk_label_set_text(card->encryption, describe_encryption(room));

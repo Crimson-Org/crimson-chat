@@ -77,7 +77,7 @@ pub async fn is_saved(room: &Room) -> bool {
 /// The row that stands for the chat until the user opens it
 pub fn describe_unused() -> Value {
 	json!({"id": "", "name": gettext(NAME), "preview": gettext(DESCRIPTION), "avatar": PICTURE_REQUEST,
-		"is-favourite": true, "members": 1})
+		"is-favourite": true, "is-saved": true, "members": 1})
 }
 
 /// The row of the chat, which looks like the one that stood for it from the start, while its parts arrive one by one

@@ -702,7 +702,7 @@ static void open_page(Window *window, const Page *page) {
 		|| g_strcmp0(session->open_thread_id, page->thread_id) != 0 || session->previewed_room || page->is_preview);
 	if (g_strcmp0(session->open_room_id, opened_id) != 0) {
 		close_open_viewer();
-		close_chat_info(window->chat_info);
+		close_chat_info(window->chat_info, opened_id);
 		close_dialogs(window->window, TRUE);
 		close_message_search();
 	}
@@ -1725,7 +1725,7 @@ static void go_to_message_action(GSimpleAction *action, GVariant *parameter, gpo
 	const char *event_id, *thread_id;
 
 	g_variant_get(parameter, "(&s&s)", &event_id, &thread_id);
-	close_chat_info(window->chat_info);
+	close_chat_info(window->chat_info, NULL);
 	go_to_message(window->conversation, event_id, thread_id);
 }
 
@@ -1761,7 +1761,7 @@ static void add_notification_mode_action(Window *window, GtkWidget *menu, Crimso
 
 static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, double y, gpointer data) {
 	g_autoptr(GMenu) menu = g_menu_new();
-	g_autoptr(GMenuItem) info = create_chat_menu_item(TEXT_SPACE_INFO, "win.space-info", space->id);
+	g_autoptr(GMenuItem) info = create_chat_menu_item(get_info_title(space), "win.show-info", space->id);
 	g_autoptr(GMenuItem) invite = create_chat_menu_item(TEXT_INVITE_PEOPLE, "win.invite-to-space", space->id);
 	g_autoptr(GMenuItem) leave = create_chat_menu_item(TEXT_LEAVE_SPACE, "win.leave-chat", space->id);
 
@@ -1787,10 +1787,12 @@ static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, doubl
 		return;
 	}
 	gboolean is_unread = room->unread > 0 || room->mentions > 0 || room->is_marked_unread;
+	g_autoptr(GMenuItem) info = create_chat_menu_item(get_info_title(room), "win.show-info", room->id);
 	g_autoptr(GMenuItem) read = create_chat_menu_item(is_unread ? TEXT_MARK_READ : TEXT_MARK_UNREAD,
 		is_unread ? "win.mark-chat-read" : "win.mark-chat-unread", room->id);
 	g_autoptr(GMenuItem) favourite = create_chat_menu_item(room->is_favourite ? TEXT_UNPIN_CHAT : TEXT_PIN_CHAT,
 		room->is_favourite ? "win.unpin-chat" : "win.pin-chat", room->id);
+	g_menu_append_item(menu, info);
 	g_menu_append_item(menu, read);
 	/* The mark for the top and the one for low priority replace each other */
 	if (!room->is_low_priority)
@@ -1805,7 +1807,7 @@ static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, doubl
 		g_menu_append_item(modes, item);
 	}
 	g_menu_append_submenu(menu, TEXT_NOTIFICATIONS, G_MENU_MODEL(modes));
-	g_autoptr(GMenuItem) leave = create_chat_menu_item(room->is_direct ? TEXT_LEAVE_CHAT : TEXT_LEAVE_ROOM,
+	g_autoptr(GMenuItem) leave = create_chat_menu_item(is_group(room) ? TEXT_LEAVE_ROOM : TEXT_LEAVE_CHAT,
 		"win.leave-chat", room->id);
 	g_menu_append_item(leaving, leave);
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(leaving));
@@ -1981,29 +1983,32 @@ static void refresh_action(GSimpleAction *action, GVariant *parameter, gpointer 
 }
 
 
+/* The space or the chat in the list with the ID, which the caller owns, or NULL */
+static CrimsonRoom *find_listed(Window *window, const char *id) {
+	CrimsonRoom *space = find_room(G_LIST_MODEL(window->session->spaces), id);
+
+	return space ? space : find_room(G_LIST_MODEL(window->session->rooms), id);
+}
+
+
 static void leave_chat_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
-	const char *id = g_variant_get_string(parameter, NULL);
-	g_autoptr(CrimsonRoom) room = find_room(G_LIST_MODEL(window->session->spaces), id);
-
-	if (!room)
-		room = find_room(G_LIST_MODEL(window->session->rooms), id);
+	g_autoptr(CrimsonRoom) room = find_listed(window, g_variant_get_string(parameter, NULL));
 
 	if (room)
 		ask_to_leave(window->chat_info, get_front_window(window), room);
 }
 
 
-/* Opens the info or the invite page of the space with the ID, or of the picked one for an empty ID */
-static void space_info_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+/* Opens the info or the invite page of the space or chat with the ID, or of the picked space for an empty ID */
+static void show_info_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
 	const char *id = g_variant_get_string(parameter, NULL);
-	g_autoptr(CrimsonRoom) space = id[0] ? find_room(G_LIST_MODEL(window->session->spaces), id)
-		: find_shown_space(window->session);
+	g_autoptr(CrimsonRoom) room = id[0] ? find_listed(window, id) : find_shown_space(window->session);
 	const char *tag = g_str_equal(g_action_get_name(G_ACTION(action)), "invite-to-space") ? "invite" : NULL;
 
-	if (space)
-		open_chat_info(window->chat_info, get_front_window(window), space, tag);
+	if (room)
+		open_chat_info(window->chat_info, get_front_window(window), room, tag);
 }
 
 
@@ -2018,7 +2023,7 @@ static GtkWidget *create_space_page(Window *window) {
 	gtk_widget_add_css_class(invite, "suggested-action");
 	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(invite), "win.invite-to-space::");
 	gtk_widget_add_css_class(info, "pill");
-	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(info), "win.space-info::");
+	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(info), "win.show-info::");
 	/* The buttons stack in a narrow pane */
 	adw_wrap_box_set_child_spacing(ADW_WRAP_BOX(buttons), SPACING_NORMAL);
 	adw_wrap_box_set_line_spacing(ADW_WRAP_BOX(buttons), SPACING_NORMAL);
@@ -2281,7 +2286,7 @@ static GtkWidget *create_sidebar(Window *window) {
 	gtk_button_set_child(GTK_BUTTON(window->account_title_button), window->account_title);
 	gtk_widget_add_css_class(window->account_title_button, "flat");
 	gtk_widget_add_css_class(window->account_title_button, "chat-title");
-	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(window->account_title_button), "win.space-info::");
+	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(window->account_title_button), "win.show-info::");
 	window->search_title = create_search_title(window->account_title_button, TEXT_SEARCH_CHATS);
 	window->search = window->search_title->search;
 	g_signal_connect(window->search, "search-changed", G_CALLBACK(change_search), window);
@@ -2676,8 +2681,8 @@ static void add_window_actions(Window *window) {
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},
 		{"show-pictures", show_pictures_action, NULL, NULL, NULL, {0}},
 		{"go-to-message", go_to_message_action, "(ss)", NULL, NULL, {0}},
-		{"space-info", space_info_action, "s", NULL, NULL, {0}},
-		{"invite-to-space", space_info_action, "s", NULL, NULL, {0}},
+		{"show-info", show_info_action, "s", NULL, NULL, {0}},
+		{"invite-to-space", show_info_action, "s", NULL, NULL, {0}},
 		{"mark-chat-read", mark_chat_read_action, "s", NULL, NULL, {0}},
 		{"mark-chat-unread", mark_chat_unread_action, "s", NULL, NULL, {0}},
 		{"pin-chat", pin_chat_action, "s", NULL, NULL, {0}},

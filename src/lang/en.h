@@ -111,6 +111,7 @@
 #define TEXT_LEAVE_SPACE_DESCRIPTION _("You will stay in the rooms you joined.")
 #define TEXT_LEAVE_LAST_SPACE_DESCRIPTION _("You are the last member, so the space will be gone for good.\nYou will stay in the rooms you joined.")
 #define TEXT_LEAVE_LAST_DESCRIPTION _("You are the last member, so the room will be gone for good.")
+#define TEXT_LEAVE_SAVED_DESCRIPTION _("Your saved messages and stickers will be gone for good.")
 #define TEXT_TODAY _("Today")
 #define TEXT_MORE_CHANGES(count) ngettext("%s, and %u more change", "%s, and %u more changes", count)
 #define TEXT_MESSAGE_HINT _("Message")
