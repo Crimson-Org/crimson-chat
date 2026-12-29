@@ -1605,6 +1605,7 @@ void close_lost_chat(Window *window, const LostChat *lost) {
 	g_autofree char *notice = reason ? g_strdup_printf("%s\n%s", title, reason) : g_strdup(title);
 
 	withdraw_notices(lost->room_id);
+	close_info_of(window->chat_info, lost->room_id);
 	forget_pages_of(window, lost->room_id);
 	if (lost->kind == LOST_CHAT)
 		strand_long_editors(lost->room_id);
@@ -1773,14 +1774,14 @@ static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, dou
 }
 
 
-/* A chat the user is in offers Mark as Read or Unread, a pin that keeps it on top, which of its messages notify, and Leave */
+/* A chat the user is in offers its info, Mark as Read or Unread, a pin that keeps it on top, which of its messages notify, and Leave */
 static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, double y, gpointer data) {
 	Window *window = data;
 	g_autoptr(GMenu) menu = g_menu_new();
 	g_autoptr(GMenu) leaving = g_menu_new();
 	GtkWidget *popover;
 
-	if (room->is_invite || room->is_public || room->is_person || is_unused(room))
+	if (room->is_invite || room->is_asked || room->is_public || room->is_person || is_unused(room))
 		return;
 	if (room->is_space) {
 		show_space_menu(room, widget, x, y, data);
@@ -2763,6 +2764,7 @@ Window *create_window(GtkApplication *application, Session *session) {
 	keep_focus_at_rest(window->window, rest_keyboard, window);
 	g_signal_connect(window->window, "close-request", G_CALLBACK(close_window), window);
 	g_signal_connect(window->window, "notify::is-active", G_CALLBACK(follow_activity), window);
+	g_signal_connect(window->window, "notify::visible-dialog", G_CALLBACK(follow_activity), window);
 	g_signal_connect_after(window->window, "map", G_CALLBACK(show_presence), window);
 	g_signal_connect_after(window->window, "unmap", G_CALLBACK(show_presence), window);
 	follow_date(window);

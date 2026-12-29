@@ -206,12 +206,11 @@ static void answer_leave(AdwAlertDialog *dialog, const char *response, ChatInfo 
 
 
 void ask_to_leave(ChatInfo *info, GtkWidget *parent, CrimsonRoom *room) {
-	gboolean is_last = !room->is_direct && room->members <= 1;
 	const char *title = room->is_space ? TEXT_LEAVE_SPACE_TITLE
 		: is_group(room) ? TEXT_LEAVE_ROOM_TITLE : TEXT_LEAVE_CHAT_TITLE;
 	const char *loss = room->is_space ? TEXT_LEAVE_LAST_SPACE_DESCRIPTION
-		: is_group(room) ? TEXT_LEAVE_LAST_DESCRIPTION : TEXT_LEAVE_SAVED_DESCRIPTION;
-	const char *description = is_last ? loss : room->is_space ? TEXT_LEAVE_SPACE_DESCRIPTION : NULL;
+		: room->is_saved ? TEXT_LEAVE_SAVED_DESCRIPTION : TEXT_LEAVE_LAST_DESCRIPTION;
+	const char *description = is_only_user(room) ? loss : room->is_space ? TEXT_LEAVE_SPACE_DESCRIPTION : NULL;
 	AdwDialog *dialog = adw_alert_dialog_new(title, description);
 
 	g_object_set_data_full(G_OBJECT(dialog), "room", g_object_ref(room), g_object_unref);
@@ -622,6 +621,12 @@ void return_to_more_rooms(ChatInfo *info, GtkWidget *parent, CrimsonRoom *space,
 
 void close_chat_info(ChatInfo *info, const char *kept_id) {
 	if (info->dialog && g_strcmp0(info->room->id, kept_id) != 0)
+		adw_dialog_close(info->dialog);
+}
+
+
+void close_info_of(ChatInfo *info, const char *room_id) {
+	if (info->dialog && g_str_equal(info->room->id, room_id))
 		adw_dialog_close(info->dialog);
 }
 

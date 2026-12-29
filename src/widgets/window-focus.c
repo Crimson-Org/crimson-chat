@@ -86,7 +86,9 @@ static gboolean settle_focus(gpointer data) {
 	WindowFocus *focus = get_window_focus(window);
 	AdwDialog *dialog = adw_application_window_get_visible_dialog(ADW_APPLICATION_WINDOW(window));
 	GtkWidget *holder = gtk_window_get_focus(window);
-	gboolean is_gone = !focus->holder || !gtk_widget_get_mapped(focus->holder);
+	/* A dialog that closes still shows while it fades */
+	gboolean is_gone = !focus->holder || !gtk_widget_get_mapped(focus->holder)
+		|| gtk_widget_get_ancestor(focus->holder, ADW_TYPE_DIALOG) != (GtkWidget *)dialog;
 	gboolean is_stand_in = is_gone && !focus->is_moved && !is_text(holder);
 
 	g_set_weak_pointer(&focus->holder, holder);

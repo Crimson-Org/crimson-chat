@@ -85,7 +85,9 @@ typedef struct {
 static gboolean is_looked_at(Conversation *conversation) {
 	GtkRoot *root = gtk_widget_get_root(conversation->view);
 
-	return gtk_widget_get_mapped(conversation->view) && GTK_IS_WINDOW(root) && gtk_window_is_active(GTK_WINDOW(root));
+	/* A dialog, such as the info of the chat, covers its messages */
+	return gtk_widget_get_mapped(conversation->view) && gtk_window_is_active(GTK_WINDOW(root))
+		&& !adw_application_window_get_visible_dialog(ADW_APPLICATION_WINDOW(root));
 }
 
 

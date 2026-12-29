@@ -332,7 +332,9 @@ static void show_form(SignInPage *page, ServerKind kind, gboolean is_busy) {
 	const char *user = gtk_editable_get_text(GTK_EDITABLE(page->user));
 	const char *password = gtk_editable_get_text(GTK_EDITABLE(page->password));
 	gboolean is_checking = page->wants_to_continue && kind == SERVER_CHECKING;
-	gboolean is_ready = get_server(page)[0] && (!page->needs_password || (user[0] && password[0]));
+	/* A server that did not answer is asked again, whatever the fields of the last one hold */
+	gboolean is_filled = !page->needs_password || kind == SERVER_UNUSABLE || (user[0] && password[0]);
+	gboolean is_ready = get_server(page)[0] && is_filled;
 
 	adw_status_page_set_title(ADW_STATUS_PAGE(page->status), TEXT_SIGN_IN_TITLE);
 	gtk_widget_set_visible(GTK_WIDGET(page->user), page->needs_password);

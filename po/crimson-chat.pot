@@ -348,7 +348,7 @@ msgid ""
 "You will stay in the rooms you joined."
 msgstr ""
 
-msgid "You are the last member, so the room will be gone for good."
+msgid "You are the last member, so its messages will be gone for good."
 msgstr ""
 
 msgid "Your saved messages and stickers will be gone for good."
@@ -1843,9 +1843,6 @@ msgstr ""
 msgid "Make Admin"
 msgstr ""
 
-msgid "Remove from Room"
-msgstr ""
-
 #, c-format
 msgid "Remove %s?"
 msgstr ""
@@ -2066,7 +2063,7 @@ msgstr ""
 msgid "In Common"
 msgstr ""
 
-msgid "No chats in common"
+msgid "No rooms or spaces in common"
 msgstr ""
 
 msgid "Confirmed"
@@ -2408,26 +2405,30 @@ msgstr ""
 msgid "Your server does not allow this."
 msgstr ""
 
+#: src/engine/src/events.rs src/engine/src/lib.rs src/engine/src/sign_in.rs
+msgid ""
+"Too many attempts.\n"
+"Wait a minute and try again."
+msgstr ""
+
+#: src/engine/src/events.rs
+msgid "Your server could not do this."
+msgstr ""
+
 #: src/engine/src/events.rs
 msgid "Check your connection."
 msgstr ""
 
 #: src/engine/src/lib.rs
-msgid "Only invited people can join this room."
+msgid "Only invited people can join."
 msgstr ""
 
 #: src/engine/src/lib.rs
 msgid "No room has this address."
 msgstr ""
 
-#: src/engine/src/lib.rs src/engine/src/sign_in.rs
-msgid ""
-"Too many attempts.\n"
-"Wait a minute and try again."
-msgstr ""
-
 #: src/engine/src/lib.rs
-msgid "Could not join the room."
+msgid "Could not join."
 msgstr ""
 
 #. / The server no longer knows the session, so the account is gone from this device
@@ -2508,6 +2509,10 @@ msgstr ""
 
 #: src/engine/src/markup.rs
 msgid "Click to show the spoiler"
+msgstr ""
+
+#: src/engine/src/media.rs
+msgid "The file could not be downloaded."
 msgstr ""
 
 #: src/engine/src/media.rs
@@ -3076,32 +3081,32 @@ msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} moved the room here from an old one"
+msgid "{name} moved the chat here from an old one"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You moved the room here from an old one"
+msgid "You moved the chat here from an old one"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} created the room"
+msgid "{name} created the chat"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You created the room"
+msgid "You created the chat"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} renamed the room"
+msgid "{name} renamed the chat"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You renamed the room"
+msgid "You renamed the chat"
 msgstr ""
 
 #: src/engine/src/timeline.rs
@@ -3126,12 +3131,12 @@ msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} moved the room to a new one"
+msgid "{name} moved the chat to a new one"
 msgstr ""
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You moved the room to a new one"
+msgid "You moved the chat to a new one"
 msgstr ""
 
 #: src/engine/src/timeline.rs

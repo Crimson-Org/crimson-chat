@@ -90,12 +90,12 @@ static void end_poll_of(MessageMenu *menu, const MenuItem *item) {
 
 
 static void send_again(MessageMenu *menu, const MenuItem *item) {
-	resolve_unsent(menu->session, menu->message->transaction, TRUE);
+	resolve_unsent(menu->session, menu->session->open_room_id, menu->message->transaction, TRUE);
 }
 
 
 static void give_up(MessageMenu *menu, const MenuItem *item) {
-	resolve_unsent(menu->session, menu->message->transaction, FALSE);
+	resolve_unsent(menu->session, menu->session->open_room_id, menu->message->transaction, FALSE);
 }
 
 

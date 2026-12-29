@@ -378,7 +378,7 @@ AdwNavigationPage *create_person_page(Session *session, const char *room_id, Cri
 	page->fixed_role = add_fixed_role_row(groups[2]);
 	page->admit = add_button(groups[2], TEXT_ADMIT, G_CALLBACK(click_admit), page);
 	page->decline = add_button(groups[2], TEXT_DECLINE, G_CALLBACK(click_decline), page);
-	page->remove = add_button(groups[2], TEXT_REMOVE_PERSON, G_CALLBACK(click_remove), page);
+	page->remove = add_button(groups[2], TEXT_REMOVE, G_CALLBACK(click_remove), page);
 	page->ban = add_button(groups[2], TEXT_BAN, G_CALLBACK(click_ban), page);
 	page->unban = add_button(groups[2], TEXT_UNBAN, G_CALLBACK(click_unban), page);
 	page->safety_group = groups[3];

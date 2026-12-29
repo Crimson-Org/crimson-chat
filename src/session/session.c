@@ -2324,9 +2324,9 @@ void let_in_by_link(Session *session, const char *room_id) {
 }
 
 
-void resolve_unsent(Session *session, const char *transaction, gboolean is_retry) {
-	engine_send(session->engine, g_variant_new_parsed("{'command': <'resolve-unsent'>, 'transaction': <%s>, "
-		"'is-retry': <%b>}", transaction, is_retry));
+void resolve_unsent(Session *session, const char *room_id, const char *transaction, gboolean is_retry) {
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'resolve-unsent'>, 'room': <%s>, "
+		"'transaction': <%s>, 'is-retry': <%b>}", room_id, transaction, is_retry));
 }
 
 
@@ -2668,6 +2668,9 @@ void preview_message(Session *session, const char *room_id, const char *text) {
 
 
 void find_invitees(Session *session, const char *text) {
+	/* A search field waits for a pause in the typing, and the info may close before that */
+	if (!session->info_room_id)
+		return;
 	session->is_finding_invitees = TRUE;
 	g_free(session->invitee_text);
 	session->invitee_text = g_strstrip(g_strdup(text));

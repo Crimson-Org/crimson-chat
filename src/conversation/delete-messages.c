@@ -34,7 +34,7 @@ static void delete_all(const char *reason, gpointer data) {
 	for (guint index = 0; index < deletion->messages->len; index++) {
 		CrimsonMessage *message = deletion->messages->pdata[index];
 		if (message->failed)
-			resolve_unsent(deletion->session, message->transaction, FALSE);
+			resolve_unsent(deletion->session, deletion->room_id, message->transaction, FALSE);
 		else
 			g_strv_builder_add(event_ids, message->event_id);
 	}

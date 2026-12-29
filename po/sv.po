@@ -357,8 +357,8 @@ msgstr ""
 "Du är den sista medlemmen, så utrymmet försvinner för gott.\n"
 "Du är kvar i rummen du har gått med i."
 
-msgid "You are the last member, so the room will be gone for good."
-msgstr "Du är den sista medlemmen, så rummet försvinner för gott."
+msgid "You are the last member, so its messages will be gone for good."
+msgstr "Du är den sista medlemmen, så meddelandena försvinner för gott."
 
 msgid "Your saved messages and stickers will be gone for good."
 msgstr "Dina sparade meddelanden och klistermärken försvinner för gott."
@@ -757,7 +757,7 @@ msgid ""
 "New ones are downloaded from LibreOffice."
 msgstr ""
 "Välj språken du skriver på.\n"
-"Nya språk hämtas från LibreOffice."
+"Nya språk laddas ner från LibreOffice."
 
 msgid "Find a language"
 msgstr "Hitta ett språk"
@@ -1732,7 +1732,7 @@ msgstr "Fråga"
 
 #, c-format
 msgid "Answer %u"
-msgstr "Alternativ %u"
+msgstr "Svar %u"
 
 msgid "Allow Several Answers"
 msgstr "Tillåt flera svar"
@@ -1898,9 +1898,6 @@ msgstr "Administratörer kan inte ta bort varandra."
 
 msgid "Make Admin"
 msgstr "Gör till administratör"
-
-msgid "Remove from Room"
-msgstr "Ta bort från rummet"
 
 #, c-format
 msgid "Remove %s?"
@@ -2142,8 +2139,8 @@ msgstr "Skicka begäran"
 msgid "In Common"
 msgstr "Gemensamt"
 
-msgid "No chats in common"
-msgstr "Inga gemensamma chattar"
+msgid "No rooms or spaces in common"
+msgstr "Inga gemensamma rum eller utrymmen"
 
 msgid "Confirmed"
 msgstr "Bekräftad"
@@ -2502,19 +2499,7 @@ msgstr ""
 msgid "Your server does not allow this."
 msgstr "Din server tillåter inte det här."
 
-#: src/engine/src/events.rs
-msgid "Check your connection."
-msgstr "Kontrollera anslutningen."
-
-#: src/engine/src/lib.rs
-msgid "Only invited people can join this room."
-msgstr "Bara inbjudna personer kan gå med i rummet."
-
-#: src/engine/src/lib.rs
-msgid "No room has this address."
-msgstr "Inget rum har den adressen."
-
-#: src/engine/src/lib.rs src/engine/src/sign_in.rs
+#: src/engine/src/events.rs src/engine/src/lib.rs src/engine/src/sign_in.rs
 msgid ""
 "Too many attempts.\n"
 "Wait a minute and try again."
@@ -2522,9 +2507,25 @@ msgstr ""
 "För många försök.\n"
 "Vänta en minut och försök igen."
 
+#: src/engine/src/events.rs
+msgid "Your server could not do this."
+msgstr "Din server klarade inte det här."
+
+#: src/engine/src/events.rs
+msgid "Check your connection."
+msgstr "Kontrollera anslutningen."
+
 #: src/engine/src/lib.rs
-msgid "Could not join the room."
-msgstr "Du kunde inte gå med i rummet."
+msgid "Only invited people can join."
+msgstr "Bara inbjudna personer kan gå med."
+
+#: src/engine/src/lib.rs
+msgid "No room has this address."
+msgstr "Inget rum har den adressen."
+
+#: src/engine/src/lib.rs
+msgid "Could not join."
+msgstr "Det gick inte att gå med."
 
 #. / The server no longer knows the session, so the account is gone from this device
 #: src/engine/src/lib.rs
@@ -2623,6 +2624,10 @@ msgstr "Spoiler: {reason}"
 #: src/engine/src/markup.rs
 msgid "Click to show the spoiler"
 msgstr "Klicka för att visa spoilern"
+
+#: src/engine/src/media.rs
+msgid "The file could not be downloaded."
+msgstr "Filen kunde inte laddas ner."
 
 #: src/engine/src/media.rs
 #, rust-format
@@ -3241,33 +3246,33 @@ msgstr "Du heter nu {new}"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} moved the room here from an old one"
-msgstr "{name} flyttade rummet hit från ett gammalt"
+msgid "{name} moved the chat here from an old one"
+msgstr "{name} flyttade chatten hit från en gammal"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You moved the room here from an old one"
-msgstr "Du flyttade rummet hit från ett gammalt"
+msgid "You moved the chat here from an old one"
+msgstr "Du flyttade chatten hit från en gammal"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} created the room"
-msgstr "{name} skapade rummet"
+msgid "{name} created the chat"
+msgstr "{name} skapade chatten"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You created the room"
-msgstr "Du skapade rummet"
+msgid "You created the chat"
+msgstr "Du skapade chatten"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} renamed the room"
-msgstr "{name} bytte namn på rummet"
+msgid "{name} renamed the chat"
+msgstr "{name} bytte namn på chatten"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You renamed the room"
-msgstr "Du bytte namn på rummet"
+msgid "You renamed the chat"
+msgstr "Du bytte namn på chatten"
 
 #: src/engine/src/timeline.rs
 #, rust-format
@@ -3291,13 +3296,13 @@ msgstr "Du ändrade bilden"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "{name} moved the room to a new one"
-msgstr "{name} flyttade rummet till ett nytt"
+msgid "{name} moved the chat to a new one"
+msgstr "{name} flyttade chatten till en ny"
 
 #: src/engine/src/timeline.rs
 #, rust-format
-msgid "You moved the room to a new one"
-msgstr "Du flyttade rummet till ett nytt"
+msgid "You moved the chat to a new one"
+msgstr "Du flyttade chatten till en ny"
 
 #: src/engine/src/timeline.rs
 #, rust-format

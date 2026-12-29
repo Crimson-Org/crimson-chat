@@ -470,7 +470,7 @@ fn set_filter(controller: &RoomListDynamicEntriesController, filter: &mut watch:
 /// that the filter lets through, and after them the row of a Saved Messages that is not a chat yet
 pub async fn follow_room_list(service: &RoomListService, mut filter: watch::Receiver<RoomFilter>, events: &EventSink)
 	-> Result<(), matrix_sdk_ui::room_list_service::Error> {
-	const PAGE_SIZE: usize = 1000;
+	const EVERY_CHAT: usize = usize::MAX;
 	let client = service.client().clone();
 	let room_list = service.all_rooms().await?;
 	let loading = room_list.loading_state();
@@ -480,7 +480,7 @@ pub async fn follow_room_list(service: &RoomListService, mut filter: watch::Rece
 	let mut is_loaded = false;
 	let mut saved_messages = saved::follow_changes();
 	let mut lists_unused = false;
-	let (stream, controller) = room_list.entries_with_dynamic_adapters(PAGE_SIZE);
+	let (stream, controller) = room_list.entries_with_dynamic_adapters(EVERY_CHAT);
 	// The chats in no space are only known with the spaces, and listing every chat before would flash them all
 	if filter.wait_for(|filter| filter.knows_spaces).await.is_err() {
 		return Ok(());

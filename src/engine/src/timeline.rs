@@ -16,6 +16,7 @@ use matrix_sdk::{
 			location::AssetType,
 			receipt::{ReceiptThread, ReceiptType as KeptReceipt},
 			relation::{Reply, Thread},
+			room::pinned_events::RoomPinnedEventsEventContent,
 			room::message::{
 				AddMentions, FormattedBody, LocationMessageEventContent, MessageFormat, MessageType, Relation, ReplyWithinThread,
 				RoomMessageEventContent, RoomMessageEventContentWithoutRelation,
@@ -51,7 +52,7 @@ use crate::{
 	media::{describe_avatar, describe_emoji, describe_web_picture, find_caption},
 	markup::{self, Block, Kind, Markup},
 	packs::follow_packs,
-	pinned::follow_pinned,
+	pinned::{follow_pinned, load_message},
 	polls::{copy_poll, describe_poll},
 	rights::follow_rights,
 	places::{self, Coordinates},
@@ -242,13 +243,13 @@ pub fn describe_change(content: &TimelineItemContent) -> Option<Change> {
 		}
 		TimelineItemContent::OtherState(state) => match state.content().event_type().to_string().as_str() {
 			"m.room.create" if find_old_room(content).is_some() => news(Notable,
-				marked("{name} moved the room here from an old one"), marked("You moved the room here from an old one")),
-			"m.room.create" => news(Chat, marked("{name} created the room"), marked("You created the room")),
-			"m.room.name" => news(Chat, marked("{name} renamed the room"), marked("You renamed the room")),
+				marked("{name} moved the chat here from an old one"), marked("You moved the chat here from an old one")),
+			"m.room.create" => news(Chat, marked("{name} created the chat"), marked("You created the chat")),
+			"m.room.name" => news(Chat, marked("{name} renamed the chat"), marked("You renamed the chat")),
 			"m.room.topic" => news(Chat, marked("{name} changed the description"), marked("You changed the description")),
 			"m.room.avatar" => news(Chat, marked("{name} changed the picture"), marked("You changed the picture")),
 			"m.room.tombstone" => {
-				news(Notable, marked("{name} moved the room to a new one"), marked("You moved the room to a new one"))
+				news(Notable, marked("{name} moved the chat to a new one"), marked("You moved the chat to a new one"))
 			}
 			"m.room.encryption" => change(Settings, marked("{name} turned on encryption")),
 			"m.room.join_rules" | "m.room.guest_access" => change(Settings, marked("{name} changed who can join")),
@@ -1123,6 +1124,16 @@ fn copy_message(content: &TimelineItemContent) -> Option<AnyMessageLikeEventCont
 	content.as_poll().map(copy_poll)
 }
 
+/// The same for one that the chat has not loaded, such as an old picture that its info shows
+async fn copy_older(room: &Room, id: &EventId) -> matrix_sdk::Result<Option<AnyMessageLikeEventContent>> {
+	let message = load_message(room, id).await?;
+
+	Ok(match message.and_then(|message| message.original_content()) {
+		Some(AnyMessageLikeEventContent::RoomMessage(content)) => Some(RoomMessageEventContent::new(content.msgtype).into()),
+		_ => None,
+	})
+}
+
 /// Each message goes out in order as one of the user's own, to the room or to Saved Messages
 pub async fn forward(timeline: Arc<Timeline>, event_ids: Vec<String>, room: Option<Room>, events: EventSink) {
 	let room = match room {
@@ -1138,10 +1149,17 @@ pub async fn forward(timeline: Arc<Timeline>, event_ids: Vec<String>, room: Opti
 	}
 	let mut sent = 0;
 	for id in event_ids.iter().filter_map(|id| EventId::parse(id).ok()) {
-		let item = timeline.item_by_event_id(&id).await;
-		let Some(content) = item.as_ref().and_then(|item| copy_message(item.content())) else {
-			events.log("a message to forward is no longer loaded, or cannot be read");
-			continue;
+		let copy = match timeline.item_by_event_id(&id).await {
+			Some(item) => Ok(copy_message(item.content())),
+			None => copy_older(timeline.room(), &id).await,
+		};
+		let content = match copy {
+			Ok(Some(content)) => content,
+			Ok(None) => {
+				events.log("a message to forward cannot be read");
+				continue;
+			}
+			Err(error) => return events.notice(events.explain(gettext("The message could not be forwarded."), error)),
 		};
 		if let Err(error) = room.send_queue().send(content).await {
 			return events.notice_failure(gettext("The message could not be forwarded."), error);
@@ -1310,6 +1328,20 @@ pub async fn edit(room: Room, thread: Option<OwnedEventId>, event_id: String, te
 	}
 }
 
+/// Starts from the list that the server has, since the one here still lacks a change that just went out
+async fn set_pinned(room: &Room, id: OwnedEventId, is_pinned: bool) -> matrix_sdk::Result<()> {
+	let mut pinned = room.load_pinned_events().await?.unwrap_or_default();
+	if pinned.contains(&id) == is_pinned {
+		return Ok(());
+	}
+	if is_pinned {
+		pinned.push(id);
+	} else {
+		pinned.retain(|other| *other != id);
+	}
+	room.send_state_event(RoomPinnedEventsEventContent::new(pinned)).await.map(drop)
+}
+
 /// Runs in a task of its own, since the server may take a while, and the timeline shows the result
 pub async fn change_message(timeline: Arc<Timeline>, event_id: String, change: MessageChange, events: EventSink) {
 	let Ok(event_id) = EventId::parse(&event_id) else {
@@ -1325,10 +1357,9 @@ pub async fn change_message(timeline: Arc<Timeline>, event_id: String, change: M
 			(toggled.map(drop), gettext("The reaction could not be sent."))
 		}
 		MessageChange::SetPinned(is_pinned) => {
-			let TimelineEventItemId::EventId(id) = &item else { return };
-			let room = timeline.room();
-			let result = if is_pinned { room.pin_event(id).await } else { room.unpin_event(id).await };
-			(result.map(drop).map_err(Into::into), gettext("The pinned messages could not be changed."))
+			let TimelineEventItemId::EventId(id) = item else { return };
+			let result = set_pinned(timeline.room(), id, is_pinned).await;
+			(result.map_err(Into::into), gettext("The pinned messages could not be changed."))
 		}
 	};
 	if let Err(error) = result {

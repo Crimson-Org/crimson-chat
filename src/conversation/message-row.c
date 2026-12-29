@@ -182,7 +182,7 @@ static void click_stop_upload(GtkButton *button, MessageRow *row) {
 	if (!message || !message->is_sending)
 		return;
 	gtk_widget_set_sensitive(GTK_WIDGET(button), FALSE);
-	resolve_unsent(row->rows->session, message->transaction, FALSE);
+	resolve_unsent(row->rows->session, row->rows->session->open_room_id, message->transaction, FALSE);
 }
 
 

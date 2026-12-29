@@ -290,14 +290,13 @@ async fn rank_speakers(timeline: Option<&Timeline>) -> HashMap<OwnedUserId, usiz
 
 /// The people in the chat, and everyone in it at once, whose name or address has a word that starts as the text. Those
 /// who spoke last in the loaded messages come first, then those whose name itself starts so
-pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text: String, events: EventSink) {
+async fn describe_mentionable(room: &Room, speakers: &HashMap<OwnedUserId, usize>, lower: &str, events: &EventSink)
+	-> Vec<Value> {
 	const SHOWN: usize = 6;
 	const EVERYONE: &str = "room";
 
-	let speakers = rank_speakers(timeline.as_deref()).await;
-	let lower = text.to_lowercase();
-	let members = room.members(RoomMemberships::JOIN).await.unwrap_or_else(|error| {
-		events.log(&format!("the people to mention did not load: {error}"));
+	let members = room.members_no_sync(RoomMemberships::JOIN).await.unwrap_or_else(|error| {
+		events.log(&format!("the people to mention could not be read: {error}"));
 		Vec::new()
 	});
 	let mut found: Vec<_> = members
@@ -305,10 +304,10 @@ pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text:
 		.filter(|member| member.user_id() != room.own_user_id())
 		.filter_map(|member| {
 			let name = member.name().to_lowercase();
-			let is_match = name.split_whitespace().any(|word| word.starts_with(&lower)) || name.starts_with(&lower)
-				|| member.user_id().localpart().starts_with(&lower);
+			let is_match = name.split_whitespace().any(|word| word.starts_with(lower)) || name.starts_with(lower)
+				|| member.user_id().localpart().starts_with(lower);
 			let rank = speakers.get(member.user_id()).copied().unwrap_or(usize::MAX);
-			is_match.then(|| (rank, !name.starts_with(&lower), name, member))
+			is_match.then(|| (rank, !name.starts_with(lower), name, member))
 		})
 		.collect();
 	found.sort_by(|first, second| (first.0, first.1, &first.2).cmp(&(second.0, second.1, &second.2)));
@@ -319,10 +318,30 @@ pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text:
 		.collect();
 	let may_call_everyone = room.power_levels().await
 		.is_ok_and(|levels| levels.user_can_trigger_room_notification(room.own_user_id()));
-	if may_call_everyone && members.len() > 2 && EVERYONE.starts_with(&lower) {
+	if may_call_everyone && members.len() > 2 && EVERYONE.starts_with(lower) {
 		people.push(json!({"id": "@room", "name": EVERYONE, "preview": gettext("Everyone here"), "is-person": true}));
 	}
-	events.send(json!({"event": "mentionable", "text": text, "people": people}));
+	people
+}
+
+/// Those known here come at once, and again with everyone else when the server had not told of all members yet
+pub async fn find_mentionable(room: Room, timeline: Option<Arc<Timeline>>, text: String, events: EventSink) {
+	let speakers = rank_speakers(timeline.as_deref()).await;
+	let lower = text.to_lowercase();
+	let send = async || {
+		let people = describe_mentionable(&room, &speakers, &lower, &events).await;
+		events.send(json!({"event": "mentionable", "text": text, "people": people}));
+	};
+	let knows_all = room.are_members_synced();
+
+	send().await;
+	if knows_all {
+		return;
+	}
+	match room.sync_members().await {
+		Ok(()) => send().await,
+		Err(error) => events.log(&format!("the people to mention did not load: {error}")),
+	}
 }
 
 /// Answers with an "invite-answered" event, and the member list shows the invited person once the server has it

@@ -271,8 +271,9 @@ static void show_hidden_badges(SpaceRail *rail) {
 	graphene_rect_t bounds;
 
 	for (GtkWidget *row = gtk_widget_get_first_child(rail->list); row; row = gtk_widget_get_next_sibling(row)) {
-		GtkWidget *label = g_object_get_data(G_OBJECT(row), "badge");
-		if (!gtk_widget_get_visible(gtk_widget_get_parent(label)) || !gtk_widget_compute_bounds(row, rail->list, &bounds))
+		GtkWidget *ring = gtk_widget_get_parent(g_object_get_data(G_OBJECT(row), "badge"));
+		gboolean waits = gtk_widget_get_visible(ring) && !gtk_widget_has_css_class(ring, "quiet");
+		if (!waits || !gtk_widget_compute_bounds(row, rail->list, &bounds))
 			continue;
 		is_above |= bounds.origin.y < top;
 		is_below |= bounds.origin.y + bounds.size.height > bottom;

@@ -161,9 +161,9 @@ pub async fn settle_words(room: &Room, words: Words, files: &[OwnedTransactionId
 }
 
 /// Takes the message out of the chat, and lets the ones behind it out
-pub async fn cancel(room: &Room, transaction: String, events: EventSink) {
-	stop(room, transaction.into(), &events).await;
-	resume(room, &events).await;
+pub async fn cancel(room: Room, transaction: String, events: EventSink) {
+	stop(&room, transaction.into(), &events).await;
+	resume(&room, &events).await;
 }
 
 /// The words of a file go to another one that went out with it, unless the user stopped them all

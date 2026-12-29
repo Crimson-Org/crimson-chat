@@ -11,6 +11,17 @@ use crate::{suspension::{is_refusal, note_refusal}, texts::{gettext, gettext_f},
 /// and moves it to its main loop itself
 pub type EventCallback = unsafe extern "C" fn(event: *mut glib::ffi::GVariant, data: *mut c_void);
 
+/// The status of the server's answer, if it gave one. The library wraps the answer in many kinds of errors, and the text
+/// of each names it, such as [403 / M_FORBIDDEN], or [502] for one that comes from no Matrix server
+fn find_status(error: &str) -> Option<&str> {
+	error.split('[').skip(1).find_map(|part| {
+		let status = part.get(..3)?;
+		let rest = &part[status.len()..];
+		let is_status = status.bytes().all(|sign| sign.is_ascii_digit()) && (rest.starts_with(" / ") || rest.starts_with(']'));
+		is_status.then_some(status)
+	})
+}
+
 #[derive(Clone)]
 pub struct EventSink {
 	inner: Arc<Receiver>,
@@ -60,16 +71,15 @@ impl EventSink {
 		gettext_f("{failure}\nYour account is suspended.", &[("failure", message.lines().next().unwrap_or_default())])
 	}
 
-	/// What failed, with what stood in the way. The library wraps the server's answer in many kinds of errors, and the text
-	/// of each names the status
+	/// What failed, with what stood in the way
 	#[track_caller]
 	pub fn explain(&self, failure: String, error: impl std::fmt::Display) -> String {
-		const FORBIDDEN: &str = "[403 / ";
 		let error = error.to_string();
-		let reason = if error.contains(FORBIDDEN) {
-			gettext("Your server does not allow this.")
-		} else {
-			gettext("Check your connection.")
+		let reason = match find_status(&error) {
+			Some("403") => gettext("Your server does not allow this."),
+			Some("429") => gettext("Too many attempts.\nWait a minute and try again."),
+			Some(_) => gettext("Your server could not do this."),
+			None => gettext("Check your connection."),
 		};
 		self.plain(format!("{failure}\n{reason}"), error)
 	}

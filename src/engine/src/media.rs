@@ -453,18 +453,14 @@ async fn write(target: Target, bytes: &[u8]) -> io::Result<PathBuf> {
 
 /// Writes the whole file, and tells the user where it went
 pub async fn save(client: Client, request: String, target: Target, events: EventSink) {
-	let saved = match fetch(&client, &request).await {
-		Ok(bytes) => write(target, &bytes).await.map_err(|error| error.to_string()),
-		Err(error) => Err(error),
+	let bytes = match fetch(&client, &request).await {
+		Ok(bytes) => bytes,
+		Err(error) => return events.notice(events.explain(gettext("The file could not be downloaded."), error)),
 	};
-	let message = match saved {
+	events.notice(match write(target, &bytes).await {
 		Ok(path) => gettext_f("Saved to {path}", &[("path", &path.display().to_string())]),
-		Err(error) => {
-			events.log(&format!("saving media failed: {error}"));
-			gettext("The file could not be saved.\nTry another folder.")
-		}
-	};
-	events.notice(message);
+		Err(error) => events.plain(gettext("The file could not be saved.\nTry another folder."), error),
+	});
 }
 
 /// Files to send with words under the last one, in the thread and as the answer that the IDs name. Each text is empty

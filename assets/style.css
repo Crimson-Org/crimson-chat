@@ -16,6 +16,7 @@ tooltip {
 
 /* libadwaita gives each of these a size of its own, which is too small to read for secondary text */
 .subtitle,
+.property .title,
 .caption,
 .caption-heading,
 .dim-label {
@@ -530,7 +531,7 @@ wall.own-look .bare .message-reaction.own {
 
 /* Room for a title and two lines below it */
 .link-page {
-	min-height: calc(var(--text-size) * 3.72);
+	min-height: calc(var(--text-size) * 4.05);
 }
 
 .link-title {
@@ -540,7 +541,7 @@ wall.own-look .bare .message-reaction.own {
 }
 
 .link-detail {
-	font-size: calc(var(--text-size) * 0.875);
+	font-size: var(--text-size);
 	line-height: 1.35em;
 	opacity: 0.75;
 }
@@ -588,7 +589,7 @@ wall.own-look .bare .message-reaction.own {
 }
 
 .code-language {
-	font-size: calc(var(--text-size) * 0.875);
+	font-size: var(--text-size);
 }
 
 .code-header button {

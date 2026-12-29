@@ -28,6 +28,8 @@ void ask_to_leave(ChatInfo *info, GtkWidget *parent, CrimsonRoom *room);
 void update_chat_notifications(ChatInfo *info);
 /* Closes the info, such as when the user goes to a message under it, unless it is about the chat of this ID */
 void close_chat_info(ChatInfo *info, const char *kept_id);
+/* Closes the info when it is about the chat of this ID, such as one the user is no longer in */
+void close_info_of(ChatInfo *info, const char *room_id);
 /* Hands over a picture that the info may have asked for */
 void show_media_of_info(ChatInfo *info, const char *request, GBytes *bytes);
 /* Shows how the chat is set now, once that is known or changed */

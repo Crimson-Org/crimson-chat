@@ -269,7 +269,7 @@ enum Command {
 	/// something first, the text goes to the draft there and a "message-blocked" event tells why
 	Answer { room: String, thread: String, event_id: String, text: String, is_private: bool },
 	/// Sends a message that did not go out again, or takes one that is not sent yet out of the chat
-	ResolveUnsent { transaction: String, is_retry: bool },
+	ResolveUnsent { room: String, transaction: String, is_retry: bool },
 	/// Lists the chats the user can write in whose name holds the text, which a "targets" event brings
 	FindTargets { text: String },
 	/// The ID is of a person, a chat or a space, and an empty room stands for Saved Messages
@@ -702,10 +702,10 @@ fn parse_servers(names: &[String]) -> Vec<OwnedServerName> {
 
 fn describe_join_error(error: &matrix_sdk::Error, events: &EventSink) -> String {
 	let reason = match error.client_api_error_kind() {
-		Some(ErrorKind::Forbidden { .. }) => gettext("Only invited people can join this room."),
+		Some(ErrorKind::Forbidden { .. }) => gettext("Only invited people can join."),
 		Some(ErrorKind::NotFound) => gettext("No room has this address."),
 		Some(ErrorKind::LimitExceeded { .. }) => gettext("Too many attempts.\nWait a minute and try again."),
-		_ => return events.explain(gettext("Could not join the room."), error),
+		_ => return events.explain(gettext("Could not join."), error),
 	};
 	events.plain(reason, error)
 }
@@ -996,7 +996,7 @@ impl Worker {
 						self.spawn_in_turn(turn, timeline::answer(room, thread, id, text, is_private, self.events.clone()));
 					}
 				}
-				Command::ResolveUnsent { transaction, is_retry } => self.resolve_unsent(transaction, is_retry),
+				Command::ResolveUnsent { room, transaction, is_retry } => self.resolve_unsent(&room, transaction, is_retry),
 				Command::FindTargets { text } => self.find_targets(text).await,
 				Command::Share { id, name, room } => {
 					let target = self.find_room(&room);
@@ -1591,8 +1591,12 @@ impl Worker {
 		}
 	}
 
+	/// The pins of a chat are one list, so a change of one waits for that of any other
 	fn change_message(&mut self, change: timeline::MessageChange, event_id: String) {
-		self.act_on_chat(&event_id.clone(), |open, events| timeline::change_message(open, event_id, change, events));
+		const PINS: &str = "pinned messages";
+		let is_pin = matches!(change, timeline::MessageChange::SetPinned(_));
+		let thing = if is_pin { PINS.to_owned() } else { event_id.clone() };
+		self.act_on_chat(&thing, |open, events| timeline::change_message(open, event_id, change, events));
 	}
 
 	/// The turn of what goes to the chat, or to Saved Messages
@@ -1607,15 +1611,14 @@ impl Worker {
 		}
 	}
 
-	fn resolve_unsent(&mut self, transaction: String, is_retry: bool) {
-		// One after another, since the words of a stopped file go to the next one, which the user may stop too
-		self.act_on_chat("unsent messages", |timeline, events| async move {
-			if is_retry {
-				unsent::send_again(timeline, transaction, events).await;
-			} else {
-				unsent::cancel(timeline.room(), transaction, events).await;
-			}
-		});
+	/// One after another, since the words of a stopped file go to the next one, which the user may stop too
+	fn resolve_unsent(&mut self, room: &str, transaction: String, is_retry: bool) {
+		const UNSENT: &str = "unsent messages";
+		if is_retry {
+			self.act_on_chat(UNSENT, |timeline, events| unsent::send_again(timeline, transaction, events));
+		} else {
+			self.act_on_room(room, UNSENT, |room, events| unsent::cancel(room, transaction, events));
+		}
 	}
 
 	async fn find_targets(&self, text: String) {
@@ -1695,11 +1698,11 @@ impl Worker {
 		self.directory_search.replace(directory::search(active.client.clone(), text, is_everywhere, self.events.clone()));
 	}
 
-	/// Starts in a task of its own, since making a chat waits for the server
+	/// In turn, so a second click finds the chat that the first one made
 	fn start_chat(&mut self, person: String) {
 		let Some(active) = &self.active else { return };
-		let task = directory::start_chat(active.client.clone(), person, self.events.clone());
-		self.spawn_action(task);
+		let task = directory::start_chat(active.client.clone(), person.clone(), self.events.clone());
+		self.spawn_in_turn(person, task);
 	}
 
 	fn find_room(&self, room: &str) -> Option<matrix_sdk::Room> {

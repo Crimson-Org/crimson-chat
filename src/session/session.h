@@ -645,7 +645,7 @@ void forward_messages(Session *session, const char *const *event_ids, const char
 /* Answers a message of any chat, also one that is not open, and marks it read. The thread may be empty */
 void answer_message(Session *session, const char *room_id, const char *thread_id, const char *event_id, const char *text);
 /* Sends a message that did not go out again, or gives it up */
-void resolve_unsent(Session *session, const char *transaction, gboolean is_retry);
+void resolve_unsent(Session *session, const char *room_id, const char *transaction, gboolean is_retry);
 /* Opens the older messages with the recovery key the user typed */
 void recover_history(Session *session, const char *key);
 /* Asks for the recovery key this computer keeps, which recovery_key brings */

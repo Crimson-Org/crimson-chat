@@ -5,6 +5,7 @@
 #include "rooms/room-row.h"
 #include "widgets/dialog-search.h"
 #include "widgets/dialog-toasts.h"
+#include "widgets/over-chat.h"
 #include "window/forward.h"
 
 typedef struct {
@@ -113,6 +114,8 @@ static void open_prompt(GtkWidget *parent, Session *session, const char *const *
 		adw_header_bar_pack_start(ADW_HEADER_BAR(header), copy);
 	}
 	g_object_set_data_full(G_OBJECT(prompt->dialog), "prompt", prompt, free_prompt);
+	if (!subject)
+		keep_over_chat(prompt->dialog);
 	/* The chats are found on this computer at once, so nothing waits for a pause in the typing */
 	gtk_search_entry_set_search_delay(GTK_SEARCH_ENTRY(search), 0);
 	g_signal_connect(search, "search-changed", G_CALLBACK(follow_search), prompt);
