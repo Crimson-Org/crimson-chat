@@ -20,6 +20,7 @@ use serde_json::{Value, json};
 use tokio::sync::watch;
 
 use crate::{
+	access,
 	drafts,
 	events::EventSink,
 	hiding,
@@ -322,6 +323,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"is-asked": room.state() == RoomState::Knocked,
 		"is-space": room.is_space(),
 		"is-open": room.is_public().unwrap_or(false),
+		"takes-links": access::takes_links(room),
 		"address": room.canonical_alias().map(|alias| alias.to_string()).unwrap_or_default(),
 		"topic": topic,
 		"about": link_plain(&topic),

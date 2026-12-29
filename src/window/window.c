@@ -1763,14 +1763,11 @@ static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, dou
 	g_autoptr(GMenu) menu = g_menu_new();
 	g_autoptr(GMenuItem) info = create_chat_menu_item(TEXT_SPACE_INFO, "win.space-info", space->id);
 	g_autoptr(GMenuItem) invite = create_chat_menu_item(TEXT_INVITE_PEOPLE, "win.invite-to-space", space->id);
-	g_autoptr(GMenuItem) share = create_chat_menu_item(TEXT_SHARE, "win.share-space", space->id);
 	g_autoptr(GMenuItem) leave = create_chat_menu_item(TEXT_LEAVE_SPACE, "win.leave-chat", space->id);
 
 	g_menu_append_item(menu, info);
 	if (space->can_invite)
 		g_menu_append_item(menu, invite);
-	if (space->is_open)
-		g_menu_append_item(menu, share);
 	g_menu_append_item(menu, leave);
 	open_popover_at(create_menu_popover(menu), widget, x, y);
 }
@@ -1981,15 +1978,6 @@ static void report_message_action(GSimpleAction *action, GVariant *parameter, gp
 
 static void refresh_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	show_chat_list_state(data);
-}
-
-
-static void share_space_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	Window *window = data;
-	g_autoptr(CrimsonRoom) space = find_room(G_LIST_MODEL(window->session->spaces), g_variant_get_string(parameter, NULL));
-
-	if (space)
-		ask_where_to_share(GTK_WIDGET(window->window), window->session, space);
 }
 
 
@@ -2688,7 +2676,6 @@ static void add_window_actions(Window *window) {
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},
 		{"show-pictures", show_pictures_action, NULL, NULL, NULL, {0}},
 		{"go-to-message", go_to_message_action, "(ss)", NULL, NULL, {0}},
-		{"share-space", share_space_action, "s", NULL, NULL, {0}},
 		{"space-info", space_info_action, "s", NULL, NULL, {0}},
 		{"invite-to-space", space_info_action, "s", NULL, NULL, {0}},
 		{"mark-chat-read", mark_chat_read_action, "s", NULL, NULL, {0}},

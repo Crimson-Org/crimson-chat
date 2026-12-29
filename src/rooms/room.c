@@ -52,6 +52,7 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->found_event = read_text(&fields, "found-event");
 	room->found_thread = read_text(&fields, "found-thread");
 	room->is_open = read_flag(&fields, "is-open");
+	room->takes_links = read_flag(&fields, "takes-links");
 	room->time = read_number(&fields, "time");
 	room->unread = read_number(&fields, "unread");
 	room->mentions = read_number(&fields, "mentions");

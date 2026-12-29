@@ -28,6 +28,7 @@ use serde_json::{Value, json};
 use tokio::sync::watch;
 
 use crate::{
+	access,
 	arrange::arrange,
 	directory,
 	events::EventSink,
@@ -236,7 +237,8 @@ async fn publish(client: &Client, filters: &[SpaceFilter], room_filter: &watch::
 		let topic = room.topic.as_deref().unwrap_or_default();
 		let mut described_space = json!({"id": room.room_id.as_str(), "name": room.display_name,
 			"topic": topic, "about": crate::markup::link_plain(topic), "members": room.num_joined_members as i64,
-			"is-open": matches!(room.join_rule, Some(JoinRuleSummary::Public)),
+			"takes-links": client.get_room(&room.room_id).is_some_and(|room| access::takes_links(&room)),
+			"address": room.canonical_alias.as_ref().map(|alias| alias.as_str()).unwrap_or_default(),
 			"invited": invited as i64, "is-space": true, "can-invite": can_invite});
 		described_space["avatar"] = json!(describe_avatar(room.avatar_url.as_deref()));
 		described.push(described_space);

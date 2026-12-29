@@ -34,7 +34,7 @@ static GtkWidget *create_encryption_fact(RoomCard *card) {
 }
 
 
-/* The user ID of a person or the address of a chat that anyone may join, which copies a link to it */
+/* The user ID of a person or the address of a chat that takes more than invited people, which copies a link to it */
 static GtkWidget *create_address_button(RoomCard *card) {
 	GtkWidget *button = gtk_button_new();
 	GtkWidget *content = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
@@ -103,7 +103,7 @@ void show_room_card(RoomCard *card, CrimsonRoom *room, const char *note) {
 	gtk_label_set_text(card->title, room->name);
 	gtk_label_set_text(card->address, address[0] ? address : TEXT_COPY_LINK);
 	gtk_actionable_set_action_target(GTK_ACTIONABLE(card->address_button), "(s^as)", address[0] ? address : room->id, room->via);
-	gtk_widget_set_visible(card->address_button, person[0] || room->is_open);
+	gtk_widget_set_visible(card->address_button, person[0] || room->takes_links);
 	gtk_label_set_text(card->kind, describe_kind(room));
 	gtk_label_set_text(card->members, members);
 	gtk_widget_set_visible(card->facts, !room->is_person && !room->is_invite && !room->is_asked);

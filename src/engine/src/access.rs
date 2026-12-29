@@ -67,6 +67,11 @@ fn read_entry(rule: Option<JoinRule>) -> Entry {
 	}
 }
 
+/// Whether a link to the chat is of use to people without an invite
+pub fn takes_links(room: &Room) -> bool {
+	read_entry(room.join_rule()) != Entry::Invited
+}
+
 fn write_rule(entry: Entry, spaces: Vec<OwnedRoomId>) -> JoinRule {
 	match entry {
 		Entry::Invited => JoinRule::Invite,
@@ -116,6 +121,7 @@ async fn describe_access(room: &Room) -> Value {
 		(Entry::Space, rules.restricted_join_rule && !spaces.is_empty()),
 		(Entry::Anyone, true),
 	]);
+	let address = room.canonical_alias();
 	let is_encrypted = room.encryption_state().is_encrypted();
 	let history = read_history(&room.history_visibility_or_default());
 	// Nobody outside an encrypted chat has the keys to read it
@@ -134,8 +140,8 @@ async fn describe_access(room: &Room) -> Value {
 		"space": spaces.join(", "),
 		"history": history,
 		"histories": histories,
-		"address": room.canonical_alias().map(|alias| alias.alias().to_owned()).unwrap_or_default(),
-		"server": own.server_name().as_str(),
+		"address": address.as_ref().map(|address| address.alias()).unwrap_or_default(),
+		"server": address.as_ref().map_or(own.server_name(), |address| address.server_name()).as_str(),
 		"rights": levels.as_ref().map(|levels| list_holders(levels, room.is_space())).unwrap_or_default(),
 		"is-encrypted": is_encrypted,
 		"can-change-entry": can_change(StateEventType::RoomJoinRules),

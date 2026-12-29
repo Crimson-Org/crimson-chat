@@ -1,14 +1,16 @@
 #include "lang/en.h"
 #include "rooms/asked-room.h"
+#include "widgets/copied-text.h"
 #include "widgets/questions.h"
 #include "widgets/saved-entry.h"
+#include "widgets/setting-rows.h"
 #include "window/chat-access.h"
 
 struct AccessEditor {
 	Session *session;
 	char *room_id;
 	gboolean is_space;
-	GtkWidget *view, *entry, *history, *address, *server, *listed, *right_group;
+	GtkWidget *view, *entry, *history, *address, *server, *copy_address, *listed, *right_group;
 	/* What nobody can take back */
 	GtkWidget *final_group, *encrypt, *upgrade;
 	/* A row for each right of any chat, which knows the name of its right */
@@ -80,6 +82,15 @@ static void follow_history(AdwComboRow *row, GParamSpec *spec, AccessEditor *edi
 static void apply_address(AdwEntryRow *row, AccessEditor *editor) {
 	editor->is_saving_address = TRUE;
 	set_address(editor->session, editor->room_id, gtk_editable_get_text(GTK_EDITABLE(row)));
+}
+
+
+/* The server beside the name starts with its colon */
+static void click_copy_address(GtkButton *button, AccessEditor *editor) {
+	g_autofree char *address = g_strdup_printf("#%s%s", editor->shown_address,
+		gtk_label_get_text(GTK_LABEL(editor->server)));
+
+	copy_with_toast(GTK_WIDGET(button), address);
 }
 
 
@@ -177,6 +188,7 @@ static void show_address(AccessEditor *editor, const ChatAccess *access) {
 	g_autofree char *server = g_strdup_printf(":%s", access->server);
 
 	gtk_label_set_text(GTK_LABEL(editor->server), server);
+	gtk_widget_set_visible(editor->copy_address, access->address[0] != '\0');
 	if (!editor->is_saving_address && g_strcmp0(editor->shown_address, access->address) == 0)
 		return;
 	editor->is_saving_address = FALSE;
@@ -303,6 +315,8 @@ AdwNavigationPage *create_access_page(Session *session, const char *room_id, gbo
 	gtk_label_set_ellipsize(GTK_LABEL(editor->server), PANGO_ELLIPSIZE_END);
 	gtk_widget_add_css_class(editor->server, "dim-label");
 	adw_entry_row_add_suffix(ADW_ENTRY_ROW(editor->address), editor->server);
+	editor->copy_address = create_icon_button("edit-copy-symbolic", TEXT_COPY, G_CALLBACK(click_copy_address), editor);
+	adw_entry_row_add_suffix(ADW_ENTRY_ROW(editor->address), editor->copy_address);
 	editor->listed = add_row(joining, adw_switch_row_new(), TEXT_LISTED, "notify::active", G_CALLBACK(follow_listed), editor);
 	adw_preferences_group_set_title(ADW_PREFERENCES_GROUP(editor->right_group), TEXT_RIGHTS);
 	add_rights(editor);

@@ -14,7 +14,6 @@
 #include "window/chat-access.h"
 #include "window/chat-history.h"
 #include "window/chat-info.h"
-#include "window/forward.h"
 #include "window/identity-editor.h"
 #include "window/members-page.h"
 #include "window/person-page.h"
@@ -39,7 +38,7 @@ struct ChatInfo {
 	GtkWidget *edit;
 	IdentityEditor *editor;
 	/* Opens the page of who can join and write */
-	GtkWidget *access, *share;
+	GtkWidget *access;
 	/* Opens the page of the chats in a space */
 	GtkWidget *chats;
 	/* The rooms to join in a space, or why there are none */
@@ -340,11 +339,6 @@ static void open_member(CrimsonRoom *member, gpointer data) {
 }
 
 
-static void click_share(AdwButtonRow *row, ChatInfo *info) {
-	ask_where_to_share(GTK_WIDGET(row), info->session, info->room);
-}
-
-
 static void rename_chat(const char *name, gpointer data) {
 	set_shown_name(((ChatInfo *)data)->session, ((ChatInfo *)data)->room->id, name);
 }
@@ -387,7 +381,6 @@ static void click_access(AdwActionRow *row, ChatInfo *info) {
 }
 
 
-/* A link leads others only to a chat they can join, or ask to */
 void update_chat_access(ChatInfo *info) {
 	ChatAccess *access = &info->session->access;
 
@@ -395,7 +388,6 @@ void update_chat_access(ChatInfo *info) {
 		return;
 	gtk_widget_set_visible(info->access, !info->room->is_direct && (access->can_change_entry
 		|| access->can_change_history || access->can_change_address || access->can_change_rights));
-	gtk_widget_set_visible(info->share, info->room->is_open || (access->entry && !g_str_equal(access->entry, "invited")));
 	gtk_widget_set_visible(info->link, is_open_to_anyone(access) || access->can_change_entry);
 	gtk_widget_set_visible(info->chats, access->can_change_chats);
 	show_access(info->access_editor, access);
@@ -543,11 +535,6 @@ static AdwNavigationPage *create_info_page(ChatInfo *info) {
 	g_signal_connect(invite_row, "activated", G_CALLBACK(click_invite_people), info);
 	info->invite = invite_row;
 	adw_preferences_group_add(settings, invite_row);
-	GtkWidget *share_row = info->share = adw_button_row_new();
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(share_row), TEXT_SHARE);
-	g_signal_connect(share_row, "activated", G_CALLBACK(click_share), info);
-	gtk_widget_set_visible(share_row, info->room->is_open);
-	adw_preferences_group_add(settings, share_row);
 	gtk_widget_set_visible(info->members, !info->room->is_direct);
 	adw_preferences_page_add(page, settings);
 

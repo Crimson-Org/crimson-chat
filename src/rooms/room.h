@@ -46,6 +46,8 @@ struct _CrimsonRoom {
 	gboolean is_favourite, is_low_priority, is_marked_unread;
 	/* Anyone may join it */
 	gboolean is_open;
+	/* A link lets people in, or lets them ask */
+	gboolean takes_links;
 	/* The user may invite people to this space */
 	gboolean can_invite;
 	/* A public chat the user is not in, found by a search, with the servers to ask when joining it */

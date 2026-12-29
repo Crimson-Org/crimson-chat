@@ -170,6 +170,7 @@ pub fn describe(id: &str, name: Option<&str>, alias: Option<&str>, topic: Option
 		"topic": topic.unwrap_or_default(),
 		"about": crate::markup::link_plain(topic.unwrap_or_default()),
 		"is-open": true,
+		"takes-links": true,
 		"is-public": true,
 		"is-space": room_type == Some(&RoomType::Space),
 		"via": via,
