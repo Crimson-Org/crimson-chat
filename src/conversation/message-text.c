@@ -101,6 +101,11 @@ static void show_last_text(MessageText *text, CrimsonMessage *message, const cha
 }
 
 
+static void name_spoiler(GtkWidget *label, gpointer data) {
+	name_covered_label(GTK_LABEL(label), _(TEXT_SPOILER));
+}
+
+
 /* A frame from create_pictured_label */
 static GtkWidget *create_block(MessageText *text, const char *css_class, const char *markup, GVariant *pictures) {
 	GtkWidget *label = create_text_label(text, css_class);
@@ -109,7 +114,7 @@ static GtkWidget *create_block(MessageText *text, const char *css_class, const c
 	gtk_label_set_selectable(GTK_LABEL(label), !text->is_covered);
 	show_pictured_markup(frame, markup, pictures, text->media);
 	if (text->is_covered)
-		name_covered_label(GTK_LABEL(label), _(TEXT_SPOILER));
+		g_signal_connect(label, "map", G_CALLBACK(name_spoiler), NULL);
 	return frame;
 }
 

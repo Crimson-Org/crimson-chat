@@ -9,7 +9,7 @@ G_DECLARE_FINAL_TYPE(PicturedLayout, pictured_layout, CRIMSON, PICTURED_LAYOUT, 
 /* The label is the first child, and the pictures follow in the order of their marks */
 struct _PicturedLayout {
 	GtkLayoutManager parent_instance;
-	/* The height of the font over and below its baseline when the label last got its gaps, in Pango units */
+	/* The height of the font over and below its baseline when the label last got its room, in Pango units, or 0 before */
 	int ascent, descent;
 	/* The side of the room that each picture has, in pixels */
 	int side;
@@ -51,11 +51,11 @@ static void follow_picture(GtkImage *picture, GParamSpec *spec, PicturedLayout *
 }
 
 
-/* The font is only known once the label has its style, and changes with it */
-static void fit_pictures(PicturedLayout *layout, GtkWidget *label) {
+/* The font is only known once the label is in the window, and pictures change with it */
+static void fit_words(PicturedLayout *layout, GtkWidget *label) {
 	GtkWidget *picture = gtk_widget_get_next_sibling(label);
 
-	if (!picture)
+	if (!picture && layout->ascent > 0)
 		return;
 	PangoFontMetrics *metrics = pango_context_get_metrics(gtk_widget_get_pango_context(label), NULL, NULL);
 	int ascent = pango_font_metrics_get_ascent(metrics), descent = pango_font_metrics_get_descent(metrics);
@@ -66,8 +66,8 @@ static void fit_pictures(PicturedLayout *layout, GtkWidget *label) {
 	layout->descent = descent;
 	layout->side = PANGO_PIXELS(ascent + descent);
 	PangoAttrList *gaps = create_gaps(gtk_label_get_text(GTK_LABEL(label)), ascent, ascent + descent);
-	add_pill_room(gaps, GTK_LABEL(label));
-	gtk_label_set_attributes(GTK_LABEL(label), gaps);
+	if (add_pill_room(gaps, GTK_LABEL(label)) || picture)
+		gtk_label_set_attributes(GTK_LABEL(label), gaps);
 	pango_attr_list_unref(gaps);
 	for (; picture; picture = gtk_widget_get_next_sibling(picture))
 		fit_picture(layout, GTK_IMAGE(picture));
@@ -83,7 +83,7 @@ static void measure(GtkLayoutManager *manager, GtkWidget *frame, GtkOrientation 
 	int *minimum, int *natural, int *minimum_baseline, int *natural_baseline) {
 	GtkWidget *label = gtk_widget_get_first_child(frame);
 
-	fit_pictures(CRIMSON_PICTURED_LAYOUT(manager), label);
+	fit_words(CRIMSON_PICTURED_LAYOUT(manager), label);
 	gtk_widget_measure(label, orientation, for_size, minimum, natural, minimum_baseline, natural_baseline);
 }
 
@@ -156,15 +156,6 @@ static int find_least_width(const char *words) {
 }
 
 
-static void make_pill_room(GtkLabel *label) {
-	PangoAttrList *room = pango_attr_list_new();
-
-	if (add_pill_room(room, label))
-		gtk_label_set_attributes(label, room);
-	pango_attr_list_unref(room);
-}
-
-
 static void show_missing(GtkWidget *picture, gpointer data) {
 	gtk_image_set_from_icon_name(GTK_IMAGE(picture), "image-missing-symbolic");
 }
@@ -185,7 +176,6 @@ void show_pictured_markup(GtkWidget *frame, const char *markup, GVariant *pictur
 	gtk_label_set_wrap_mode(GTK_LABEL(label),
 		has_endless_word(gtk_label_get_text(GTK_LABEL(label))) ? PANGO_WRAP_CHAR : PANGO_WRAP_WORD_CHAR);
 	gtk_label_set_width_chars(GTK_LABEL(label), find_least_width(gtk_label_get_text(GTK_LABEL(label))));
-	make_pill_room(GTK_LABEL(label));
 	for (gsize index = 0; index < count; index++) {
 		g_autoptr(GVariant) boxed = g_variant_get_child_value(pictures, index);
 		g_autoptr(GVariant) request = g_variant_get_variant(boxed);
