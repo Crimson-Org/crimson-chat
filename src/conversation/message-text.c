@@ -7,8 +7,8 @@
 #include "conversation/pictured-label.h"
 #include "lang/en.h"
 #include "widgets/copied-text.h"
-#include "widgets/covered-label.h"
 #include "widgets/css-class.h"
+#include "widgets/marked-label.h"
 #include "widgets/side-scroller.h"
 
 /* How the user left the text of a message */

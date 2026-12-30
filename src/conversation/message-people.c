@@ -122,7 +122,7 @@ static GtkWidget *create_person_button(CrimsonRoom *person, const char *detail) 
 	GtkWidget *avatar = adw_avatar_new(AVATAR_SIZE, NULL, TRUE), *name = gtk_label_new(person->name);
 	GtkWidget *button = create_card_button(box), *note = gtk_label_new(detail);
 
-	show_avatar(ADW_AVATAR(avatar), person->name, person->avatar);
+	show_room_avatar(ADW_AVATAR(avatar), person);
 	gtk_label_set_ellipsize(GTK_LABEL(name), PANGO_ELLIPSIZE_END);
 	gtk_label_set_max_width_chars(GTK_LABEL(name), WIDEST_NAME);
 	gtk_label_set_xalign(GTK_LABEL(name), 0);

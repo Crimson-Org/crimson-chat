@@ -841,7 +841,7 @@ static void show_account(Settings *settings) {
 	/* A hyphen where a long ID breaks would look like a part of it */
 	g_autofree char *id = g_markup_printf_escaped("<span insert_hyphens=\"false\">%s</span>", session->user_id);
 
-	show_identity(settings->editor, name, "", session->avatar);
+	show_identity(settings->editor, session->user_id, name, "", session->avatar);
 	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->account), id);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->old_messages),
 		is_locked ? TEXT_OLD_MESSAGES : TEXT_RECOVERY_KEY_TITLE);

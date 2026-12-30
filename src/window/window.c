@@ -496,7 +496,8 @@ static void show_chat_header(Window *window, CrimsonRoom *room) {
 	watch_other(window, room);
 	/* A thread names itself over the chat it belongs to */
 	adw_window_title_set_title(ADW_WINDOW_TITLE(window->content_title), is_thread ? TEXT_THREAD : room ? room->name : "");
-	show_avatar(window->content_avatar, room ? room->name : "", room ? room->avatar : "");
+	if (room)
+		show_room_avatar(window->content_avatar, room);
 	gtk_widget_set_visible(GTK_WIDGET(window->content_avatar), room != NULL);
 	adw_window_title_set_subtitle(ADW_WINDOW_TITLE(window->content_title),
 		trouble ? trouble : is_thread ? room->name : kind);

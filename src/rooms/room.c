@@ -116,6 +116,11 @@ const char *name_member_group(MemberGroup group) {
 }
 
 
+const char *find_color_id(CrimsonRoom *room) {
+	return room->other[0] ? room->other : room->id;
+}
+
+
 gboolean is_only_user(CrimsonRoom *room) {
 	return room->members == 1 && !room->invited;
 }

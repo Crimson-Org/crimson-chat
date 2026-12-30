@@ -99,7 +99,7 @@ void show_room_card(RoomCard *card, CrimsonRoom *room, const char *note) {
 	const char *about = note ? note : room->about;
 	const char *person = room->is_person ? room->id : room->other, *address = person[0] ? person : room->address;
 
-	show_avatar_button(card->picture_button, room->name, room->avatar);
+	show_avatar_button(card->picture_button, find_color_id(room), room->name, room->avatar);
 	gtk_label_set_text(card->title, room->name);
 	gtk_label_set_text(card->address, address[0] ? address : TEXT_COPY_LINK);
 	gtk_actionable_set_action_target(GTK_ACTIONABLE(card->address_button), "(s^as)", address[0] ? address : room->id, room->via);

@@ -52,7 +52,7 @@ GtkWidget *create_place_face(void) {
 
 
 void show_place_face(GtkWidget *face, CrimsonMessage *message) {
-	show_avatar(ADW_AVATAR(face), message->sender, message->avatar);
+	show_avatar(ADW_AVATAR(face), message->sender_id, message->sender, message->avatar);
 }
 
 

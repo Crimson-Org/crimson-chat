@@ -196,8 +196,8 @@ static void show_entry(GtkWidget *row, char **shown, const char *text) {
 }
 
 
-void show_identity(IdentityEditor *editor, const char *name, const char *description, const char *avatar) {
-	show_avatar_button(editor->picture, name, avatar);
+void show_identity(IdentityEditor *editor, const char *id, const char *name, const char *description, const char *avatar) {
+	show_avatar_button(editor->picture, id, name, avatar);
 	gtk_widget_set_visible(editor->remove, avatar[0] != '\0');
 	show_entry(editor->name, &editor->shown_name, name);
 	if (editor->description)

@@ -23,7 +23,7 @@ static GtkWidget *create_person(CrimsonRoom *person) {
 	GtkWidget *name = gtk_label_new(person->name);
 	GtkWidget *detail = gtk_label_new(person->preview);
 
-	show_avatar(ADW_AVATAR(avatar), person->name, person->avatar);
+	show_room_avatar(ADW_AVATAR(avatar), person);
 	gtk_label_set_ellipsize(GTK_LABEL(name), PANGO_ELLIPSIZE_END);
 	gtk_label_set_ellipsize(GTK_LABEL(detail), PANGO_ELLIPSIZE_END);
 	gtk_widget_add_css_class(detail, "dim-label");

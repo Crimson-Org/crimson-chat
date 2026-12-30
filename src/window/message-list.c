@@ -5,7 +5,7 @@
 #include "lang/en.h"
 #include "media/avatars.h"
 #include "rooms/room.h"
-#include "widgets/covered-label.h"
+#include "widgets/marked-label.h"
 #include "window/message-list.h"
 
 typedef struct {
@@ -49,14 +49,14 @@ GtkWidget *create_summary_row(gpointer item, gpointer data) {
 	g_autofree char *state = describe_state(message);
 	GtkWidget *time = gtk_label_new(state);
 
-	show_avatar(ADW_AVATAR(avatar), message->sender, message->avatar);
+	show_avatar(ADW_AVATAR(avatar), message->sender_id, message->sender, message->avatar);
 	gtk_label_set_text(GTK_LABEL(sender), message->sender);
 	show_covered_line(GTK_LABEL(text), message->text);
 	gtk_widget_add_css_class(time, "dim-label");
 	gtk_widget_set_hexpand(texts, TRUE);
 	gtk_widget_set_valign(texts, GTK_ALIGN_CENTER);
 	gtk_box_append(GTK_BOX(texts), sender);
-	gtk_box_append(GTK_BOX(texts), create_covered_label(text));
+	gtk_box_append(GTK_BOX(texts), create_marked_label(text));
 	gtk_box_append(GTK_BOX(box), avatar);
 	gtk_box_append(GTK_BOX(box), texts);
 	gtk_box_append(GTK_BOX(box), time);

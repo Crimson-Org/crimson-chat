@@ -17,7 +17,9 @@ use crate::{
 };
 
 /// Hides the words with an alpha that no others have, by which the app finds where to draw the cover
-const COVER: [&str; 2] = ["<span fgalpha=\"1\">", "</span></a>"];
+const COVER: [&str; 2] = ["<span fgalpha=\"1\">", LINK_END];
+
+const LINK_END: &str = "</span></a>";
 
 /// Stands on both sides of what a line of text hides, and shows nothing where no cover is drawn
 const COVER_MARK: char = '\u{2063}';
@@ -155,7 +157,7 @@ impl Writer {
 	}
 
 	fn note_link(&mut self, address: &str) {
-		let is_page = is_web(address) && !address.starts_with("https://matrix.to/");
+		let is_page = is_web(address) && !is_matrix(address);
 		if self.link.is_none() && is_page && self.kind != Kind::Quote && self.quotes == 0 {
 			self.link = Some(address.to_owned());
 		}
@@ -163,9 +165,9 @@ impl Writer {
 
 	fn write_link(&mut self, address: &str, text: &str) {
 		self.note_link(address);
-		self.push_tag(&format!("<a href=\"{}\">", markup_escape_text(address)));
+		self.push_tag(&open_link(address));
 		self.push_escaped(text);
-		self.push_tag("</a>");
+		self.push_tag(LINK_END);
 	}
 
 	/// Text without web addresses, where the addresses of people and chats become links
@@ -502,7 +504,7 @@ impl Writer {
 			return self.write_nodes(children);
 		}
 		self.note_link(&address);
-		self.write_linked(&format!("<a href=\"{}\">", markup_escape_text(&address)), "</a>", children);
+		self.write_linked(&open_link(&address), LINK_END, children);
 	}
 
 	/// Only a custom emoji shows among the words, and is its short name in plain text. Any other picture is named
@@ -657,6 +659,19 @@ fn is_web(address: &str) -> bool {
 	address.split_once("://").is_some_and(|(scheme, _)| matches!(scheme.to_lowercase().as_str(), "http" | "https"))
 }
 
+/// Whether the address leads to a person or a chat
+fn is_matrix(address: &str) -> bool {
+	address.starts_with("https://matrix.to/") || address.starts_with("matrix:")
+}
+
+/// The start of a link. The alpha of a background without a color shows nothing, but by it the app finds where to draw a pill
+/// around a person or a chat, and a line under any other link
+fn open_link(address: &str) -> String {
+	let alpha = if is_matrix(address) { 1 } else { 2 };
+
+	format!("<a href=\"{}\"><span bgalpha=\"{alpha}\">", markup_escape_text(address))
+}
+
 /// The first address of a person or a chat, such as @name:example.org or #chat:example.org, and where it starts. Only a
 /// server with a dot counts, so words such as "#todo:later" stay words
 fn find_matrix_address(text: &str) -> Option<(usize, &str)> {
@@ -784,7 +799,7 @@ pub fn link_plain(text: &str) -> String {
 
 /// The name of a place as a link to its map
 pub fn from_place(text: &str, address: &str) -> Markup {
-	let markup = format!("<a href=\"{}\">📍 {}</a>", markup_escape_text(address), markup_escape_text(text));
+	let markup = format!("{}📍 {}{LINK_END}", open_link(address), markup_escape_text(text));
 
 	Markup { shown: vec![Block { markup, ..Block::default() }], revealed: Vec::new(), link: None }
 }

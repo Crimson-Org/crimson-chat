@@ -79,7 +79,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Peopl
 	PersonRow *row = g_object_get_data(G_OBJECT(item), "row");
 	CrimsonRoom *person = gtk_list_item_get_item(item);
 
-	show_avatar(row->avatar, person->name, person->avatar);
+	show_room_avatar(row->avatar, person);
 	gtk_label_set_text(row->name, person->name);
 	gtk_list_item_set_accessible_label(item, person->name);
 	if (list->kind->describe) {

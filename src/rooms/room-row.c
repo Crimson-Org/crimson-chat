@@ -2,14 +2,14 @@
 #include "rooms/room-row.h"
 
 
-GtkWidget *create_picture_row(const char *name, const char *picture) {
+GtkWidget *create_picture_row(CrimsonRoom *room) {
 	const int AVATAR_SIZE = 40;
 	GtkWidget *row = adw_action_row_new();
 	GtkWidget *avatar = adw_avatar_new(AVATAR_SIZE, NULL, TRUE);
 
-	show_avatar(ADW_AVATAR(avatar), name, picture);
+	show_room_avatar(ADW_AVATAR(avatar), room);
 	adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(row), FALSE);
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), name);
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), room->name);
 	adw_action_row_set_title_lines(ADW_ACTION_ROW(row), 1);
 	adw_action_row_add_prefix(ADW_ACTION_ROW(row), avatar);
 	return row;
@@ -18,7 +18,7 @@ GtkWidget *create_picture_row(const char *name, const char *picture) {
 
 /* A long ID breaks after its colon first, and never gets a hyphen, which would look like a part of it */
 GtkWidget *create_person_row(CrimsonRoom *person) {
-	GtkWidget *row = create_picture_row(person->name, person->avatar);
+	GtkWidget *row = create_picture_row(person);
 	g_auto(GStrv) parts = g_strsplit(person->id, ":", 2);
 	g_autofree char *breakable = g_strjoinv(":\u200B", parts);
 	g_autofree char *name = g_markup_escape_text(person->name, -1);
@@ -33,7 +33,7 @@ GtkWidget *create_person_row(CrimsonRoom *person) {
 
 GtkWidget *create_room_row(gpointer item, gpointer data) {
 	CrimsonRoom *room = item;
-	GtkWidget *row = create_picture_row(room->name, room->avatar);
+	GtkWidget *row = create_picture_row(room);
 	/* The title over rooms to join already says what they are */
 	g_autofree char *kind = room->is_public ? describe_members(room) : describe_find(room);
 

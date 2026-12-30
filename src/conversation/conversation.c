@@ -693,7 +693,7 @@ static void fill_typing_face(AdwAvatar *face, const char *id, gpointer data) {
 		CrimsonRoom *person = g_ptr_array_index(people, index);
 		if (!g_str_equal(person->id, id))
 			continue;
-		show_avatar(face, person->name, person->avatar);
+		show_room_avatar(face, person);
 		open_person_on_click(GTK_WIDGET(face), person);
 	}
 }

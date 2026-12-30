@@ -18,4 +18,4 @@ typedef struct IdentityEditor IdentityEditor;
 IdentityEditor *add_identity_editor(AdwPreferencesPage *page, const IdentityEvents *events, gpointer data,
 	AdwPreferencesGroup **rows);
 /* Shows how it is now, and leaves alone what the user is typing */
-void show_identity(IdentityEditor *editor, const char *name, const char *description, const char *avatar);
+void show_identity(IdentityEditor *editor, const char *id, const char *name, const char *description, const char *avatar);

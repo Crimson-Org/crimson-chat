@@ -14,7 +14,7 @@
 #include "conversation/writing-field.h"
 #include "lang/en.h"
 #include "widgets/corner-button.h"
-#include "widgets/covered-label.h"
+#include "widgets/marked-label.h"
 
 #define COMPOSER_MOST_LINES_HEIGHT 160
 /* The end of the box keeps room for the emoji button that lies over it */
@@ -395,7 +395,7 @@ static GtkWidget *create_target_bar(Composer *composer) {
 	gtk_label_set_wrap(GTK_LABEL(composer->target_text), FALSE);
 	gtk_label_set_ellipsize(GTK_LABEL(composer->target_text), PANGO_ELLIPSIZE_END);
 	gtk_box_append(GTK_BOX(texts), composer->target_title);
-	gtk_box_append(GTK_BOX(texts), create_covered_label(composer->target_text));
+	gtk_box_append(GTK_BOX(texts), create_marked_label(composer->target_text));
 	gtk_widget_set_hexpand(texts, TRUE);
 	gtk_widget_add_css_class(texts, "message-reply");
 	gtk_widget_set_tooltip_text(cancel, TEXT_CANCEL);

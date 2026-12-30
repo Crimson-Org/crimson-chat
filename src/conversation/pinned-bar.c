@@ -2,7 +2,7 @@
 #include "conversation/labels.h"
 #include "conversation/pinned-bar.h"
 #include "lang/en.h"
-#include "widgets/covered-label.h"
+#include "widgets/marked-label.h"
 
 typedef struct {
 	Session *session;
@@ -88,7 +88,7 @@ GtkWidget *create_pinned_bar(Session *session, PinnedChosen chosen, gpointer dat
 	gtk_label_set_wrap(GTK_LABEL(bar->text), FALSE);
 	gtk_label_set_ellipsize(GTK_LABEL(bar->text), PANGO_ELLIPSIZE_END);
 	gtk_box_append(GTK_BOX(texts), bar->title);
-	gtk_box_append(GTK_BOX(texts), create_covered_label(bar->text));
+	gtk_box_append(GTK_BOX(texts), create_marked_label(bar->text));
 	gtk_box_append(GTK_BOX(box), gtk_image_new_from_icon_name("view-pin-symbolic"));
 	gtk_box_append(GTK_BOX(box), texts);
 	gtk_button_set_child(GTK_BUTTON(button), box);

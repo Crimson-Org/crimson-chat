@@ -93,6 +93,8 @@ char *describe_time(gint64 milliseconds);
 char *describe_seen(gint64 milliseconds);
 /* How many joined a chat, and how many are invited to it */
 char *describe_members(CrimsonRoom *room);
+/* The ID whose color a chat has, which for a direct chat is the other person's */
+const char *find_color_id(CrimsonRoom *room);
 /* Whether nobody else is in the chat or invited to it, as in Saved Messages */
 gboolean is_only_user(CrimsonRoom *room);
 /* Whether a chat is for a group of people, unlike a direct chat, and Saved Messages until somebody else is in it */

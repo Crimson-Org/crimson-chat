@@ -1,6 +1,6 @@
 #include "conversation/labels.h"
 #include "conversation/pictured-label.h"
-#include "widgets/covered-label.h"
+#include "widgets/marked-label.h"
 
 #define PICTURE_MARK "\uFFFC"
 
@@ -66,6 +66,7 @@ static void fit_pictures(PicturedLayout *layout, GtkWidget *label) {
 	layout->descent = descent;
 	layout->side = PANGO_PIXELS(ascent + descent);
 	PangoAttrList *gaps = create_gaps(gtk_label_get_text(GTK_LABEL(label)), ascent, ascent + descent);
+	add_pill_room(gaps, GTK_LABEL(label));
 	gtk_label_set_attributes(GTK_LABEL(label), gaps);
 	pango_attr_list_unref(gaps);
 	for (; picture; picture = gtk_widget_get_next_sibling(picture))
@@ -134,7 +135,7 @@ static void pictured_layout_init(PicturedLayout *layout) {
 
 
 GtkWidget *create_pictured_label(GtkWidget *label) {
-	GtkWidget *frame = create_covered_label(label);
+	GtkWidget *frame = create_marked_label(label);
 
 	gtk_widget_set_layout_manager(frame, g_object_new(pictured_layout_get_type(), NULL));
 	return frame;
@@ -152,6 +153,15 @@ static int find_least_width(const char *words) {
 			return LEAST;
 	}
 	return -1;
+}
+
+
+static void make_pill_room(GtkLabel *label) {
+	PangoAttrList *room = pango_attr_list_new();
+
+	if (add_pill_room(room, label))
+		gtk_label_set_attributes(label, room);
+	pango_attr_list_unref(room);
 }
 
 
@@ -175,6 +185,7 @@ void show_pictured_markup(GtkWidget *frame, const char *markup, GVariant *pictur
 	gtk_label_set_wrap_mode(GTK_LABEL(label),
 		has_endless_word(gtk_label_get_text(GTK_LABEL(label))) ? PANGO_WRAP_CHAR : PANGO_WRAP_WORD_CHAR);
 	gtk_label_set_width_chars(GTK_LABEL(label), find_least_width(gtk_label_get_text(GTK_LABEL(label))));
+	make_pill_room(GTK_LABEL(label));
 	for (gsize index = 0; index < count; index++) {
 		g_autoptr(GVariant) boxed = g_variant_get_child_value(pictures, index);
 		g_autoptr(GVariant) request = g_variant_get_variant(boxed);

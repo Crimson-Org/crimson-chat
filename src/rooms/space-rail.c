@@ -143,8 +143,10 @@ static void show_row(SpaceRail *rail, GtkWidget *row) {
 	g_autoptr(CrimsonRoom) space = space_id ? find_room(rail->spaces, space_id) : NULL;
 	const char *name = space ? space->name : space_id ? TEXT_LOW_PRIORITY_CHATS : TEXT_CHATS;
 
-	show_avatar(g_object_get_data(G_OBJECT(row), "avatar"), space ? name : find_color_words(space_id),
-		space ? space->avatar : "");
+	if (space)
+		show_room_avatar(g_object_get_data(G_OBJECT(row), "avatar"), space);
+	else
+		show_avatar(g_object_get_data(G_OBJECT(row), "avatar"), NULL, find_color_words(space_id), "");
 	gtk_widget_set_tooltip_text(row, name);
 	gtk_accessible_update_property(GTK_ACCESSIBLE(row), GTK_ACCESSIBLE_PROPERTY_LABEL, name, -1);
 	show_row_badge(rail, row);

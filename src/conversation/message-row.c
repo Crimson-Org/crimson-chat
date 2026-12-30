@@ -19,10 +19,10 @@
 #include "lang/en.h"
 #include "media/avatars.h"
 #include "wall/tinted.h"
-#include "widgets/covered-label.h"
 #include "widgets/css-class.h"
 #include "widgets/hover-card.h"
 #include "widgets/lift.h"
+#include "widgets/marked-label.h"
 #include "widgets/menu-popover.h"
 
 /* A highlight takes half a second to fade in, and then stays for two */
@@ -462,7 +462,7 @@ static MessageRow *create_row(MessageRows *rows) {
 	row->reply = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_add_css_class(row->reply, "message-reply");
 	gtk_box_append(GTK_BOX(row->reply), row->reply_sender);
-	gtk_box_append(GTK_BOX(row->reply), create_covered_label(row->reply_text));
+	gtk_box_append(GTK_BOX(row->reply), create_marked_label(row->reply_text));
 	GtkGesture *reply_click = gtk_gesture_click_new();
 	g_signal_connect(reply_click, "released", G_CALLBACK(click_reply), row);
 	gtk_widget_add_controller(row->reply, GTK_EVENT_CONTROLLER(reply_click));
@@ -710,19 +710,6 @@ static void show_thread(MessageRow *row, CrimsonMessage *message) {
 }
 
 
-/* A name has the color of its picture, which libadwaita picks from the name's hash among its fourteen colors */
-static void color_sender(GtkWidget *label, const char *name) {
-	const guint AVATAR_COLORS = 14;
-
-	for (guint color = 1; color <= AVATAR_COLORS; color++) {
-		g_autofree char *css_class = g_strdup_printf("sender-%u", color);
-		gtk_widget_remove_css_class(label, css_class);
-	}
-	g_autofree char *css_class = g_strdup_printf("sender-%u", g_str_hash(name) % AVATAR_COLORS + 1);
-	gtk_widget_add_css_class(label, css_class);
-}
-
-
 /* A picture keeps its shape inside the largest square, so the bubble has its final size before the bytes arrive.
  * The square fits a bubble in the narrowest window */
 static void show_media(MessageRow *row, CrimsonMessage *message) {
@@ -848,7 +835,7 @@ static void show_sender_picture(MessageRow *row) {
 	gtk_widget_set_opacity(row->avatar_place, is_shown ? 1 : 0);
 	gtk_widget_set_can_target(row->avatar_place, is_shown);
 	if (is_shown && gtk_widget_get_visible(row->avatar_place))
-		show_avatar(ADW_AVATAR(row->avatar), message->sender, message->avatar);
+		show_avatar(ADW_AVATAR(row->avatar), message->sender_id, message->sender, message->avatar);
 }
 
 
@@ -1047,8 +1034,8 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Messa
 		return;
 	g_hash_table_add(rows->neighbour_rows, row);
 	show_sender_name(row);
-	color_sender(row->sender, message->sender);
-	color_sender(row->reply_sender, message->reply_sender);
+	color_by_id(row->sender, message->sender_id);
+	color_by_id(row->reply_sender, message->reply_sender_id);
 	show_run(row);
 	gtk_label_set_text(GTK_LABEL(row->reply_sender), message->reply_sender);
 	show_covered_line(GTK_LABEL(row->reply_text), message->reply_text);

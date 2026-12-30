@@ -70,7 +70,7 @@ static void pick_first(GtkSearchEntry *search, ForwardPrompt *prompt) {
 
 static GtkWidget *create_chat_row(gpointer item, gpointer data) {
 	CrimsonRoom *room = item;
-	GtkWidget *row = create_picture_row(room->name, room->avatar);
+	GtkWidget *row = create_picture_row(room);
 
 	gtk_list_box_row_set_activatable(GTK_LIST_BOX_ROW(row), TRUE);
 	return row;

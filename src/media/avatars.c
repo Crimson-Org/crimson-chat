@@ -3,6 +3,7 @@
 #include "media/media-cache.h"
 #include "media/viewer.h"
 #include "session/engine.h"
+#include "widgets/css-class.h"
 
 /* The picture of an avatar, which moves only while the pointer rests on it */
 typedef struct {
@@ -97,7 +98,27 @@ static void name_avatar(AdwAvatar *avatar, const char *name) {
 }
 
 
-void show_avatar(AdwAvatar *avatar, const char *name, const char *request) {
+/* The rule of Element, so everyone has the same color in both apps */
+static guint pick_color(const char *id, guint count) {
+	g_autofree gunichar2 *letters = g_utf8_to_utf16(id, -1, NULL, NULL, NULL);
+	guint sum = 0;
+
+	for (guint index = 0; letters && letters[index]; index++)
+		sum += letters[index];
+	return sum % count;
+}
+
+
+void color_by_id(GtkWidget *widget, const char *id) {
+	const char *const COLORS[] = {"id-green", "id-cyan", "id-magenta", "id-purple", "id-pink", "id-orange"};
+	const char *picked = id ? COLORS[pick_color(id, G_N_ELEMENTS(COLORS))] : NULL;
+
+	for (guint index = 0; index < G_N_ELEMENTS(COLORS); index++)
+		set_css_class(widget, COLORS[index], COLORS[index] == picked);
+}
+
+
+void show_avatar(AdwAvatar *avatar, const char *id, const char *name, const char *request) {
 	Face *face = g_object_get_data(G_OBJECT(avatar), "face");
 
 	if (!face)
@@ -107,7 +128,13 @@ void show_avatar(AdwAvatar *avatar, const char *name, const char *request) {
 		face->whole = picture_find_whole(request);
 	}
 	name_avatar(avatar, name);
+	color_by_id(GTK_WIDGET(avatar), id);
 	show_face(face);
+}
+
+
+void show_room_avatar(AdwAvatar *avatar, CrimsonRoom *room) {
+	show_avatar(avatar, find_color_id(room), room->name, room->avatar);
 }
 
 
@@ -131,7 +158,7 @@ GtkWidget *create_avatar_button(int size) {
 }
 
 
-void show_avatar_button(GtkWidget *button, const char *name, const char *request) {
+void show_avatar_button(GtkWidget *button, const char *id, const char *name, const char *request) {
 	GtkWidget *avatar = gtk_button_get_child(GTK_BUTTON(button));
 	gboolean has_picture = request[0] != '\0';
 	char *whole = picture_find_whole(request);
@@ -141,6 +168,7 @@ void show_avatar_button(GtkWidget *button, const char *name, const char *request
 	gtk_widget_set_can_target(button, has_picture);
 	gtk_widget_set_focusable(button, has_picture);
 	name_avatar(ADW_AVATAR(avatar), name);
+	color_by_id(avatar, id);
 	show_media_over(cache, avatar, whole, request);
 }
 

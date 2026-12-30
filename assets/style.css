@@ -1263,39 +1263,29 @@ button.section-switch:not(:checked):not(:hover) {
 	margin: 5px;
 }
 
-/* Name colors come last, so they win over the accent color of names. They follow libadwaita's fourteen avatar colors,
- * so a name has the color of its picture. A quote inside one's own tinted bubble keeps the accent color, which no name
- * color reads well on */
-.sender-1 { color: #1c71d8; }
-.sender-2 { color: #0e7c86; }
-.sender-3 { color: #26a269; }
-.sender-4 { color: #3a7d28; }
-.sender-5 { color: #946c00; }
-.sender-6 { color: #b35d00; }
-.sender-7 { color: #c64600; }
-.sender-8 { color: #c01c28; }
-.sender-9 { color: #b5267e; }
-.sender-10 { color: #9141ac; }
-.sender-11 { color: #613583; }
-.sender-12 { color: #8a6d4a; }
-.sender-13 { color: #865e3c; }
-.sender-14 { color: #3d3846; }
+/* The six colors of Element for people, chats and spaces, each a letter on a fill, so everyone looks alike in both apps. A
+ * name has the color of the letter, and these come last, so they win over the accent color of names. A quote inside one's
+ * own tinted bubble keeps the accent color, which no name color reads well on */
+.id-green { color: #005f00; --id-fill: #e0f8d9; }
+.id-cyan { color: #00548c; --id-fill: #e3f5f8; }
+.id-magenta { color: #822198; --id-fill: #faeefb; }
+.id-purple { color: #5d26cd; --id-fill: #f1efff; }
+.id-pink { color: #9f0850; --id-fill: #ffecf0; }
+.id-orange { color: #9b2200; --id-fill: #ffefe4; }
 
 @media (prefers-color-scheme: dark) {
-	.sender-1 { color: #78aeed; }
-	.sender-2 { color: #7ad9f1; }
-	.sender-3 { color: #8de6b1; }
-	.sender-4 { color: #b5e98a; }
-	.sender-5 { color: #f8e45c; }
-	.sender-6 { color: #ffcb62; }
-	.sender-7 { color: #ffa95a; }
-	.sender-8 { color: #f78773; }
-	.sender-9 { color: #e973ab; }
-	.sender-10 { color: #dc8add; }
-	.sender-11 { color: #a99bf0; }
-	.sender-12 { color: #e3cf9c; }
-	.sender-13 { color: #cdab8f; }
-	.sender-14 { color: #deddda; }
+	.id-green { color: #56c02c; --id-fill: #002600; }
+	.id-cyan { color: #21bacd; --id-fill: #001b4e; }
+	.id-magenta { color: #d991de; --id-fill: #37004e; }
+	.id-purple { color: #ad9cfe; --id-fill: #22006a; }
+	.id-pink { color: #fe84a2; --id-fill: #450018; }
+	.id-orange { color: #f6913d; --id-fill: #470000; }
+}
+
+.id-green > avatar:not(.image), .id-cyan > avatar:not(.image), .id-magenta > avatar:not(.image),
+.id-purple > avatar:not(.image), .id-pink > avatar:not(.image), .id-orange > avatar:not(.image) {
+	background-image: linear-gradient(color-mix(in srgb, currentColor 30%, var(--id-fill)), color-mix(in srgb, currentColor 8%, var(--id-fill)));
+	color: inherit;
 }
 
 .message-bubble.own .message-reply-sender {

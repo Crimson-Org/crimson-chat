@@ -5,9 +5,9 @@
 #include "lang/en.h"
 #include "media/avatars.h"
 #include "rooms/chat-list.h"
-#include "widgets/covered-label.h"
 #include "widgets/css-class.h"
 #include "widgets/list-top.h"
+#include "widgets/marked-label.h"
 #include "widgets/menu-popover.h"
 #include "widgets/send-state.h"
 
@@ -183,7 +183,7 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	gtk_widget_set_valign(lines, GTK_ALIGN_CENTER);
 	gtk_box_append(GTK_BOX(top), GTK_WIDGET(row->name));
 	gtk_box_append(GTK_BOX(top), row->moment);
-	gtk_box_append(GTK_BOX(bottom), create_covered_label(GTK_WIDGET(row->preview)));
+	gtk_box_append(GTK_BOX(bottom), create_marked_label(GTK_WIDGET(row->preview)));
 	gtk_box_append(GTK_BOX(bottom), row->pin);
 	gtk_box_append(GTK_BOX(bottom), GTK_WIDGET(row->badge));
 	gtk_box_append(GTK_BOX(lines), top);
@@ -315,7 +315,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, ChatL
 
 	g_hash_table_add(list->rows, row);
 	show_opacity(list, gtk_list_item_get_child(item), gtk_list_item_get_position(item));
-	show_avatar(row->avatar, room->name, room->avatar);
+	show_room_avatar(row->avatar, room);
 	gtk_label_set_text(row->name, room->name);
 	set_css_class(GTK_WIDGET(row->name), "accent", is_you);
 	show_row_state(list, row);

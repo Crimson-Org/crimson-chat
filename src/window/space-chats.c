@@ -28,7 +28,7 @@ static void toggle_chat(GtkCheckButton *check, SpaceChats *chats) {
 
 static GtkWidget *create_row(gpointer item, gpointer data) {
 	CrimsonRoom *room = item;
-	GtkWidget *row = create_picture_row(room->name, room->avatar);
+	GtkWidget *row = create_picture_row(room);
 	GtkWidget *check = gtk_check_button_new();
 
 	gtk_check_button_set_active(GTK_CHECK_BUTTON(check), room->is_in_space);

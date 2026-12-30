@@ -307,7 +307,7 @@ static void show_kind(ChatInfo *info) {
 
 
 static void show_room_identity(ChatInfo *info) {
-	show_identity(info->editor, info->room->name, info->room->topic, info->room->avatar);
+	show_identity(info->editor, find_color_id(info->room), info->room->name, info->room->topic, info->room->avatar);
 }
 
 
