@@ -233,7 +233,7 @@ async fn send_draft(timeline: &Timeline, draft: Option<ComposerDraft>, slot: Slo
 	if let Some(event_id) = target {
 		let item = timeline.item_by_event_id(&event_id).await;
 		event["target"] = match &item {
-			Some(item) => describe_event(item, timeline.room().own_user_id(), false),
+			Some(item) => describe_event(item, timeline.room().own_user_id(), false, None),
 			None => json!({"kind": "message", "event-id": event_id.as_str()}),
 		};
 		missing = item.is_none().then_some(MissingTarget { event_id, open });

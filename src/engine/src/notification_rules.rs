@@ -16,8 +16,9 @@ use matrix_sdk::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
+use tokio::sync::watch;
 
-use crate::{events::EventSink, room_names::describe_name, texts::gettext};
+use crate::{events::EventSink, room_names::describe_name, shown_rows::Shown, texts::gettext};
 
 #[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "kebab-case")]
@@ -114,10 +115,16 @@ async fn describe_rules(client: &Client, settings: &NotificationSettings) -> ser
 	})
 }
 
-/// Sends the rules now and after each change, also one made on another device
-pub async fn follow_rules(client: Client, settings: NotificationSettings, events: EventSink) {
+/// Sends the rules now and after each change, also one made on another device, and tells the open chat which words to mark
+pub async fn follow_rules(client: Client, settings: NotificationSettings, shown: watch::Sender<Shown>, events: EventSink) {
 	let mut changes = settings.subscribe_to_changes();
 	loop {
+		let keywords: Vec<String> = settings.enabled_keywords().await.into_iter().collect();
+		shown.send_if_modified(|shown| {
+			let is_new = shown.keywords != keywords;
+			shown.keywords = keywords;
+			is_new
+		});
 		events.send(describe_rules(&client, &settings).await);
 		if changes.recv().await.is_err_and(|error| matches!(error, tokio::sync::broadcast::error::RecvError::Closed)) {
 			return;

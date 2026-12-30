@@ -6,6 +6,7 @@
 #define HIDDEN_ALPHA 1
 #define PILL_ALPHA 1
 #define LINE_ALPHA 2
+#define NAME_ALPHA 3
 /* How far a pill reaches past its words, in pixels */
 #define PILL_PADDING 4
 
@@ -22,6 +23,7 @@ typedef enum {
 	MARK_COVER,
 	MARK_PILL,
 	MARK_LINE,
+	MARK_NAME,
 } MarkKind;
 
 typedef struct {
@@ -39,10 +41,15 @@ static MarkKind read_kind(const PangoAttribute *attribute) {
 		return ((const PangoAttrInt *)attribute)->value == HIDDEN_ALPHA ? MARK_COVER : MARK_NONE;
 	case PANGO_ATTR_BACKGROUND_ALPHA:
 		value = ((const PangoAttrInt *)attribute)->value;
-		return value == PILL_ALPHA ? MARK_PILL : value == LINE_ALPHA ? MARK_LINE : MARK_NONE;
+		return value == PILL_ALPHA ? MARK_PILL : value == LINE_ALPHA ? MARK_LINE : value == NAME_ALPHA ? MARK_NAME : MARK_NONE;
 	default:
 		return MARK_NONE;
 	}
+}
+
+
+static gboolean is_pill(MarkKind kind) {
+	return kind == MARK_PILL || kind == MARK_NAME;
 }
 
 
@@ -50,7 +57,7 @@ static MarkKind read_kind(const PangoAttribute *attribute) {
  * reaches past its words */
 static graphene_rect_t find_area(GtkLabel *label, PangoLayoutIter *run, MarkKind kind) {
 	const int GAP = 1, LINE_DROP = 2, LINE_HEIGHT = 1;
-	int padding = kind == MARK_PILL ? PILL_PADDING : 0;
+	int padding = is_pill(kind) ? PILL_PADDING : 0;
 	PangoRectangle words, line;
 	int x, y;
 
@@ -67,7 +74,8 @@ static graphene_rect_t find_area(GtkLabel *label, PangoLayoutIter *run, MarkKind
 }
 
 
-/* A cover has the colour of the words around it, which shows on every bubble, and a link its own */
+/* A cover has the colour of the words around it, which shows on every bubble, a link its own, and what names the user that of
+ * the frame */
 static Mark read_mark(GtkLabel *label, PangoLayoutIter *run) {
 	PangoLayoutRun *words = pango_layout_iter_get_run_readonly(run);
 	Mark mark = {MARK_NONE};
@@ -78,8 +86,9 @@ static Mark read_mark(GtkLabel *label, PangoLayoutIter *run) {
 	if (mark.kind == MARK_NONE)
 		return mark;
 	mark.area = find_area(label, run, mark.kind);
-	gtk_widget_get_color(GTK_WIDGET(label), &mark.color);
-	for (GSList *item = words->item->analysis.extra_attrs; item && mark.kind != MARK_COVER; item = item->next) {
+	gtk_widget_get_color(mark.kind == MARK_NAME ? gtk_widget_get_parent(GTK_WIDGET(label)) : GTK_WIDGET(label), &mark.color);
+	for (GSList *item = words->item->analysis.extra_attrs; item && (mark.kind == MARK_PILL || mark.kind == MARK_LINE);
+		item = item->next) {
 		const PangoAttribute *attribute = item->data;
 		if (attribute->klass->type == PANGO_ATTR_FOREGROUND) {
 			const PangoColor *color = &((const PangoAttrColor *)attribute)->color;
@@ -96,7 +105,7 @@ static void part_pills(Mark *left, Mark *right) {
 	const float GAP = 2;
 	float overlap = left->area.origin.x + left->area.size.width + GAP - right->area.origin.x;
 
-	if (left->kind != MARK_PILL || right->kind != MARK_PILL || left->area.origin.y != right->area.origin.y || overlap <= 0)
+	if (!is_pill(left->kind) || !is_pill(right->kind) || left->area.origin.y != right->area.origin.y || overlap <= 0)
 		return;
 	left->area.size.width -= overlap / 2;
 	right->area.size.width -= overlap / 2;
@@ -105,15 +114,15 @@ static void part_pills(Mark *left, Mark *right) {
 
 
 static void draw_mark(GtkSnapshot *snapshot, const Mark *mark) {
-	const float STRENGTHS[] = {[MARK_COVER] = 0.25f, [MARK_PILL] = 0.2f, [MARK_LINE] = 0.6f};
-	const float ROUNDINGS[] = {[MARK_COVER] = 4, [MARK_PILL] = mark->area.size.height / 2, [MARK_LINE] = 0};
+	const float STRENGTHS[] = {[MARK_COVER] = 0.25f, [MARK_PILL] = 0.2f, [MARK_LINE] = 0.6f, [MARK_NAME] = 1};
 	GdkRGBA color = mark->color;
 	GskRoundedRect shape;
 
 	if (mark->kind == MARK_NONE)
 		return;
 	color.alpha *= STRENGTHS[mark->kind];
-	gsk_rounded_rect_init_from_rect(&shape, &mark->area, ROUNDINGS[mark->kind]);
+	gsk_rounded_rect_init_from_rect(&shape, &mark->area,
+		is_pill(mark->kind) ? mark->area.size.height / 2 : mark->kind == MARK_COVER ? 4 : 0);
 	gtk_snapshot_push_rounded_clip(snapshot, &shape);
 	gtk_snapshot_append_color(snapshot, &color, &mark->area);
 	gtk_snapshot_pop(snapshot);
@@ -181,7 +190,7 @@ gboolean add_pill_room(PangoAttrList *attributes, GtkLabel *label) {
 
 	for (GSList *item = all; item; item = item->next) {
 		const PangoAttribute *mark = item->data;
-		if (read_kind(mark) != MARK_PILL)
+		if (!is_pill(read_kind(mark)))
 			continue;
 		const char *start = words + mark->start_index, *end = words + mark->end_index;
 		if (start > words)
@@ -192,6 +201,11 @@ gboolean add_pill_room(PangoAttrList *attributes, GtkLabel *label) {
 	}
 	g_slist_free_full(all, (GDestroyNotify)pango_attribute_destroy);
 	return has_pill;
+}
+
+
+gboolean names_user(const char *markup) {
+	return strstr(markup, "bgalpha=\"" G_STRINGIFY(NAME_ALPHA) "\"") != NULL;
 }
 
 

@@ -147,7 +147,7 @@ impl Files {
 				.filter_map(|item| item.as_event())
 				.filter(|item| item.event_id().is_some())
 				.filter_map(|item| {
-					let mut file = describe_event(item, room.own_user_id(), true);
+					let mut file = describe_event(item, room.own_user_id(), true, None);
 					file["thread-id"] = json!(item.content().thread_root().map(|id| id.to_string()).unwrap_or_default());
 					file.get("media-file").is_some().then_some(file)
 				})

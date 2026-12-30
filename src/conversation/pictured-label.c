@@ -1,5 +1,6 @@
 #include "conversation/labels.h"
 #include "conversation/pictured-label.h"
+#include "widgets/css-class.h"
 #include "widgets/marked-label.h"
 
 #define PICTURE_MARK "\uFFFC"
@@ -171,6 +172,7 @@ void show_pictured_markup(GtkWidget *frame, const char *markup, GVariant *pictur
 	layout->ascent = layout->descent = 0;
 	/* A hyphen where a long word or link breaks would look like one that the sender wrote */
 	g_autofree char *whole = g_strdup_printf("<span insert_hyphens=\"false\">%s</span>", markup);
+	set_css_class(frame, "names-user", names_user(markup));
 	gtk_label_set_attributes(GTK_LABEL(label), NULL);
 	gtk_label_set_markup(GTK_LABEL(label), whole);
 	gtk_label_set_wrap_mode(GTK_LABEL(label),

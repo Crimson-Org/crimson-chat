@@ -3,15 +3,16 @@
 //! each cell of a table are blocks of their own, and all that stands between those is lines of one text, so people can select across it.
 
 use glib::markup_escape_text;
-use linkify::{LinkFinder, LinkKind};
 use ruma_html::{
 	Children, Html, NodeData, NodeRef, SanitizerConfig,
 	matrix::{AnchorUri, ImageData, MatrixElement},
 };
 
 use crate::{
+	addresses::find_addresses,
 	emphasis::{self, is_edge, place_signs},
 	formatting::{escape, find_ticks, write_code, write_target},
+	mentions::Mentions,
 	tables::{write_cell, write_lines},
 	texts::{gettext, gettext_f},
 };
@@ -19,7 +20,7 @@ use crate::{
 /// Hides the words with an alpha that no others have, by which the app finds where to draw the cover
 const COVER: [&str; 2] = ["<span fgalpha=\"1\">", LINK_END];
 
-const LINK_END: &str = "</span></a>";
+pub const LINK_END: &str = "</span></a>";
 
 /// Stands on both sides of what a line of text hides, and shows nothing where no cover is drawn
 const COVER_MARK: char = '\u{2063}';
@@ -192,13 +193,13 @@ impl Writer {
 		if self.is_in_link || self.is_in_code || !self.is_markup() {
 			return self.push_escaped(text);
 		}
-		for span in LinkFinder::new().spans(text) {
-			match span.kind() {
-				Some(LinkKind::Url) if is_web(span.as_str()) => self.write_link(span.as_str(), span.as_str()),
-				Some(LinkKind::Email) => self.write_link(&format!("mailto:{}", span.as_str()), span.as_str()),
-				_ => self.write_words(span.as_str()),
-			}
+		let mut written = 0;
+		for address in find_addresses(text).into_iter().filter(|address| address.is_mail || is_web(&address.target)) {
+			self.write_words(&text[written..address.place.start]);
+			written = address.place.end;
+			self.write_link(&address.target, &text[address.place]);
 		}
+		self.write_words(&text[written..]);
 	}
 
 	/// Text whose own line breaks count, as in plain messages and code
@@ -666,7 +667,7 @@ fn is_matrix(address: &str) -> bool {
 
 /// The start of a link. The alpha of a background without a color shows nothing, but by it the app finds where to draw a pill
 /// around a person or a chat, and a line under any other link
-fn open_link(address: &str) -> String {
+pub fn open_link(address: &str) -> String {
 	let alpha = if is_matrix(address) { 1 } else { 2 };
 
 	format!("<a href=\"{}\"><span bgalpha=\"{alpha}\">", markup_escape_text(address))
@@ -735,6 +736,13 @@ impl Markup {
 		match self.shown.as_slice() {
 			[block] if block.kind == Kind::Text && is_lone(block) => block.pictures.len(),
 			_ => 0,
+		}
+	}
+
+	/// Code stays as it is
+	pub fn mark_mentions(&mut self, mentions: &Mentions) {
+		for block in self.shown.iter_mut().chain(&mut self.revealed).filter(|block| block.kind != Kind::Code) {
+			block.markup = mentions.mark(&block.markup);
 		}
 	}
 

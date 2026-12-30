@@ -17,6 +17,7 @@ matrix-sdk-ui = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync"] }
 futures-util = "0.3"
 linkify = "0.10"
+psl = "2"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 unicode-normalization = "0.1"
 ruma-html = { version = "0.10", features = ["matrix"] }

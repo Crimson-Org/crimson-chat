@@ -22,8 +22,10 @@ use crate::{
 	events::EventSink,
 	hiding,
 	links::LinkPreviews,
+	mentions::Mentions,
+	people::name_person,
 	picture_rules::{PictureConfig, PictureRules, Waiting, hide_pictures},
-	rooms::describe_profile_name,
+	rooms::{describe_profile_name, find_other},
 	seen::{Seen, find_seen, tell_seen},
 	threads::{self, ReplyCounts, ShownThreads},
 	timeline::{
@@ -66,6 +68,8 @@ pub enum Opening {
 pub struct Shown {
 	pub changes: HashSet<ChangeKind>,
 	pub links: LinkPreviews,
+	/// Words that the user is told about in any chat
+	pub keywords: Vec<String>,
 	/// Pictures of those who read a message show under it, in place of a mark in the user's own
 	pub names_readers: bool,
 }
@@ -122,7 +126,10 @@ struct ShownRows {
 	/// Heads the thread until the thread itself has loaded up to it
 	head: Option<Arc<TimelineItem>>,
 	own_user: OwnedUserId,
+	own_name: String,
 	changes: HashSet<ChangeKind>,
+	/// Words that the user is told about in any chat
+	keywords: Vec<String>,
 	names_readers: bool,
 	previews_links: bool,
 	shows_gifs: bool,
@@ -151,12 +158,23 @@ impl ShownRows {
 	/// Follows the user's choices, and whether the chat is encrypted, which may change while it is open
 	fn choose(&mut self, choices: &Shown, pictures: &Arc<PictureRules>, timeline: &Timeline) {
 		self.changes = choices.changes.clone();
+		self.keywords = choices.keywords.clone();
 		self.names_readers = choices.names_readers;
 		self.previews_links = choices.links.show_in(timeline.room());
 		self.shows_gifs = choices.links.shows_gifs;
 		self.shows_maps = choices.links.shows_maps;
 		self.pictures = pictures.clone();
 		self.hides_in_chat = pictures.hides_in(self.own_pictures, hiding::is_private(timeline.room()));
+	}
+
+	/// What singles the user out here, where other apps may write their name without a link
+	fn list_mentions(&self) -> Mentions {
+		const EVERYONE: &str = "@room";
+		let addresses = [self.own_user.matrix_to_uri().to_string(), self.own_user.matrix_uri(false).to_string(),
+			self.own_user.matrix_uri(true).to_string()];
+		let names = [EVERYONE, self.own_name.as_str(), self.own_user.localpart()].map(str::to_owned);
+
+		Mentions::new(&addresses, &[&names, self.keywords.as_slice()].concat())
 	}
 
 	fn find_waiting(&self, item: &TimelineItem) -> Waiting {
@@ -434,7 +452,7 @@ impl ShownRows {
 	/// The row of a message stays as it is when nothing that it shows changed, such as when someone read it
 	fn keep_rows(&mut self, rows: &[Row]) {
 		let items: HashMap<&str, &Arc<TimelineItem>> = rows.iter().map(|row| (row.id.as_str(), &row.item)).collect();
-		let describe = |item: &TimelineItem| describe_item(item, &self.own_user, false);
+		let describe = |item: &TimelineItem| describe_item(item, &self.own_user, false, None);
 
 		for row in &mut self.sent {
 			let Some(item) = items.get(row.id.as_str()).filter(|item| !Arc::ptr_eq(item, &row.item)) else { continue };
@@ -499,12 +517,15 @@ fn send_rows(shown: &mut ShownRows, rows: Vec<Row>, timeline: &Arc<Timeline>, op
 		shown.threads.reach(oldest.timestamp());
 	}
 	shown.keep_rows(&rows);
+	// Everything in a direct chat is for the user, so nothing there stands out
+	let mentions = find_other(timeline.room()).is_none().then(|| shown.list_mentions());
 	let splices: Vec<Value> = compare(&shown.sent, &rows)
 		.iter()
 		.map(|splice| {
 			shown.name_threads(&splice.added);
 			let added = splice.added.iter().map(|row| {
-				let mut value = describe_item(&row.item, &shown.own_user, row.is_read);
+				let is_mention = row.item.as_event().is_some_and(|event| event.is_highlighted());
+				let mut value = describe_item(&row.item, &shown.own_user, row.is_read, mentions.as_ref().filter(|_| is_mention));
 				fetch_missing_reply(timeline, &row.item, events);
 				value["id"] = json!(row.id);
 				value["more-changes"] = json!(row.more as i64);
@@ -550,6 +571,7 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 	const MOST_PAGES: usize = 8;
 	let (items, stream) = timeline.subscribe().await;
 	let own_user = timeline.room().own_user_id().to_owned();
+	let (_, own_name) = name_person(timeline.room(), Some(own_user.clone())).await;
 	let mut pictures = hiding::follow_rules();
 	let mut replies = threads::follow_counts();
 	let (deleted, mut deletions) = Deletions::follow(timeline.room());
@@ -558,7 +580,7 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 		Opening::Whole(Some(newest)) => find_newest_read(newest).await,
 		_ => None,
 	};
-	let mut shown = ShownRows { items, head: None, own_user, changes: HashSet::new(), names_readers: false,
+	let mut shown = ShownRows { items, head: None, own_user, own_name, changes: HashSet::new(), keywords: Vec::new(), names_readers: false,
 		previews_links: false, shows_gifs: false, shows_maps: false, pictures: Arc::default(), own_pictures,
 		hides_in_chat: true, names: HashMap::new(), open_runs: HashSet::new(), sent: Vec::new(), read_below, deleted,
 		threads, replies: replies.borrow_and_update().clone(), loaded_replies: None, seen: watch::Sender::default() };

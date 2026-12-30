@@ -321,14 +321,13 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	filter: drop-shadow(var(--message-shadow));
 }
 
-/* A message that names the user stands out by its edge */
-.message-bubble.mentioned {
-	box-shadow: inset 3px 0 var(--accent-bg-color), var(--message-shadow);
+/* The app reads this color, which shows on no text, for the pill around the user's name */
+.names-user {
+	color: alpha(var(--accent-bg-color), 0.45);
 }
 
-/* The edge ends where the tail begins, which covers the rest and a pixel more, so none shows through at any scale */
-.message-bubble.mentioned + .message-tail {
-	box-shadow: 4px 0 var(--bubble-other);
+.names-user > label {
+	color: var(--window-fg-color);
 }
 
 .avatar-button {
@@ -579,7 +578,7 @@ wall.own-look .bare .message-reaction.own {
 	padding: 2px 8px;
 	border-left: 3px solid var(--accent-color);
 	border-radius: 4px;
-	background: color-mix(in srgb, var(--accent-bg-color) 8%, transparent);
+	background: color-mix(in srgb, var(--accent-bg-color) 16%, transparent);
 }
 
 /* A quote inside the text, with as much room above it as below */

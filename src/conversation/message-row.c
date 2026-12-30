@@ -1089,7 +1089,6 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Messa
 	set_css_class(row->box, "reached", g_strcmp0(message->event_id, rows->glowing) == 0);
 	show_selected_row(row);
 	set_css_class(row->line, "bare", is_bare(message));
-	set_css_class(row->bubble, "mentioned", message->is_mention && !message->is_own);
 	show_media(row, message);
 	show_upload_state(row, message);
 	show_place_card(row->place, message);

@@ -51,6 +51,7 @@ use crate::{
 	gifs::is_gif,
 	media::{describe_avatar, describe_emoji, describe_web_picture, find_caption},
 	markup::{self, Block, Kind, Markup},
+	mentions::Mentions,
 	packs::follow_packs,
 	pinned::{follow_pinned, load_message},
 	polls::{copy_poll, describe_poll},
@@ -617,7 +618,8 @@ pub fn find_upload(item: &EventTimelineItem) -> Option<Upload> {
 	crate::media::find_waiting_size(item.content()).map(|size| Upload { sent: 0, total: size })
 }
 
-pub fn describe_event(item: &EventTimelineItem, own_user: &UserId, is_read: bool) -> Value {
+/// A message that singles the user out comes with what does so in it
+pub fn describe_event(item: &EventTimelineItem, own_user: &UserId, is_read: bool, mentions: Option<&Mentions>) -> Value {
 	let sender = describe_profile_name(item.sender_profile(), item.sender().localpart());
 	// After a passing failure, such as a lost connection, the message goes out by itself
 	let is_sending = matches!(item.send_state(),
@@ -644,6 +646,9 @@ pub fn describe_event(item: &EventTimelineItem, own_user: &UserId, is_read: bool
 		written.markup = markup::from_plain(&state);
 		fields
 	});
+	if let Some(mentions) = mentions {
+		written.markup.mark_mentions(mentions);
+	}
 	let is_edited = item.content().as_message().is_some_and(|message| message.is_edited())
 		|| item.content().as_poll().is_some_and(PollState::is_edit);
 	let reply_id = item.content().in_reply_to().map(|reply| reply.event_id.to_string()).unwrap_or_default();
@@ -674,7 +679,7 @@ pub fn describe_event(item: &EventTimelineItem, own_user: &UserId, is_read: bool
 		"avatar": describe_avatar(find_sender_avatar(item)),
 		"is-emoji-only": item.contains_only_emojis() || lone_emoji > 0,
 		"is-single-emoji": is_single_emoji(item) || (lone_emoji == 1 && media.is_none()),
-		"is-mention": item.is_highlighted(),
+		"is-mention": mentions.is_some(),
 		"time": time,
 		"is-sticker": item.content().is_sticker(),
 		"is-own": item.is_own(),
@@ -726,9 +731,9 @@ pub fn fetch_missing_reply(timeline: &Arc<Timeline>, item: &TimelineItem, events
 	});
 }
 
-pub fn describe_item(item: &TimelineItem, own_user: &UserId, is_read: bool) -> Value {
+pub fn describe_item(item: &TimelineItem, own_user: &UserId, is_read: bool, mentions: Option<&Mentions>) -> Value {
 	let mut value = match item.kind() {
-		TimelineItemKind::Event(event) => describe_event(event, own_user, is_read),
+		TimelineItemKind::Event(event) => describe_event(event, own_user, is_read, mentions),
 		TimelineItemKind::Virtual(VirtualTimelineItem::DateDivider(time)) => {
 			json!({"kind": "day", "time": describe_time(*time)})
 		}

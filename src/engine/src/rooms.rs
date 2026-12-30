@@ -318,7 +318,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"is-read": is_own && is_latest_read(room).await.unwrap_or_default(),
 		"time": time.map_or(0, crate::timeline::describe_time),
 		"unread": room.num_unread_messages() as i64,
-		"mentions": room.num_unread_mentions() as i64,
+		"mentions": if is_direct { 0 } else { room.num_unread_mentions() as i64 },
 		"is-direct": is_direct,
 		"is-saved": is_saved,
 		"other": find_other(room).filter(|_| is_direct).map(|person| person.to_string()).unwrap_or_default(),

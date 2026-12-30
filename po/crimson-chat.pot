@@ -3324,12 +3324,16 @@ msgid "Crimson Chat"
 msgstr ""
 
 #: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
+msgid "Chat"
+msgstr ""
+
+#: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
 #: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml
 msgid "Chat with friends and communities on Matrix"
 msgstr ""
 
 #: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
-msgid "matrix;chat;messenger;element;"
+msgid "matrix;messenger;element;"
 msgstr ""
 
 #: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml

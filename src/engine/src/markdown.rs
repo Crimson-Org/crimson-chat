@@ -4,10 +4,10 @@
 
 use std::ops::Range;
 
-use linkify::{LinkFinder, LinkKind};
 use pulldown_cmark::{CodeBlockKind, CowStr, Event, Options, Parser, Tag, TagEnd, html::push_html};
 
 use crate::{
+	addresses::find_addresses,
 	emphasis::Style,
 	formatting::split_mark,
 	quotes::QuoteReader,
@@ -102,9 +102,8 @@ impl Source {
 	fn push_words(&mut self, words: &str, place: usize) {
 		let mut row = 0..0;
 		// A sign in the address of a web page is a part of it, unless it is at the end
-		let mut finder = LinkFinder::new();
-		let mut links = finder.kinds(&[LinkKind::Url]).links(words)
-			.map(|link| link.start()..link.start() + link.as_str().trim_end_matches(['*', '_', '~']).len())
+		let mut links = find_addresses(words).into_iter().filter(|address| !address.is_mail)
+			.map(|address| address.place.start..words[..address.place.end].trim_end_matches(['*', '_', '~']).len())
 			.peekable();
 
 		for (index, letter) in words.char_indices() {

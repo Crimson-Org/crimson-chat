@@ -9,6 +9,7 @@
 mod activity;
 mod access;
 mod account;
+mod addresses;
 mod animation;
 mod arrange;
 mod arrivals;
@@ -44,6 +45,7 @@ mod markdown;
 mod markup;
 mod members;
 mod membership;
+mod mentions;
 mod notification_rules;
 mod notifications;
 mod patience;
@@ -1283,7 +1285,7 @@ impl Worker {
 			tokio::spawn(people::follow_blocked(client.clone(), self.events.clone())),
 			tokio::spawn(suspension::follow_suspension(client.clone(), self.events.clone())),
 			tokio::spawn(hiding::follow_account(client.clone(), self.events.clone())),
-			tokio::spawn(notification_rules::follow_rules(client.clone(), rules.clone(), self.events.clone())),
+			tokio::spawn(notification_rules::follow_rules(client.clone(), rules.clone(), self.shown.clone(), self.events.clone())),
 			tokio::spawn(badges::follow_badges(client.clone(), rules.clone(), room_filter.subscribe(), self.events.clone())),
 			tokio::spawn(notifications::mark_start(client.clone(), sync.room_list_service(), notified.clone())),
 			tokio::spawn(membership::follow_membership(client.clone(), self.events.clone())),
