@@ -8,7 +8,7 @@ use matrix_sdk::{
 };
 use serde_json::json;
 
-use crate::{events::EventSink, saved, sending::find_block, texts::gettext};
+use crate::{access::explain_link, directory::known_room, events::EventSink, saved, sending::find_block, texts::gettext};
 
 /// The servers know a chat that the user is not in, and none means the user's own. The message is one in the chat
 async fn find_link(client: &Client, id: &str, via: Vec<OwnedServerName>, message: Option<OwnedEventId>)
@@ -31,12 +31,24 @@ async fn find_link(client: &Client, id: &str, via: Vec<OwnedServerName>, message
 	Some(link.to_string())
 }
 
-/// Answers with a "message-link" event
-pub async fn copy_link(client: Client, id: String, via: Vec<OwnedServerName>, event_id: String, events: EventSink) {
-	match find_link(&client, &id, via, EventId::parse(&event_id).ok()).await {
-		Some(link) => events.send(json!({"event": "message-link", "link": link})),
+/// Answers with a "message-link" event, whose message tells that the link is copied
+fn send_link(link: Option<String>, message: Option<String>, events: &EventSink) {
+	let message = message.unwrap_or_else(|| gettext("Link copied"));
+	match link {
+		Some(link) => events.send(json!({"event": "message-link", "link": link, "message": message})),
 		None => events.notice(gettext("The link could not be created.")),
 	}
+}
+
+pub async fn copy_link(client: Client, id: String, via: Vec<OwnedServerName>, event_id: String, events: EventSink) {
+	let room = known_room(&client, &id).filter(|_| event_id.is_empty()).and_then(|room| client.get_room(&room));
+	let message = room.and_then(|room| explain_link(&room));
+	send_link(find_link(&client, &id, via, EventId::parse(&event_id).ok()).await, message, &events);
+}
+
+/// The device only hears later that the chat now lets everyone in, so nothing here asks it who can join
+pub async fn copy_open_link(room: &Room, events: &EventSink) {
+	send_link(find_link(&room.client(), room.room_id().as_str(), Vec::new(), None).await, None, events);
 }
 
 /// What a chat is called to everyone, where the app names one without a name in the user's own language

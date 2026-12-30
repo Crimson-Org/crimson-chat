@@ -692,7 +692,6 @@
 #define TEXT_PINNED_MESSAGES _("Pinned message %u of %u")
 #define TEXT_COPY_LINK _("Copy Link")
 #define TEXT_MESSAGE_GONE _("This message could not be shown.\nIt may be deleted, or you may be offline.")
-#define TEXT_LINK_COPIED _("Link copied")
 #define TEXT_SEND_AGAIN _("Send Again")
 #define TEXT_TRY_AGAIN _("Try Again")
 #define TEXT_MORE_EMOJI _("More Emoji")

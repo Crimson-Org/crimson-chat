@@ -1867,9 +1867,9 @@ void show_verification(Window *window) {
 }
 
 
-void copy_message_link(Window *window, const char *link) {
+void copy_message_link(Window *window, const char *link, const char *message) {
 	gdk_clipboard_set_text(gtk_widget_get_clipboard(GTK_WIDGET(window->window)), link);
-	show_toast(window, TEXT_LINK_COPIED);
+	show_toast(window, message);
 }
 
 

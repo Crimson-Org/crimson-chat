@@ -238,8 +238,8 @@ typedef struct {
 	void (*verification_changed)(Session *session, gpointer data);
 	/* A page of the account on its server should open */
 	void (*open_page)(Session *session, const char *uri, gpointer data);
-	/* The link to a message arrived, as link_message asked */
-	void (*message_link)(Session *session, const char *link, gpointer data);
+	/* The link that ask_for_link, let_in_by_link or link_message asked for arrived, with what to say once it is copied */
+	void (*message_link)(Session *session, const char *link, const char *message, gpointer data);
 	/* What notifies changed, here or on another device */
 	void (*notifications_changed)(Session *session, gpointer data);
 	/* The bytes of a media request arrived, or NULL bytes when it could not load */

@@ -16,6 +16,7 @@ use matrix_sdk::{
 				power_levels::RoomPowerLevels,
 			},
 		},
+		room::RestrictedSummary,
 	},
 };
 use serde::{Deserialize, Serialize};
@@ -28,7 +29,7 @@ use crate::{
 	rooms::send_membership_failure,
 	share,
 	spaces::find_spaces,
-	texts::gettext,
+	texts::{gettext, gettext_f},
 	upgrade,
 };
 
@@ -72,6 +73,26 @@ pub fn takes_links(room: &Room) -> bool {
 	read_entry(room.join_rule()) != Entry::Invited
 }
 
+/// The spaces whose members the chat lets in, as far as this device knows them
+fn list_entry_spaces(room: &Room, rule: Restricted) -> Vec<Room> {
+	RestrictedSummary::from(rule).allowed_room_ids.iter().filter_map(|space| room.client().get_room(space)).collect()
+}
+
+fn name_spaces(spaces: &[Room]) -> String {
+	spaces.iter().map(name_room).collect::<Vec<_>>().join(", ")
+}
+
+/// Who can join with a link to the chat, when that is not everyone who gets the link
+pub fn explain_link(room: &Room) -> Option<String> {
+	let Some(JoinRule::Restricted(rule)) = room.join_rule() else { return None };
+	let spaces = name_spaces(&list_entry_spaces(room, rule));
+
+	Some(match spaces.is_empty() {
+		true => gettext("Link copied.\nOnly people in its space can join with it."),
+		false => gettext_f("Link copied.\nOnly people in {space} can join with it.", &[("space", &spaces)]),
+	})
+}
+
 fn write_rule(entry: Entry, spaces: Vec<OwnedRoomId>) -> JoinRule {
 	match entry {
 		Entry::Invited => JoinRule::Invite,
@@ -113,12 +134,16 @@ async fn describe_access(room: &Room) -> Value {
 	let can_change = |kind: StateEventType| can(&|levels| levels.user_can_send_state(own, kind.clone()));
 	let entry = read_entry(room.join_rule());
 	let rules = room.clone_info().room_version_rules_or_default().authorization;
-	let spaces: Vec<String> = find_spaces(room).await.iter().map(name_room).collect();
+	let holders = find_spaces(room).await;
+	let spaces = match room.join_rule() {
+		Some(JoinRule::Restricted(rule) | JoinRule::KnockRestricted(rule)) => list_entry_spaces(room, rule),
+		_ => holders.clone(),
+	};
 	// An old chat cannot take requests or let a space in
 	let entries = list_choices(entry, [
 		(Entry::Invited, true),
 		(Entry::Asking, rules.knocking),
-		(Entry::Space, rules.restricted_join_rule && !spaces.is_empty()),
+		(Entry::Space, rules.restricted_join_rule && !holders.is_empty()),
 		(Entry::Anyone, true),
 	]);
 	let address = room.canonical_alias();
@@ -137,7 +162,7 @@ async fn describe_access(room: &Room) -> Value {
 		"room": room.room_id().as_str(),
 		"entry": entry,
 		"entries": entries,
-		"space": spaces.join(", "),
+		"space": name_spaces(&spaces),
 		"history": history,
 		"histories": histories,
 		"address": address.as_ref().map(|address| address.alias()).unwrap_or_default(),
@@ -207,7 +232,7 @@ pub async fn set_entry(room: Room, entry: Entry, events: EventSink) {
 
 pub async fn let_in_by_link(room: Room, events: EventSink) {
 	match room.privacy_settings().update_join_rule(JoinRule::Public).await {
-		Ok(()) => share::copy_link(room.client(), room.room_id().to_string(), Vec::new(), String::new(), events).await,
+		Ok(()) => share::copy_open_link(&room, &events).await,
 		Err(error) => report(&room, Err(error.to_string()), &events).await,
 	}
 }

@@ -94,11 +94,11 @@ static void follow_blocked_message(Session *changed, const char *room_id, const 
 }
 
 
-static void follow_message_link(Session *changed, const char *link, gpointer data) {
+static void follow_message_link(Session *changed, const char *link, const char *message, gpointer data) {
 	Window *window = get_main_window();
 
 	if (window)
-		copy_message_link(window, link);
+		copy_message_link(window, link, message);
 }
 
 

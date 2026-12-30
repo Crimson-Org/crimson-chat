@@ -51,8 +51,8 @@ void show_notification_rules(Window *window);
 void mark_chat_read(Window *window, const char *room_id);
 /* Shows how the comparison of emoji with another device goes */
 void show_verification(Window *window);
-/* Puts the link to a message on the clipboard and says so */
-void copy_message_link(Window *window, const char *link);
+/* Puts the link on the clipboard and shows the message */
+void copy_message_link(Window *window, const char *link, const char *message);
 /* Opens a page in the user's browser */
 void open_web_page(Window *window, const char *address);
 /* Searches for the room or person a matrix: or matrix.to link names, and opens the one found */

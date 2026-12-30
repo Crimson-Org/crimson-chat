@@ -2162,9 +2162,6 @@ msgid ""
 "It may be deleted, or you may be offline."
 msgstr ""
 
-msgid "Link copied"
-msgstr ""
-
 msgid "Send Again"
 msgstr ""
 
@@ -2283,6 +2280,19 @@ msgstr ""
 
 msgctxt "pattern"
 msgid "Space"
+msgstr ""
+
+#: src/engine/src/access.rs
+msgid ""
+"Link copied.\n"
+"Only people in its space can join with it."
+msgstr ""
+
+#: src/engine/src/access.rs
+#, rust-format
+msgid ""
+"Link copied.\n"
+"Only people in {space} can join with it."
 msgstr ""
 
 #: src/engine/src/access.rs src/engine/src/identity.rs src/engine/src/packs.rs
@@ -2860,6 +2870,10 @@ msgstr ""
 msgid ""
 "{name} is no longer confirmed.\n"
 "Open the chat to confirm them again."
+msgstr ""
+
+#: src/engine/src/share.rs
+msgid "Link copied"
 msgstr ""
 
 #: src/engine/src/share.rs

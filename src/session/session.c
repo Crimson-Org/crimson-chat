@@ -784,10 +784,11 @@ static void apply_found_messages(Session *session, GVariantDict *event) {
 
 
 static void apply_message_link(Session *session, GVariantDict *event) {
-	const char *link = NULL;
+	const char *link = NULL, *message = NULL;
 
-	if (g_variant_dict_lookup(event, "link", "&s", &link) && session->events->message_link)
-		session->events->message_link(session, link, session->data);
+	if (g_variant_dict_lookup(event, "link", "&s", &link) && g_variant_dict_lookup(event, "message", "&s", &message)
+		&& session->events->message_link)
+		session->events->message_link(session, link, message, session->data);
 }
 
 
