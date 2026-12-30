@@ -1,12 +1,7 @@
 name: Website
 
 on:
-  push:
-    branches: [main]
-  # The page names the newest release
-  workflow_run:
-    workflows: [Release]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
