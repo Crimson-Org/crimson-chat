@@ -132,6 +132,9 @@ struct Window {
 	char *kept_link;
 	/* The pages that led to the shown one, the nearest last, which going back returns to */
 	GPtrArray *earlier_pages;
+	/* The lists picked before the shown one, with the chat that was open beside each, and the nearest last. Each is there
+	 * once, so going back through them never swings between two */
+	GPtrArray *earlier_tabs;
 	GtkAdjustment *invite_scroll;
 	gboolean shows_invite;
 	/* The chat, invite, public chat or person shown beside the list, as it was last listed, since a search may hide it
@@ -305,7 +308,16 @@ static void describe_empty_list(Window *window) {
 		is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS : can_join || session->shown_space_id ? NULL : TEXT_NO_CHATS);
 	gtk_widget_set_visible(window->empty_action, !is_low_priority && (!space || space->can_add_rooms));
 	gtk_button_set_label(GTK_BUTTON(window->empty_action), space ? TEXT_NEW_ROOM : TEXT_FIND_CHATS);
-	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(window->empty_action), space ? "win.new-room::" : "win.search");
+}
+
+
+static void click_empty_action(GtkButton *button, Window *window) {
+	g_autoptr(CrimsonRoom) space = find_shown_space(window->session);
+
+	if (space)
+		gtk_widget_activate_action(GTK_WIDGET(button), "win.new-room", "s", space->id);
+	else
+		gtk_widget_activate_action(GTK_WIDGET(button), "win.search", NULL);
 }
 
 
@@ -620,15 +632,22 @@ static Page describe_shown_page(Window *window) {
 }
 
 
-/* Going back from the next page returns to the shown one, or to the info of the space over it */
-static void remember_page(Window *window, CrimsonRoom *space, double space_scroll) {
-	if (!window->shown_room && !space)
-		return;
+static Page *copy_shown_page(Window *window) {
 	Page *page = g_new(Page, 1);
+
 	*page = describe_shown_page(window);
 	page->room = page->room ? g_object_ref(page->room) : NULL;
 	page->thread_id = g_strdup(page->thread_id);
 	page->list_id = g_strdup(page->list_id);
+	return page;
+}
+
+
+/* Going back from the next page returns to the shown one, or to the info of the space over it */
+static void remember_page(Window *window, CrimsonRoom *space, double space_scroll) {
+	if (!window->shown_room && !space)
+		return;
+	Page *page = copy_shown_page(window);
 	page->space = space ? g_object_ref(space) : NULL;
 	page->space_scroll = space_scroll;
 	g_ptr_array_add(window->earlier_pages, page);
@@ -650,10 +669,48 @@ static void forget_same_page(Window *window, const Page *page) {
 }
 
 
+static void close_page_room(Page *page) {
+	g_clear_object(&page->room);
+	g_clear_pointer(&page->thread_id, g_free);
+	page->is_preview = FALSE;
+}
+
+
+/* A tab comes back with its chat, but not with a room to join or a person that was only looked at */
+static void remember_tab(Window *window) {
+	Page *tab = copy_shown_page(window);
+
+	if (!is_own_chat(tab->room))
+		close_page_room(tab);
+	g_ptr_array_add(window->earlier_tabs, tab);
+}
+
+
+static void forget_tab(Window *window, const char *list_id) {
+	for (guint index = window->earlier_tabs->len; index > 0; index--) {
+		Page *tab = g_ptr_array_index(window->earlier_tabs, index - 1);
+		if (g_strcmp0(tab->list_id, list_id) == 0)
+			g_ptr_array_remove_index(window->earlier_tabs, index - 1);
+	}
+}
+
+
+static void show_list(Window *window, const char *list_id) {
+	forget_tab(window, list_id);
+	show_space(window->session, list_id);
+}
+
+
 /* A chat or space that is gone is no longer a page to go back to */
 static void forget_pages_of(Window *window, const char *room_id) {
 	const Page shown = describe_shown_page(window);
 
+	forget_tab(window, room_id);
+	for (guint index = 0; index < window->earlier_tabs->len; index++) {
+		Page *tab = g_ptr_array_index(window->earlier_tabs, index);
+		if (tab->room && g_str_equal(tab->room->id, room_id))
+			close_page_room(tab);
+	}
 	for (guint index = window->earlier_pages->len; index > 0; index--) {
 		Page *page = g_ptr_array_index(window->earlier_pages, index - 1);
 		if (page->space && g_str_equal(page->space->id, room_id))
@@ -727,8 +784,10 @@ static void open_page(Window *window, const Page *page) {
 
 /* The space's card shows beside its chats */
 static void replace_with_space(Window *window, const char *space_id) {
+	if (g_strcmp0(space_id, window->session->shown_space_id) != 0)
+		remember_tab(window);
 	open_page(window, &(Page){0});
-	show_space(window->session, space_id);
+	show_list(window, space_id);
 	close_search(window);
 }
 
@@ -1079,15 +1138,15 @@ static void return_list(Window *window, const char *list_id) {
 	gboolean is_there = !list_id || g_str_equal(list_id, LOW_PRIORITY_LIST) || space;
 
 	if (is_there && g_strcmp0(list_id, session->shown_space_id) != 0)
-		show_space(session, list_id);
+		show_list(window, list_id);
 }
 
 
 /* The room may have changed since, such as when the user joined it. A search beside the page goes on where the user was
  * in it */
-static void return_to_page(Window *window) {
+static void return_to_page(Window *window, GPtrArray *pages) {
 	Session *session = window->session;
-	Page *page = g_ptr_array_steal_index(window->earlier_pages, window->earlier_pages->len - 1);
+	Page *page = g_ptr_array_steal_index(pages, pages->len - 1);
 	g_autoptr(CrimsonRoom) room = page->room ? find_room(G_LIST_MODEL(session->rooms), page->room->id) : NULL;
 	g_autoptr(CrimsonRoom) joined_space = page->room ? find_room(G_LIST_MODEL(session->spaces), page->room->id) : NULL;
 
@@ -1117,7 +1176,7 @@ static void return_to_list(Window *window) {
 
 static void leave_page(Window *window) {
 	if (window->earlier_pages->len > 0)
-		return_to_page(window);
+		return_to_page(window, window->earlier_pages);
 	else
 		return_to_list(window);
 }
@@ -1285,15 +1344,27 @@ static void show_edits_action(GSimpleAction *action, GVariant *parameter, gpoint
 }
 
 
-static void slide_to_list(Window *window, const char *space_id, GtkStackTransitionType slide) {
-	hold_still(window->chat_pages, window->still_list);
-	window->list_slide = slide;
-	choose_space(space_id, window);
+static void return_to_tab(Window *window) {
+	return_to_page(window, window->earlier_tabs);
+	if (!window->shown_room)
+		focus_listed_chat(window->chat_list);
 }
 
 
+static void slide_list(Window *window, GtkStackTransitionType slide) {
+	hold_still(window->chat_pages, window->still_list);
+	window->list_slide = slide;
+}
+
+
+/* The space they were opened from may be gone */
 static void leave_low_priority(Window *window) {
-	slide_to_list(window, window->session->outer_space_id, GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT);
+	close_search(window);
+	slide_list(window, GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT);
+	if (window->earlier_tabs->len > 0)
+		return_to_tab(window);
+	else
+		choose_space(NULL, window);
 }
 
 
@@ -1305,10 +1376,9 @@ static void leave_low_priority_action(GSimpleAction *action, GVariant *parameter
 static void low_priority_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
 
-	if (get_preferences()->shows_low_priority_row || shows_low_priority(window->session))
-		choose_rail_space(LOW_PRIORITY_LIST, window);
-	else
-		slide_to_list(window, LOW_PRIORITY_LIST, GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT);
+	if (!get_preferences()->shows_low_priority_row && !shows_low_priority(window->session))
+		slide_list(window, GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT);
+	choose_rail_space(LOW_PRIORITY_LIST, window);
 }
 
 
@@ -1318,14 +1388,13 @@ static gboolean has_open_dialog(Window *window) {
 }
 
 
-/* A thread goes back to its chat, a preview to its Join page, any other page to the one before it or the list, and the
- * low priority chats to the list before them */
-static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	Window *window = data;
+/* Whether something was open to leave. A thread goes back to its chat, a preview to its Join page, any other page to the
+ * one before it or the list, and the low priority chats to the list before them */
+static gboolean leave_shown(Window *window) {
 	CrimsonPanes *panes = CRIMSON_PANES(window->panes);
 
 	if (has_open_dialog(window) || end_selection(window->conversation))
-		return;
+		return TRUE;
 	if (window->session->open_thread_id)
 		slide_chat_pane(window, NULL, GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT);
 	else if (window->session->previewed_room)
@@ -1334,11 +1403,28 @@ static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
 		|| (crimson_panes_get_collapsed(panes) && crimson_panes_get_show_content(panes)))
 		leave_page(window);
 	else if (close_chat_section(window->chat_list))
-		return;
+		return TRUE;
 	else if (is_search_open(window))
 		close_search(window);
 	else if (has_low_priority_page(window))
 		leave_low_priority(window);
+	else
+		return FALSE;
+	return TRUE;
+}
+
+
+static void leave_shown_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	leave_shown(data);
+}
+
+
+/* Then to the list picked before this one */
+static void go_back(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	Window *window = data;
+
+	if (!leave_shown(window) && window->earlier_tabs->len > 0)
+		return_to_tab(window);
 }
 
 
@@ -1379,6 +1465,7 @@ static void leave_account(Window *window) {
 	close_dialogs(window->window, FALSE);
 	close_search(window);
 	show_open_room(window, NULL);
+	g_ptr_array_set_size(window->earlier_tabs, 0);
 	close_verification(window->verification);
 	forget_account(window->conversation);
 	clear_avatars();
@@ -1663,9 +1750,8 @@ static void copy_own_link_action(GSimpleAction *action, GVariant *parameter, gpo
 static void choose_space(const char *space_id, gpointer data) {
 	Window *window = data;
 
-	show_open_room(window, NULL);
-	show_space(window->session, space_id);
-	close_search(window);
+	g_ptr_array_set_size(window->earlier_pages, 0);
+	replace_with_space(window, space_id);
 }
 
 
@@ -2107,7 +2193,7 @@ static void close_left_chat(const char *room_id, gpointer data) {
 		leave_page(window);
 	/* A space left goes away at once, and its chats show with those in none, an open one too */
 	if (g_strcmp0(window->session->shown_space_id, room_id) == 0)
-		show_space(window->session, NULL);
+		show_list(window, NULL);
 }
 
 
@@ -2372,6 +2458,7 @@ static GtkWidget *create_sidebar(Window *window) {
 	gtk_widget_add_css_class(empty, "compact");
 	window->empty_page = empty;
 	window->empty_action = gtk_button_new();
+	g_signal_connect(window->empty_action, "clicked", G_CALLBACK(click_empty_action), window);
 	gtk_widget_add_css_class(window->empty_action, "pill");
 	gtk_widget_set_halign(window->empty_action, GTK_ALIGN_CENTER);
 	adw_status_page_set_child(ADW_STATUS_PAGE(empty), window->empty_action);
@@ -2700,12 +2787,12 @@ static void rest_keyboard(gpointer data) {
 }
 
 
-/* Escape goes back only when the focused widget has no use for it, such as a search field with text to clear */
+/* Escape leaves what is open, only when the focused widget has no use for it, such as a search field with text to clear */
 static void add_escape_navigation(Window *window) {
 	GtkEventController *shortcuts = gtk_shortcut_controller_new();
 
 	gtk_shortcut_controller_add_shortcut(GTK_SHORTCUT_CONTROLLER(shortcuts),
-		gtk_shortcut_new(gtk_keyval_trigger_new(GDK_KEY_Escape, 0), gtk_named_action_new("win.go-back")));
+		gtk_shortcut_new(gtk_keyval_trigger_new(GDK_KEY_Escape, 0), gtk_named_action_new("win.leave-shown")));
 	gtk_widget_add_controller(GTK_WIDGET(window->window), shortcuts);
 }
 
@@ -2721,6 +2808,7 @@ static void show_shortcuts_action(GSimpleAction *action, GVariant *parameter, gp
 static void add_window_actions(Window *window) {
 	static const GActionEntry ENTRIES[] = {
 		{"go-back", go_back, NULL, NULL, NULL, {0}},
+		{"leave-shown", leave_shown_action, NULL, NULL, NULL, {0}},
 		{"join-chat", join_chat_action, NULL, NULL, NULL, {0}},
 		{"open-thread", open_thread_action, "s", NULL, NULL, {0}},
 		{"show-edits", show_edits_action, "s", NULL, NULL, {0}},
@@ -2771,6 +2859,7 @@ Window *create_window(GtkApplication *application, Session *session) {
 	Window *window = g_new0(Window, 1);
 
 	window->earlier_pages = g_ptr_array_new_with_free_func(free_page);
+	window->earlier_tabs = g_ptr_array_new_with_free_func(free_page);
 	GtkWidget *starting = adw_bin_new();
 
 	main_window = window;

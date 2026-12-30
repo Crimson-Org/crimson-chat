@@ -45,7 +45,7 @@ static void forget_account(Session *session) {
 	GHashTable *tables[] = {session->links, session->statuses, session->typing, session->space_badges, session->known_space_rooms,
 		session->known_shared_rooms,
 		session->known_previews, session->known_packs, session->invites, session->roles, session->seen_rows, session->notifications.chats};
-	char **ids[] = {&session->shown_space_id, &session->outer_space_id, &session->search_text, &session->open_room_id, &session->open_thread_id,
+	char **ids[] = {&session->shown_space_id, &session->search_text, &session->open_room_id, &session->open_thread_id,
 		&session->info_room_id, &session->invitee_text, &session->browsed_room_id,
 		&session->browsed_collection, &session->found_text, &session->mention_text, &session->previewed_text, &session->joinable_space_id,
 		&session->previewed_space_id, &session->new_chat, &session->readers_of, &session->newest_row, &session->reactors_of, &session->changed_id, &session->followed_person,
@@ -294,8 +294,6 @@ gboolean knows_shown_rooms(Session *session) {
 
 
 static void pick_shown_space(Session *session, const char *space_id) {
-	if (!shows_low_priority(session))
-		g_set_str(&session->outer_space_id, session->shown_space_id);
 	g_set_str(&session->shown_space_id, space_id);
 	session->is_listing_space = space_id && !shows_low_priority(session);
 	list_joinable_rooms(session);

@@ -326,8 +326,6 @@ struct Session {
 	GListStore *spaces;
 	/* The space the chat list shows, LOW_PRIORITY_LIST, or NULL for the chats in no space */
 	char *shown_space_id;
-	/* What the list showed before the low priority chats */
-	char *outer_space_id;
 	/* The rooms of the shown space that the user can join, of CrimsonRoom */
 	GListStore *space_rooms;
 	/* The same of every space shown so far, by its ID as a GPtrArray, so it shows at once while the engine asks the
