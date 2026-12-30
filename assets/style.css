@@ -4,6 +4,9 @@
  * picture, whose size stays */
 :root {
 	--message-size: calc(var(--text-size) * 1.0625);
+	/* The composer's own edge is brighter than the window, and the line around the whole chat outside it is darker */
+	--chat-edge: oklch(from var(--window-bg-color) calc(l - 0.083) c h);
+	--composer-edge: oklch(from var(--window-bg-color) calc(l + 0.105) c h);
 }
 
 /* libadwaita gives each of these the font of the computer again */
@@ -66,6 +69,11 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 .chat-list {
 	background-color: var(--sidebar-bg-color);
 	color: var(--sidebar-fg-color);
+}
+
+/* In a narrow window the list has no chat beside it */
+.sidebar-pane .chat-column {
+	border-right: 1px solid var(--chat-edge);
 }
 
 .chat-row {
@@ -388,12 +396,6 @@ wall.own-look {
 
 .plain-wall {
 	background-color: var(--chat-wall);
-}
-
-/* A faint line parts the chat from the list beside it, ending where the composer's own line takes over */
-.content-pane wall > *,
-.content-pane .plain-wall {
-	box-shadow: inset 1px 0 var(--divider);
 }
 
 wall .typing-face {
@@ -1150,13 +1152,11 @@ row.space-row avatar {
 	font-size: var(--text-size);
 }
 
-/* The composer along the bottom, as in Crimson IRC: set off from the chat by a half see-through dark line with a
- * faint light one under it, which reads as an edge on any theme. What waits to be sent lies on it too, so it never looks
- * sent */
+/* What waits to be sent lies on the composer too, so it never looks sent */
 .composer-area {
 	background-color: var(--window-bg-color);
-	border-top: 1px solid rgba(0, 0, 0, 0.5);
-	box-shadow: inset 0 1px alpha(#ffffff, 0.12);
+	border-top: 1px solid var(--chat-edge);
+	box-shadow: inset 0 1px var(--composer-edge);
 }
 
 .composer-bar {
@@ -1572,6 +1572,7 @@ label.active-status,
 /* The members beside the chat take the colours of the chat list, across from it */
 .members-panel {
 	background-color: var(--sidebar-bg-color);
+	border-left: 1px solid var(--chat-edge);
 	color: var(--sidebar-fg-color);
 }
 
