@@ -480,6 +480,7 @@ static const GOptionEntry OPTIONS[] = {
 
 const ApplicationSetup APPLICATION_SETUP = {
 	.identity = {"io.github.CrimsonOrg.CrimsonChat", TEXT_APPLICATION_NAME, "crimson-chat", APPLICATION_VERSION},
+	.website = "https://crimson-org.github.io/crimson-chat",
 	.start_up = start_up,
 	.activate = activate,
 	.open = open_links,

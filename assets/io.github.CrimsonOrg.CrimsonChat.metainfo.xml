@@ -11,7 +11,8 @@
 	<developer id="io.github.crimsonorg">
 		<name>Crimson</name>
 	</developer>
-	<url type="homepage">https://github.com/Crimson-Org/crimson-chat</url>
+	<url type="homepage">https://crimson-org.github.io/crimson-chat</url>
+	<url type="vcs-browser">https://github.com/Crimson-Org/crimson-chat</url>
 	<launchable type="desktop-id">io.github.CrimsonOrg.CrimsonChat.desktop</launchable>
 	<provides>
 		<binary>crimson-chat</binary>
