@@ -51,10 +51,10 @@ struct MessageRows {
 	MessageRow *marker_row;
 	/* The row at the lower edge of the view, which keeps its sender's picture in sight, or NULL */
 	MessageRow *held_row;
-	/* The IDs of the messages that the user saw arrive */
+	/* The IDs of the messages that the user saw arrive, or closed the line over */
 	GHashTable *watched;
-	/* The ID of the first message under the line over the new messages when it last came in sight, or NULL. The line stays
-	 * lit until the user had the time to see it, and keeps its room, so nothing moves */
+	/* The ID of the first message under the line over the new messages when it last came in sight, or NULL. The line
+	 * lights up for a moment then, and keeps its room, so nothing moves */
 	char *line_over;
 	gboolean is_line_lit;
 	guint line_timer;
@@ -444,8 +444,11 @@ static MessageRow *create_row(MessageRows *rows) {
 	GtkGesture *click = gtk_gesture_click_new();
 	g_signal_connect(click, "released", G_CALLBACK(click_change), row);
 	gtk_widget_add_controller(row->change, GTK_EVENT_CONTROLLER(click));
-	row->marker = create_centered_label("message-marker");
-	gtk_widget_set_halign(row->marker, GTK_ALIGN_FILL);
+	row->marker = gtk_button_new_with_label(TEXT_NEW_MESSAGES);
+	gtk_widget_set_focus_on_click(row->marker, FALSE);
+	gtk_widget_set_focusable(row->marker, FALSE);
+	gtk_widget_add_css_class(row->marker, "message-marker");
+	g_signal_connect_swapped(row->marker, "clicked", G_CALLBACK(close_new_line), rows);
 	row->thread_head = create_centered_label("thread-head");
 	/* A locked message opens the guide that unlocks it */
 	row->locked = gtk_button_new_with_label(TEXT_LOCKED_MESSAGE);
@@ -453,7 +456,6 @@ static MessageRow *create_row(MessageRows *rows) {
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(row->locked), "win.unlock-messages");
 	gtk_widget_set_halign(row->locked, GTK_ALIGN_CENTER);
 	gtk_widget_add_css_class(row->locked, "message-locked");
-	gtk_label_set_text(GTK_LABEL(row->marker), TEXT_NEW_MESSAGES);
 	row->sender = create_label("message-sender");
 	gtk_widget_set_halign(row->sender, GTK_ALIGN_START);
 	row->reply_sender = create_label("message-reply-sender");
@@ -1167,14 +1169,29 @@ void mark_watched_message(MessageRows *rows, const char *id) {
 }
 
 
-void follow_message_change(MessageRows *rows, guint position, guint added) {
-	show_neighbours_beside(rows, position, added);
+static void follow_marker(MessageRows *rows) {
 	if (!rows->marker_row)
 		return;
 	gboolean had_new = gtk_widget_get_visible(rows->marker_row->marker);
 	show_marker(rows->marker_row);
 	if (gtk_widget_get_visible(rows->marker_row->marker) != had_new)
 		show_neighbours_beside(rows, get_place_in_chat(rows->marker_row), 1);
+}
+
+
+void follow_message_change(MessageRows *rows, guint position, guint added) {
+	show_neighbours_beside(rows, position, added);
+	follow_marker(rows);
+}
+
+
+void close_new_line(MessageRows *rows) {
+	g_autoptr(CrimsonMessage) first = g_list_model_get_item(G_LIST_MODEL(rows->session->messages), find_first_new(rows));
+
+	if (first)
+		mark_watched_message(rows, first->id);
+	follow_marker(rows);
+	move_new_line(rows->session);
 }
 
 
@@ -1206,32 +1223,22 @@ static void end_line(gpointer data) {
 }
 
 
-void follow_new_line(MessageRows *rows, GtkWidget *view, gboolean is_looking) {
+void follow_new_line(MessageRows *rows, GtkWidget *view) {
 	MessageRow *row = rows->marker_row;
 	graphene_rect_t line;
 
-	if (!is_looking)
-		g_clear_handle_id(&rows->line_timer, g_source_remove);
 	if (!row || !gtk_widget_get_mapped(row->marker) || !gtk_widget_compute_bounds(row->marker, view, &line)
 		|| line.origin.y < 0 || line.origin.y + line.size.height > gtk_widget_get_height(view))
 		return;
 	g_autoptr(CrimsonMessage) first = g_list_model_get_item(G_LIST_MODEL(rows->session->messages),
 		find_new_after(rows, get_place_in_chat(row)));
-	if (!first)
+	if (!first || g_strcmp0(rows->line_over, first->id) == 0)
 		return;
-	if (g_strcmp0(rows->line_over, first->id) != 0) {
-		g_clear_handle_id(&rows->line_timer, g_source_remove);
-		g_free(rows->line_over);
-		rows->line_over = g_strdup(first->id);
-		light_line(rows, TRUE);
-	}
-	if (is_looking && rows->is_line_lit && !rows->line_timer)
-		rows->line_timer = g_timeout_add_once(HIGHLIGHT_MILLISECONDS, end_line, rows);
-}
-
-
-gboolean is_new_line_lit(MessageRows *rows) {
-	return rows->is_line_lit;
+	g_clear_handle_id(&rows->line_timer, g_source_remove);
+	g_free(rows->line_over);
+	rows->line_over = g_strdup(first->id);
+	light_line(rows, TRUE);
+	rows->line_timer = g_timeout_add_once(HIGHLIGHT_MILLISECONDS, end_line, rows);
 }
 
 
@@ -1366,6 +1373,8 @@ gboolean open_focused_row(GtkWidget *view) {
 		return FALSE;
 	if (gtk_widget_get_visible(row->locked))
 		return gtk_widget_activate(row->locked);
+	if (gtk_widget_get_visible(row->marker))
+		return gtk_widget_activate(row->marker);
 	if (get_message(row)->kind == MESSAGE_CHANGE && get_message(row)->old_room[0])
 		open_old_room(row);
 	else if (get_message(row)->kind == MESSAGE_CHANGE)

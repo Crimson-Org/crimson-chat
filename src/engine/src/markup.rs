@@ -54,6 +54,8 @@ struct Writer {
 	/// Tags that are open now, which cannot go on from one block to the next
 	open_tags: usize,
 	has_spoiler: bool,
+	/// Where the last cover in the text ends
+	cover_end: Option<usize>,
 	/// The line breaks that go before the next text, so a message never ends in empty lines
 	breaks: usize,
 	quotes: usize,
@@ -83,8 +85,9 @@ impl Writer {
 
 	fn new(style: Style) -> Self {
 		Self { style, blocks: Vec::new(), kind: Kind::Text, text: String::new(), pictures: Vec::new(),
-			language: String::new(), open_tags: 0, has_spoiler: false, breaks: 0, quotes: 0, column: 0, cost: 0, link: None,
-			is_in_link: false, is_in_code: false, is_covered: false, ends_in_space: true, follows_mark: false, has_words: false }
+			language: String::new(), open_tags: 0, has_spoiler: false, cover_end: None, breaks: 0, quotes: 0, column: 0, cost: 0,
+			link: None, is_in_link: false, is_in_code: false, is_covered: false, ends_in_space: true, follows_mark: false,
+			has_words: false }
 	}
 
 	fn is_markup(&self) -> bool {
@@ -101,6 +104,7 @@ impl Writer {
 			self.blocks.push(Block { kind: ended, markup: text.trim_end().to_owned(), pictures, language });
 		}
 		self.breaks = 0;
+		self.cover_end = None;
 		self.ends_in_space = true;
 		self.follows_mark = false;
 		self.has_words = false;
@@ -286,9 +290,20 @@ impl Writer {
 			Style::Hiding => {
 				let [cover, end] = COVER;
 				let hint = markup_escape_text(&gettext("Click to show the spoiler"));
+				let mut open = format!("<a href=\"spoiler:\" title=\"{hint}\">{cover}");
+				if self.has_words {
+					self.start_line();
+				}
+				// Apps hide marked lines one by one, so the cover of a line goes on in the next
+				if let Some(place) = self.cover_end.filter(|&place| self.text.get(place..) == Some("\n")) {
+					self.text.truncate(place - end.len());
+					self.text.push('\n');
+					open.clear();
+				}
 				self.is_covered = true;
-				self.write_linked(&format!("<a href=\"spoiler:\" title=\"{hint}\">{cover}"), end, children);
+				self.write_linked(&open, end, children);
 				self.is_covered = false;
+				self.cover_end = Some(self.text.len());
 			}
 			_ => self.write_nodes(children),
 		}

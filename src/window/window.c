@@ -19,6 +19,7 @@
 #include "conversation/long-editor.h"
 #include "emoji/tile-preview.h"
 #include "lang/en.h"
+#include "media/animation.h"
 #include "media/avatars.h"
 #include "media/viewer.h"
 #include "rooms/chat-list.h"
@@ -27,13 +28,13 @@
 #include "rooms/space-rail.h"
 #include "spelling/languages.h"
 #include "wall/chat-wall.h"
-#include "widgets/centred-title.h"
 #include "widgets/css-class.h"
 #include "widgets/dialog-toasts.h"
 #include "widgets/kept-scroll.h"
 #include "widgets/menu-popover.h"
 #include "widgets/over-chat.h"
 #include "widgets/questions.h"
+#include "widgets/title-bar.h"
 #include "widgets/window-focus.h"
 #include "window/chat-info.h"
 #include "window/forward.h"
@@ -502,15 +503,16 @@ static void show_chat_header(Window *window, CrimsonRoom *room) {
 
 	const gint64 BOTH_PEOPLE = 2;
 	gboolean is_thread = room && session->open_thread_id && g_strcmp0(room->id, session->open_room_id) == 0;
-	/* A narrow window hides the list, whose header tells it otherwise */
-	const char *trouble = room && crimson_panes_get_collapsed(CRIMSON_PANES(window->panes)) ? describe_trouble(session) : NULL;
+	/* A narrow window hides the list, which shows the chat's picture and any trouble otherwise */
+	gboolean is_narrow = crimson_panes_get_collapsed(CRIMSON_PANES(window->panes));
+	const char *trouble = room && is_narrow ? describe_trouble(session) : NULL;
 
 	watch_other(window, room);
 	/* A thread names itself over the chat it belongs to */
 	adw_window_title_set_title(ADW_WINDOW_TITLE(window->content_title), is_thread ? TEXT_THREAD : room ? room->name : "");
 	if (room)
 		show_room_avatar(window->content_avatar, room);
-	gtk_widget_set_visible(GTK_WIDGET(window->content_avatar), room != NULL);
+	gtk_widget_set_visible(GTK_WIDGET(window->content_avatar), room && is_narrow);
 	adw_window_title_set_subtitle(ADW_WINDOW_TITLE(window->content_title),
 		trouble ? trouble : is_thread ? room->name : kind);
 	gboolean is_among_many = room && (!room->is_direct || room->members > BOTH_PEOPLE);
@@ -2424,7 +2426,7 @@ static GtkWidget *put_below(AdwBanner *banner, GtkWidget *content) {
 
 static GtkWidget *create_sidebar(Window *window) {
 	GtkWidget *view = adw_toolbar_view_new();
-	GtkWidget *header = adw_header_bar_new();
+	GtkWidget *header = create_title_bar();
 	GtkWidget *empty = adw_status_page_new();
 
 	window->account_title = GTK_WIDGET(adw_window_title_new(TEXT_APPLICATION_NAME, ""));
@@ -2441,11 +2443,10 @@ static GtkWidget *create_sidebar(Window *window) {
 	adw_header_bar_set_title_widget(ADW_HEADER_BAR(header), window->search_title->stack);
 	window->main_menu = create_main_menu();
 	window->list_back_button = create_back_button("win.leave-low-priority");
-	adw_header_bar_pack_start(ADW_HEADER_BAR(header), window->main_menu);
-	adw_header_bar_pack_start(ADW_HEADER_BAR(header), window->list_back_button);
-	adw_header_bar_pack_end(ADW_HEADER_BAR(header), window->search_title->button);
+	pack_title_button(header, GTK_PACK_START, window->main_menu);
+	pack_title_button(header, GTK_PACK_START, window->list_back_button);
+	pack_title_button(header, GTK_PACK_END, window->search_title->button);
 	adw_header_bar_set_show_end_title_buttons(ADW_HEADER_BAR(header), FALSE);
-	gtk_widget_add_css_class(header, "title-bar");
 	/* The bar keeps the theme's colour while the window is unfocused, which only the view's own bar shows then */
 	gtk_widget_add_css_class(view, "title-bar");
 	g_object_set_data(G_OBJECT(window->window), "sidebar-header", header);
@@ -2566,12 +2567,11 @@ static GtkWidget *fit_members(Window *window, GtkWidget *content) {
 
 static GtkWidget *create_content(Window *window) {
 	GtkWidget *view = adw_toolbar_view_new();
-	GtkWidget *header = adw_header_bar_new();
+	GtkWidget *header = create_title_bar();
 
 	window->content_title = GTK_WIDGET(adw_window_title_new("", ""));
 	window->back_button = create_back_button("win.go-back");
-	adw_header_bar_pack_start(ADW_HEADER_BAR(header), window->back_button);
-	/* The chat's picture beside its name matches its row in the list, also when a narrow window hides the list */
+	pack_title_button(header, GTK_PACK_START, window->back_button);
 	GtkWidget *title = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
 	window->content_avatar = ADW_AVATAR(adw_avatar_new(HEADER_AVATAR_SIZE, NULL, TRUE));
 	gtk_widget_set_visible(GTK_WIDGET(window->content_avatar), FALSE);
@@ -2588,8 +2588,7 @@ static GtkWidget *create_content(Window *window) {
 	gtk_widget_add_css_class(window->content_title_button, "chat-title");
 	gtk_widget_set_focusable(window->content_title_button, FALSE);
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(window->content_title_button), "win.chat-info");
-	add_centred_title(ADW_HEADER_BAR(header), window->content_title_button, window->content_title);
-	gtk_widget_add_css_class(header, "title-bar");
+	add_centred_title(header, window->content_title_button, window->content_title);
 	/* The bar keeps the theme's colour while the window is unfocused, which only the view's own bar shows then */
 	gtk_widget_add_css_class(view, "title-bar");
 
@@ -2606,8 +2605,8 @@ static GtkWidget *create_content(Window *window) {
 	window->still_page = add_still_page(window->content_pages);
 	window->members = create_members_panel(window->session, G_ACTION_MAP(window->window),
 		create_chat_wall(window->content_pages), window->starts_with_members);
-	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_members_button(window->members));
-	adw_header_bar_pack_end(ADW_HEADER_BAR(header), window->message_search);
+	pack_title_button(header, GTK_PACK_END, create_members_button(window->members));
+	pack_title_button(header, GTK_PACK_END, window->message_search);
 	window->chat_suspended = create_suspended_banner(window);
 	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(view),
 		put_below(window->chat_suspended, get_members_split(window->members)));
@@ -2683,11 +2682,13 @@ static gboolean follow_date(gpointer data) {
 static void show_presence(GtkWidget *window_widget, Window *window) {
 	window->session->is_here = gtk_widget_get_mapped(window_widget);
 	share_presence(window->session);
+	follow_window_activity(window->conversation);
 }
 
 
 /* A chat open in the window the user comes back to is seen, so its notification goes */
 static void follow_activity(GtkWindow *gtk_window, GParamSpec *spec, Window *window) {
+	rest_animations(!gtk_window_is_active(gtk_window));
 	if (gtk_window_is_active(gtk_window) && window->selected_room_id)
 		withdraw_notices(window->selected_room_id);
 	follow_window_activity(window->conversation);
@@ -2884,13 +2885,13 @@ Window *create_window(GtkApplication *application, Session *session) {
 		SIDEBAR_MAXIMUM, remember_sidebar_width, window);
 	window->sign_in = create_sign_in_page(window->session);
 	GtkWidget *sign_in_view = adw_toolbar_view_new();
-	GtkWidget *sign_in_header = adw_header_bar_new();
+	GtkWidget *sign_in_header = create_title_bar();
 	gtk_widget_add_css_class(sign_in_view, "welcome-page");
 	gtk_widget_add_css_class(sign_in_view, "grain-wall");
 	/* The header lies over the page, so the page centres on the whole window */
 	adw_toolbar_view_set_extend_content_to_top_edge(ADW_TOOLBAR_VIEW(sign_in_view), TRUE);
 	adw_header_bar_set_show_title(ADW_HEADER_BAR(sign_in_header), FALSE);
-	adw_header_bar_pack_start(ADW_HEADER_BAR(sign_in_header), create_sign_in_menu());
+	pack_title_button(sign_in_header, GTK_PACK_START, create_sign_in_menu());
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(sign_in_view), sign_in_header);
 	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(sign_in_view), window->sign_in);
 	GtkWidget *spinner = create_loading_spinner();
@@ -2912,6 +2913,8 @@ Window *create_window(GtkApplication *application, Session *session) {
 	add_escape_navigation(window);
 	keep_focus_at_rest(window->window, rest_keyboard, window);
 	g_signal_connect(window->window, "close-request", G_CALLBACK(close_window), window);
+	/* A new window has no focus yet */
+	rest_animations(TRUE);
 	g_signal_connect(window->window, "notify::is-active", G_CALLBACK(follow_activity), window);
 	g_signal_connect(window->window, "notify::visible-dialog", G_CALLBACK(follow_activity), window);
 	g_signal_connect_after(window->window, "map", G_CALLBACK(show_presence), window);

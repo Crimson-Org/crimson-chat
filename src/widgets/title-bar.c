@@ -1,6 +1,23 @@
-#include "widgets/centred-title.h"
+#include "widgets/title-bar.h"
 
 #define TEXT_KEY "text"
+
+
+GtkWidget *create_title_bar(void) {
+	GtkWidget *bar = adw_header_bar_new();
+
+	gtk_widget_add_css_class(bar, "title-bar");
+	return bar;
+}
+
+
+void pack_title_button(GtkWidget *bar, GtkPackType side, GtkWidget *button) {
+	gtk_widget_set_valign(button, GTK_ALIGN_CENTER);
+	if (side == GTK_PACK_START)
+		adw_header_bar_pack_start(ADW_HEADER_BAR(bar), button);
+	else
+		adw_header_bar_pack_end(ADW_HEADER_BAR(bar), button);
+}
 
 
 static int measure_width(GtkWidget *widget) {
@@ -50,11 +67,11 @@ static void place_title(GtkWidget *title, int width, int height, int baseline) {
 }
 
 
-void add_centred_title(AdwHeaderBar *header, GtkWidget *button, GtkWidget *text) {
+void add_centred_title(GtkWidget *bar, GtkWidget *button, GtkWidget *text) {
 	GtkWidget *title = adw_bin_new();
 
 	g_object_set_data(G_OBJECT(title), TEXT_KEY, text);
 	adw_bin_set_child(ADW_BIN(title), button);
 	gtk_widget_set_layout_manager(title, gtk_custom_layout_new(NULL, measure_title, place_title));
-	adw_header_bar_set_title_widget(header, title);
+	adw_header_bar_set_title_widget(ADW_HEADER_BAR(bar), title);
 }

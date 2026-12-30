@@ -448,7 +448,7 @@ static void click_play(GtkButton *button, SoundRow *listed) {
 }
 
 
-static GtkWidget *add_sound_row(GtkWidget *group, const char *title, const char *subtitle, char **choice) {
+static GtkWidget *add_sound_row(GtkWidget *group, const char *title, char **choice) {
 	/* The sounds in the app's resources, by the names of their files */
 	const struct {
 		const char *name, *title;
@@ -475,7 +475,6 @@ static GtkWidget *add_sound_row(GtkWidget *group, const char *title, const char 
 	g_auto(GStrv) titles = g_strv_builder_end(builder);
 	GtkWidget *row = create_combo_row(title, (const char *const *)titles, 0);
 	g_object_set_data_full(G_OBJECT(row), "sounds", listed, free_sound_row);
-	adw_action_row_set_subtitle(ADW_ACTION_ROW(row), subtitle);
 	show_sound(ADW_COMBO_ROW(row), listed);
 	g_signal_connect(row, "notify::selected", G_CALLBACK(follow_sound), listed);
 	adw_action_row_add_suffix(ADW_ACTION_ROW(row), create_icon_button("media-playback-start-symbolic", TEXT_SOUND_PLAY,
@@ -594,8 +593,8 @@ static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page
 	GtkWidget *plays = add_choice(sounds, TEXT_PLAY_SOUNDS, NULL, &preferences->plays_sounds);
 	GtkWidget *volume = create_percent_row(TEXT_VOLUME, 0, 100, &preferences->volume, NULL);
 	GtkWidget *rows[] = {
-		add_sound_row(sounds, TEXT_MESSAGE_SOUND, "", &preferences->message_sound),
-		add_sound_row(sounds, TEXT_MENTION_SOUND, TEXT_MENTION_SOUND_DETAIL, &preferences->mention_sound),
+		add_sound_row(sounds, TEXT_MESSAGE_SOUND, &preferences->message_sound),
+		add_sound_row(sounds, TEXT_MENTION_SOUND, &preferences->mention_sound),
 		add_choice(sounds, TEXT_PLAY_IN_OPEN_CHAT, NULL, &preferences->plays_in_open_chat),
 		volume,
 	};

@@ -832,9 +832,6 @@ msgstr ""
 msgid "Mention Sound"
 msgstr ""
 
-msgid "Also for direct chats and invites"
-msgstr ""
-
 msgid "Sound in the Open Chat"
 msgstr ""
 

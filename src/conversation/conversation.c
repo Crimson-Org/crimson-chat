@@ -67,6 +67,8 @@ typedef struct {
 	gboolean is_laying_out;
 	double last_value;
 	gboolean needs_settling;
+	/* The user sent something since the last layout, which closes the line over the new messages */
+	gboolean has_answered;
 	/* The event ID of the message the user goes to until it is loaded, or NULL, and whether show_part was asked for it */
 	char *sought;
 	gboolean has_asked, is_going_to_end;
@@ -588,13 +590,18 @@ static void settle_view(GdkFrameClock *clock, Conversation *conversation) {
 	conversation->follows_key = FALSE;
 	/* Nothing tells when the rows of a chat shorter than the view change their height, so every layout places it */
 	settle_chat_place(conversation->place, conversation->is_at_bottom);
+	/* The answer slides in by its own height, so the line goes once that is measured */
+	if (conversation->has_answered) {
+		conversation->has_answered = FALSE;
+		close_new_line(conversation->rows);
+	}
 }
 
 
 static void follow_places(GdkFrameClock *clock, Conversation *conversation) {
 	hold_sender_in_sight(conversation->rows, conversation->view, get_slide_distance(conversation->place));
 	if (!conversation->returning_limit)
-		follow_new_line(conversation->rows, conversation->view, is_looked_at(conversation));
+		follow_new_line(conversation->rows, conversation->view);
 }
 
 
@@ -653,7 +660,7 @@ static void follow_messages(GListModel *messages, guint position, guint removed,
 	settle_view_soon(conversation);
 	if (conversation->is_at_bottom && added > 0) {
 		if (has_arrival)
-			expect_arrival(conversation->place);
+			expect_arrival(conversation->place, added - removed);
 		else if (added == count)
 			open_at_end(conversation);
 		mark_read_when_seen(conversation);
@@ -944,7 +951,7 @@ static void follow_aside_button(GtkRevealer *aside, GParamSpec *property, Conver
 }
 
 
-/* What the user sent is the newest message, so the view goes there */
+/* What the user sent is the newest message, so the view goes there, and who answers has read what is new */
 static void follow_sent(gpointer data) {
 	Conversation *conversation = data;
 
@@ -954,6 +961,7 @@ static void follow_sent(gpointer data) {
 		show_newest(conversation);
 		return;
 	}
+	conversation->has_answered = TRUE;
 	stay_at_end(conversation);
 	settle_view_soon(conversation);
 }
@@ -1258,9 +1266,9 @@ void follow_window_activity(GtkWidget *widget) {
 	gboolean is_back = is_looked_at(conversation);
 
 	mark_read_when_seen(conversation);
-	follow_new_line(conversation->rows, conversation->view, is_back);
-	/* What comes while the user is away gets a line of its own */
-	if (!is_back && !is_new_line_lit(conversation->rows))
+	/* What comes while the user is away gets a line of its own, but the line they can see stays, so nothing moves */
+	if (!is_back && (!gtk_widget_get_mapped(conversation->view)
+		|| find_first_new(conversation->rows) == GTK_INVALID_LIST_POSITION))
 		move_new_line(conversation->session);
 }
 

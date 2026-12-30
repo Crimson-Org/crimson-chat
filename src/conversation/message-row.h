@@ -35,9 +35,10 @@ void reset_message_rows(MessageRows *rows);
 void name_senders(MessageRows *rows, gboolean names_senders);
 /* The user saw this message arrive, so no line marks it as new */
 void mark_watched_message(MessageRows *rows, const char *id);
-/* Lights the line over the new messages once it is in sight, until the user looked at the chat for a moment */
-void follow_new_line(MessageRows *rows, GtkWidget *view, gboolean is_looking);
-gboolean is_new_line_lit(MessageRows *rows);
+/* Lights the line over the new messages for a moment once it is in sight */
+void follow_new_line(MessageRows *rows, GtkWidget *view);
+/* The user is done with the new messages, so the line over them goes */
+void close_new_line(MessageRows *rows);
 /* The rows beside a change of the chat follow it */
 void follow_message_change(MessageRows *rows, guint position, guint added);
 /* Lets the message glow for a moment, once its row shows, so the user sees where they came */

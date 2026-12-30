@@ -14,8 +14,8 @@ void settle_chat_place(ChatPlace *place, gboolean is_at_bottom);
 void go_to_place(ChatPlace *place, double target);
 /* Slides to the newest message over this distance */
 void slide_to_end(ChatPlace *place, double distance);
-/* A message was added at the bottom, which slides in once its row has its height */
-void expect_arrival(ChatPlace *place);
+/* This many messages were added at the bottom, which slide in once their rows have their height */
+void expect_arrival(ChatPlace *place, guint count);
 /* How far a slide still is from the newest message */
 double get_slide_distance(ChatPlace *place);
 /* Leaves the view where it is */

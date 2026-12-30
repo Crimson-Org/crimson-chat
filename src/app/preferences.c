@@ -31,7 +31,7 @@ typedef struct {
 
 static const SwitchChoice SWITCHES[] = {
 	{"close-to-tray", G_STRUCT_OFFSET(Preferences, closes_to_tray), TRUE},
-	{"start-at-login", G_STRUCT_OFFSET(Preferences, starts_at_login), FALSE},
+	{"start-at-login", G_STRUCT_OFFSET(Preferences, starts_at_login), TRUE},
 	{"show-member-changes", G_STRUCT_OFFSET(Preferences, shows_changes[CHANGE_MEMBERS]), TRUE},
 	{"show-name-changes", G_STRUCT_OFFSET(Preferences, shows_changes[CHANGE_NAMES]), TRUE},
 	{"show-picture-changes", G_STRUCT_OFFSET(Preferences, shows_changes[CHANGE_PICTURES]), FALSE},

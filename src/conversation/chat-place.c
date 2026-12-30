@@ -10,7 +10,9 @@ struct ChatPlace {
 	AdwAnimation *slide;
 	/* The place that shows the newest message, and how far the slide still is above it */
 	double end, distance;
-	gboolean has_arrival;
+	/* How many of the last rows still have to slide in, and how high the last row was before them */
+	guint arrived;
+	double last_height;
 };
 
 
@@ -50,14 +52,14 @@ static void follow_slide(double distance, gpointer data) {
 
 	place->distance = distance;
 	/* A row that just arrived would move the view at once, before it is counted in the distance */
-	if (!place->has_arrival)
+	if (place->arrived == 0)
 		place->end = measure_end(place);
 	go_to_place(place, place->end - distance);
 }
 
 
 static void slide_in(ChatPlace *place, double distance) {
-	place->has_arrival = FALSE;
+	place->arrived = 0;
 	adw_timed_animation_set_value_from(ADW_TIMED_ANIMATION(place->slide), distance);
 	adw_animation_play(place->slide);
 	/* The animation takes its first step in the next frame */
@@ -66,8 +68,34 @@ static void slide_in(ChatPlace *place, double distance) {
 }
 
 
+static double measure_last(ChatPlace *place) {
+	GtkWidget *last = gtk_widget_get_last_child(place->view);
+
+	return last ? gtk_widget_get_height(last) : 0;
+}
+
+
+/* How far the rows that arrived push up what is above them. The height of the whole chat does not tell, since the list
+ * guesses the height of the rows far out of sight */
+static double measure_growth(ChatPlace *place) {
+	GtkWidget *last = gtk_widget_get_last_child(place->view), *before = last;
+	graphene_rect_t lower, upper = GRAPHENE_RECT_INIT(0, 0, 0, 0);
+
+	for (guint index = 0; before && index < place->arrived; index++)
+		before = gtk_widget_get_prev_sibling(before);
+	/* The first messages of a chat have none before them */
+	if (!last || !gtk_widget_compute_bounds(last, place->view, &lower)
+		|| (before && !gtk_widget_compute_bounds(before, place->view, &upper)))
+		return 0;
+	return lower.origin.y + lower.size.height - upper.origin.y - place->last_height;
+}
+
+
 void settle_chat_place(ChatPlace *place, gboolean is_at_bottom) {
-	double end = measure_end(place), growth = end - place->end;
+	double end = measure_end(place), growth = place->arrived > 0 ? measure_growth(place) : 0;
+
+	if (place->arrived == 0)
+		place->last_height = measure_last(place);
 
 	/* The list keeps the place of a user who reads further up by itself */
 	if (!is_at_bottom && gtk_widget_get_margin_top(place->view) == 0) {
@@ -75,13 +103,18 @@ void settle_chat_place(ChatPlace *place, gboolean is_at_bottom) {
 		return;
 	}
 
-	if (place->has_arrival && is_at_bottom && growth >= 1) {
+	if (is_at_bottom && growth >= 1) {
 		place->end = end;
+		place->last_height = measure_last(place);
 		slide_in(place, MIN(place->distance + growth, gtk_adjustment_get_page_size(place->adjustment)));
 		return;
 	}
-	if (adw_animation_get_state(place->slide) == ADW_ANIMATION_PLAYING)
+	if (adw_animation_get_state(place->slide) == ADW_ANIMATION_PLAYING) {
+		/* The list would answer a new place in every layout with another layout */
+		if (place->arrived == 0 && end != place->end)
+			follow_slide(place->distance, place);
 		return;
+	}
 	double current = gtk_adjustment_get_value(place->adjustment) - gtk_widget_get_margin_top(place->view);
 	go_to_place(place, is_at_bottom ? end : MIN(end, current));
 	place->end = end;
@@ -94,8 +127,8 @@ void slide_to_end(ChatPlace *place, double distance) {
 }
 
 
-void expect_arrival(ChatPlace *place) {
-	place->has_arrival = TRUE;
+void expect_arrival(ChatPlace *place, guint count) {
+	place->arrived += count;
 }
 
 
@@ -107,7 +140,7 @@ double get_slide_distance(ChatPlace *place) {
 void stop_sliding(ChatPlace *place) {
 	adw_animation_pause(place->slide);
 	place->distance = 0;
-	place->has_arrival = FALSE;
+	place->arrived = 0;
 }
 
 

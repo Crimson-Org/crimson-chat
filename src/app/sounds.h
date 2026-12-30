@@ -2,8 +2,8 @@
 
 #include <glib.h>
 
-#define SOUND_DEFAULT_MESSAGE "drop"
-#define SOUND_DEFAULT_MENTION "bell"
+#define SOUND_DEFAULT_MESSAGE "knock"
+#define SOUND_DEFAULT_MENTION "pluck"
 
 /* Loads what plays them beside the window. On a new system that looks through every plugin, which takes seconds */
 void prepare_sounds(void);

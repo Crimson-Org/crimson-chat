@@ -857,9 +857,6 @@ msgstr "Ljud för meddelanden"
 msgid "Mention Sound"
 msgstr "Ljud för omnämnanden"
 
-msgid "Also for direct chats and invites"
-msgstr "Även för direktchattar och inbjudningar"
-
 msgid "Sound in the Open Chat"
 msgstr "Ljud i den öppna chatten"
 

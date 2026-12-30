@@ -12,6 +12,9 @@ struct _CrimsonAnimation {
 	gboolean is_advancing;
 };
 
+/* The ones drawn since all of them rest, or NULL while they move */
+static GHashTable *resting;
+
 static void implement_paintable(GdkPaintableInterface *paintable);
 
 G_DEFINE_FINAL_TYPE_WITH_CODE(CrimsonAnimation, crimson_animation, G_TYPE_OBJECT,
@@ -77,7 +80,9 @@ static void crimson_animation_snapshot(GdkPaintable *paintable, GdkSnapshot *sna
 	CrimsonAnimation *animation = CRIMSON_ANIMATION(paintable);
 
 	gdk_paintable_snapshot(GDK_PAINTABLE(animation->shown), snapshot, width, height);
-	if (!animation->is_advancing)
+	if (resting)
+		g_hash_table_add(resting, g_object_ref(animation));
+	else if (!animation->is_advancing)
 		advance(animation);
 }
 
@@ -144,4 +149,21 @@ GdkPaintable *crimson_animation_new(GBytes *bytes) {
 	animation->shown = shown;
 	animation->shown_milliseconds = milliseconds;
 	return GDK_PAINTABLE(animation);
+}
+
+
+void rest_animations(gboolean are_resting) {
+	GHashTableIter iter;
+	gpointer animation;
+
+	if (are_resting == (resting != NULL))
+		return;
+	if (are_resting) {
+		resting = g_hash_table_new_full(NULL, NULL, g_object_unref, NULL);
+		return;
+	}
+	g_autoptr(GHashTable) rested = g_steal_pointer(&resting);
+	g_hash_table_iter_init(&iter, rested);
+	while (g_hash_table_iter_next(&iter, &animation, NULL))
+		gdk_paintable_invalidate_contents(GDK_PAINTABLE(animation));
 }

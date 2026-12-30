@@ -5,6 +5,7 @@
 #include "conversation/selection.h"
 #include "lang/en.h"
 #include "widgets/menu-popover.h"
+#include "widgets/title-bar.h"
 
 struct MessageSelection {
 	Session *session;
@@ -407,7 +408,7 @@ static GtkWidget *create_button(const char *label, const char *action) {
 
 
 static void create_bar(MessageSelection *selection) {
-	selection->bar = adw_header_bar_new();
+	selection->bar = create_title_bar();
 	selection->forward = create_button(TEXT_FORWARD, "selection.forward");
 	selection->delete = create_button(TEXT_DELETE, "selection.delete");
 	gtk_widget_add_css_class(selection->delete, "destructive-action");
@@ -415,10 +416,9 @@ static void create_bar(MessageSelection *selection) {
 	adw_header_bar_set_show_title(ADW_HEADER_BAR(selection->bar), FALSE);
 	/* Cancel takes the place of the window buttons, which would leave no room for the words in a narrow window */
 	adw_header_bar_set_show_end_title_buttons(ADW_HEADER_BAR(selection->bar), FALSE);
-	adw_header_bar_pack_start(ADW_HEADER_BAR(selection->bar), selection->forward);
-	adw_header_bar_pack_start(ADW_HEADER_BAR(selection->bar), selection->delete);
-	adw_header_bar_pack_end(ADW_HEADER_BAR(selection->bar), create_button(TEXT_CANCEL, "selection.clear"));
-	gtk_widget_add_css_class(selection->bar, "title-bar");
+	pack_title_button(selection->bar, GTK_PACK_START, selection->forward);
+	pack_title_button(selection->bar, GTK_PACK_START, selection->delete);
+	pack_title_button(selection->bar, GTK_PACK_END, create_button(TEXT_CANCEL, "selection.clear"));
 }
 
 

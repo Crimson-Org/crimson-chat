@@ -37,11 +37,8 @@ viewswitcher {
 }
 
 /* Two lines of text need a taller bar than libadwaita's */
-headerbar {
-	min-height: 56px;
-}
-
 headerbar.title-bar {
+	min-height: 56px;
 	box-shadow: none;
 }
 
@@ -395,10 +392,6 @@ wall.own-look {
 
 .plain-wall {
 	background-color: var(--chat-wall);
-}
-
-wall .typing-face {
-	box-shadow: 0 0 0 2px var(--wall-color), var(--message-shadow);
 }
 
 .seen-line {
@@ -902,12 +895,18 @@ wall.own-look .bare .message-reaction.own {
 	box-shadow: var(--message-shadow);
 }
 
-button.message-day {
+button.message-day,
+button.message-marker {
 	min-height: 0;
 }
 
 button.message-day:hover {
 	background: color-mix(in srgb, var(--note-bg), currentColor 15%);
+}
+
+/* Its color fades slowly, but answers the mouse at once */
+button.message-marker:hover {
+	background-image: image(alpha(currentColor, 0.15));
 }
 
 /* Room changes read as quiet lines, so the eye goes to the messages */
@@ -1503,7 +1502,7 @@ button.flat.accent {
 }
 
 .message-marker {
-	transition: background 2000ms, color 2000ms;
+	transition: background-color 2000ms, color 2000ms;
 }
 
 /* A row that comes in sight with its highlight has no look to change from, so the highlight brings its start along */

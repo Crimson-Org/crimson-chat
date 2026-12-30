@@ -267,7 +267,6 @@
 #define TEXT_PLAY_SOUNDS _("Play Sounds")
 #define TEXT_MESSAGE_SOUND _("Message Sound")
 #define TEXT_MENTION_SOUND _("Mention Sound")
-#define TEXT_MENTION_SOUND_DETAIL _("Also for direct chats and invites")
 #define TEXT_PLAY_IN_OPEN_CHAT _("Sound in the Open Chat")
 #define TEXT_PERCENT _("%d%%")
 #define TEXT_VOLUME _("Volume")
