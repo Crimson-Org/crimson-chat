@@ -220,8 +220,9 @@ typedef struct {
 	void (*changed)(Session *session, gpointer data);
 	/* A sign in did not work, with the reason to show beside the form */
 	void (*sign_in_failed)(Session *session, const char *reason, gpointer data);
-	/* Something the user should hear of at once, such as a message that could not be sent */
-	void (*notice)(Session *session, const char *text, gpointer data);
+	/* Something the user should hear of at once, such as a message that could not be sent, with the chat where something
+	 * went or NULL */
+	void (*notice)(Session *session, const char *text, const char *room_id, gpointer data);
 	/* Joining or leaving a room, or starting a chat with a person, did not work, so it can be tried again */
 	void (*membership_failed)(Session *session, const char *room_id, const char *reason, gpointer data);
 	/* The direct chat with the person is ready, as the room of this ID */

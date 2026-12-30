@@ -1204,12 +1204,19 @@ static void apply_rooms_loaded(Session *session, GVariantDict *event) {
 }
 
 
-static void apply_notice(Session *session, GVariantDict *event) {
-	const char *message = NULL;
+static void report_notice(Session *session, const char *text, const char *room_id) {
+	if (session->events->notice)
+		session->events->notice(session, text, room_id, session->data);
+}
 
+
+static void apply_notice(Session *session, GVariantDict *event) {
+	const char *message = NULL, *sent_to = NULL;
+
+	g_variant_dict_lookup(event, "sent-to", "&s", &sent_to);
 	/* The row of a message that failed tells it already */
 	if (g_variant_dict_lookup(event, "message", "&s", &message) && !is_shown_place(session, event))
-		send_notice(session, message);
+		report_notice(session, message, sent_to);
 }
 
 
@@ -2686,8 +2693,7 @@ void toggle_change_run(Session *session, const char *id) {
 
 
 void send_notice(Session *session, const char *text) {
-	if (session->events->notice)
-		session->events->notice(session, text, session->data);
+	report_notice(session, text, NULL);
 }
 
 

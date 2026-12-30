@@ -2550,6 +2550,37 @@ msgstr "Din server klarade inte det här."
 msgid "Check your connection."
 msgstr "Kontrollera anslutningen."
 
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "Forwarded from {name}"
+msgstr "Vidarebefordrat från {name}"
+
+#: src/engine/src/forwards.rs
+msgid "The message could not be forwarded."
+msgstr "Meddelandet kunde inte vidarebefordras."
+
+#: src/engine/src/forwards.rs
+msgid "This message cannot be forwarded."
+msgstr "Meddelandet kan inte vidarebefordras."
+
+#: src/engine/src/forwards.rs
+msgid "Message forwarded"
+msgstr "Meddelandet vidarebefordrades"
+
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "{count} message forwarded"
+msgid_plural "{count} messages forwarded"
+msgstr[0] "{count} meddelande vidarebefordrades"
+msgstr[1] "{count} meddelanden vidarebefordrades"
+
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "{sent} of {count} message forwarded"
+msgid_plural "{sent} of {count} messages forwarded"
+msgstr[0] "{sent} av {count} meddelande vidarebefordrades"
+msgstr[1] "{sent} av {count} meddelanden vidarebefordrades"
+
 #: src/engine/src/lib.rs
 msgid "Only invited people can join."
 msgstr "Bara inbjudna personer kan gå med."
@@ -3434,32 +3465,6 @@ msgid ""
 msgstr ""
 "Chatten kunde inte öppnas.\n"
 "Försök igen."
-
-#: src/engine/src/timeline.rs
-msgid "The message could not be forwarded."
-msgstr "Meddelandet kunde inte vidarebefordras."
-
-#: src/engine/src/timeline.rs
-msgid "This message cannot be forwarded."
-msgstr "Meddelandet kan inte vidarebefordras."
-
-#: src/engine/src/timeline.rs
-msgid "Message forwarded"
-msgstr "Meddelandet vidarebefordrades"
-
-#: src/engine/src/timeline.rs
-#, rust-format
-msgid "{count} message forwarded"
-msgid_plural "{count} messages forwarded"
-msgstr[0] "{count} meddelande vidarebefordrades"
-msgstr[1] "{count} meddelanden vidarebefordrades"
-
-#: src/engine/src/timeline.rs
-#, rust-format
-msgid "{sent} of {count} message forwarded"
-msgid_plural "{sent} of {count} messages forwarded"
-msgstr[0] "{sent} av {count} meddelande vidarebefordrades"
-msgstr[1] "{sent} av {count} meddelanden vidarebefordrades"
 
 #: src/engine/src/timeline.rs src/engine/src/unsent.rs
 msgid "The message could not be sent."

@@ -1,6 +1,7 @@
 #include "app/preferences.h"
 #include "common/widgets/loading.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/toasts.h"
 #include "lang/en.h"
 #include "wall/chat-wall.h"
 #include "wall/patterns.h"
@@ -45,7 +46,7 @@ static void finish_picture(gboolean is_kept, gpointer data) {
 
 	gtk_widget_set_visible(group->waiting, FALSE);
 	if (!is_kept && dialog)
-		show_dialog_toast(ADW_DIALOG(dialog), TEXT_PICTURE_UNUSABLE);
+		show_dialog_toast(ADW_DIALOG(dialog), create_message_toast(TEXT_PICTURE_UNUSABLE));
 }
 
 

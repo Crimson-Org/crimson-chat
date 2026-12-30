@@ -19,7 +19,7 @@ use matrix_sdk::{
 			room::pinned_events::RoomPinnedEventsEventContent,
 			room::message::{
 				AddMentions, FormattedBody, LocationMessageEventContent, MessageFormat, MessageType, Relation, ReplyWithinThread,
-				RoomMessageEventContent, RoomMessageEventContentWithoutRelation,
+				RoomMessageEventContentWithoutRelation,
 			},
 		},
 		room_version_rules::RoomVersionRules,
@@ -53,15 +53,15 @@ use crate::{
 	markup::{self, Block, Kind, Markup},
 	mentions::Mentions,
 	packs::follow_packs,
-	pinned::{follow_pinned, load_message},
-	polls::{copy_poll, describe_poll},
+	pinned::follow_pinned,
+	polls::describe_poll,
 	rights::follow_rights,
 	places::{self, Coordinates},
 	rooms::{describe_content, describe_profile_name, follow_open_room, list_anew},
 	sending::{find_block, is_blocked, is_held},
 	shown_rows::{Opening, Request, Shown, follow_rows},
 	statuses::{Statuses, follow_direct},
-	texts::{gettext, gettext_f, marked, ngettext_f},
+	texts::{gettext, gettext_f, marked},
 	threads::{Extent, find_newest_outside, follow_threads},
 };
 
@@ -507,7 +507,7 @@ pub fn describe_gif(item: &TimelineItem) -> Option<Value> {
 }
 
 /// The words of a message as they were typed, and as HTML when it has them so
-fn find_words(message: &MessageType) -> (&str, Option<&str>) {
+pub fn find_words(message: &MessageType) -> (&str, Option<&str>) {
 	let (source, formatted) = match message {
 		MessageType::Text(text) => (text.body.as_str(), text.formatted.as_ref()),
 		MessageType::Notice(notice) => (notice.body.as_str(), notice.formatted.as_ref()),
@@ -1113,71 +1113,6 @@ pub fn follow_timeline(timeline: Arc<Timeline>, thread: Option<OwnedEventId>, op
 pub enum MessageChange {
 	ToggleReaction(String),
 	SetPinned(bool),
-}
-
-/// What a message says, without what it answered, or None for one that nobody can send on
-fn copy_message(content: &TimelineItemContent) -> Option<AnyMessageLikeEventContent> {
-	if let Some(message) = content.as_message() {
-		return Some(RoomMessageEventContent::new(message.msgtype().clone()).into());
-	}
-	if let Some(sticker) = content.as_sticker() {
-		let mut copy = sticker.content().clone();
-		copy.relates_to = None;
-		return Some(copy.into());
-	}
-
-	content.as_poll().map(copy_poll)
-}
-
-/// The same for one that the chat has not loaded, such as an old picture that its info shows
-async fn copy_older(room: &Room, id: &EventId) -> matrix_sdk::Result<Option<AnyMessageLikeEventContent>> {
-	let message = load_message(room, id).await?;
-
-	Ok(match message.and_then(|message| message.original_content()) {
-		Some(AnyMessageLikeEventContent::RoomMessage(content)) => Some(RoomMessageEventContent::new(content.msgtype).into()),
-		_ => None,
-	})
-}
-
-/// Each message goes out in order as one of the user's own, to the room or to Saved Messages
-pub async fn forward(timeline: Arc<Timeline>, event_ids: Vec<String>, room: Option<Room>, events: EventSink) {
-	let room = match room {
-		Some(room) => Ok(room),
-		None => crate::saved::find_or_create(&timeline.room().client()).await,
-	};
-	let room = match room {
-		Ok(room) => room,
-		Err(error) => return events.notice_failure(gettext("The message could not be forwarded."), error),
-	};
-	if let Some(block) = find_block(&room, &events).await {
-		return events.notice(block);
-	}
-	let mut sent = 0;
-	for id in event_ids.iter().filter_map(|id| EventId::parse(id).ok()) {
-		let copy = match timeline.item_by_event_id(&id).await {
-			Some(item) => Ok(copy_message(item.content())),
-			None => copy_older(timeline.room(), &id).await,
-		};
-		let content = match copy {
-			Ok(Some(content)) => content,
-			Ok(None) => {
-				events.log("a message to forward cannot be read");
-				continue;
-			}
-			Err(error) => return events.notice(events.explain(gettext("The message could not be forwarded."), error)),
-		};
-		if let Err(error) = room.send_queue().send(content).await {
-			return events.notice_failure(gettext("The message could not be forwarded."), error);
-		}
-		sent += 1;
-	}
-	events.notice(match (sent, event_ids.len()) {
-		(0, 1) => gettext("This message cannot be forwarded."),
-		(1, 1) => gettext("Message forwarded"),
-		(sent, asked) if sent == asked => ngettext_f("{count} message forwarded", "{count} messages forwarded", sent, &[]),
-		(sent, asked) => ngettext_f("{sent} of {count} message forwarded", "{sent} of {count} messages forwarded", asked,
-			&[("sent", &sent.to_string())]),
-	});
 }
 
 /// Marks one message, and what came before it in its chat or thread, as read

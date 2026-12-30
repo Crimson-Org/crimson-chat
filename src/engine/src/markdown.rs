@@ -21,6 +21,11 @@ fn list_stand_ins() -> std::slice::Iter<'static, (char, char)> {
 	STAND_INS.iter()
 }
 
+/// The escapes that markdown makes in HTML text, which leave quotes as they are
+pub fn escape(text: &str) -> String {
+	text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 /// Whether something else than a space stands there
 pub fn is_letter(letter: Option<char>) -> bool {
 	letter.is_some_and(|letter| !letter.is_whitespace())

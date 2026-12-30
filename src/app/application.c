@@ -41,10 +41,14 @@ static void follow_sign_in_failure(Session *changed, const char *reason, gpointe
 }
 
 
-static void follow_notice(Session *changed, const char *text, gpointer data) {
+static void follow_notice(Session *changed, const char *text, const char *room_id, gpointer data) {
 	Window *window = get_main_window();
 
-	if (window)
+	if (!window)
+		return;
+	if (room_id)
+		show_sent_toast(window, text, room_id);
+	else
 		show_toast(window, text);
 }
 

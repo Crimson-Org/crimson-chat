@@ -32,6 +32,7 @@ mod emoji;
 mod emphasis;
 mod events;
 mod formatting;
+mod forwards;
 mod gifs;
 mod hiding;
 mod identity;
@@ -1615,7 +1616,7 @@ impl Worker {
 
 	fn forward(&mut self, event_ids: Vec<String>, target: Option<matrix_sdk::Room>) {
 		if let Some(open) = &self.open {
-			let task = timeline::forward(open.timeline.clone(), event_ids, target.clone(), self.events.clone());
+			let task = forwards::forward(open.timeline.clone(), event_ids, target.clone(), self.events.clone());
 			self.spawn_in_turn(Self::name_sends(target.as_ref()), task);
 		}
 	}

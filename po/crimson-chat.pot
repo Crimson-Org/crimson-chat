@@ -2445,6 +2445,37 @@ msgstr ""
 msgid "Check your connection."
 msgstr ""
 
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "Forwarded from {name}"
+msgstr ""
+
+#: src/engine/src/forwards.rs
+msgid "The message could not be forwarded."
+msgstr ""
+
+#: src/engine/src/forwards.rs
+msgid "This message cannot be forwarded."
+msgstr ""
+
+#: src/engine/src/forwards.rs
+msgid "Message forwarded"
+msgstr ""
+
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "{count} message forwarded"
+msgid_plural "{count} messages forwarded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/engine/src/forwards.rs
+#, rust-format
+msgid "{sent} of {count} message forwarded"
+msgid_plural "{sent} of {count} messages forwarded"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/engine/src/lib.rs
 msgid "Only invited people can join."
 msgstr ""
@@ -3258,32 +3289,6 @@ msgid ""
 "The chat could not be opened.\n"
 "Try again."
 msgstr ""
-
-#: src/engine/src/timeline.rs
-msgid "The message could not be forwarded."
-msgstr ""
-
-#: src/engine/src/timeline.rs
-msgid "This message cannot be forwarded."
-msgstr ""
-
-#: src/engine/src/timeline.rs
-msgid "Message forwarded"
-msgstr ""
-
-#: src/engine/src/timeline.rs
-#, rust-format
-msgid "{count} message forwarded"
-msgid_plural "{count} messages forwarded"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/engine/src/timeline.rs
-#, rust-format
-msgid "{sent} of {count} message forwarded"
-msgid_plural "{sent} of {count} messages forwarded"
-msgstr[0] ""
-msgstr[1] ""
 
 #: src/engine/src/timeline.rs src/engine/src/unsent.rs
 msgid "The message could not be sent."

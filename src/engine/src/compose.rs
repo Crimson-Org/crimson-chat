@@ -5,7 +5,7 @@
 use matrix_sdk::{
 	Room, RoomMemberships,
 	ruma::{
-		OwnedUserId,
+		OwnedUserId, UserId,
 		events::{
 			Mentions,
 			room::message::{
@@ -19,14 +19,14 @@ use crate::{
 	emphasis::ACTION,
 	events::EventSink,
 	length,
-	markdown::write_html,
+	markdown::{escape, write_html},
 	packs::{CustomEmoji, find_emoji},
 	spoilers::cover,
 };
 
-/// The escapes that markdown makes in HTML text, which leave quotes as they are
-fn escape(text: &str) -> String {
-	text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+/// A name, with the escapes of HTML, as every app shows it for a person
+pub fn link_person(person: &UserId, name: &str) -> String {
+	format!("<a href=\"{}\">@{name}</a>", person.matrix_to_uri())
 }
 
 /// What an @name can stand for: someone in the chat, or everyone in it for None
@@ -49,7 +49,7 @@ impl Mentionable {
 	fn write(&self, html: &mut String) {
 		let name = &self.name;
 		match &self.person {
-			Some(person) => html.push_str(&format!("<a href=\"{}\">@{name}</a>", person.matrix_to_uri())),
+			Some(person) => html.push_str(&link_person(person, name)),
 			None => html.push_str(&format!("@{name}")),
 		}
 	}

@@ -476,7 +476,8 @@ wall.own-look .bare .message-reaction.own {
 }
 
 .message-bubble {
-	padding: 7px 12px 5px;
+	/* Letters have more room above them in their line than below, which this evens out */
+	padding: 5px 12px 7px;
 	border-radius: var(--bubble-round);
 	background: var(--bubble-other);
 	box-shadow: var(--message-shadow);
@@ -584,6 +585,12 @@ wall.own-look .bare .message-reaction.own {
 /* A quote inside the text, with as much room above it as below */
 .message-quote {
 	margin: 10px 0;
+}
+
+/* As close to the edge of the bubble as a picture */
+.message-quote:first-child,
+.code-box:first-child {
+	margin-top: 2px;
 }
 
 /* The tint shows where the box ends in a bubble of the same color */

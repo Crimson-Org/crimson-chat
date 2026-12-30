@@ -1,6 +1,8 @@
 //! Quotes as people expect them in a chat, where only the lines with a > and a space are quoted
 
-use crate::formatting::split_mark;
+use ruma_html::Html;
+
+use crate::{formatting::split_mark, markdown::escape};
 
 /// How many quotes the line is in, up to the most that count, and what it says inside them
 fn read_some_quotes(line: &str, most: usize) -> (usize, &str) {
@@ -23,6 +25,16 @@ pub fn read_quotes(line: &str) -> (usize, &str) {
 /// Whether a line with these words is an empty one, also of the quote above
 pub fn is_blank(words: &str) -> bool {
 	matches!(words.trim(), "" | ">")
+}
+
+/// A quote of these words under a title, as plain text and as HTML
+pub fn write_quote(title: &str, html_title: &str, text: &str, html: Option<&str>) -> (String, String) {
+	let lines: Vec<String> = title.lines().chain(text.lines()).map(|line| format!("{}{line}", QuoteReader::SIGN)).collect();
+	// Read as a page, so no tag that someone left out or put in ends the quote early
+	let words = html.map_or_else(|| escape(text).replace('\n', "<br>"), |html| Html::parse(html).to_string());
+	let gap = if words.is_empty() { "" } else { "<br>" };
+
+	(lines.join("\n"), format!("<blockquote><strong>{html_title}</strong>{gap}{words}</blockquote>"))
 }
 
 pub struct QuotedLine<'a> {

@@ -3,6 +3,7 @@
 use std::{ffi::c_void, panic::Location, sync::Arc};
 
 use glib::translate::ToGlibPtr;
+use matrix_sdk::ruma::RoomId;
 use serde_json::{Value, json};
 
 use crate::{suspension::{is_refusal, note_refusal}, texts::{gettext, gettext_f}, variant::to_variant};
@@ -54,6 +55,11 @@ impl EventSink {
 	/// Shows the text to the user for a moment
 	pub fn notice(&self, text: String) {
 		self.send(json!({"event": "notice", "message": text}));
+	}
+
+	/// The same, and a click opens the chat where something went
+	pub fn notice_sent(&self, room: &RoomId, text: String) {
+		self.send(json!({"event": "notice", "message": text, "sent-to": room.as_str()}));
 	}
 
 	/// The plain sentence the user sees for a failure, while the log keeps the error behind it and where it was met, since

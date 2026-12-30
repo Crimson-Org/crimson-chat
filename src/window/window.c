@@ -1494,13 +1494,27 @@ void show_rights_in_chat(Window *window) {
 }
 
 
-void show_toast(Window *window, const char *text) {
+/* On top of whatever covers the window */
+static void add_toast(Window *window, AdwToast *toast) {
 	AdwDialog *dialog = adw_application_window_get_visible_dialog(window->window);
 
-	if (show_viewer_toast(text))
+	if (show_viewer_toast(toast))
 		return;
-	if (!dialog || !show_dialog_toast(dialog, text))
-		adw_toast_overlay_add_toast(window->toasts, create_message_toast(text));
+	if (!dialog || !show_dialog_toast(dialog, toast))
+		adw_toast_overlay_add_toast(window->toasts, toast);
+}
+
+
+void show_toast(Window *window, const char *text) {
+	add_toast(window, create_message_toast(text));
+}
+
+
+void show_sent_toast(Window *window, const char *text, const char *room_id) {
+	if (g_strcmp0(room_id, window->session->open_room_id) == 0)
+		show_toast(window, text);
+	else
+		add_toast(window, create_link_toast(text, "app.open-chat", g_variant_new_string(room_id)));
 }
 
 

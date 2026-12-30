@@ -1,4 +1,3 @@
-#include "common/widgets/toasts.h"
 #include "widgets/dialog-toasts.h"
 
 
@@ -10,15 +9,15 @@ void set_dialog_content(AdwDialog *dialog, GtkWidget *content) {
 }
 
 
-gboolean show_dialog_toast(AdwDialog *dialog, const char *text) {
+gboolean show_dialog_toast(AdwDialog *dialog, AdwToast *toast) {
 	GtkWidget *content = adw_dialog_get_child(dialog);
 
 	if (ADW_IS_PREFERENCES_DIALOG(dialog)) {
-		adw_preferences_dialog_add_toast(ADW_PREFERENCES_DIALOG(dialog), create_message_toast(text));
+		adw_preferences_dialog_add_toast(ADW_PREFERENCES_DIALOG(dialog), toast);
 		return TRUE;
 	}
 	if (!ADW_IS_TOAST_OVERLAY(content))
 		return FALSE;
-	adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(content), create_message_toast(text));
+	adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(content), toast);
 	return TRUE;
 }

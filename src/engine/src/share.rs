@@ -77,9 +77,8 @@ pub async fn share(client: Client, id: String, name: String, room: Option<Room>,
 	}
 	let html = format!("<a href=\"{link}\">{}</a>", glib::markup_escape_text(&name));
 	let content = RoomMessageEventContent::text_html(format!("{name}: {link}"), html);
-	let message = match room.send_queue().send(content.into()).await {
-		Ok(_) => gettext("Shared"),
-		Err(error) => events.plain(gettext("The link could not be shared."), error),
-	};
-	events.notice(message);
+	match room.send_queue().send(content.into()).await {
+		Ok(_) => events.notice_sent(room.room_id(), gettext("Shared")),
+		Err(error) => events.notice_failure(gettext("The link could not be shared."), error),
+	}
 }

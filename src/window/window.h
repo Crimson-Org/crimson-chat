@@ -38,6 +38,8 @@ void show_chat_access(Window *window);
 void wait_for_window_tray(Window *window, guint seconds);
 /* A short note at the bottom of the window, such as a message that could not be sent */
 void show_toast(Window *window, const char *text);
+/* The same, and a click opens the chat where something went, unless it is open */
+void show_sent_toast(Window *window, const char *text, const char *room_id);
 /* Tells about something new with a desktop notification and a sound, as the preferences say, and a chat being read in
  * the active window only sounds */
 void show_notice(Window *window, const Notice *notice);

@@ -559,9 +559,9 @@ void close_open_viewer(void) {
 }
 
 
-gboolean show_viewer_toast(const char *text) {
+gboolean show_viewer_toast(AdwToast *toast) {
 	if (!open_toasts)
 		return FALSE;
-	adw_toast_overlay_add_toast(open_toasts, create_message_toast(text));
+	adw_toast_overlay_add_toast(open_toasts, toast);
 	return TRUE;
 }
