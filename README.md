@@ -49,7 +49,7 @@ Your spaces are always one click away, along with the rooms in them that you can
 
 ### Private without the hassle
 
-Encryption is on from the start and stays out of your way!
+Your private chats are encrypted from the start, and you never have to think about it!
 
 ### Multilingual
 

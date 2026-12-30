@@ -132,11 +132,9 @@ AdwNavigationPage *create_spelling_page(void) {
 	GtkWidget *view = adw_toolbar_view_new();
 	GtkWidget *content = adw_preferences_page_new();
 	GtkWidget *checking = adw_preferences_group_new(), *languages = adw_preferences_group_new();
-	GtkWidget *check = adw_switch_row_new();
+	GtkWidget *check = create_switch_row(TEXT_SPELL_CHECK, NULL, get_preferences()->checks_spelling);
 	GtkWidget *search = create_dialog_search(TEXT_FIND_LANGUAGE);
 
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(check), TEXT_SPELL_CHECK);
-	adw_switch_row_set_active(ADW_SWITCH_ROW(check), get_preferences()->checks_spelling);
 	g_signal_connect(check, "notify::active", G_CALLBACK(toggle_check), NULL);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(checking), check);
 

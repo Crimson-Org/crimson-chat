@@ -297,15 +297,15 @@ static void describe_empty_list(Window *window) {
 	Session *session = window->session;
 	gboolean is_low_priority = shows_low_priority(session);
 	gboolean can_join = g_list_model_get_n_items(G_LIST_MODEL(session->space_rooms)) > 0;
+	g_autoptr(CrimsonRoom) space = find_shown_space(session);
 
 	adw_status_page_set_title(ADW_STATUS_PAGE(window->empty_page), is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS_TITLE
 		: can_join ? TEXT_IN_NO_SPACE_ROOM_TITLE : session->shown_space_id ? TEXT_NO_SPACE_ROOMS_TITLE : TEXT_NO_CHATS_TITLE);
 	adw_status_page_set_description(ADW_STATUS_PAGE(window->empty_page),
 		is_low_priority ? TEXT_NO_LOW_PRIORITY_CHATS : can_join || session->shown_space_id ? NULL : TEXT_NO_CHATS);
-	gtk_widget_set_visible(window->empty_action, !is_low_priority);
-	gtk_button_set_label(GTK_BUTTON(window->empty_action), session->shown_space_id ? TEXT_NEW_ROOM : TEXT_FIND_CHATS);
-	gtk_actionable_set_action_name(GTK_ACTIONABLE(window->empty_action),
-		session->shown_space_id ? "win.new-group" : "win.search");
+	gtk_widget_set_visible(window->empty_action, !is_low_priority && (!space || space->can_add_rooms));
+	gtk_button_set_label(GTK_BUTTON(window->empty_action), space ? TEXT_NEW_ROOM : TEXT_FIND_CHATS);
+	gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(window->empty_action), space ? "win.new-room::" : "win.search");
 }
 
 
@@ -413,12 +413,12 @@ static void show_chat_list_state(Window *window) {
 		has_rows = section.count > 0;
 	const char *page = has_rows || has_more_rooms ? "list" : is_waiting ? "loading"
 		: is_searching || section.title ? "no-results" : "list";
-	gboolean is_empty = !has_chats && !is_waiting && !is_searching;
+	gboolean says_empty = !has_chats && !is_waiting && !is_searching && !says_beside_list(window);
 
 	show_invite_link(window, is_searching || section.title);
-	gtk_widget_set_visible(window->empty_page, is_empty && !says_beside_list(window));
-	gtk_widget_set_visible(window->chat_list, has_rows || !is_empty);
-	gtk_widget_set_vexpand(window->chat_list, !is_empty);
+	gtk_widget_set_visible(window->empty_page, says_empty);
+	gtk_widget_set_visible(window->chat_list, has_rows || !says_empty);
+	gtk_widget_set_vexpand(window->chat_list, !says_empty);
 	show_list_page(window, page);
 	gtk_widget_set_visible(window->list_waiting, is_more_coming);
 	/* The words stay while the sign goes away */
@@ -839,23 +839,26 @@ static void click_report_invite(GtkButton *button, Window *window) {
 }
 
 
-/* The chat is new or in another space, and once the engine lists it follow_open_room opens it */
-static void wait_for_chat(Window *window, const char *room_id) {
+/* Whether the list has the chat to open. One that is new or in another space opens in follow_open_room, once the engine
+ * lists it */
+static gboolean open_once_listed(Window *window, const char *room_id) {
+	g_autoptr(CrimsonRoom) room = find_room(G_LIST_MODEL(window->session->rooms), room_id);
+
+	if (room) {
+		open_page(window, &(Page){.room = room});
+		return TRUE;
+	}
 	g_free(window->selected_room_id);
 	window->selected_room_id = g_strdup(room_id);
 	window->shows_invite = TRUE;
+	return FALSE;
 }
 
 
 /* In place of the shown page, such as the one of the person whom the chat is with */
 static void replace_with_chat(Window *window, const char *room_id) {
-	g_autoptr(CrimsonRoom) room = find_room(G_LIST_MODEL(window->session->rooms), room_id);
-	if (room) {
-		open_page(window, &(Page){.room = room});
-		return;
-	}
-	wait_for_chat(window, room_id);
-	reveal_room(window->session, room_id);
+	if (!open_once_listed(window, room_id))
+		reveal_room(window->session, room_id);
 }
 
 
@@ -1555,15 +1558,6 @@ void show_sign_in_failure(Window *window, const char *reason) {
 }
 
 
-/* A group made while a space is shown belongs to that space */
-static void open_new_room(Window *window, gboolean is_space) {
-	g_autoptr(CrimsonRoom) space = is_space ? NULL : find_shown_space(window->session);
-
-	open_new_room_dialog(window->new_room, get_front_window(window), is_space, space ? space->id : NULL,
-		space ? space->name : NULL);
-}
-
-
 static char *describe_loss(const LostChat *lost) {
 	const char *const TEXTS[] = {
 		[LOST_CHAT] = TEXT_REMOVED_BY,
@@ -1631,16 +1625,6 @@ void close_lost_chat(Window *window, const LostChat *lost) {
 }
 
 
-static void new_group_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	open_new_room(data, FALSE);
-}
-
-
-static void new_space_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
-	open_new_room(data, TRUE);
-}
-
-
 static void copy_own_link(Window *window) {
 	ask_for_link(window->session, window->session->user_id, NULL);
 }
@@ -1701,7 +1685,7 @@ void show_created_room(Window *window, const char *room_id, const char *space_id
 	/* The engine places a new group in its space only once the space lists it */
 	choose_space(is_space ? room_id : space_id, window);
 	if (!is_space)
-		wait_for_chat(window, room_id);
+		open_once_listed(window, room_id);
 }
 
 
@@ -1769,14 +1753,43 @@ static void add_notification_mode_action(Window *window, GtkWidget *menu, Crimso
 static void show_space_menu(CrimsonRoom *space, GtkWidget *widget, double x, double y, gpointer data) {
 	g_autoptr(GMenu) menu = g_menu_new();
 	g_autoptr(GMenuItem) info = create_chat_menu_item(get_info_title(space), "win.show-info", space->id);
+	g_autoptr(GMenuItem) room = create_chat_menu_item(TEXT_NEW_ROOM, "win.new-room", space->id);
 	g_autoptr(GMenuItem) invite = create_chat_menu_item(TEXT_INVITE_PEOPLE, "win.invite-to-space", space->id);
 	g_autoptr(GMenuItem) leave = create_chat_menu_item(TEXT_LEAVE_SPACE, "win.leave-chat", space->id);
 
 	g_menu_append_item(menu, info);
+	if (space->can_add_rooms)
+		g_menu_append_item(menu, room);
 	if (space->can_invite)
 		g_menu_append_item(menu, invite);
 	g_menu_append_item(menu, leave);
 	open_popover_at(create_menu_popover(menu), widget, x, y);
+}
+
+
+static GMenu *create_making_section(void) {
+	GMenu *making = g_menu_new();
+
+	g_menu_append(making, TEXT_FIND_CHATS, "win.search");
+	g_menu_append(making, TEXT_NEW_ROOM, "win.new-room::");
+	g_menu_append(making, TEXT_NEW_SPACE, "win.new-space");
+	g_menu_append(making, TEXT_COPY_LINK_TO_ME, "win.copy-own-link");
+	return making;
+}
+
+
+/* Beside the chats, the menu is the one of the space that lists them, or has the ways to new chats when none does */
+static void show_list_menu(GtkWidget *widget, double x, double y, gpointer data) {
+	Window *window = data;
+	g_autoptr(CrimsonRoom) space = find_shown_space(window->session);
+	g_autoptr(GMenu) making = create_making_section();
+
+	if (is_search_open(window) || shows_low_priority(window->session))
+		return;
+	if (space)
+		show_space_menu(space, widget, x, y, window);
+	else
+		open_popover_at(create_menu_popover(making), widget, x, y);
 }
 
 
@@ -1787,6 +1800,10 @@ static void show_chat_menu(CrimsonRoom *room, GtkWidget *widget, double x, doubl
 	g_autoptr(GMenu) leaving = g_menu_new();
 	GtkWidget *popover;
 
+	if (!room) {
+		show_list_menu(widget, x, y, window);
+		return;
+	}
 	if (room->is_invite || room->is_asked || room->is_public || room->is_person || is_unused(room))
 		return;
 	if (room->is_space) {
@@ -1999,6 +2016,32 @@ static CrimsonRoom *find_listed(Window *window, const char *id) {
 }
 
 
+/* The space or chat with the ID, or the picked space for an empty ID */
+static CrimsonRoom *find_named(Window *window, GVariant *id) {
+	const char *text = g_variant_get_string(id, NULL);
+
+	return text[0] ? find_listed(window, text) : find_shown_space(window->session);
+}
+
+
+/* The room belongs to the space when the user may add rooms there, and to none otherwise */
+static void new_room_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	Window *window = data;
+	g_autoptr(CrimsonRoom) named = find_named(window, parameter);
+	const CrimsonRoom *space = named && named->can_add_rooms ? named : NULL;
+
+	open_new_room_dialog(window->new_room, get_front_window(window), FALSE, space ? space->id : NULL,
+		space ? space->name : NULL);
+}
+
+
+static void new_space_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	Window *window = data;
+
+	open_new_room_dialog(window->new_room, get_front_window(window), TRUE, NULL, NULL);
+}
+
+
 static void leave_chat_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
 	g_autoptr(CrimsonRoom) room = find_listed(window, g_variant_get_string(parameter, NULL));
@@ -2011,8 +2054,7 @@ static void leave_chat_action(GSimpleAction *action, GVariant *parameter, gpoint
 /* Opens the info or the invite page of the space or chat with the ID, or of the picked space for an empty ID */
 static void show_info_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	Window *window = data;
-	const char *id = g_variant_get_string(parameter, NULL);
-	g_autoptr(CrimsonRoom) room = id[0] ? find_listed(window, id) : find_shown_space(window->session);
+	g_autoptr(CrimsonRoom) room = find_named(window, parameter);
 	const char *tag = g_str_equal(g_action_get_name(G_ACTION(action)), "invite-to-space") ? "invite" : NULL;
 
 	if (room)
@@ -2095,13 +2137,9 @@ static GMenu *create_app_section(void) {
 static GtkWidget *create_main_menu(void) {
 	g_autoptr(GMenu) menu = g_menu_new();
 	g_autoptr(GMenu) lists = g_menu_new();
-	g_autoptr(GMenu) making = g_menu_new();
+	g_autoptr(GMenu) making = create_making_section();
 	g_autoptr(GMenu) app = create_app_section();
 
-	g_menu_append(making, TEXT_FIND_CHATS, "win.search");
-	g_menu_append(making, TEXT_NEW_ROOM, "win.new-group");
-	g_menu_append(making, TEXT_NEW_SPACE, "win.new-space");
-	g_menu_append(making, TEXT_COPY_LINK_TO_ME, "win.copy-own-link");
 	g_menu_append(lists, TEXT_LOW_PRIORITY_CHATS, "win.low-priority");
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(lists));
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(making));
@@ -2323,6 +2361,7 @@ static GtkWidget *create_sidebar(Window *window) {
 	gtk_widget_add_css_class(window->empty_action, "pill");
 	gtk_widget_set_halign(window->empty_action, GTK_ALIGN_CENTER);
 	adw_status_page_set_child(ADW_STATUS_PAGE(empty), window->empty_action);
+	follow_menu_presses(empty, show_list_menu, window);
 	g_autoptr(GtkFilterListModel) spaces = gtk_filter_list_model_new(
 		g_object_ref(G_LIST_MODEL(window->session->directory)), GTK_FILTER(gtk_custom_filter_new(is_found_space, NULL, NULL)));
 	g_autoptr(GtkFilterListModel) public_chats = gtk_filter_list_model_new(
@@ -2681,7 +2720,7 @@ static void add_window_actions(Window *window) {
 		{"settings", settings_action, NULL, NULL, NULL, {0}},
 		{"show-shortcuts", show_shortcuts_action, NULL, NULL, NULL, {0}},
 		{"unlock-messages", unlock_messages_action, NULL, NULL, NULL, {0}},
-		{"new-group", new_group_action, NULL, NULL, NULL, {0}},
+		{"new-room", new_room_action, "s", NULL, NULL, {0}},
 		{"new-space", new_space_action, NULL, NULL, NULL, {0}},
 		{"copy-link", copy_link_action, "(sas)", NULL, NULL, {0}},
 		{"copy-own-link", copy_own_link_action, NULL, NULL, NULL, {0}},

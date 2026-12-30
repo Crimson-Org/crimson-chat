@@ -10,7 +10,7 @@ struct AccessEditor {
 	Session *session;
 	char *room_id;
 	gboolean is_space;
-	GtkWidget *view, *entry, *history, *address, *server, *copy_address, *listed, *right_group;
+	GtkWidget *view, *entry, *history_group, *history, *address, *server, *copy_address, *listed, *right_group;
 	/* What nobody can take back */
 	GtkWidget *final_group, *encrypt, *upgrade;
 	/* A row for each right of any chat, which knows the name of its right */
@@ -237,6 +237,9 @@ void show_access(AccessEditor *editor, const ChatAccess *access) {
 	editor->is_showing = TRUE;
 	show_choices(editor->entry, access->entries, access->entry, describe_entry, access);
 	show_choices(editor->history, access->histories, access->history, describe_history, access);
+	/* Only an invite hands over the keys of the older messages, and the library drops those from a person it never met */
+	adw_preferences_group_set_description(ADW_PREFERENCES_GROUP(editor->history_group),
+		access->is_encrypted && g_str_equal(access->history, "all") ? TEXT_HISTORY_ENCRYPTED : NULL);
 	show_address(editor, access);
 	if (!is_on_its_way(editor->listed, access->is_listed, access->is_refused))
 		adw_switch_row_set_active(ADW_SWITCH_ROW(editor->listed), access->is_listed);
@@ -304,12 +307,17 @@ AdwNavigationPage *create_access_page(Session *session, const char *room_id, gbo
 	editor->room_id = g_strdup(room_id);
 	editor->is_space = is_space;
 	editor->view = view;
+	editor->history_group = adw_preferences_group_new();
 	editor->right_group = adw_preferences_group_new();
 	editor->final_group = adw_preferences_group_new();
 	editor->entry = add_row(joining, adw_combo_row_new(), TEXT_ENTRY, "notify::selected", G_CALLBACK(follow_entry), editor);
-	editor->history = add_row(joining, adw_combo_row_new(), TEXT_HISTORY, "notify::selected", G_CALLBACK(follow_history),
-		editor);
-	gtk_widget_set_visible(editor->history, !is_space);
+	/* The name of a space may be long, and a value beside its title is cut off */
+	adw_combo_row_set_use_subtitle(ADW_COMBO_ROW(editor->entry), TRUE);
+	adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(editor->entry), FALSE);
+	editor->history = add_row(editor->history_group, adw_combo_row_new(), TEXT_HISTORY, "notify::selected",
+		G_CALLBACK(follow_history), editor);
+	adw_combo_row_set_use_subtitle(ADW_COMBO_ROW(editor->history), TRUE);
+	gtk_widget_set_visible(editor->history_group, !is_space);
 	editor->address = add_row(joining, create_saved_entry(), TEXT_PUBLIC_ADDRESS, "apply", G_CALLBACK(apply_address), editor);
 	editor->server = gtk_label_new(NULL);
 	gtk_label_set_ellipsize(GTK_LABEL(editor->server), PANGO_ELLIPSIZE_END);
@@ -325,6 +333,7 @@ AdwNavigationPage *create_access_page(Session *session, const char *room_id, gbo
 	editor->upgrade = add_row(editor->final_group, adw_button_row_new(), TEXT_UPGRADE, "activated", G_CALLBACK(click_upgrade),
 		editor);
 	adw_preferences_page_add(ADW_PREFERENCES_PAGE(page), ADW_PREFERENCES_GROUP(joining));
+	adw_preferences_page_add(ADW_PREFERENCES_PAGE(page), ADW_PREFERENCES_GROUP(editor->history_group));
 	adw_preferences_page_add(ADW_PREFERENCES_PAGE(page), ADW_PREFERENCES_GROUP(editor->right_group));
 	adw_preferences_page_add(ADW_PREFERENCES_PAGE(page), ADW_PREFERENCES_GROUP(editor->final_group));
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(view), adw_header_bar_new());

@@ -28,6 +28,17 @@ GtkWidget *create_icon_button(const char *icon, const char *tooltip, GCallback c
 }
 
 
+GtkWidget *create_switch_row(const char *title, const char *subtitle, gboolean is_on) {
+	GtkWidget *row = adw_switch_row_new();
+
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
+	if (subtitle)
+		adw_action_row_set_subtitle(ADW_ACTION_ROW(row), subtitle);
+	adw_switch_row_set_active(ADW_SWITCH_ROW(row), is_on);
+	return row;
+}
+
+
 GtkWidget *create_combo_row(const char *title, const char *const *choices, guint selected) {
 	GtkWidget *row = adw_combo_row_new();
 	g_autoptr(GtkStringList) model = gtk_string_list_new(choices);

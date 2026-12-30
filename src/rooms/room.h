@@ -50,8 +50,8 @@ struct _CrimsonRoom {
 	gboolean is_open;
 	/* A link lets people in, or lets them ask */
 	gboolean takes_links;
-	/* The user may invite people to this space */
-	gboolean can_invite;
+	/* The user may invite people to this space, or add rooms to it */
+	gboolean can_invite, can_add_rooms;
 	/* A public chat the user is not in, found by a search, with the servers to ask when joining it */
 	gboolean is_public;
 	/* The user joins it only once someone in it lets them in, and is_asked once they asked */
@@ -112,7 +112,8 @@ CrimsonRoom *crimson_person_new(const char *id, const char *name, const char *av
 /* Reads the a{sv} the engine sends for a room */
 CrimsonRoom *crimson_room_new(GVariant *fields);
 
-/* A right click, a long press or the Menu key on the row of a chat or space, at a point of the widget */
+/* A right click, a long press or the Menu key on the row of a chat or space, at a point of the widget. The room is NULL
+ * for a point of a chat list with no row */
 typedef void (*RoomMenuAsked)(CrimsonRoom *room, GtkWidget *widget, double x, double y, gpointer data);
 
 /* The room of this ID in a list of rooms, which the caller owns, or NULL, also for no ID */

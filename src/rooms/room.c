@@ -71,6 +71,7 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->is_plain = read_flag(&fields, "is-plain");
 	room->is_space = read_flag(&fields, "is-space");
 	room->can_invite = read_flag(&fields, "can-invite");
+	room->can_add_rooms = read_flag(&fields, "can-add-rooms");
 	room->members = read_number(&fields, "members");
 	room->invited = read_number(&fields, "invited");
 	room->is_public = read_flag(&fields, "is-public");

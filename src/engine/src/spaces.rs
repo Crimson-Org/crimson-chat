@@ -13,7 +13,7 @@ use matrix_sdk::{
 	ruma::{
 		OwnedRoomId, RoomId, SpaceChildOrder,
 		events::{
-			StaticEventContent,
+			StateEventType, StaticEventContent,
 			space::{child::SpaceChildEventContent, parent::SpaceParentEventContent},
 			space_order::SpaceOrderEventContent,
 		},
@@ -148,11 +148,12 @@ pub async fn set_in_space(client: Client, space: Room, room: String, is_inside: 
 	}
 }
 
-/// How many are invited to the space, and whether the user may invite more, from its power levels
-async fn describe_invites(client: &Client, space: &RoomId) -> (u64, bool) {
-	let Some(room) = client.get_room(space) else { return (0, false) };
-	let can_invite = room.power_levels().await.is_ok_and(|levels| levels.user_can_invite(room.own_user_id()));
-	(room.invited_members_count(), can_invite)
+/// Whether the user may invite people to the space, and add rooms to it, from its power levels
+async fn describe_rights(room: &Room) -> (bool, bool) {
+	let Ok(levels) = room.power_levels().await else { return (false, false) };
+	let own = room.own_user_id();
+
+	(levels.user_can_invite(own), levels.user_can_send_state(own, StateEventType::SpaceChild))
 }
 
 /// What the user just did to the order of the spaces, until the server's own order agrees
@@ -233,13 +234,18 @@ async fn publish(client: &Client, filters: &[SpaceFilter], room_filter: &watch::
 	let mut described = Vec::with_capacity(spaces.len());
 	for (space, _) in &spaces {
 		let room = &space.space_room;
-		let (invited, can_invite) = describe_invites(client, &room.room_id).await;
+		let joined = client.get_room(&room.room_id);
+		let (can_invite, can_add_rooms) = match &joined {
+			Some(joined) => describe_rights(joined).await,
+			None => (false, false),
+		};
 		let topic = room.topic.as_deref().unwrap_or_default();
 		let mut described_space = json!({"id": room.room_id.as_str(), "name": room.display_name,
 			"topic": topic, "about": crate::markup::link_plain(topic), "members": room.num_joined_members as i64,
-			"takes-links": client.get_room(&room.room_id).is_some_and(|room| access::takes_links(&room)),
+			"takes-links": joined.as_ref().is_some_and(access::takes_links),
 			"address": room.canonical_alias.as_ref().map(|alias| alias.as_str()).unwrap_or_default(),
-			"invited": invited as i64, "is-space": true, "can-invite": can_invite});
+			"invited": joined.map_or(0, |joined| joined.invited_members_count()) as i64, "is-space": true,
+			"can-invite": can_invite, "can-add-rooms": can_add_rooms});
 		described_space["avatar"] = json!(describe_avatar(room.avatar_url.as_deref()));
 		described.push(described_space);
 	}

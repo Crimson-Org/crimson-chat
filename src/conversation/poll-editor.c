@@ -3,6 +3,7 @@
 #include "conversation/poll-editor.h"
 #include "lang/en.h"
 #include "widgets/dialog-toasts.h"
+#include "widgets/setting-rows.h"
 
 /* The most that Matrix takes */
 #define MOST_ANSWERS 20
@@ -109,9 +110,8 @@ static void click_send(GtkButton *button, PollEditor *editor) {
 
 
 static GtkWidget *add_switch(GtkWidget *group, const char *title) {
-	GtkWidget *row = adw_switch_row_new();
+	GtkWidget *row = create_switch_row(title, NULL, FALSE);
 
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), row);
 	return row;
 }

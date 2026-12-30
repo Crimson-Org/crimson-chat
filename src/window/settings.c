@@ -103,12 +103,9 @@ static void follow_choice(AdwSwitchRow *row, GParamSpec *spec, gboolean *choice)
 }
 
 
-static GtkWidget *add_switch(GtkWidget *group, const char *title, const char *subtitle) {
-	GtkWidget *row = adw_switch_row_new();
+static GtkWidget *add_switch(GtkWidget *group, const char *title, const char *subtitle, gboolean is_on) {
+	GtkWidget *row = create_switch_row(title, subtitle, is_on);
 
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
-	if (subtitle)
-		adw_action_row_set_subtitle(ADW_ACTION_ROW(row), subtitle);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), row);
 	return row;
 }
@@ -116,9 +113,8 @@ static GtkWidget *add_switch(GtkWidget *group, const char *title, const char *su
 
 /* A switch for a choice of this computer, which is kept at once */
 static GtkWidget *add_choice(GtkWidget *group, const char *title, const char *subtitle, gboolean *choice) {
-	GtkWidget *row = add_switch(group, title, subtitle);
+	GtkWidget *row = add_switch(group, title, subtitle, *choice);
 
-	adw_switch_row_set_active(ADW_SWITCH_ROW(row), *choice);
 	g_signal_connect(row, "notify::active", G_CALLBACK(follow_choice), choice);
 	return row;
 }
@@ -503,7 +499,7 @@ static void follow_occasion(AdwSwitchRow *row, GParamSpec *spec, Settings *setti
 
 
 static GtkWidget *add_occasion(Settings *settings, const char *title, const char *subtitle, const char *occasion) {
-	GtkWidget *row = add_switch(settings->rules_group, title, subtitle);
+	GtkWidget *row = add_switch(settings->rules_group, title, subtitle, FALSE);
 
 	g_object_set_data(G_OBJECT(row), "occasion", (gpointer)occasion);
 	g_signal_connect(row, "notify::active", G_CALLBACK(follow_occasion), settings);
@@ -608,8 +604,8 @@ static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page
 		g_object_bind_property(plays, "active", rows[index], "sensitive", G_BINDING_SYNC_CREATE);
 
 	settings->rules_group = add_group(page, TEXT_NOTIFY_ABOUT, TEXT_NOTIFY_ABOUT_DETAIL);
-	settings->direct = add_switch(settings->rules_group, TEXT_NOTIFY_DIRECT, NULL);
-	settings->groups = add_switch(settings->rules_group, TEXT_NOTIFY_ROOMS, NULL);
+	settings->direct = add_switch(settings->rules_group, TEXT_NOTIFY_DIRECT, NULL, FALSE);
+	settings->groups = add_switch(settings->rules_group, TEXT_NOTIFY_ROOMS, NULL, FALSE);
 	g_signal_connect(settings->direct, "notify::active", G_CALLBACK(follow_kind), settings);
 	g_signal_connect(settings->groups, "notify::active", G_CALLBACK(follow_kind), settings);
 	settings->own_mentions = add_occasion(settings, TEXT_NOTIFY_OWN_MENTIONS, NULL, "own-mention");
@@ -667,7 +663,7 @@ static void add_pictures(Settings *settings, AdwPreferencesPage *page) {
 	settings->previews = create_combo_row(TEXT_PICTURES_SHOW, PREVIEWS, settings->session->picture_previews);
 	g_signal_connect(settings->previews, "notify::selected", G_CALLBACK(follow_previews), settings);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), settings->previews);
-	settings->invite_pictures = add_switch(group, TEXT_INVITE_PICTURES, NULL);
+	settings->invite_pictures = add_switch(group, TEXT_INVITE_PICTURES, NULL, FALSE);
 	g_signal_connect(settings->invite_pictures, "notify::active", G_CALLBACK(follow_invite_pictures), settings);
 }
 
@@ -695,7 +691,7 @@ static void fill_privacy_page(Settings *settings, AdwPreferencesPage *page) {
 	g_signal_connect_swapped(gifs, "notify::active", G_CALLBACK(preview_chosen_links), settings->session);
 	g_signal_connect_swapped(maps, "notify::active", G_CALLBACK(preview_chosen_links), settings->session);
 	settings->invites_group = add_group(page, TEXT_OTHERS_CAN, NULL);
-	settings->takes_invites = add_switch(settings->invites_group, TEXT_TAKES_INVITES, NULL);
+	settings->takes_invites = add_switch(settings->invites_group, TEXT_TAKES_INVITES, NULL, FALSE);
 	g_signal_connect(settings->takes_invites, "notify::active", G_CALLBACK(follow_takes_invites), settings);
 	settings->blocked_group = add_group(page, TEXT_BLOCKED_PEOPLE, NULL);
 	list_in_group(settings->blocked_group, settings->session->blocked, create_blocked_row, settings);

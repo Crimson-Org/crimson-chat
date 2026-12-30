@@ -1,5 +1,5 @@
-//! New groups and spaces. A group is encrypted from its first message, and one made in a space joins it,
-//! where everyone in the space may join the group
+//! New groups and spaces. A group made in a space joins it, where everyone in the space may join the group. None is
+//! encrypted until the user turns that on, since most people who join later could then not read the older messages
 
 use matrix_sdk::{
 	Client,
@@ -9,7 +9,6 @@ use matrix_sdk::{
 		events::{
 			InitialStateEvent,
 			room::{
-				encryption::RoomEncryptionEventContent,
 				join_rules::{AllowRule, JoinRule, Restricted, RoomJoinRulesEventContent},
 			},
 			space::{child::SpaceChildEventContent, parent::SpaceParentEventContent},
@@ -31,9 +30,6 @@ pub async fn create_room(client: Client, name: String, is_space: bool, space: St
 		let mut creation = CreationContent::new();
 		creation.room_type = Some(RoomType::Space);
 		request.creation_content = Raw::new(&creation).ok();
-	} else {
-		request.initial_state =
-			vec![InitialStateEvent::with_empty_state_key(RoomEncryptionEventContent::with_recommended_defaults()).to_raw_any()];
 	}
 	let space = RoomId::parse(&space).ok();
 	// The servers that know the space, which the group names as the way to it

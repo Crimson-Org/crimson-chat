@@ -205,10 +205,8 @@ static void add_message_rows(GtkWidget *rows) {
 	const ColorPair colors = {TEXT_MESSAGE_COLORS, TEXT_MESSAGE_COLORS_DETAIL, TEXT_MESSAGE_COLORS_START,
 		TEXT_MESSAGE_COLORS_END,
 		&look->start_color, &look->end_color};
-	GtkWidget *blend = adw_switch_row_new(), *pair = create_color_pair_row(&colors);
+	GtkWidget *blend = create_switch_row(TEXT_MESSAGE_BLEND, NULL, look->are_blended), *pair = create_color_pair_row(&colors);
 
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(blend), TEXT_MESSAGE_BLEND);
-	adw_switch_row_set_active(ADW_SWITCH_ROW(blend), look->are_blended);
 	g_signal_connect(blend, "notify::active", G_CALLBACK(follow_blend), NULL);
 	g_object_bind_property(blend, "active", pair, "visible", G_BINDING_SYNC_CREATE);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(rows), blend);

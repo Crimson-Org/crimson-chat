@@ -1393,6 +1393,10 @@ msgstr ""
 msgid "All messages"
 msgstr ""
 
+msgid ""
+"Older messages may stay locked for new members, since the room is encrypted."
+msgstr ""
+
 msgid "Since their invite"
 msgstr ""
 
@@ -1444,7 +1448,10 @@ msgstr ""
 msgid "Turn on encryption?"
 msgstr ""
 
-msgid "It cannot be turned off again."
+msgid ""
+"Not even your server can then read new messages.\n"
+"People who join later may not see older messages.\n"
+"It cannot be turned off again."
 msgstr ""
 
 msgid "Turn On"
@@ -2872,6 +2879,7 @@ msgid ""
 "Open the chat to confirm them again."
 msgstr ""
 
+#. / Answers with a "message-link" event, whose message tells that the link is copied
 #: src/engine/src/share.rs
 msgid "Link copied"
 msgstr ""

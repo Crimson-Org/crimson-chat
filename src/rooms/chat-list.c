@@ -137,7 +137,7 @@ static void ask_for_menu(GtkWidget *view, double x, double y, gpointer data) {
 	ChatList *list = data;
 	CrimsonRoom *room = find_room_at(list, x, y);
 
-	if (room && list->menu_asked && !room->found_event[0])
+	if (list->menu_asked && !(room && room->found_event[0]))
 		list->menu_asked(room, view, x, y, list->data);
 }
 

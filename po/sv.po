@@ -1420,6 +1420,12 @@ msgstr "Alla meddelanden, även utan att gå med"
 msgid "All messages"
 msgstr "Alla meddelanden"
 
+msgid ""
+"Older messages may stay locked for new members, since the room is encrypted."
+msgstr ""
+"Äldre meddelanden kan förbli låsta för nya medlemmar, eftersom rummet är "
+"krypterat."
+
 msgid "Since their invite"
 msgstr "Sedan de bjöds in"
 
@@ -1471,8 +1477,14 @@ msgstr "Slå på kryptering"
 msgid "Turn on encryption?"
 msgstr "Slå på kryptering?"
 
-msgid "It cannot be turned off again."
-msgstr "Det går inte att slå av den igen."
+msgid ""
+"Not even your server can then read new messages.\n"
+"People who join later may not see older messages.\n"
+"It cannot be turned off again."
+msgstr ""
+"Inte ens din server kan då läsa nya meddelanden.\n"
+"De som går med senare kanske inte ser äldre meddelanden.\n"
+"Det går inte att slå av den igen."
 
 msgid "Turn On"
 msgstr "Slå på"
@@ -3029,6 +3041,7 @@ msgstr ""
 "{name} är inte längre bekräftad.\n"
 "Öppna chatten för att bekräfta personen igen."
 
+#. / Answers with a "message-link" event, whose message tells that the link is copied
 #: src/engine/src/share.rs
 msgid "Link copied"
 msgstr "Länken kopierades"
