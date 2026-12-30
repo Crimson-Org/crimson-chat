@@ -80,6 +80,12 @@ typedef struct {
 	char *title, *description, *picture;
 } LinkPreview;
 
+/* The first of the people who read up to a message, of CrimsonRoom, and how many they are */
+typedef struct {
+	GPtrArray *people;
+	guint count;
+} SeenBy;
+
 /* Which messages of a chat notify, where the usual ones are those of its kind of chat */
 typedef enum {
 	NOTIFY_USUAL,
@@ -265,6 +271,8 @@ typedef struct {
 	void (*day_found)(Session *session, const char *event_id, gpointer data);
 	/* More of the message's file went up */
 	void (*upload_moved)(Session *session, CrimsonMessage *message, gpointer data);
+	/* Other people have read messages of the open chat. Where they were before is not known the first time */
+	void (*readers_moved)(Session *session, gboolean is_first, gpointer data);
 	/* The file of this number, which send_files named, is in its chat or was taken back, or could not go out */
 	void (*file_left)(Session *session, gint64 number, gboolean is_done, gpointer data);
 	/* No file of a message for the open chat could go out, so its words come back, with the message that they answer or
@@ -418,6 +426,11 @@ struct Session {
 	guint readers_count;
 	/* The answer is on its way, so an empty list is not final yet */
 	gboolean is_finding_readers;
+	/* Who has read the messages of the open chat, as a SeenBy by the ID of the newest one they read */
+	GHashTable *seen_rows;
+	gboolean knows_readers;
+	/* The ID of the newest message, which people read next, or NULL */
+	char *newest_row;
 	/* Who reacted to the message that find_reactors asked about, of CrimsonRoom with the reaction as preview, which
 	 * for a picture is its mxc address */
 	GListStore *reactors;
@@ -592,6 +605,8 @@ void choose_picture(Session *session, const char *event_id, gboolean is_shown);
 gboolean knows_shown_rooms(Session *session);
 /* Shows the changes in the open chat of the kinds that the user chose, after they chose */
 void show_chosen_changes(Session *session);
+/* Asks for the pictures of who read the open chat when the user chose them, or for the marks in their own messages */
+void show_chosen_readers(Session *session);
 /* Previews links in the chats that the preferences name */
 void preview_chosen_links(Session *session);
 /* Asks what a web page says about itself, unless it is known or asked for, which link_loaded tells */

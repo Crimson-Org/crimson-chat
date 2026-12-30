@@ -12,6 +12,14 @@ typedef enum {
 	TRAY_DOT_ANY,
 } TrayDot;
 
+/* What tells that someone has read a message */
+typedef enum {
+	/* Marks in the user's own messages */
+	SEEN_CHECKS,
+	/* A picture of each person under the newest message that they read */
+	SEEN_PICTURES,
+} SeenSign;
+
 /* What can happen in a chat besides messages, where the user chooses which kinds show */
 typedef enum {
 	CHANGE_MEMBERS,
@@ -102,6 +110,7 @@ typedef struct {
 	int chats_place, low_priority_place;
 	/* Which kinds of change the chats show between the messages */
 	gboolean shows_changes[CHANGE_KINDS];
+	SeenSign seen_sign;
 	gboolean shows_notifications, shows_message_text, plays_sounds, plays_in_open_chat;
 	/* In percent */
 	int volume;

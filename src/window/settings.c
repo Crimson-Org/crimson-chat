@@ -142,6 +142,14 @@ static void follow_tray_dot(AdwComboRow *row, GParamSpec *spec, Settings *settin
 }
 
 
+static void follow_seen_sign(AdwComboRow *row, GParamSpec *spec, Settings *settings) {
+	get_preferences()->seen_sign = (SeenSign)adw_combo_row_get_selected(row);
+	save_preferences();
+	show_chosen_readers(settings->session);
+	refresh_window(GTK_WIDGET(row));
+}
+
+
 static void follow_login(AdwSwitchRow *row, GParamSpec *spec, gpointer data) {
 	apply_autostart(get_preferences()->starts_at_login);
 }
@@ -313,6 +321,7 @@ static void add_language(AdwPreferencesPage *page) {
 
 static void fill_general_page(Settings *settings, AdwPreferencesPage *page) {
 	const char *const TRAY_DOTS[] = {TEXT_TRAY_DOT_NOTHING, TEXT_TRAY_DOT_WANTED, TEXT_TRAY_DOT_ANY, NULL};
+	const char *const SEEN_SIGNS[] = {TEXT_SEEN_CHECKS, TEXT_SEEN_PICTURES, NULL};
 	const struct {
 		const char *title, *detail;
 	} CHANGES[CHANGE_KINDS] = {
@@ -329,6 +338,9 @@ static void fill_general_page(Settings *settings, AdwPreferencesPage *page) {
 	add_language(page);
 	GtkWidget *chats = add_group(page, TEXT_CHATS_GROUP, NULL);
 	add_choice(chats, TEXT_ENTER_SENDS, TEXT_ENTER_SENDS_DETAIL, &preferences->enter_sends);
+	GtkWidget *seen = create_combo_row(TEXT_SEEN_SIGN, SEEN_SIGNS, preferences->seen_sign);
+	g_signal_connect(seen, "notify::selected", G_CALLBACK(follow_seen_sign), settings);
+	adw_preferences_group_add(ADW_PREFERENCES_GROUP(chats), seen);
 	GtkWidget *spelling = add_opening_row(ADW_PREFERENCES_GROUP(chats), TEXT_SPELL_CHECK, "go-next-symbolic",
 		G_CALLBACK(open_spelling), settings);
 	follow_spelling(spelling);

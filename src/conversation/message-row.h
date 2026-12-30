@@ -71,6 +71,10 @@ void refresh_links(MessageRows *rows, const char *link);
 void load_lost_links(MessageRows *rows);
 /* More of the message's file went up */
 void refresh_upload(MessageRows *rows, CrimsonMessage *message);
+/* Other people have read messages in the view, and their pictures move there, or are there at once the first time */
+void refresh_readers(MessageRows *rows, GtkWidget *view, gboolean is_first);
+/* The user may have chosen another sign that a message was read */
+void refresh_seen_sign(MessageRows *rows);
 /* Someone in the open chat got another role, or the user can write there now or no longer can */
 void refresh_rights(MessageRows *rows);
 /* Names the days again, such as after midnight */

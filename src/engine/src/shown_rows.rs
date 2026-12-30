@@ -24,6 +24,7 @@ use crate::{
 	links::LinkPreviews,
 	picture_rules::{PictureConfig, PictureRules, Waiting, hide_pictures},
 	rooms::describe_profile_name,
+	seen::{Seen, find_seen, tell_seen},
 	threads::{self, ReplyCounts, ShownThreads},
 	timeline::{
 		ChangeKind, Place, Upload, add_fields, describe_event_change, describe_gif, describe_item, describe_map,
@@ -54,8 +55,8 @@ pub enum Opening {
 	New,
 	/// None until the newest are asked for
 	Held,
-	/// All of a part apart from the end of the chat
-	Whole,
+	/// All of a part apart from the end of the chat, which is in this other timeline
+	Whole(Option<Arc<Timeline>>),
 	/// The message that heads a thread, when its chat has it, since a thread loads slowly the first time
 	Head(Option<Arc<TimelineItem>>),
 }
@@ -65,6 +66,8 @@ pub enum Opening {
 pub struct Shown {
 	pub changes: HashSet<ChangeKind>,
 	pub links: LinkPreviews,
+	/// Pictures of those who read a message show under it, in place of a mark in the user's own
+	pub names_readers: bool,
 }
 
 #[derive(Clone)]
@@ -120,6 +123,7 @@ struct ShownRows {
 	head: Option<Arc<TimelineItem>>,
 	own_user: OwnedUserId,
 	changes: HashSet<ChangeKind>,
+	names_readers: bool,
 	previews_links: bool,
 	shows_gifs: bool,
 	shows_maps: bool,
@@ -133,16 +137,21 @@ struct ShownRows {
 	open_runs: HashSet<String>,
 	/// What the app has, oldest first
 	sent: Vec<Row>,
+	/// The newest event that others have read, when it was at the end of the chat while this is a part apart from it
+	read_below: Option<OwnedEventId>,
 	deleted: Deleted,
 	threads: ShownThreads,
 	replies: Arc<ReplyCounts>,
 	loaded_replies: Option<(OwnedEventId, i64)>,
+	/// Who has read these, or None before the first
+	seen: watch::Sender<Option<Seen>>,
 }
 
 impl ShownRows {
 	/// Follows the user's choices, and whether the chat is encrypted, which may change while it is open
 	fn choose(&mut self, choices: &Shown, pictures: &Arc<PictureRules>, timeline: &Timeline) {
 		self.changes = choices.changes.clone();
+		self.names_readers = choices.names_readers;
 		self.previews_links = choices.links.show_in(timeline.room());
 		self.shows_gifs = choices.links.shows_gifs;
 		self.shows_maps = choices.links.shows_maps;
@@ -234,6 +243,17 @@ impl ShownRows {
 		items
 	}
 
+	/// The position of the newest item that another member has read
+	fn find_read(&self, items: &Vector<Arc<TimelineItem>>) -> Option<usize> {
+		let below = self.read_below.as_ref().and_then(|id| {
+			let is_read = |item: &Arc<TimelineItem>| item.as_event().and_then(|event| event.event_id()) == Some(id);
+			// A part without it ends above it
+			items.iter().rposition(is_read).or(items.len().checked_sub(1))
+		});
+
+		read_up_to(items, &self.own_user).max(below)
+	}
+
 	fn name(&mut self, item: &TimelineItem) -> String {
 		let id = item.unique_id().0.clone();
 
@@ -261,7 +281,7 @@ impl ShownRows {
 	/// The newest rows, oldest first: at least this many, and all from the row with the oldest ID on
 	fn list(&mut self, least: usize, oldest: Option<&str>) -> Vec<Row> {
 		let items = self.list_items();
-		let read = read_up_to(&items, &self.own_user);
+		let read = self.find_read(&items);
 		let mut has_oldest = oldest.is_none();
 		let mut rows: Vec<Row> = Vec::new();
 		let mut run = Vec::new();
@@ -293,7 +313,7 @@ impl ShownRows {
 				// the new messages when none of them shows
 				let is_empty = (part == Part::Day && is_under_day) || (is_marker && rows.is_empty());
 				if !(is_enough && part == Part::Row) && !is_empty {
-					let is_read = is_read(&items, position, read);
+					let is_read = !self.names_readers && is_read(&items, position, read);
 					rows.push(Row { id, item: item.clone(), is_read, more: 0, is_in_run: false,
 						previews_link: self.previews_links, shows_gif: self.shows_gifs, shows_map: self.shows_maps,
 						waiting: self.find_waiting(item), replies: self.count_replies(item),
@@ -411,6 +431,32 @@ impl ShownRows {
 		true
 	}
 
+	/// The row of a message stays as it is when nothing that it shows changed, such as when someone read it
+	fn keep_rows(&mut self, rows: &[Row]) {
+		let items: HashMap<&str, &Arc<TimelineItem>> = rows.iter().map(|row| (row.id.as_str(), &row.item)).collect();
+		let describe = |item: &TimelineItem| describe_item(item, &self.own_user, false);
+
+		for row in &mut self.sent {
+			let Some(item) = items.get(row.id.as_str()).filter(|item| !Arc::ptr_eq(item, &row.item)) else { continue };
+			if describe(item) == describe(&row.item) {
+				row.item = Arc::clone(item);
+			}
+		}
+	}
+
+	/// Who read messages at the end of the chat shows there, and not in a part apart from it
+	fn tell_seen(&self) {
+		let rows: Vec<_> = self.sent.iter().map(|row| (row.id.as_str(), &row.item)).collect();
+		let shows_readers = self.names_readers && self.read_below.is_none();
+		let seen = if shows_readers { find_seen(&self.list_items(), &rows, &self.own_user) } else { Seen::default() };
+
+		self.seen.send_if_modified(|told| {
+			let is_new = told.as_ref() != Some(&seen);
+			*told = Some(seen);
+			is_new
+		});
+	}
+
 	/// Whether the timeline lost what the app has, since it starts over after a gap. The head of a thread stays
 	fn has_restarted(&self) -> bool {
 		let find_id = |item: &Arc<TimelineItem>| Some(item.as_event()?.event_id()?.to_owned());
@@ -426,6 +472,13 @@ impl ShownRows {
 		};
 		!self.items.iter().rev().any(is_same)
 	}
+}
+
+async fn find_newest_read(timeline: &Timeline) -> Option<OwnedEventId> {
+	let items = timeline.items().await;
+	let newest = read_up_to(&items, timeline.room().own_user_id())?;
+
+	items[newest].as_event()?.event_id().map(ToOwned::to_owned)
 }
 
 /// The library never learns the name in a quote that came before the members of the chat, so it is that of any message
@@ -445,6 +498,7 @@ fn send_rows(shown: &mut ShownRows, rows: Vec<Row>, timeline: &Arc<Timeline>, op
 	if let Some(oldest) = rows.iter().find_map(|row| row.item.as_event()) {
 		shown.threads.reach(oldest.timestamp());
 	}
+	shown.keep_rows(&rows);
 	let splices: Vec<Value> = compare(&shown.sent, &rows)
 		.iter()
 		.map(|splice| {
@@ -500,10 +554,14 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 	let mut replies = threads::follow_counts();
 	let (deleted, mut deletions) = Deletions::follow(timeline.room());
 	let own_pictures = hiding::read_chat(timeline.room(), &events).await;
-	let mut shown = ShownRows { items, head: None, own_user, changes: HashSet::new(), previews_links: false, shows_gifs: false,
-		shows_maps: false, pictures: Arc::default(), own_pictures, hides_in_chat: true, names: HashMap::new(),
-		open_runs: HashSet::new(), sent: Vec::new(), deleted, threads, replies: replies.borrow_and_update().clone(),
-		loaded_replies: None };
+	let read_below = match &opening {
+		Opening::Whole(Some(newest)) => find_newest_read(newest).await,
+		_ => None,
+	};
+	let mut shown = ShownRows { items, head: None, own_user, changes: HashSet::new(), names_readers: false,
+		previews_links: false, shows_gifs: false, shows_maps: false, pictures: Arc::default(), own_pictures,
+		hides_in_chat: true, names: HashMap::new(), open_runs: HashSet::new(), sent: Vec::new(), read_below, deleted,
+		threads, replies: replies.borrow_and_update().clone(), loaded_replies: None, seen: watch::Sender::default() };
 	let mut is_held = matches!(opening, Opening::Held);
 	// The timeline first names only its last items, so the line may be a page away though it is loaded
 	let mut seeks_line = matches!(opening, Opening::New);
@@ -516,7 +574,7 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 	shown.loaded_replies = shown.count_loaded_replies();
 	match opening {
 		Opening::Newest | Opening::New | Opening::Held => {}
-		Opening::Whole => {
+		Opening::Whole(_) => {
 			let rows = shown.list(usize::MAX, None);
 			wanted = rows.is_empty().then_some(OPENING_ROWS);
 			send_rows(&mut shown, rows, &timeline, open, &events);
@@ -525,6 +583,8 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 			events.send(json!({"event": "history", "open": open, "complete": true, "failed": false}));
 		},
 	}
+	// Ends with the rows, whose end of the channel closes
+	tokio::spawn(tell_seen(timeline.room().clone(), shown.seen.subscribe(), open, events.clone()));
 	pin_mut!(stream);
 	loop {
 		shown.choose(&choices.borrow_and_update(), &pictures.borrow_and_update(), &timeline);
@@ -558,6 +618,9 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 				shown.list_from_oldest()
 			};
 			send_rows(&mut shown, rows, &timeline, open, &events);
+		}
+		if !is_restarting && !shown.sent.is_empty() {
+			shown.tell_seen();
 		}
 		tokio::select! {
 			// What a page brought is in the list before the page counts as loaded

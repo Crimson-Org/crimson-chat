@@ -203,6 +203,14 @@ static void follow_upload(Session *changed, CrimsonMessage *message, gpointer da
 }
 
 
+static void follow_readers(Session *changed, gboolean is_first, gpointer data) {
+	Window *window = get_main_window();
+
+	if (window)
+		show_readers_in_chat(window, is_first);
+}
+
+
 static void finish_quitting(gpointer application) {
 	quit_limit = 0;
 	stop_session(session);
@@ -398,6 +406,7 @@ static void start_up(GApplication *application) {
 		.part_shown = follow_part,
 		.day_found = follow_found_day,
 		.upload_moved = follow_upload,
+		.readers_moved = follow_readers,
 		.file_left = follow_sent_file,
 		.words_returned = follow_returned_words,
 		.rights_changed = follow_rights,

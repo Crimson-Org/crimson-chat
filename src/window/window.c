@@ -1481,6 +1481,11 @@ void show_upload_in_chat(Window *window, CrimsonMessage *message) {
 }
 
 
+void show_readers_in_chat(Window *window, gboolean is_first) {
+	show_readers(window->conversation, is_first);
+}
+
+
 void show_rights_in_chat(Window *window) {
 	show_rights(window->conversation);
 }
@@ -1982,6 +1987,7 @@ static void report_message_action(GSimpleAction *action, GVariant *parameter, gp
 
 static void refresh_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	show_chat_list_state(data);
+	show_seen_sign(((Window *)data)->conversation);
 }
 
 

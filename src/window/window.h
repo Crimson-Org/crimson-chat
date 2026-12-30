@@ -27,6 +27,7 @@ void expect_new_messages_in_chat(Window *window, guint count);
 void show_part_in_chat(Window *window, gboolean is_missing);
 void show_day_in_chat(Window *window, const char *event_id);
 void show_upload_in_chat(Window *window, CrimsonMessage *message);
+void show_readers_in_chat(Window *window, gboolean is_first);
 /* The sent file of this number is done with, or could not go out */
 void let_sent_file_of_chat_go(Window *window, gint64 number, gboolean is_done);
 gboolean has_sent_files_left(Window *window);

@@ -19,7 +19,7 @@ static gboolean return_to_kept(gpointer data) {
 /* The view does not hear a value while it lays its content out, so it is told right after */
 static void follow_size(GtkAdjustment *scroll, KeptScroll *kept) {
 	if (!kept->timer && gtk_adjustment_get_value(scroll) < kept->value)
-		kept->timer = g_idle_add_full(G_PRIORITY_HIGH_IDLE, return_to_kept, scroll, NULL);
+		kept->timer = g_idle_add_full(G_PRIORITY_DEFAULT, return_to_kept, scroll, NULL);
 }
 
 

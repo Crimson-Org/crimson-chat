@@ -1,3 +1,4 @@
+#include "app/preferences.h"
 #include "common/widgets/spacing.h"
 #include "conversation/message-meta.h"
 #include "conversation/message-people.h"
@@ -8,13 +9,18 @@
 #include "widgets/send-state.h"
 
 
+void show_sent_card(GtkWidget *widget, CrimsonMessage *message) {
+	g_object_set_data_full(G_OBJECT(widget), "message", g_object_ref(message), g_object_unref);
+}
+
+
 void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *message) {
 	GtkWidget *edited = gtk_widget_get_first_child(meta), *moment = gtk_widget_get_last_child(meta);
 	GtkWidget *clock_label = gtk_widget_get_first_child(moment), *state = gtk_widget_get_last_child(moment);
 	g_autoptr(GDateTime) time = g_date_time_new_from_unix_local(message->time / 1000);
 	g_autofree char *clock = g_date_time_format(time, "%H:%M");
 
-	g_object_set_data_full(G_OBJECT(moment), "message", g_object_ref(message), g_object_unref);
+	show_sent_card(moment, message);
 	gtk_actionable_set_action_target(GTK_ACTIONABLE(edited), "s", message->event_id);
 	gtk_widget_set_visible(edited, message->is_edited);
 	/* A preview shows the chat to someone who is not in it, and whom the server tells of no edits */
@@ -22,7 +28,10 @@ void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *messag
 	gtk_widget_set_focusable(edited, !session->previewed_room);
 	gtk_label_set_text(GTK_LABEL(clock_label), clock);
 	gtk_widget_set_visible(state, message->is_own);
-	show_send_state(state, message->is_sending, message->failed, message->is_read);
+	if (get_preferences()->seen_sign == SEEN_CHECKS)
+		show_send_state(state, message->is_sending, message->failed, message->is_read);
+	else
+		show_send_trouble(state, message->is_sending, message->failed);
 	set_css_class(meta, "error", message->failed);
 	gtk_widget_set_cursor_from_name(moment, message->failed ? "pointer" : NULL);
 }
@@ -103,6 +112,15 @@ static GtkWidget *create_card(GtkWidget *moment, gpointer session) {
 }
 
 
+void add_sent_card(GtkWidget *widget, Session *session) {
+	static const HoverCardEvents CARD = {ask_for_card, create_card};
+
+	gtk_widget_set_has_tooltip(widget, TRUE);
+	g_signal_connect(widget, "query-tooltip", G_CALLBACK(show_state), session);
+	add_hover_card(widget, &CARD, G_LIST_MODEL(session->readers), session);
+}
+
+
 static GtkWidget *create_edited_button(void) {
 	GtkWidget *button = gtk_button_new_with_label(TEXT_EDITED);
 
@@ -120,17 +138,14 @@ static GtkWidget *create_edited_button(void) {
 
 /* When the message was sent, and whether the server has it */
 static GtkWidget *create_moment(Session *session) {
-	static const HoverCardEvents CARD = {ask_for_card, create_card};
-	GtkWidget *moment = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_TIGHT);
+	GtkWidget *moment = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
 
 	gtk_box_append(GTK_BOX(moment), gtk_label_new(NULL));
-	gtk_box_append(GTK_BOX(moment), create_send_state());
-	gtk_widget_set_has_tooltip(moment, TRUE);
-	g_signal_connect(moment, "query-tooltip", G_CALLBACK(show_state), session);
+	gtk_box_append(GTK_BOX(moment), create_send_state(SPACING_TIGHT));
 	GtkGesture *click = gtk_gesture_click_new();
 	g_signal_connect(click, "pressed", G_CALLBACK(press_state), NULL);
 	gtk_widget_add_controller(moment, GTK_EVENT_CONTROLLER(click));
-	add_hover_card(moment, &CARD, G_LIST_MODEL(session->readers), session);
+	add_sent_card(moment, session);
 	return moment;
 }
 

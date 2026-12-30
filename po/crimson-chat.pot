@@ -719,6 +719,15 @@ msgstr ""
 msgid "Ctrl+Enter always sends"
 msgstr ""
 
+msgid "Seen Messages"
+msgstr ""
+
+msgid "Check Marks"
+msgstr ""
+
+msgid "Profile Pictures"
+msgstr ""
+
 msgid "Spell Check"
 msgstr ""
 

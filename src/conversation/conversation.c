@@ -63,6 +63,8 @@ typedef struct {
 	gboolean is_at_bottom, is_held, is_heading_down;
 	/* A key moves the view in the layout after it was pressed, which may be after its release */
 	gboolean follows_key;
+	/* The list moves the view by itself then, such as when a row above gets lower */
+	gboolean is_laying_out;
 	double last_value;
 	gboolean needs_settling;
 	/* The event ID of the message the user goes to until it is loaded, or NULL, and whether show_part was asked for it */
@@ -604,12 +606,24 @@ static void stay_under_click(GtkRoot *root, GParamSpec *property, Conversation *
 }
 
 
+static void start_layout(GdkFrameClock *clock, Conversation *conversation) {
+	conversation->is_laying_out = TRUE;
+}
+
+
+static void end_layout(GdkFrameClock *clock, Conversation *conversation) {
+	conversation->is_laying_out = FALSE;
+}
+
+
 static void start_settling(GtkWidget *view, Conversation *conversation) {
 	GdkFrameClock *clock = gtk_widget_get_frame_clock(view);
 
 	g_signal_connect(gtk_widget_get_root(view), "notify::focus-widget", G_CALLBACK(stay_under_click), conversation);
+	g_signal_connect_after(clock, "update", G_CALLBACK(start_layout), conversation);
 	g_signal_connect_after(clock, "layout", G_CALLBACK(settle_view), conversation);
 	g_signal_connect_after(clock, "layout", G_CALLBACK(follow_places), conversation);
+	g_signal_connect(clock, "after-paint", G_CALLBACK(end_layout), conversation);
 	g_signal_connect(clock, "after-paint", G_CALLBACK(count_seen), conversation);
 	settle_view_soon(conversation);
 }
@@ -618,6 +632,7 @@ static void start_settling(GtkWidget *view, Conversation *conversation) {
 static void end_settling(GtkWidget *view, Conversation *conversation) {
 	g_signal_handlers_disconnect_by_data(gtk_widget_get_frame_clock(view), conversation);
 	g_signal_handlers_disconnect_by_data(gtk_widget_get_root(view), conversation);
+	conversation->is_laying_out = FALSE;
 }
 
 
@@ -718,7 +733,7 @@ static void show_typing_faces(Conversation *conversation) {
 static void follow_scrolling(GtkAdjustment *adjustment, Conversation *conversation) {
 	double value = gtk_adjustment_get_value(adjustment);
 	gboolean is_at_end = shows_end(conversation);
-	gboolean is_by_user = conversation->is_held || conversation->follows_key;
+	gboolean is_by_user = (conversation->is_held && !conversation->is_laying_out) || conversation->follows_key;
 	gboolean is_going_up = is_by_user && value < conversation->last_value;
 
 	if (is_by_user && value != conversation->last_value) {
@@ -1394,6 +1409,20 @@ void show_upload(GtkWidget *widget, CrimsonMessage *message) {
 	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
 
 	refresh_upload(conversation->rows, message);
+}
+
+
+void show_readers(GtkWidget *widget, gboolean is_first) {
+	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
+
+	refresh_readers(conversation->rows, conversation->view, is_first);
+}
+
+
+void show_seen_sign(GtkWidget *widget) {
+	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
+
+	refresh_seen_sign(conversation->rows);
 }
 
 

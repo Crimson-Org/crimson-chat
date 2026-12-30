@@ -31,6 +31,10 @@ void show_history(GtkWidget *conversation);
 void show_rights(GtkWidget *conversation);
 /* More of the message's file went up */
 void show_upload(GtkWidget *conversation, CrimsonMessage *message);
+/* Other people have read messages, or that shows another way now. Where they were before is not known the first time */
+void show_readers(GtkWidget *conversation, gboolean is_first);
+/* Shows who has read the messages the way that the user chose */
+void show_seen_sign(GtkWidget *conversation);
 Attachments *get_attachments_of(GtkWidget *conversation);
 /* The words of files that could not go out come back to the box */
 void return_words(GtkWidget *conversation, const Draft *returned);

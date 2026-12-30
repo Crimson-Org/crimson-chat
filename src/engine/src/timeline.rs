@@ -387,7 +387,7 @@ pub fn tell_readers(events: &EventSink, event_id: &str, people: Vec<Value>, coun
 }
 
 /// A person as the chat knows them, without asking the server
-async fn describe_member_of(room: &Room, user: &UserId) -> Value {
+pub async fn describe_member_of(room: &Room, user: &UserId) -> Value {
 	let member = room.get_member_no_sync(user).await.ok().flatten();
 	let name = member.as_ref().and_then(|member| member.display_name());
 

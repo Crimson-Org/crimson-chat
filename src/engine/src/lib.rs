@@ -11,6 +11,7 @@ mod access;
 mod account;
 mod animation;
 mod arrange;
+mod arrivals;
 mod badges;
 mod browse;
 mod compare;
@@ -60,6 +61,7 @@ mod recovery;
 mod refused;
 mod rights;
 mod search;
+mod seen;
 mod room_names;
 mod rooms;
 mod saved;
@@ -212,6 +214,8 @@ enum Command {
 	ToggleRun { id: String },
 	/// Names the kinds of change that every chat shows between its messages
 	ShowChanges { kinds: Vec<timeline::ChangeKind> },
+	/// Names those who read each message of the open chat, or marks the user's own messages that someone read
+	ShowReaders { are_named: bool },
 	/// Previews the links in chats that the server can read, and in encrypted ones, and shows a GIF for its address
 	PreviewLinks { in_open: bool, in_encrypted: bool, shows_gifs: bool, shows_maps: bool },
 	/// Asks what the web page says about itself, which a "link" event answers
@@ -883,6 +887,7 @@ impl Worker {
 				Command::ShowChanges { kinds } => {
 					self.shown.send_modify(|shown| shown.changes = kinds.into_iter().collect());
 				}
+				Command::ShowReaders { are_named } => self.shown.send_modify(|shown| shown.names_readers = are_named),
 				Command::PreviewLinks { in_open, in_encrypted, shows_gifs, shows_maps } => self.shown.send_modify(|shown| {
 					shown.links = links::LinkPreviews { in_open, in_encrypted, shows_gifs, shows_maps, ..shown.links };
 				}),
@@ -1267,7 +1272,7 @@ impl Worker {
 					events.notice_failure(gettext("The chat list stopped updating.\nRestart the app."), error);
 				}
 			}),
-			tokio::spawn(reads::follow_reads(client.clone(), self.events.clone())),
+			tokio::spawn(reads::follow_rows(client.clone(), self.events.clone())),
 			tokio::spawn(follow_session_changes(client.clone(), self.events.clone(), self.commands.clone())),
 			tokio::spawn(recovery::follow_recovery(client.clone(), self.events.clone(), recovery_setup.clone())),
 			tokio::spawn(recovery::find_backup(client.clone(), self.events.clone())),
@@ -1536,8 +1541,9 @@ impl Worker {
 		if let Some(task) = self.leave_chat() {
 			self.spawn_action(task);
 		}
+		let newest = self.active.as_ref().and_then(|active| active.recent.find(timeline.room())).cloned();
 		let opening = match place {
-			timeline::Place::Apart => shown_rows::Opening::Whole,
+			timeline::Place::Apart => shown_rows::Opening::Whole(newest),
 			_ => shown_rows::Opening::Newest,
 		};
 		timeline::send_part(&self.events, open, place);

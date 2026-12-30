@@ -402,6 +402,25 @@ wall .typing-face {
 	box-shadow: 0 0 0 2px var(--wall-color), var(--message-shadow);
 }
 
+.seen-line {
+	font-size: var(--text-size);
+	color: var(--note-fg);
+}
+
+/* An edge in the color of the wall parts the pictures, which lie over each other */
+.seen-line avatar {
+	box-shadow: 0 0 0 1px var(--wall-color);
+}
+
+.seen-line label.wall-note {
+	padding: 0;
+	font-size: 0.85em;
+}
+
+wall.own-look .seen-line label.wall-note {
+	padding: 0 5px;
+}
+
 .wall-note {
 	border-radius: 999px;
 }

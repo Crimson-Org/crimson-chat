@@ -48,7 +48,7 @@ static gboolean return_to_top(gpointer data) {
  * this waits until all are, which is still before the next frame */
 static void return_soon(ListTop *top) {
 	if (!top->timer)
-		top->timer = g_idle_add_full(G_PRIORITY_HIGH_IDLE, return_to_top, top, NULL);
+		top->timer = g_idle_add_full(G_PRIORITY_DEFAULT, return_to_top, top, NULL);
 }
 
 

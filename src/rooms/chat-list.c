@@ -1,5 +1,6 @@
 #include <adwaita.h>
 
+#include "app/preferences.h"
 #include "common/text/numbers.h"
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
@@ -168,7 +169,7 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	row->avatar = ADW_AVATAR(adw_avatar_new(AVATAR_SIZE, NULL, TRUE));
 	row->name = create_label("chat-name", TRUE);
 	row->time = create_label("chat-time", FALSE);
-	row->state = create_send_state();
+	row->state = create_send_state(0);
 	gtk_widget_add_css_class(row->state, "chat-state");
 	row->moment = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_TIGHT);
 	gtk_box_append(GTK_BOX(row->moment), row->state);
@@ -245,9 +246,12 @@ static char *describe_badge(CrimsonRoom *room) {
 }
 
 
-/* Where nobody else is, nobody can read what the user wrote, and a draft is no message yet */
+/* Where nobody else is, nobody can read what the user wrote, and a draft is no message yet. With pictures in the chats,
+ * only what is on its way or went wrong shows */
 static gboolean shows_state(CrimsonRoom *room, gboolean is_draft) {
-	return room->is_own && room->preview[0] && !room->found_event[0] && !is_draft && !is_only_user(room);
+	gboolean has_sign = room->is_sending || room->failed || get_preferences()->seen_sign == SEEN_CHECKS;
+
+	return has_sign && room->is_own && room->preview[0] && !room->found_event[0] && !is_draft && !is_only_user(room);
 }
 
 
@@ -447,10 +451,11 @@ static gboolean settle_list(gpointer data) {
 
 
 /* The sections, their sorting and the selection each take in a change in turn, and rows read before the last of them
- * is done may be missing. So the selection and the headers wait until all are, which is still before the next frame */
+ * is done may be missing. So the selection and the headers wait until all are, which is still before the next frame, as
+ * GTK draws one at G_PRIORITY_DEFAULT + 1 while a key or the mouse waits for it */
 static void settle_soon(ChatList *list) {
 	if (!list->settle_timer)
-		list->settle_timer = g_idle_add_full(G_PRIORITY_HIGH_IDLE, settle_list, list, NULL);
+		list->settle_timer = g_idle_add_full(G_PRIORITY_DEFAULT, settle_list, list, NULL);
 }
 
 

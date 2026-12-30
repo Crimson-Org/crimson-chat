@@ -67,10 +67,13 @@ static void slide_in(ChatPlace *place, double distance) {
 
 
 void settle_chat_place(ChatPlace *place, gboolean is_at_bottom) {
-	/* The list keeps the place of a user who reads further up by itself */
-	if (!is_at_bottom && gtk_widget_get_margin_top(place->view) == 0)
-		return;
 	double end = measure_end(place), growth = end - place->end;
+
+	/* The list keeps the place of a user who reads further up by itself */
+	if (!is_at_bottom && gtk_widget_get_margin_top(place->view) == 0) {
+		place->end = end;
+		return;
+	}
 
 	if (place->has_arrival && is_at_bottom && growth >= 1) {
 		place->end = end;

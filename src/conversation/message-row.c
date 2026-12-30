@@ -12,6 +12,7 @@
 #include "conversation/shown-messages.h"
 #include "conversation/message-text.h"
 #include "conversation/place-card.h"
+#include "conversation/seen-line.h"
 #include "conversation/poll-row.h"
 #include "conversation/sound-row.h"
 #include "conversation/upload-ring.h"
@@ -27,6 +28,7 @@
 
 /* A highlight takes half a second to fade in, and then stays for two */
 #define HIGHLIGHT_MILLISECONDS 2500
+#define TAIL_SIZE 10
 
 typedef struct MessageRow MessageRow;
 
@@ -69,7 +71,7 @@ struct MessageRows {
 struct MessageRow {
 	GtkWidget *box, *day, *change_frame, *change, *marker, *locked, *thread_head, *line, *avatar_place, *avatar, *tail, *bubble;
 	GtkWidget *sender, *reply, *reply_sender, *reply_text, *reactions, *reactions_meta, *thread,
-		*check, *line_frame, *picture_frame, *picture, *picture_button, *picture_failure, *picture_wait, *cover, *cover_text, *play, *file, *file_play, *file_icon, *file_name, *file_size;
+		*check, *line_frame, *seen, *picture_frame, *picture, *picture_button, *picture_failure, *picture_wait, *cover, *cover_text, *play, *file, *file_play, *file_icon, *file_name, *file_size;
 	/* What lies over a picture while it is on its way: a veil with the size in its corner, and what stops it */
 	GtkWidget *veil, *veil_size, *picture_ring, *file_ring;
 	SoundRow *sound;
@@ -425,7 +427,6 @@ static void refresh_live_text(gpointer data) {
 
 static MessageRow *create_row(MessageRows *rows) {
 	const int PICTURE_RING_SIZE = 48;
-	const int TAIL_SIZE = 10;
 	MessageRow *row = g_new0(MessageRow, 1);
 	GtkWidget *box = row->box = g_object_ref_sink(gtk_box_new(GTK_ORIENTATION_VERTICAL, 0));
 
@@ -573,6 +574,10 @@ static MessageRow *create_row(MessageRows *rows) {
 	gtk_overlay_set_child(GTK_OVERLAY(row->line_frame), row->line);
 	gtk_overlay_add_overlay(GTK_OVERLAY(row->line_frame), row->check);
 	gtk_box_append(GTK_BOX(box), row->line_frame);
+	row->seen = crimson_seen_line_new(rows->session);
+	/* It ends where the user's own bubbles do */
+	gtk_widget_set_margin_end(row->seen, TAIL_SIZE);
+	gtk_box_append(GTK_BOX(box), row->seen);
 	gtk_box_append(GTK_BOX(box), row->thread_head);
 	return row;
 }
@@ -801,6 +806,24 @@ void refresh_upload(MessageRows *rows, CrimsonMessage *message) {
 }
 
 
+void refresh_readers(MessageRows *rows, GtkWidget *view, gboolean is_first) {
+	g_autoptr(GHashTable) places = is_first ? NULL : g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
+	GHashTableIter iter;
+	gpointer key;
+
+	g_hash_table_iter_init(&iter, rows->neighbour_rows);
+	while (places && g_hash_table_iter_next(&iter, &key, NULL))
+		crimson_seen_line_note(CRIMSON_SEEN_LINE(((MessageRow *)key)->seen), view, places);
+	g_hash_table_iter_init(&iter, rows->neighbour_rows);
+	while (g_hash_table_iter_next(&iter, &key, NULL)) {
+		MessageRow *row = key;
+		CrimsonMessage *message = get_message(row);
+		if (is_bubble(message))
+			crimson_seen_line_show(CRIMSON_SEEN_LINE(row->seen), message, view, places);
+	}
+}
+
+
 gboolean is_bubble(CrimsonMessage *message) {
 	return message && message->kind == MESSAGE_TEXT && !message->is_encrypted_failure;
 }
@@ -1004,6 +1027,27 @@ static void name_row(MessageRow *row) {
 }
 
 
+static void show_seen(MessageRow *row, CrimsonMessage *message) {
+	show_reactions(row, message);
+	crimson_seen_line_show(CRIMSON_SEEN_LINE(row->seen), message, NULL, NULL);
+}
+
+
+void refresh_seen_sign(MessageRows *rows) {
+	GHashTableIter iter;
+	gpointer row;
+
+	g_hash_table_iter_init(&iter, rows->neighbour_rows);
+	while (g_hash_table_iter_next(&iter, &row, NULL)) {
+		CrimsonMessage *message = get_message(row);
+		if (!is_bubble(message))
+			continue;
+		show_message_text(((MessageRow *)row)->text, message);
+		show_seen(row, message);
+	}
+}
+
+
 static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, MessageRows *rows) {
 	MessageRow *row = g_object_get_data(G_OBJECT(item), "row");
 	CrimsonMessage *message = gtk_list_item_get_item(item);
@@ -1022,6 +1066,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Messa
 	gtk_widget_set_visible(row->locked, is_locked);
 	gtk_widget_set_visible(row->thread_head, FALSE);
 	gtk_widget_set_visible(row->line_frame, is_text);
+	gtk_widget_set_visible(row->seen, is_text);
 	if (message->kind == MESSAGE_DAY) {
 		g_hash_table_add(rows->neighbour_rows, row);
 		show_day_row(row);
@@ -1050,7 +1095,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Messa
 	show_place_card(row->place, message);
 	show_poll(row->poll, message);
 	show_link_card(row->link, message);
-	show_reactions(row, message);
+	show_seen(row, message);
 	show_thread(row, message);
 	gtk_widget_set_direction(row->line, message->is_own ? GTK_TEXT_DIR_LTR : GTK_TEXT_DIR_RTL);
 	set_css_class(row->line, "own", message->is_own);

@@ -16,7 +16,7 @@ use matrix_sdk::{
 use matrix_sdk_common::serde_helpers::extract_relation;
 use tokio::sync::{broadcast::error::RecvError, mpsc::unbounded_channel};
 
-use crate::{events::EventSink, rooms::list_anew};
+use crate::{arrivals, events::EventSink, rooms::list_anew};
 
 /// The latest message when it is the user's own and the server has it. Of an edited one this is the message as it was
 /// sent, since that is what the others read
@@ -72,9 +72,9 @@ pub async fn is_latest_read(room: &Room) -> matrix_sdk::Result<bool> {
 	}
 }
 
-/// Has the list describe a chat again once somebody read the user's latest message there, which the library tells only
-/// an open chat
-pub async fn follow_reads(client: Client, events: EventSink) {
+/// Has the list describe a chat again once somebody read the user's latest message there, or came or went while nobody
+/// writes, which the library tells only an open chat
+pub async fn follow_rows(client: Client, events: EventSink) {
 	let Some(cache) = client.event_cache() else { return };
 	let mut changes = cache.subscribe_to_room_generic_updates();
 	let (heard, mut receipts) = unbounded_channel();
@@ -95,6 +95,10 @@ pub async fn follow_reads(client: Client, events: EventSink) {
 			},
 		};
 		for room in rooms {
+			if arrivals::find_listed(&room).is_some() {
+				list_anew(&room).await;
+				continue;
+			}
 			let Some(message) = find_own_latest(&room) else { continue };
 			if read.get(room.room_id()) == Some(&message) {
 				continue;

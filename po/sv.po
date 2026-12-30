@@ -740,6 +740,15 @@ msgstr "Skicka med Enter"
 msgid "Ctrl+Enter always sends"
 msgstr "Ctrl+Enter skickar alltid"
 
+msgid "Seen Messages"
+msgstr "Sedda meddelanden"
+
+msgid "Check Marks"
+msgstr "Bockar"
+
+msgid "Profile Pictures"
+msgstr "Profilbilder"
+
 msgid "Spell Check"
 msgstr "Stavningskontroll"
 

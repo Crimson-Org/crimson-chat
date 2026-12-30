@@ -21,6 +21,7 @@ use tokio::sync::watch;
 
 use crate::{
 	access,
+	arrivals,
 	drafts,
 	events::EventSink,
 	hiding,
@@ -267,6 +268,7 @@ pub async fn describe_room(room: &Room) -> Value {
 	let hides_avatar = room.state() == RoomState::Invited && !hiding::get_rules().shows_invite_avatars();
 	let avatar = if hides_avatar { None } else { find_avatar(room, is_direct).await };
 	let mut is_sending = false;
+	let mut time = room.latest_event_timestamp();
 	let (preview, sender, is_own, failed) = match (room.latest_event().await, find_failed(room).await) {
 		(LatestEventValue::Remote { .. }, Some((line, sender))) => (line, sender, true, true),
 		(LatestEventValue::Remote { sender, is_own, profile, content, .. }, None) => {
@@ -276,6 +278,9 @@ pub async fn describe_room(room: &Room) -> Value {
 			// Nobody else joins or renames that chat, so only its messages are news
 			if is_saved && !is_message {
 				(gettext(saved::DESCRIPTION), sender, false, false)
+			} else if let Ok(Some((arrival, newer))) = arrivals::find_newer(room).await {
+				time = Some(newer);
+				(arrival, String::new(), false, false)
 			} else {
 				(preview, sender, is_own && is_message, false)
 			}
@@ -311,7 +316,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"is-sending": is_sending,
 		"failed": failed,
 		"is-read": is_own && is_latest_read(room).await.unwrap_or_default(),
-		"time": room.latest_event_timestamp().map_or(0, crate::timeline::describe_time),
+		"time": time.map_or(0, crate::timeline::describe_time),
 		"unread": room.num_unread_messages() as i64,
 		"mentions": room.num_unread_mentions() as i64,
 		"is-direct": is_direct,

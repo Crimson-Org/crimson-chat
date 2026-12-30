@@ -44,11 +44,11 @@ static void forget_account(Session *session) {
 		session->gifs};
 	GHashTable *tables[] = {session->links, session->statuses, session->typing, session->space_badges, session->known_space_rooms,
 		session->known_shared_rooms,
-		session->known_previews, session->known_packs, session->invites, session->roles, session->notifications.chats};
+		session->known_previews, session->known_packs, session->invites, session->roles, session->seen_rows, session->notifications.chats};
 	char **ids[] = {&session->shown_space_id, &session->outer_space_id, &session->search_text, &session->open_room_id, &session->open_thread_id,
 		&session->info_room_id, &session->invitee_text, &session->browsed_room_id,
 		&session->browsed_collection, &session->found_text, &session->mention_text, &session->previewed_text, &session->joinable_space_id,
-		&session->previewed_space_id, &session->new_chat, &session->readers_of, &session->reactors_of, &session->changed_id, &session->followed_person,
+		&session->previewed_space_id, &session->new_chat, &session->readers_of, &session->newest_row, &session->reactors_of, &session->changed_id, &session->followed_person,
 		&session->changed_name, &session->suspension_help, &session->targets_text};
 	char **texts[] = {&session->user_id, &session->display_name, &session->avatar, &session->rooms_text,
 		&session->rooms_space_id};
@@ -496,7 +496,9 @@ static void apply_upload(Session *session, GVariantDict *event) {
 static void clear_rows(Session *session) {
 	session->is_loading_older = session->is_loading_newer = FALSE;
 	session->has_all_history = session->has_all_newer = FALSE;
-	session->wants_more_history = FALSE;
+	session->wants_more_history = session->knows_readers = FALSE;
+	g_clear_pointer(&session->newest_row, g_free);
+	g_hash_table_remove_all(session->seen_rows);
 	g_list_store_remove_all(session->messages);
 }
 
@@ -958,6 +960,38 @@ static void apply_readers(Session *session, GVariantDict *event) {
 }
 
 
+static void free_seen_by(gpointer data) {
+	SeenBy *seen = data;
+
+	g_ptr_array_unref(seen->people);
+	g_free(seen);
+}
+
+
+static void apply_seen_rows(Session *session, GVariantDict *event) {
+	g_autoptr(GVariant) rows = g_variant_dict_lookup_value(event, "rows", G_VARIANT_TYPE("av"));
+	gsize count = rows ? g_variant_n_children(rows) : 0;
+	gboolean is_first = !session->knows_readers;
+
+	if (!is_open_room(session, event))
+		return;
+	session->knows_readers = TRUE;
+	g_free(session->newest_row);
+	session->newest_row = read_text(event, "newest");
+	g_hash_table_remove_all(session->seen_rows);
+	for (gsize index = 0; index < count; index++) {
+		g_autoptr(GVariant) boxed = g_variant_get_child_value(rows, index);
+		g_autoptr(GVariant) fields = g_variant_get_variant(boxed);
+		g_auto(GVariantDict) row = G_VARIANT_DICT_INIT(fields);
+		SeenBy *seen = g_new(SeenBy, 1);
+		*seen = (SeenBy){read_listed(&row, "people"), (guint)read_number(&row, "count")};
+		g_hash_table_insert(session->seen_rows, read_text(&row, "id"), seen);
+	}
+	if (session->events->readers_moved)
+		session->events->readers_moved(session, is_first, session->data);
+}
+
+
 static void apply_mentionable(Session *session, GVariantDict *event) {
 	const char *text = NULL;
 
@@ -1388,6 +1422,7 @@ static const EventHandler HANDLERS[] = {
 	{"mentionable", apply_mentionable},
 	{"message-preview", apply_message_preview},
 	{"readers", apply_readers},
+	{"seen-rows", apply_seen_rows},
 	{"person", apply_person},
 	{"shared-rooms", apply_shared_rooms},
 	{"devices", apply_devices},
@@ -1533,6 +1568,7 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 	session->typing = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, (GDestroyNotify)g_ptr_array_unref);
 	session->links = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, free_link_preview);
 	session->roles = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
+	session->seen_rows = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, free_seen_by);
 	session->statuses = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_object_unref);
 	session->notifications.chats = g_hash_table_new_full(g_str_hash, g_str_equal, NULL, free_chat_notifications);
 	session->notifications.keywords = g_new0(char *, 1);
@@ -1543,6 +1579,7 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 	if (!session->engine)
 		g_error("the Matrix engine could not start");
 	show_chosen_changes(session);
+	show_chosen_readers(session);
 	preview_chosen_links(session);
 	return session;
 }
@@ -2456,6 +2493,12 @@ void confirm_person(Session *session, const char *person, const char *name) {
 
 void answer_verification(Session *session, gboolean is_yes) {
 	engine_send(session->engine, g_variant_new_parsed("{'command': <'answer-verification'>, 'is-yes': <%b>}", is_yes));
+}
+
+
+void show_chosen_readers(Session *session) {
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'show-readers'>, 'are-named': <%b>}",
+		get_preferences()->seen_sign == SEEN_PICTURES));
 }
 
 
