@@ -30,6 +30,8 @@ typedef struct {
 	MarkKind kind;
 	GdkRGBA color;
 	graphene_rect_t area;
+	/* Whether the marked words begin or end at that side, rather than go on in another line */
+	gboolean is_left_end, is_right_end;
 } Mark;
 
 
@@ -78,13 +80,20 @@ static graphene_rect_t find_area(GtkLabel *label, PangoLayoutIter *run, MarkKind
  * the frame */
 static Mark read_mark(GtkLabel *label, PangoLayoutIter *run) {
 	PangoLayoutRun *words = pango_layout_iter_get_run_readonly(run);
+	const PangoAttribute *whole = NULL;
 	Mark mark = {MARK_NONE};
 
 	/* Each line ends in an empty one */
-	for (GSList *item = words ? words->item->analysis.extra_attrs : NULL; item && mark.kind == MARK_NONE; item = item->next)
-		mark.kind = read_kind(item->data);
+	for (GSList *item = words ? words->item->analysis.extra_attrs : NULL; item && mark.kind == MARK_NONE; item = item->next) {
+		whole = item->data;
+		mark.kind = read_kind(whole);
+	}
 	if (mark.kind == MARK_NONE)
 		return mark;
+	guint start = (guint)words->item->offset, end = start + (guint)words->item->length;
+	gboolean is_leftward = words->item->analysis.level % 2;
+	mark.is_left_end = is_leftward ? end >= whole->end_index : start <= whole->start_index;
+	mark.is_right_end = is_leftward ? start <= whole->start_index : end >= whole->end_index;
 	mark.area = find_area(label, run, mark.kind);
 	gtk_widget_get_color(mark.kind == MARK_NAME ? gtk_widget_get_parent(GTK_WIDGET(label)) : GTK_WIDGET(label), &mark.color);
 	for (GSList *item = words->item->analysis.extra_attrs; item && (mark.kind == MARK_PILL || mark.kind == MARK_LINE);
@@ -113,6 +122,7 @@ static void part_pills(Mark *left, Mark *right) {
 }
 
 
+/* Round only where its words begin and end, so a mark over several lines looks like one */
 static void draw_mark(GtkSnapshot *snapshot, const Mark *mark) {
 	const float STRENGTHS[] = {[MARK_COVER] = 0.25f, [MARK_PILL] = 0.2f, [MARK_LINE] = 0.6f, [MARK_NAME] = 1};
 	GdkRGBA color = mark->color;
@@ -121,8 +131,10 @@ static void draw_mark(GtkSnapshot *snapshot, const Mark *mark) {
 	if (mark->kind == MARK_NONE)
 		return;
 	color.alpha *= STRENGTHS[mark->kind];
-	gsk_rounded_rect_init_from_rect(&shape, &mark->area,
-		is_pill(mark->kind) ? mark->area.size.height / 2 : mark->kind == MARK_COVER ? 4 : 0);
+	float radius = is_pill(mark->kind) ? mark->area.size.height / 2 : mark->kind == MARK_COVER ? 4 : 0;
+	graphene_size_t left = GRAPHENE_SIZE_INIT(mark->is_left_end ? radius : 0, mark->is_left_end ? radius : 0);
+	graphene_size_t right = GRAPHENE_SIZE_INIT(mark->is_right_end ? radius : 0, mark->is_right_end ? radius : 0);
+	gsk_rounded_rect_init(&shape, &mark->area, &left, &right, &right, &left);
 	gtk_snapshot_push_rounded_clip(snapshot, &shape);
 	gtk_snapshot_append_color(snapshot, &color, &mark->area);
 	gtk_snapshot_pop(snapshot);
@@ -140,6 +152,7 @@ static void marked_label_snapshot(GtkWidget *frame, GtkSnapshot *snapshot) {
 		Mark part = read_mark(label, runs);
 		if (goes_on && part.kind == mark.kind) {
 			graphene_rect_union(&mark.area, &part.area, &mark.area);
+			mark.is_right_end = part.is_right_end;
 			continue;
 		}
 		goes_on = part.kind != MARK_NONE;
