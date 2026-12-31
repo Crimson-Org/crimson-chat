@@ -167,18 +167,13 @@ header .window {
 	text-wrap: pretty;
 }
 
-.for-touch {
+.for-mobile,
+.mobile .for-desktop {
 	display: none;
 }
 
-@media (hover: none) and (pointer: coarse) {
-	.for-mouse {
-		display: none;
-	}
-
-	.for-touch {
-		display: block;
-	}
+.mobile .for-mobile {
+	display: block;
 }
 
 .cat {

@@ -1223,6 +1223,25 @@ row.space-row avatar {
 	padding: 8px 12px;
 }
 
+.recording-sign {
+	min-width: 16px;
+	min-height: 16px;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--error-color), red);
+	animation: blink 700ms ease-in-out infinite alternate;
+}
+
+/* Nothing moves by itself in a window without the focus */
+.recording-sign:backdrop {
+	animation: none;
+}
+
+@keyframes blink {
+	to {
+		opacity: 0.2;
+	}
+}
+
 /* A notice keeps clear of the message box and of the buttons that take its place */
 .above-composer > toast {
 	margin-bottom: 72px;

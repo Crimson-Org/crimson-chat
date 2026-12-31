@@ -12,7 +12,9 @@
 struct VoiceBar {
 	const VoiceEvents *events;
 	gpointer data;
-	GtkWidget *box, *stop_button, *send_button;
+	GtkWidget *box, *stop_button;
+	/* Holds the button to send, or the sign that it records */
+	GtkWidget *end, *send_button, *recording_sign;
 	Player *player;
 	SoundControls *controls;
 	/* NULL while nothing records */
@@ -62,14 +64,15 @@ static Sound describe_recording(VoiceBar *bar) {
 
 
 /* The button that stops the recording gives its place to the one that plays it, and only then can it be sent. The
- * button to send also shows while letting go of the recording sends it, and otherwise its place stays empty */
+ * button to send also shows while letting go of the recording sends it */
 static void show_stage(VoiceBar *bar) {
 	GtkWidget *wave = get_sound_wave(bar->controls);
 	gboolean is_recording = bar->recorder != NULL;
 
 	gtk_widget_set_visible(bar->stop_button, is_recording);
 	gtk_widget_set_visible(get_play_button(bar->controls), !is_recording);
-	gtk_widget_set_opacity(bar->send_button, !is_recording || bar->is_sending ? 1 : 0);
+	gtk_stack_set_visible_child(GTK_STACK(bar->end),
+		is_recording && !bar->is_sending ? bar->recording_sign : bar->send_button);
 	gtk_widget_set_can_target(bar->send_button, !is_recording);
 	gtk_widget_set_focusable(bar->send_button, !is_recording);
 	set_css_class(wave, "error", is_recording);
@@ -257,6 +260,13 @@ VoiceBar *create_voice_bar(Session *session, MediaCache *media, const VoiceEvent
 	gtk_widget_add_css_class(bar->send_button, "suggested-action");
 	gtk_widget_set_valign(bar->send_button, GTK_ALIGN_CENTER);
 	g_signal_connect_swapped(bar->send_button, "clicked", G_CALLBACK(send_voice), bar);
+	bar->recording_sign = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+	gtk_widget_add_css_class(bar->recording_sign, "recording-sign");
+	gtk_widget_set_halign(bar->recording_sign, GTK_ALIGN_CENTER);
+	gtk_widget_set_valign(bar->recording_sign, GTK_ALIGN_CENTER);
+	bar->end = gtk_stack_new();
+	gtk_stack_add_child(GTK_STACK(bar->end), bar->send_button);
+	gtk_stack_add_child(GTK_STACK(bar->end), bar->recording_sign);
 	g_signal_connect(keys, "key-pressed", G_CALLBACK(press_voice_key), bar);
 	g_signal_connect(keys, "key-released", G_CALLBACK(release_voice_key), bar);
 	gtk_event_controller_set_propagation_phase(keys, GTK_PHASE_CAPTURE);
@@ -266,7 +276,7 @@ VoiceBar *create_voice_bar(Session *session, MediaCache *media, const VoiceEvent
 	gtk_box_append(GTK_BOX(bar->box), get_play_button(bar->controls));
 	gtk_box_append(GTK_BOX(bar->box), wave);
 	gtk_box_append(GTK_BOX(bar->box), time);
-	gtk_box_append(GTK_BOX(bar->box), bar->send_button);
+	gtk_box_append(GTK_BOX(bar->box), bar->end);
 	gtk_widget_add_css_class(bar->box, "composer-bar");
 	return bar;
 }

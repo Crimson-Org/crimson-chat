@@ -20,8 +20,19 @@
 			<p class="summary">Chat with friends and communities, without having to learn how Matrix works.</p>
 			<a class="download" href="@DOWNLOAD@">Download for Linux</a>
 			<p class="version"><a href="https://github.com/Crimson-Org/crimson-chat/releases/latest">Newest version: @VERSION@</a></p>
-			<p class="hint for-mouse">Right-click the downloaded file, open Properties and allow it to run as a program. Then open it.</p>
-			<p class="hint for-touch">Open this page on your Linux PC to download it.</p>
+			<p class="hint for-desktop">Right-click the downloaded file, open Properties and allow it to run as a program. Then open it.</p>
+			<p class="hint for-mobile">Crimson Chat isn't available for mobile.<br>But you can check out <a>Element X</a>, it's pretty neat!</p>
+			<script>
+				// An iPad calls itself a Mac, and no Mac has a touch screen
+				const isApple = /iPhone|iPod|iPad/.test(navigator.userAgent)
+					|| (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+				const store = /Android/.test(navigator.userAgent) ? "https://play.google.com/store/apps/details?id=io.element.android.x"
+					: isApple ? "https://apps.apple.com/app/id1631335820" : null;
+				if (store) {
+					document.querySelector(".for-mobile a").href = store;
+					document.documentElement.classList.add("mobile");
+				}
+			</script>
 		</div>
 		<div class="stage">
 			<img class="window" src="pictures/demo1.webp" alt="The app with its list of chats and an open chat" width="1200" height="734" fetchpriority="high">
