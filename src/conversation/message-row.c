@@ -937,6 +937,7 @@ static void show_run(MessageRow *row) {
 
 	set_css_class(row->box, "thread-root", is_head);
 	gtk_widget_set_visible(row->thread_head, is_head && message->thread_replies > 0);
+	crimson_seen_line_set_last(CRIMSON_SEEN_LINE(row->seen), !after && !is_head);
 	set_css_class(row->bubble, "continues", continues);
 	set_css_class(row->bubble, "continued", is_continued);
 	/* The other bubbles of the run keep the tail's room, so their sides line up */

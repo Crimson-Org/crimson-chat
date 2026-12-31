@@ -196,19 +196,21 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 }
 
 /* Messages sit in bubbles, one's own on the right in a color of their own, as in Telegram */
-/* The avatars of who writes hop in the strip below the newest message, which is always there so nothing moves */
+/* The avatars of who writes hop at the left of the strip below the newest message, and the pictures of who read it lie
+ * at the right. It is always there, so nothing moves */
 .conversation {
+	--strip: 28px;
 	background: none;
-	padding-bottom: 28px;
+	padding-bottom: var(--strip);
 }
 
 .conversation.gliding {
 	transition: padding-bottom 200ms ease-out;
 }
 
-/* The button of the message put aside never covers the newest message */
+/* The button of the message put aside never covers the newest message or the strip */
 .conversation.has-aside {
-	padding-bottom: calc(16px + var(--floating-button-size) + 20px);
+	padding-bottom: calc(16px + var(--floating-button-size) + var(--strip));
 }
 
 .conversation > row {
@@ -406,6 +408,11 @@ wall.with-pills {
 .seen-line {
 	font-size: var(--text-size);
 	color: var(--note-fg);
+}
+
+/* As high as the pictures and the gap above them */
+.seen-line.in-strip {
+	margin-bottom: -23px;
 }
 
 /* An edge in the color of the wall parts the pictures, which lie over each other */

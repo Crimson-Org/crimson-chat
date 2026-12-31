@@ -337,7 +337,8 @@ static GdkRGBA mix_into_wall(const GdkRGBA *wall, const GdkRGBA *color, float sh
 static void draw_pattern(GtkWidget *widget, GtkSnapshot *snapshot, const graphene_rect_t *area) {
 	const WallChoice *choice = &get_chat_look()->wall;
 	const Pattern *pattern = find_pattern(choice->pattern);
-	double scale = get_scale(widget), line_scale = scale * choice->pattern_size / 100;
+	const double FULL_SIZE = 1.1;
+	double scale = get_scale(widget), line_scale = scale * FULL_SIZE * choice->pattern_size / 100;
 	GskColorStop stops[] = {{.offset = 0}, {.offset = 1}};
 	GdkRGBA color;
 

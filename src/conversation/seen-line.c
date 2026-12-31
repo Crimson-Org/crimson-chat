@@ -6,6 +6,7 @@
 #include "conversation/seen-line.h"
 #include "lang/en.h"
 #include "media/avatars.h"
+#include "widgets/css-class.h"
 
 #define FACE_SIZE 20
 /* Each picture lies partly under the one before it */
@@ -34,6 +35,7 @@ struct _CrimsonSeenLine {
 	/* From 0 as the pictures start to move to 1 when they are there */
 	double progress;
 	double start_height, height;
+	gboolean is_last;
 };
 
 G_DEFINE_FINAL_TYPE(CrimsonSeenLine, crimson_seen_line, GTK_TYPE_WIDGET)
@@ -241,6 +243,23 @@ static void show_count(CrimsonSeenLine *line, guint count) {
 }
 
 
+/* In the strip the line keeps its height, so the pointer finds it, and a margin takes that height back from the row */
+static void follow_strip(CrimsonSeenLine *line) {
+	set_css_class(GTK_WIDGET(line), "in-strip", line->is_last && line->height > 0);
+}
+
+
+void crimson_seen_line_set_last(CrimsonSeenLine *line, gboolean is_last) {
+	if (line->is_last == is_last)
+		return;
+	line->is_last = is_last;
+	follow_strip(line);
+	/* A message that comes after this one slides in under the pictures, so they have their room at once */
+	line->start_height = line->height;
+	gtk_widget_queue_resize(GTK_WIDGET(line));
+}
+
+
 void crimson_seen_line_show(CrimsonSeenLine *line, CrimsonMessage *message, GtkWidget *view, GHashTable *places) {
 	Session *session = line->session;
 	gboolean is_used = get_preferences()->seen_sign == SEEN_PICTURES;
@@ -262,7 +281,8 @@ void crimson_seen_line_show(CrimsonSeenLine *line, CrimsonMessage *message, GtkW
 	adw_animation_pause(line->motion);
 	line->view = view;
 	line->height = height;
-	line->start_height = places ? start_height : height;
+	line->start_height = places && !line->is_last ? start_height : height;
+	follow_strip(line);
 	follow_motion(places ? 0 : 1, line);
 	gtk_widget_queue_resize(GTK_WIDGET(line));
 	if (places)

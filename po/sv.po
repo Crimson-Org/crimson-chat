@@ -2367,12 +2367,24 @@ msgid "Arcade"
 msgstr "Arkad"
 
 msgctxt "pattern"
+msgid "Bakery"
+msgstr "Bageri"
+
+msgctxt "pattern"
+msgid "Code"
+msgstr "Kod"
+
+msgctxt "pattern"
 msgid "Doodles"
 msgstr "Klotter"
 
 msgctxt "pattern"
 msgid "Garden"
 msgstr "Trädgård"
+
+msgctxt "pattern"
+msgid "Horror"
+msgstr "Skräck"
 
 msgctxt "pattern"
 msgid "Sea"

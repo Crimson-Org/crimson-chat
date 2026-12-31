@@ -2279,11 +2279,23 @@ msgid "Arcade"
 msgstr ""
 
 msgctxt "pattern"
+msgid "Bakery"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Code"
+msgstr ""
+
+msgctxt "pattern"
 msgid "Doodles"
 msgstr ""
 
 msgctxt "pattern"
 msgid "Garden"
+msgstr ""
+
+msgctxt "pattern"
+msgid "Horror"
 msgstr ""
 
 msgctxt "pattern"

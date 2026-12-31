@@ -13,6 +13,8 @@ G_DECLARE_FINAL_TYPE(CrimsonSeenLine, crimson_seen_line, CRIMSON, SEEN_LINE, Gtk
 GtkWidget *crimson_seen_line_new(Session *session);
 /* Adds where in the view the picture of each person here is now, by their ID, also while it moves */
 void crimson_seen_line_note(CrimsonSeenLine *line, GtkWidget *view, GHashTable *places);
+/* Under the last message of the chat the pictures lie in the strip that ends the view, and take no room of their own */
+void crimson_seen_line_set_last(CrimsonSeenLine *line, gboolean is_last);
 /* Shows what the session knows about the message. The pictures glide here from the places in the view that were noted, or
  * all is there at once for NULL */
 void crimson_seen_line_show(CrimsonSeenLine *line, CrimsonMessage *message, GtkWidget *view, GHashTable *places);
