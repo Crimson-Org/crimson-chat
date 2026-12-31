@@ -491,23 +491,23 @@ static void watch_other(Window *window, CrimsonRoom *room) {
 /* The header of a chat names it and says what kind it is, so the user knows where they are */
 static void show_chat_header(Window *window, CrimsonRoom *room) {
 	Session *session = window->session;
+	gboolean has_many = room && is_among_many(room);
 	g_autofree char *kind = !room ? g_strdup("")
 		: session->previewed_room ? g_strdup(TEXT_PREVIEW)
 		: room->is_invite ? g_strdup(TEXT_INVITE)
 		: room->is_asked ? g_strdup(TEXT_ASKED)
 		: room->is_public ? g_strdup(describe_kind(room))
 		: room->is_person ? g_strdup(is_yourself(session, room) ? TEXT_SEEN_BY_OTHERS : TEXT_PERSON)
-		: room->is_direct ? describe_direct_chat(session, room)
+		: !has_many ? describe_direct_chat(session, room)
 		: is_only_user(room) ? g_strdup(TEXT_ONLY_YOU)
 		: describe_members(room);
 
-	const gint64 BOTH_PEOPLE = 2;
 	gboolean is_thread = room && session->open_thread_id && g_strcmp0(room->id, session->open_room_id) == 0;
 	/* A narrow window hides the list, which shows the chat's picture and any trouble otherwise */
 	gboolean is_narrow = crimson_panes_get_collapsed(CRIMSON_PANES(window->panes));
 	const char *trouble = room && is_narrow ? describe_trouble(session) : NULL;
 
-	watch_other(window, room);
+	watch_other(window, has_many ? NULL : room);
 	/* A thread names itself over the chat it belongs to */
 	adw_window_title_set_title(ADW_WINDOW_TITLE(window->content_title), is_thread ? TEXT_THREAD : room ? room->name : "");
 	if (room)
@@ -515,13 +515,12 @@ static void show_chat_header(Window *window, CrimsonRoom *room) {
 	gtk_widget_set_visible(GTK_WIDGET(window->content_avatar), room && is_narrow);
 	adw_window_title_set_subtitle(ADW_WINDOW_TITLE(window->content_title),
 		trouble ? trouble : is_thread ? room->name : kind);
-	gboolean is_among_many = room && (!room->is_direct || room->members > BOTH_PEOPLE);
 	gboolean is_inside = room && !window->shows_invite && !session->previewed_room;
 	if (room)
-		show_senders(window->conversation, is_among_many);
+		show_senders(window->conversation, has_many);
 	set_css_class(window->content_title, "active-status", is_inside && !trouble && !is_thread && window->other_status
 		&& window->other_status->is_active);
-	show_members_of(window->members, is_among_many && is_inside && !is_only_user(room) ? room->id : NULL);
+	show_members_of(window->members, has_many && is_inside && !is_only_user(room) ? room->id : NULL);
 	gtk_widget_set_visible(window->content_title_button, room != NULL);
 	gtk_widget_set_tooltip_text(window->content_title_button, room ? get_info_title(room) : NULL);
 	gtk_widget_set_can_target(window->content_title_button, room && !window->shows_invite);
@@ -766,6 +765,9 @@ static void open_page(Window *window, const Page *page) {
 		close_dialogs(window->window, TRUE);
 		close_message_search();
 	}
+	/* Before the chat opens, so its messages come with the right sign at once */
+	if (opened_id)
+		show_readers_by_name(session, shows_readers(room));
 	if (page->is_preview)
 		open_preview(session, room);
 	else
@@ -801,6 +803,18 @@ static void show_open_room(Window *window, CrimsonRoom *room) {
 }
 
 
+/* The user may choose another sign, or a third person may come into the open chat */
+static void follow_seen_sign(Window *window) {
+	Session *session = window->session;
+	gboolean is_named = window->shown_room ? shows_readers(window->shown_room) : session->names_readers;
+
+	if (is_named == session->names_readers)
+		return;
+	show_readers_by_name(session, is_named);
+	show_seen_sign(window->conversation);
+}
+
+
 /* An accepted invite turns into its chat, and a chat or an invite that changed shows its new details. A room that
  * moves in the list leaves it for a moment, so a missing room changes nothing, and Decline closes the view itself */
 static void follow_open_room(GListModel *rooms, guint position, guint removed, guint added, Window *window) {
@@ -817,8 +831,10 @@ static void follow_open_room(GListModel *rooms, guint position, guint removed, g
 		open_page(window, &(Page){.room = room});
 	else if (room)
 		show_chat_header(window, room);
-	if (room)
+	if (room) {
+		follow_seen_sign(window);
 		follow_unread(window->conversation, room);
+	}
 	if (room && window->shows_invite)
 		show_invite(window, room);
 }
@@ -2106,7 +2122,7 @@ static void report_message_action(GSimpleAction *action, GVariant *parameter, gp
 
 static void refresh_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	show_chat_list_state(data);
-	show_seen_sign(((Window *)data)->conversation);
+	follow_seen_sign(data);
 }
 
 

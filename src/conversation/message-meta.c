@@ -1,4 +1,3 @@
-#include "app/preferences.h"
 #include "common/widgets/spacing.h"
 #include "conversation/message-meta.h"
 #include "conversation/message-people.h"
@@ -28,10 +27,10 @@ void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *messag
 	gtk_widget_set_focusable(edited, !session->previewed_room);
 	gtk_label_set_text(GTK_LABEL(clock_label), clock);
 	gtk_widget_set_visible(state, message->is_own);
-	if (get_preferences()->seen_sign == SEEN_CHECKS)
-		show_send_state(state, message->is_sending, message->failed, message->is_read);
-	else
+	if (session->names_readers)
 		show_send_trouble(state, message->is_sending, message->failed);
+	else
+		show_send_state(state, message->is_sending, message->failed, message->is_read);
 	set_css_class(meta, "error", message->failed);
 	set_css_class(meta, "sending", message->is_sending);
 	gtk_widget_set_cursor_from_name(moment, message->failed ? "pointer" : NULL);

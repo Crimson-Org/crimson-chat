@@ -1,6 +1,5 @@
 #include <adwaita.h>
 
-#include "app/preferences.h"
 #include "common/text/numbers.h"
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
@@ -249,7 +248,7 @@ static char *describe_badge(CrimsonRoom *room) {
 /* Where nobody else is, nobody can read what the user wrote, and a draft is no message yet. With pictures in the chats,
  * only what is on its way or went wrong shows */
 static gboolean shows_state(CrimsonRoom *room, gboolean is_draft) {
-	gboolean has_sign = room->is_sending || room->failed || get_preferences()->seen_sign == SEEN_CHECKS;
+	gboolean has_sign = room->is_sending || room->failed || !shows_readers(room);
 
 	return has_sign && room->is_own && room->preview[0] && !room->found_event[0] && !is_draft && !is_only_user(room);
 }

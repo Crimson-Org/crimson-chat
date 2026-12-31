@@ -1,3 +1,4 @@
+#include "app/preferences.h"
 #include "common/text/numbers.h"
 #include "lang/en.h"
 #include "rooms/room.h"
@@ -129,6 +130,20 @@ gboolean is_only_user(CrimsonRoom *room) {
 
 gboolean is_group(CrimsonRoom *room) {
 	return !room->is_direct && !(room->is_saved && is_only_user(room));
+}
+
+
+gboolean is_among_many(CrimsonRoom *room) {
+	const gint64 BOTH_PEOPLE = 2;
+
+	return !room->is_direct || room->members > BOTH_PEOPLE;
+}
+
+
+gboolean shows_readers(CrimsonRoom *room) {
+	SeenSign sign = get_preferences()->seen_sign;
+
+	return sign == SEEN_PICTURES || (sign == SEEN_PICTURES_IN_ROOMS && is_among_many(room));
 }
 
 

@@ -752,6 +752,9 @@ msgstr "Bockar"
 msgid "Profile Pictures"
 msgstr "Profilbilder"
 
+msgid "Pictures in Rooms"
+msgstr "Bilder i rum"
+
 msgid "Spell Check"
 msgstr "Stavningskontroll"
 

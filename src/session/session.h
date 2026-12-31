@@ -428,6 +428,8 @@ struct Session {
 	/* Who has read the messages of the open chat, as a SeenBy by the ID of the newest one they read */
 	GHashTable *seen_rows;
 	gboolean knows_readers;
+	/* Pictures tell who read the open chat, rather than marks in the user's own messages */
+	gboolean names_readers;
 	/* The ID of the newest message, which people read next, or NULL */
 	char *newest_row;
 	/* Who reacted to the message that find_reactors asked about, of CrimsonRoom with the reaction as preview, which
@@ -608,8 +610,8 @@ void choose_picture(Session *session, const char *event_id, gboolean is_shown);
 gboolean knows_shown_rooms(Session *session);
 /* Shows the changes in the open chat of the kinds that the user chose, after they chose */
 void show_chosen_changes(Session *session);
-/* Asks for the pictures of who read the open chat when the user chose them, or for the marks in their own messages */
-void show_chosen_readers(Session *session);
+/* Asks for who read the messages of the open chat, or for the marks in the user's own */
+void show_readers_by_name(Session *session, gboolean names_readers);
 /* Previews links in the chats that the preferences name */
 void preview_chosen_links(Session *session);
 /* Asks what a web page says about itself, unless it is known or asked for, which link_loaded tells */

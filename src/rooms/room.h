@@ -99,6 +99,10 @@ const char *find_color_id(CrimsonRoom *room);
 gboolean is_only_user(CrimsonRoom *room);
 /* Whether a chat is for a group of people, unlike a direct chat, and Saved Messages until somebody else is in it */
 gboolean is_group(CrimsonRoom *room);
+/* Whether more than two people can talk there, as in any room */
+gboolean is_among_many(CrimsonRoom *room);
+/* Whether pictures tell who read the messages there, rather than marks, as the user chose */
+gboolean shows_readers(CrimsonRoom *room);
 /* Whether the row stands for a Saved Messages that is not a chat yet */
 gboolean is_unused(CrimsonRoom *room);
 /* Who writes in a chat, as CrimsonRoom, where a direct chat has only the other person to name */

@@ -1585,7 +1585,6 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 	if (!session->engine)
 		g_error("the Matrix engine could not start");
 	show_chosen_changes(session);
-	show_chosen_readers(session);
 	preview_chosen_links(session);
 	return session;
 }
@@ -2502,9 +2501,12 @@ void answer_verification(Session *session, gboolean is_yes) {
 }
 
 
-void show_chosen_readers(Session *session) {
+void show_readers_by_name(Session *session, gboolean names_readers) {
+	if (session->names_readers == names_readers)
+		return;
+	session->names_readers = names_readers;
 	engine_send(session->engine, g_variant_new_parsed("{'command': <'show-readers'>, 'are-named': <%b>}",
-		get_preferences()->seen_sign == SEEN_PICTURES));
+		names_readers));
 }
 
 

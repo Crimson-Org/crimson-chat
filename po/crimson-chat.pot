@@ -730,6 +730,9 @@ msgstr ""
 msgid "Profile Pictures"
 msgstr ""
 
+msgid "Pictures in Rooms"
+msgstr ""
+
 msgid "Spell Check"
 msgstr ""
 

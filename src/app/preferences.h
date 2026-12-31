@@ -18,6 +18,8 @@ typedef enum {
 	SEEN_CHECKS,
 	/* A picture of each person under the newest message that they read */
 	SEEN_PICTURES,
+	/* The pictures in chats of more than two people, and the marks between two */
+	SEEN_PICTURES_IN_ROOMS,
 } SeenSign;
 
 /* What can happen in a chat besides messages, where the user chooses which kinds show */

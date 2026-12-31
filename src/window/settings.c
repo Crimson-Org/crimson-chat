@@ -143,7 +143,6 @@ static void follow_tray_dot(AdwComboRow *row, GParamSpec *spec, Settings *settin
 static void follow_seen_sign(AdwComboRow *row, GParamSpec *spec, Settings *settings) {
 	get_preferences()->seen_sign = (SeenSign)adw_combo_row_get_selected(row);
 	save_preferences();
-	show_chosen_readers(settings->session);
 	refresh_window(GTK_WIDGET(row));
 }
 
@@ -336,7 +335,7 @@ static void add_language(AdwPreferencesPage *page) {
 
 static void fill_general_page(Settings *settings, AdwPreferencesPage *page) {
 	const char *const TRAY_DOTS[] = {TEXT_TRAY_DOT_NOTHING, TEXT_TRAY_DOT_WANTED, TEXT_TRAY_DOT_ANY, NULL};
-	const char *const SEEN_SIGNS[] = {TEXT_SEEN_CHECKS, TEXT_SEEN_PICTURES, NULL};
+	const char *const SEEN_SIGNS[] = {TEXT_SEEN_CHECKS, TEXT_SEEN_PICTURES, TEXT_SEEN_PICTURES_IN_ROOMS, NULL};
 	const struct {
 		const char *title, *detail;
 	} CHANGES[CHANGE_KINDS] = {

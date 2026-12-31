@@ -1,6 +1,5 @@
 #include <adwaita.h>
 
-#include "app/preferences.h"
 #include "common/widgets/spacing.h"
 #include "conversation/message-meta.h"
 #include "conversation/seen-line.h"
@@ -262,10 +261,9 @@ void crimson_seen_line_set_last(CrimsonSeenLine *line, gboolean is_last) {
 
 void crimson_seen_line_show(CrimsonSeenLine *line, CrimsonMessage *message, GtkWidget *view, GHashTable *places) {
 	Session *session = line->session;
-	gboolean is_used = get_preferences()->seen_sign == SEEN_PICTURES;
-	SeenBy *seen = is_used ? g_hash_table_lookup(session->seen_rows, message->id) : NULL;
+	SeenBy *seen = session->names_readers ? g_hash_table_lookup(session->seen_rows, message->id) : NULL;
 	/* The newest message has room before anyone reads it, so nothing moves when they do */
-	gboolean has_room = seen || (is_used && g_strcmp0(message->id, session->newest_row) == 0);
+	gboolean has_room = seen || (session->names_readers && g_strcmp0(message->id, session->newest_row) == 0);
 	GPtrArray *people = seen ? seen->people : NULL;
 	double start_height = get_height(line), height = has_room ? GAP_ABOVE + FACE_SIZE : 0;
 	/* What moves already goes on, and stops only for a row that shows another message */

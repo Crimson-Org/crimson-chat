@@ -235,6 +235,7 @@
 #define TEXT_SEEN_SIGN _("Seen Messages")
 #define TEXT_SEEN_CHECKS _("Check Marks")
 #define TEXT_SEEN_PICTURES _("Profile Pictures")
+#define TEXT_SEEN_PICTURES_IN_ROOMS _("Pictures in Rooms")
 #define TEXT_SPELL_CHECK _("Spell Check")
 #define TEXT_SPELLING_OFF _("Off")
 #define TEXT_NO_LANGUAGES _("No languages")
