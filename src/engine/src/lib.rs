@@ -36,6 +36,7 @@ mod forwards;
 mod gifs;
 mod hiding;
 mod identity;
+mod just_read;
 mod kept;
 mod length;
 mod levels;
@@ -1455,7 +1456,7 @@ impl Worker {
 
 	/// Opens the chat at the line above the new messages, once that is where the user stopped reading, or else at its end
 	fn open_new(&mut self, chat: &timeline::OpenTimeline, read: Vec<OwnedEventId>, open: i64) {
-		const LONGEST_WAIT: Duration = Duration::from_secs(3);
+		const LONGEST_WAIT: Duration = Duration::from_secs(10);
 		let timeline = chat.timeline.clone();
 		let mut hold = RowsHold { requests: chat.requests.clone(), has_line: false };
 		let (events, commands) = (self.events.clone(), self.commands.clone());
@@ -1469,10 +1470,7 @@ impl Worker {
 					drop(commands.send(Command::ShowApart { timeline, open, attempt, hold: Some(hold) }));
 				}
 				Ok(None) => hold.open_at_line(&timeline).await,
-				Err(error) => {
-					events.log(&format!("the new messages did not load: {error}"));
-					timeline::send_part(&events, open, timeline::Place::Missing);
-				}
+				Err(error) => events.log(&format!("the new messages did not load: {error}")),
 			}
 		});
 	}
@@ -1860,7 +1858,7 @@ impl Worker {
 			if open.seen.is_some() && open.seen == open.thread {
 				return;
 			}
-			let task = timeline::mark_read(open.timeline.clone(), is_private, self.events.clone());
+			let task = timeline::mark_read(open.timeline.clone(), open.seen.clone(), is_private, self.events.clone());
 			self.spawn_action(task);
 		}
 	}
@@ -1976,6 +1974,7 @@ impl Worker {
 		if let Err(error) = self.files.forget() {
 			self.events.notice_failure(gettext("The old account could not be removed."), error);
 		}
+		just_read::clear();
 		send_state(&self.events, "signed-out", None);
 	}
 

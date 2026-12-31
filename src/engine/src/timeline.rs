@@ -3,7 +3,7 @@
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
-use futures_util::{StreamExt, pin_mut};
+use futures_util::{FutureExt, StreamExt, future::select_ok, pin_mut};
 use matrix_sdk::{
 	Room, RoomState,
 	deserialized_responses::TimelineEvent,
@@ -49,10 +49,12 @@ use crate::{
 	emphasis::ACTION,
 	events::EventSink,
 	gifs::is_gif,
+	just_read,
 	media::{describe_avatar, describe_emoji, describe_web_picture, find_caption},
 	markup::{self, Block, Kind, Markup},
 	mentions::Mentions,
 	packs::follow_packs,
+	patience::{Patience, is_final},
 	pinned::follow_pinned,
 	polls::describe_poll,
 	rights::follow_rights,
@@ -64,6 +66,8 @@ use crate::{
 	texts::{gettext, gettext_f, marked},
 	threads::{Extent, find_newest_outside, follow_threads},
 };
+
+type Failure = Box<dyn std::error::Error + Send + Sync>;
 
 pub struct OpenTimeline {
 	pub timeline: Arc<Timeline>,
@@ -755,9 +759,25 @@ fn receipt_type(is_private: bool) -> ReceiptType {
 	if is_private { ReceiptType::ReadPrivate } else { ReceiptType::Read }
 }
 
-pub async fn mark_read(timeline: Arc<Timeline>, is_private: bool, events: EventSink) {
-	if let Err(error) = timeline.mark_as_read(receipt_type(is_private)).await {
+/// Tells the server that the user read the chat up to this event, and tries again until the server hears of it
+pub async fn mark_read(timeline: Arc<Timeline>, read: Option<OwnedEventId>, is_private: bool, events: EventSink) {
+	let room = timeline.room();
+	let mut patience = Patience::new();
+	// A thread counts its messages apart from the chat
+	let number = if timeline.is_threaded() { None } else { Some(just_read::add(room)) };
+	let is_waiting = || number.is_some_and(|number| just_read::is_waiting(room, number));
+	let (mut sent, ()) = tokio::join!(timeline.mark_as_read(receipt_type(is_private)), list_anew(room));
+
+	while let Err(error) = sent {
 		events.log(&format!("the chat could not be marked read: {error}"));
+		if is_final(&error) && is_waiting() {
+			just_read::forget(room);
+			return list_anew(room).await;
+		}
+		patience.wait().await;
+		let Some(read) = read.clone().filter(|_| is_waiting()) else { return };
+		// Newer messages may have come since, which the user has not seen
+		sent = timeline.send_single_receipt(receipt_type(is_private), read).await;
 	}
 }
 
@@ -815,7 +835,7 @@ async fn has_line(timeline: &Timeline, read: &[OwnedEventId]) -> bool {
 }
 
 /// Puts the line under this event, and waits until the server says so
-async fn put_line(timeline: &Timeline, read: &EventId) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+async fn put_line(timeline: &Timeline, read: &EventId) -> Result<(), Failure> {
 	let mut line = timeline.subscribe_fully_read_event_id();
 	if timeline.fully_read_event_id().as_deref() == Some(read) {
 		return Ok(());
@@ -826,13 +846,17 @@ async fn put_line(timeline: &Timeline, read: &EventId) -> Result<(), Box<dyn std
 }
 
 /// The last event that shows in the chat up to the one read, which may be a reaction, or an answer in a thread
-async fn find_shown(room: &Room, read: &EventId) -> Result<OwnedEventId, Box<dyn std::error::Error + Send + Sync>> {
+async fn find_shown(room: &Room, read: &EventId) -> Result<OwnedEventId, Failure> {
 	let rules = room.clone_info().room_version_rules_or_default();
-	let place = room.event_with_context(read, true, uint!(100), None).await?;
 	let is_shown = |event: &&TimelineEvent| {
 		extract_thread_root(event.raw()).is_none() && event.raw().deserialize().is_ok_and(|event| has_row(&event, &rules))
 	};
-	let shown = place.event.iter().chain(&place.events_before).find(is_shown);
+	// This device has most of them
+	if is_shown(&&room.load_or_fetch_event(read, None).await?) {
+		return Ok(read.to_owned());
+	}
+	let place = room.event_with_context(read, true, uint!(100), None).await?;
+	let shown = place.events_before.iter().find(is_shown);
 
 	Ok(shown.and_then(|event| event.event_id()).ok_or("nothing shows there")?.to_owned())
 }
@@ -842,28 +866,40 @@ async fn is_line_in_thread(chat: &Timeline) -> bool {
 	chat.room().load_or_fetch_event(&line, None).await.is_ok_and(|event| extract_thread_root(event.raw()).is_some())
 }
 
+/// Loads the chat back to where the user stopped reading, or opens the part around it, whichever is there first. What this
+/// device has is there at once, while a long way back takes many pages
+async fn reach(chat: &Timeline, read: &EventId) -> Result<Option<Arc<Timeline>>, Failure> {
+	let shown = find_shown(chat.room(), read).await?;
+	let load = async {
+		if !load_back_to(chat, &shown).await? {
+			return Err("the chat ends before it".into());
+		}
+		put_line(chat, &shown).await?;
+		Ok(None)
+	};
+	// A part leaves out all threads, and the server never moves the line back out of one
+	if is_line_in_thread(chat).await {
+		return load.await;
+	}
+	let open = async {
+		let part = open_around(chat.room().clone(), shown.clone()).await?;
+		put_line(&part, &shown).await?;
+		Ok(Some(part))
+	};
+	let (reached, _) = select_ok([load.boxed(), open.boxed()]).await?;
+
+	Ok(reached)
+}
+
 /// Puts the line where the user stopped reading. Returns the part of the chat around it when the chat has not loaded it
-pub async fn find_new(chat: &Timeline, read: Vec<OwnedEventId>)
-	-> Result<Option<Arc<Timeline>>, Box<dyn std::error::Error + Send + Sync>> {
+pub async fn find_new(chat: &Timeline, read: Vec<OwnedEventId>) -> Result<Option<Arc<Timeline>>, Failure> {
 	let mut failure = "no receipt is for a message of the chat".into();
 	for read in read {
 		if chat.item_by_event_id(&read).await.is_some() {
 			put_line(chat, &read).await?;
 			return Ok(None);
 		}
-		let around = async {
-			let shown = find_shown(chat.room(), &read).await?;
-			if is_line_in_thread(chat).await {
-				// A part leaves out all threads, and the server never moves the line back out of one
-				load_back_to(chat, &shown).await?;
-				put_line(chat, &shown).await?;
-				return Ok(None);
-			}
-			let part = open_around(chat.room().clone(), shown.clone()).await?;
-			put_line(&part, &shown).await?;
-			Ok(Some(part))
-		};
-		match around.await {
+		match reach(chat, &read).await {
 			Ok(part) => return Ok(part),
 			Err(error) => failure = error,
 		}
@@ -873,7 +909,7 @@ pub async fn find_new(chat: &Timeline, read: Vec<OwnedEventId>)
 
 /// A receipt for the newest message covers the whole chat on the server. The library counts the messages outside threads on
 /// its own, and finds no receipt that lies in a thread, so the newest one outside gets a receipt too
-async fn send_receipts(room: &Room, is_private: bool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+async fn send_receipts(room: &Room, is_private: bool) -> Result<(), Failure> {
 	let mut options = MessagesOptions::backward();
 	options.limit = 1u32.into();
 	let page = room.messages(options).await?;
@@ -891,7 +927,11 @@ async fn send_receipts(room: &Room, is_private: bool) -> Result<(), Box<dyn std:
 
 /// Marks a chat read from the chat list, without opening it
 pub async fn mark_room_read(room: Room, is_private: bool, events: EventSink) {
-	if let Err(error) = send_receipts(&room, is_private).await {
+	just_read::add(&room);
+	let (sent, ()) = tokio::join!(send_receipts(&room, is_private), list_anew(&room));
+	if let Err(error) = sent {
+		just_read::forget(&room);
+		list_anew(&room).await;
 		events.notice(events.explain(gettext("The chat could not be marked as read."), error));
 	}
 }
@@ -1030,8 +1070,7 @@ pub async fn find_message(timeline: Arc<Timeline>, thread: Option<OwnedEventId>,
 
 /// Opens what stands around the message on the server. The library never opens it again after a time that failed or was
 /// cut off, so the server first has to answer for the message, and the opening then runs to its end by itself
-pub async fn open_around(room: Room, target: OwnedEventId)
-	-> Result<Arc<Timeline>, Box<dyn std::error::Error + Send + Sync>> {
+pub async fn open_around(room: Room, target: OwnedEventId) -> Result<Arc<Timeline>, Failure> {
 	const EVENTS: u16 = 100;
 	let thread_mode = TimelineEventFocusThreadMode::Automatic { hide_threaded_events: true };
 	room.event(&target, None).await?;
@@ -1052,7 +1091,7 @@ pub async fn open_timeline(
 	statuses: Statuses,
 	events: EventSink,
 ) -> Result<(OpenTimeline, Vec<OwnedEventId>), String> {
-	let has_new = thread.is_none() && room.num_unread_messages() > 0;
+	let has_new = thread.is_none() && just_read::count_unread(&room).messages > 0;
 	let (opened, head) = match thread.clone() {
 		Some(thread_id) => {
 			let head = recent.find_item(&room, &thread_id).await;
@@ -1080,7 +1119,7 @@ pub async fn open_timeline(
 	};
 	if matches!(opening, Opening::New | Opening::Held) {
 		// Before its rows, so the app holds them back until the line is among them
-		events.send(json!({"event": "new-messages", "open": open, "count": timeline.room().num_unread_messages()}));
+		events.send(json!({"event": "new-messages", "open": open, "count": just_read::count_unread(timeline.room()).messages}));
 	}
 	Ok((follow_timeline(timeline, thread, opening, open, choices, statuses, events), read))
 }

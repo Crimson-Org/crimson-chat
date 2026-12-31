@@ -123,6 +123,8 @@ enum Part {
 
 struct ShownRows {
 	items: Vector<Arc<TimelineItem>>,
+	/// What the user read last, which the line above the new messages is under
+	read: Option<OwnedEventId>,
 	/// Heads the thread until the thread itself has loaded up to it
 	head: Option<Arc<TimelineItem>>,
 	own_user: OwnedUserId,
@@ -258,7 +260,24 @@ impl ShownRows {
 		if let Some(head) = missing {
 			items.push_front(head.clone());
 		}
+		self.place_new_line(&mut items);
 		items
+	}
+
+	/// Puts the line right above the first thing of someone else that shows after what the user read last
+	fn place_new_line(&self, items: &mut Vector<Arc<TimelineItem>>) {
+		let is_read = |item: &Arc<TimelineItem>| {
+			self.read.is_some() && item.as_event().and_then(|event| event.event_id()) == self.read.as_deref()
+		};
+		let is_new = |item: &Arc<TimelineItem>| {
+			item.as_event().is_some_and(|event| !event.is_own()) && matches!(self.classify(item), Part::Change | Part::Row)
+		};
+		let Some(line) = items.iter().position(|item| is_new_line(item)) else { return };
+		let Some(read) = items.iter().rposition(is_read) else { return };
+		let Some(first) = (read + 1..items.len()).find(|&position| is_new(&items[position])) else { return };
+
+		let line_item = items.remove(line);
+		items.insert(if line < first { first - 1 } else { first }, line_item);
 	}
 
 	/// The position of the newest item that another member has read
@@ -350,7 +369,7 @@ impl ShownRows {
 	}
 
 	fn toggle_run(&mut self, id: &str) {
-		let named: Vec<(Part, String)> = self.items.clone().iter()
+		let named: Vec<(Part, String)> = self.list_items().iter()
 			.map(|item| (self.classify(item), self.name(item)))
 			.collect();
 		let Some(position) = named.iter().position(|(_, name)| name == id) else { return };
@@ -390,22 +409,23 @@ impl ShownRows {
 		let is_wanted = |item: &&Arc<TimelineItem>| {
 			item.as_event().and_then(|event| event.event_id()).is_some_and(|id| id == event_id)
 		};
-		let position = self.items.iter().position(|item| is_wanted(&item))?;
-		let id = self.name(&self.items[position].clone());
-		let rows = self.list_from_day_of(position, least)?;
+		let items = self.list_items();
+		let position = items.iter().position(|item| is_wanted(&item))?;
+		let id = self.name(&items[position]);
+		let rows = self.list_from_day_of(&items, position, least)?;
 
 		rows.iter().any(|row| row.id == id).then_some(rows)
 	}
 
 	/// The rows from the day of the line above the new messages on
 	fn list_new(&mut self, least: usize) -> Option<Vec<Row>> {
-		let position = self.items.iter().position(|item| is_new_line(item))?;
+		let items = self.list_items();
+		let position = items.iter().position(|item| is_new_line(item))?;
 
-		self.list_from_day_of(position, least)
+		self.list_from_day_of(&items, position, least)
 	}
 
-	fn list_from_day_of(&mut self, position: usize, least: usize) -> Option<Vec<Row>> {
-		let items = self.items.clone();
+	fn list_from_day_of(&mut self, items: &Vector<Arc<TimelineItem>>, position: usize, least: usize) -> Option<Vec<Row>> {
 		let day = (0..position).rev().find(|&above| self.classify(&items[above]) == Part::Day).unwrap_or_default();
 		let is_shown = |item: &&Arc<TimelineItem>| matches!(self.classify(item), Part::Change | Part::Row);
 		let first = items.iter().skip(day).find(is_shown).cloned()?;
@@ -580,8 +600,9 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 		Opening::Whole(Some(newest)) => find_newest_read(newest).await,
 		_ => None,
 	};
-	let mut shown = ShownRows { items, head: None, own_user, own_name, changes: HashSet::new(), keywords: Vec::new(), names_readers: false,
-		previews_links: false, shows_gifs: false, shows_maps: false, pictures: Arc::default(), own_pictures,
+	let mut line = timeline.subscribe_fully_read_event_id();
+	let mut shown = ShownRows { items, read: line.next_now(), head: None, own_user, own_name, changes: HashSet::new(),
+		keywords: Vec::new(), names_readers: false, previews_links: false, shows_gifs: false, shows_maps: false, pictures: Arc::default(), own_pictures,
 		hides_in_chat: true, names: HashMap::new(), open_runs: HashSet::new(), sent: Vec::new(), read_below, deleted,
 		threads, replies: replies.borrow_and_update().clone(), loaded_replies: None, seen: watch::Sender::default() };
 	let mut is_held = matches!(opening, Opening::Held);
@@ -664,6 +685,7 @@ pub async fn follow_rows(timeline: Arc<Timeline>, opening: Opening, open: i64, m
 				}
 			}
 			Ok(()) = pictures.changed() => {}
+			Some(read) = line.next() => shown.read = read,
 			deleted = deletions.next() => {
 				shown.deleted = deleted;
 				shown.loaded_replies = shown.count_loaded_replies();

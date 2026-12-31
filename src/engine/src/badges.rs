@@ -12,7 +12,7 @@ use matrix_sdk::{
 use serde_json::{Value, json};
 use tokio::sync::{broadcast::error::{RecvError, TryRecvError}, watch};
 
-use crate::{events::EventSink, rooms::{RoomFilter, is_low_priority}};
+use crate::{events::EventSink, just_read, rooms::{RoomFilter, is_low_priority}};
 
 #[derive(Clone, Copy, Default, PartialEq)]
 struct Badge {
@@ -32,9 +32,10 @@ pub fn is_left_behind(room: &Room) -> bool {
 async fn read_waiting(room: &Room, settings: &NotificationSettings, events: &EventSink) -> Option<bool> {
 	let is_invite = room.state() == RoomState::Invited;
 	let is_muted = settings.get_user_defined_room_notification_mode(room.room_id()).await == Some(RoomNotificationMode::Mute);
+	let unread = just_read::count_unread(room);
 	let is_unread = room.state() == RoomState::Joined
-		&& (room.num_unread_messages() > 0 || room.is_marked_unread())
-		&& (!is_muted || room.num_unread_mentions() > 0);
+		&& (unread.messages > 0 || unread.is_marked)
+		&& (!is_muted || unread.mentions > 0);
 
 	if room.is_space() || is_low_priority(room) || !(is_invite || is_unread) || is_left_behind(room) {
 		return None;
@@ -43,7 +44,7 @@ async fn read_waiting(room: &Room, settings: &NotificationSettings, events: &Eve
 		events.log(&format!("a chat is not known as direct or not: {error}"));
 		false
 	});
-	Some(is_invite || is_direct || room.num_unread_mentions() > 0)
+	Some(is_invite || is_direct || unread.mentions > 0)
 }
 
 /// The spaces of each room in one, by ID, built once for each change to the spaces

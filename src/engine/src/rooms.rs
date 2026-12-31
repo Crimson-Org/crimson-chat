@@ -25,6 +25,7 @@ use crate::{
 	drafts,
 	events::EventSink,
 	hiding,
+	just_read,
 	markup::{link_plain, preview_plain},
 	media::{describe_avatar, describe_message},
 	people::{name_member, name_person},
@@ -303,6 +304,7 @@ pub async fn describe_room(room: &Room) -> Value {
 	let name = room.cached_display_name().map(describe_name).unwrap_or_else(|| room.room_id().to_string());
 	let topic = room.topic().unwrap_or_default();
 	let topic = if topic == saved::DESCRIPTION { gettext(saved::DESCRIPTION) } else { topic };
+	let unread = just_read::count_unread(room);
 	let mut described = json!({
 		"id": room.room_id().as_str(),
 		"name": name,
@@ -317,14 +319,14 @@ pub async fn describe_room(room: &Room) -> Value {
 		"failed": failed,
 		"is-read": is_own && is_latest_read(room).await.unwrap_or_default(),
 		"time": time.map_or(0, crate::timeline::describe_time),
-		"unread": room.num_unread_messages() as i64,
-		"mentions": if is_direct { 0 } else { room.num_unread_mentions() as i64 },
+		"unread": unread.messages as i64,
+		"mentions": if is_direct { 0 } else { unread.mentions as i64 },
 		"is-direct": is_direct,
 		"is-saved": is_saved,
 		"other": find_other(room).filter(|_| is_direct).map(|person| person.to_string()).unwrap_or_default(),
 		"is-favourite": room.is_favourite(),
 		"is-low-priority": is_low_priority(room),
-		"is-marked-unread": room.is_marked_unread(),
+		"is-marked-unread": unread.is_marked,
 		"is-invite": room.state() == RoomState::Invited,
 		"is-asked": room.state() == RoomState::Knocked,
 		"is-space": room.is_space(),
@@ -417,6 +419,9 @@ pub async fn set_low_priority(room: Room, is_low_priority: bool, events: EventSi
 }
 
 pub async fn set_marked_unread(room: Room, is_unread: bool, events: EventSink) {
+	if is_unread {
+		just_read::forget(&room);
+	}
 	report_failure(room.set_unread_flag(is_unread).await, &events);
 }
 

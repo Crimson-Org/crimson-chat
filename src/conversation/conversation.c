@@ -81,8 +81,6 @@ typedef struct {
 	KeptPlace *returning, new_place;
 	guint returning_limit;
 	gboolean is_finding_new;
-	/* Where the new messages start did not load */
-	gboolean misses_new;
 } Conversation;
 
 
@@ -100,8 +98,9 @@ static gboolean is_watched(Conversation *conversation) {
 }
 
 
+/* A chat that opens is at its end until it knows of new messages further up, which come before its rows */
 static void mark_read_when_seen(Conversation *conversation) {
-	if (is_watched(conversation))
+	if (is_watched(conversation) && g_list_model_get_n_items(G_LIST_MODEL(conversation->session->messages)) > 0)
 		mark_read(conversation->session);
 }
 
@@ -462,19 +461,6 @@ static void count_seen(GdkFrameClock *clock, Conversation *conversation) {
 }
 
 
-/* The chat opens at its end while its new messages wait further up, and stays unread until the user goes on from there */
-static void open_past_new(Conversation *conversation) {
-	conversation->misses_new = FALSE;
-	end_return(conversation);
-	if (conversation->session->is_apart) {
-		show_newest(conversation);
-	} else {
-		open_at_end(conversation);
-		settle_view_soon(conversation);
-	}
-}
-
-
 /* The first new message shows under the line over it, with a bit of what the user read before */
 static void go_to_new(Conversation *conversation) {
 	const guint LONGEST_WAIT_MS = 500;
@@ -482,10 +468,7 @@ static void go_to_new(Conversation *conversation) {
 	guint first = find_first_new(conversation->rows);
 
 	if (first == GTK_INVALID_LIST_POSITION) {
-		if (conversation->misses_new)
-			open_past_new(conversation);
-		else
-			return_to_end(conversation);
+		return_to_end(conversation);
 		return;
 	}
 	g_autoptr(CrimsonMessage) message = g_list_model_get_item(G_LIST_MODEL(conversation->session->messages), first);
@@ -1315,9 +1298,7 @@ void show_part_of_chat(GtkWidget *widget, gboolean is_missing) {
 	Conversation *conversation = g_object_get_data(G_OBJECT(widget), "conversation");
 
 	if (is_missing) {
-		if (conversation->is_finding_new)
-			conversation->misses_new = TRUE;
-		else if (conversation->sought)
+		if (conversation->sought)
 			give_up_seeking(conversation);
 		return;
 	}
@@ -1363,7 +1344,7 @@ void show_new_conversation(GtkWidget *widget) {
 	end_return(conversation);
 	/* What the last chat still looked for ended with it */
 	forget_sought(conversation);
-	conversation->is_held = conversation->misses_new = FALSE;
+	conversation->is_held = FALSE;
 	start_view(conversation);
 	see_all(conversation);
 	conversation->unread = 0;
