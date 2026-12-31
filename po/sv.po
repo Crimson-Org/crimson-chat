@@ -1873,6 +1873,9 @@ msgstr ""
 msgid "Record a Voice Message"
 msgstr "Spela in ett röstmeddelande"
 
+msgid "Stop Recording"
+msgstr "Stoppa inspelningen"
+
 msgid "Delete the Recording"
 msgstr "Radera inspelningen"
 

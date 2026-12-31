@@ -16,7 +16,7 @@ Player *create_player(Session *session, MediaCache *media, void (*changed)(gpoin
 void free_player(Player *player);
 /* Plays the sound in place of the one before, or pauses it, or goes on */
 void toggle_playing(Player *player, const char *request);
-/* Goes to a place in the sound, from 0 at its start to 1 at its end, when it is the one that plays or paused */
+/* Goes to a place in the sound, from 0 at its start to 1 at its end, and plays it from there unless it is paused */
 void seek_playing(Player *player, const char *request, double place);
 PlayState get_play_state(Player *player, const char *request);
 void stop_playing(Player *player);

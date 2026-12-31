@@ -587,6 +587,7 @@
 #define TEXT_FILE_TOO_LARGE _("%s is too large.\nYour server allows files up to %s.")
 #define TEXT_PICTURE_UNUSABLE _("This picture could not be used.\nTry another one.")
 #define TEXT_RECORD _("Record a Voice Message")
+#define TEXT_STOP_RECORDING _("Stop Recording")
 #define TEXT_DROP_RECORDING _("Delete the Recording")
 #define TEXT_NO_MICROPHONE _("No microphone was found.")
 #define TEXT_CANNOT_RECORD _("This computer cannot record sound.")

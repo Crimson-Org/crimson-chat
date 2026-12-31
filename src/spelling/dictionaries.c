@@ -1,4 +1,5 @@
 #include <enchant.h>
+#include <gst/gst.h>
 #include <string.h>
 
 #include "spelling/dictionaries.h"
@@ -45,6 +46,8 @@ static gboolean deliver_answer(gpointer data) {
 static void run_job(gpointer data, gpointer unused) {
 	Job *job = data;
 
+	/* Waits until GStreamer has started, since the two must not claim the IDs of their types at the same moment */
+	gst_init_check(NULL, NULL, NULL);
 	job->found = job->work(job->asked);
 	g_idle_add_full(G_PRIORITY_DEFAULT, deliver_answer, job, free_job);
 }

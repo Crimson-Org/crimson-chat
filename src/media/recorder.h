@@ -2,11 +2,17 @@
 
 #include <glib.h>
 
-/* Records the microphone to an Opus file */
+/* How often a recorder tells how loud it is, in milliseconds */
+#define RECORDER_INTERVAL 50
+/* How long the sound fades in, in milliseconds. A recording that ends before that has no sound to keep */
+#define RECORDER_FADE 200
+
+/* Records the microphone to an Opus file. The sound fades in and out, so neither the click that starts or stops it nor
+ * the pop of a microphone that wakes up is heard */
 typedef struct Recorder Recorder;
 
 typedef struct {
-	/* How loud it is now, from 0 to 1, many times a second */
+	/* How loud the next stretch of RECORDER_INTERVAL is, from 0 to 1 */
 	void (*heard)(double loudness, gpointer data);
 	/* The file is whole, after finish_recording */
 	void (*finished)(gpointer data);

@@ -1811,6 +1811,9 @@ msgstr ""
 msgid "Record a Voice Message"
 msgstr ""
 
+msgid "Stop Recording"
+msgstr ""
+
 msgid "Delete the Recording"
 msgstr ""
 

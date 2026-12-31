@@ -2,7 +2,7 @@
 
 #include <gtk/gtk.h>
 
-#include "conversation/voice-bar.h"
+#include "conversation/sound-controls.h"
 #include "media/media-cache.h"
 #include "session/session.h"
 
@@ -28,7 +28,7 @@ void forget_attachments(Attachments *attachments);
 void send_attachments(Attachments *attachments, const char *words, const char *reply_to);
 /* Sends a voice message to the open chat, and shows it here only when it could not go out. Its file then is no longer the
  * caller's */
-void send_recording(Attachments *attachments, const VoiceRecording *recording, const char *reply_to);
+void send_recording(Attachments *attachments, const Sound *recording, const char *reply_to);
 /* The sent file of this number is in the chat now or was taken back, or could not go out and waits to be sent again */
 void let_sent_file_go(Attachments *attachments, gint64 number, gboolean is_done);
 /* Whether files that the user sent are still on their way into a chat */

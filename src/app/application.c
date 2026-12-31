@@ -396,6 +396,16 @@ static void follow_theme(gboolean has_read_files, gpointer data) {
 }
 
 
+/* A library that makes a basic type of its own takes the next free ID, and two that do so at the same moment take the same
+ * one, which ends the app. So GTK makes all of its own before GStreamer and Enchant start in their threads, and Enchant
+ * waits for GStreamer */
+static void claim_type_ids(void) {
+	g_type_ensure(GDK_TYPE_EVENT);
+	g_type_ensure(GSK_TYPE_RENDER_NODE);
+	g_type_ensure(GTK_TYPE_EXPRESSION);
+}
+
+
 static void start_up(GApplication *application) {
 	static const SessionEvents EVENTS = {
 		.changed = follow_session,
@@ -449,6 +459,7 @@ static void start_up(GApplication *application) {
 	show_hand_over_clickable();
 	/* The login entry follows the program wherever it runs from now */
 	apply_autostart(get_preferences()->starts_at_login);
+	claim_type_ids();
 	session = create_session(&EVENTS, NULL);
 	start_avatars(session);
 	start_spelling(session);

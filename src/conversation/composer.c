@@ -35,10 +35,13 @@ struct Composer {
 	WritingField *field;
 	GtkTextBuffer *buffer;
 	GSimpleActionGroup *actions;
-	GtkWidget *box, *send_choice;
+	GtkWidget *box, *send_choice, *record;
 	/* Holds the box to write in, or in its place the recording or the reason why the user cannot write */
 	GtkWidget *modes, *closed_reason, *new_chat, *join, *joining, *confirm_device, *person_buttons;
 	VoiceBar *voice;
+	/* Runs out once the press that started a recording is a hold rather than a click */
+	guint hold_timer;
+	gboolean is_holding, is_over_bar;
 	/* The bar above the box that names the message the next send answers or replaces */
 	GtkWidget *target_bar, *target_title, *target_text;
 	/* The message the next send answers, or replaces when is_editing, or NULL */
@@ -450,7 +453,82 @@ static void click_record(GtkButton *button, Composer *composer) {
 }
 
 
-static void send_voice(const VoiceRecording *recording, gpointer data) {
+static gboolean hold_record(gpointer data) {
+	Composer *composer = data;
+
+	composer->hold_timer = 0;
+	composer->is_holding = TRUE;
+	hold_voice(composer->voice, composer->is_over_bar);
+	return G_SOURCE_REMOVE;
+}
+
+
+/* The box follows the press, since the button gives way to the recording at once */
+static void press_record(GtkGestureDrag *press, double x, double y, Composer *composer) {
+	GtkWidget *pressed = gtk_widget_pick(composer->modes, x, y, GTK_PICK_DEFAULT);
+	guint hold_time;
+
+	if (!pressed || (pressed != composer->record && !gtk_widget_is_ancestor(pressed, composer->record))) {
+		gtk_gesture_set_state(GTK_GESTURE(press), GTK_EVENT_SEQUENCE_DENIED);
+		return;
+	}
+	gtk_gesture_set_state(GTK_GESTURE(press), GTK_EVENT_SEQUENCE_CLAIMED);
+	/* The second click of a double-click on the button that sends a recording lands here while this one fades in */
+	if (gtk_stack_get_transition_running(GTK_STACK(composer->modes)))
+		return;
+	g_object_get(gtk_widget_get_settings(composer->modes), "gtk-long-press-time", &hold_time, NULL);
+	composer->is_over_bar = TRUE;
+	/* A microphone that takes long to open must not make a click look like a hold */
+	click_record(NULL, composer);
+	composer->hold_timer = g_timeout_add(hold_time, hold_record, composer);
+}
+
+
+static void move_record(GtkGestureDrag *press, double right, double down, Composer *composer) {
+	double x = 0, y = 0;
+
+	gtk_gesture_drag_get_start_point(press, &x, &y);
+	composer->is_over_bar = gtk_widget_contains(composer->modes, x + right, y + down);
+	if (composer->is_holding)
+		hold_voice(composer->voice, composer->is_over_bar);
+}
+
+
+static gboolean end_hold(Composer *composer) {
+	gboolean was_holding = composer->is_holding;
+
+	g_clear_handle_id(&composer->hold_timer, g_source_remove);
+	composer->is_holding = FALSE;
+	return was_holding;
+}
+
+
+static void release_record(GtkGestureDrag *press, double right, double down, Composer *composer) {
+	if (end_hold(composer))
+		let_go_of_voice(composer->voice);
+}
+
+
+/* A press that GTK takes away leaves the recording going, as after a click */
+static void lose_record(GtkGesture *press, GdkEventSequence *sequence, Composer *composer) {
+	if (end_hold(composer))
+		hold_voice(composer->voice, FALSE);
+}
+
+
+static void follow_record_press(Composer *composer) {
+	GtkGesture *press = gtk_gesture_drag_new();
+
+	gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(press), GTK_PHASE_CAPTURE);
+	g_signal_connect(press, "drag-begin", G_CALLBACK(press_record), composer);
+	g_signal_connect(press, "drag-update", G_CALLBACK(move_record), composer);
+	g_signal_connect(press, "drag-end", G_CALLBACK(release_record), composer);
+	g_signal_connect(press, "cancel", G_CALLBACK(lose_record), composer);
+	gtk_widget_add_controller(composer->modes, GTK_EVENT_CONTROLLER(press));
+}
+
+
+static void send_voice(const Sound *recording, gpointer data) {
 	Composer *composer = data;
 
 	/* The chat may have closed while the recording ended */
@@ -540,15 +618,15 @@ static GtkWidget *create_box(Composer *composer) {
 	gtk_widget_set_valign(send, GTK_ALIGN_CENTER);
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(send), "composer.send");
 	add_send_menu(composer->field, send);
-	GtkWidget *record = gtk_button_new_from_icon_name("audio-input-microphone-symbolic");
-	gtk_widget_set_tooltip_text(record, TEXT_RECORD);
-	gtk_widget_add_css_class(record, "flat");
-	gtk_widget_add_css_class(record, "circular");
-	gtk_widget_add_css_class(record, "composer-record");
-	g_signal_connect(record, "clicked", G_CALLBACK(click_record), composer);
+	composer->record = gtk_button_new_from_icon_name("audio-input-microphone-symbolic");
+	gtk_widget_set_tooltip_text(composer->record, TEXT_RECORD);
+	gtk_widget_add_css_class(composer->record, "flat");
+	gtk_widget_add_css_class(composer->record, "circular");
+	gtk_widget_add_css_class(composer->record, "composer-record");
+	g_signal_connect(composer->record, "clicked", G_CALLBACK(click_record), composer);
 	composer->send_choice = gtk_stack_new();
 	gtk_stack_set_transition_type(GTK_STACK(composer->send_choice), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
-	gtk_stack_add_named(GTK_STACK(composer->send_choice), record, "record");
+	gtk_stack_add_named(GTK_STACK(composer->send_choice), composer->record, "record");
 	gtk_stack_add_named(GTK_STACK(composer->send_choice), send, "send");
 	gtk_widget_set_valign(composer->send_choice, GTK_ALIGN_END);
 	gtk_widget_set_margin_start(composer->send_choice, SPACING_SMALL);
@@ -928,7 +1006,7 @@ Composer *create_composer(Session *session, MediaCache *media, void (*sent)(gpoi
 	composer->sent = sent;
 	composer->data = data;
 	composer->attachments = create_attachments(session, media, follow_attachments, composer);
-	composer->voice = create_voice_bar(&VOICE_EVENTS, composer);
+	composer->voice = create_voice_bar(session, media, &VOICE_EVENTS, composer);
 	composer->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_add_css_class(composer->box, "composer-area");
 	gtk_box_append(GTK_BOX(composer->box), create_target_bar(composer));
@@ -940,6 +1018,7 @@ Composer *create_composer(Session *session, MediaCache *media, void (*sent)(gpoi
 	gtk_stack_add_named(GTK_STACK(composer->modes), create_closed_bar(composer), "closed");
 	gtk_stack_set_vhomogeneous(GTK_STACK(composer->modes), FALSE);
 	gtk_box_append(GTK_BOX(composer->box), composer->modes);
+	follow_record_press(composer);
 	add_actions(composer);
 	create_aside_button(composer);
 	g_signal_connect_swapped(composer->modes, "notify::visible-child", G_CALLBACK(show_aside), composer);
@@ -948,6 +1027,7 @@ Composer *create_composer(Session *session, MediaCache *media, void (*sent)(gpoi
 
 
 void free_composer(Composer *composer) {
+	g_clear_handle_id(&composer->hold_timer, g_source_remove);
 	forget_long_editors();
 	g_clear_object(&composer->target);
 	clear_written(&composer->before_edit);

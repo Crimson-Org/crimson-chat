@@ -1012,13 +1012,13 @@ void send_attachments(Attachments *attachments, const char *words, const char *r
 }
 
 
-void send_recording(Attachments *attachments, const VoiceRecording *recording, const char *reply_to) {
+void send_recording(Attachments *attachments, const Sound *recording, const char *reply_to) {
 	Session *session = attachments->session;
 	Batch *batch = create_batch(attachments, session->open_room_id, session->open_thread_id);
 	Attachment *attachment = create_attachment(batch);
 	ReadFile *file = g_new0(ReadFile, 1);
 
-	file->path = g_strdup(recording->path);
+	file->path = g_strdup(recording->file);
 	file->mime = g_strdup("audio/ogg");
 	file->is_temporary = TRUE;
 	file->facts.duration = recording->duration;

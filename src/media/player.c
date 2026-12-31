@@ -2,6 +2,8 @@
 #include "media/media-stream.h"
 #include "media/player.h"
 
+#define NO_PLACE -1
+
 /* The one whose sound plays, or NULL, since one thing plays at a time */
 static Player *playing;
 
@@ -13,13 +15,15 @@ struct Player {
 	/* The sound that plays, paused or loads, or NULL. It has no stream while it loads */
 	char *request;
 	GtkMediaStream *stream;
+	/* Where to go once the sound can, from 0 at its start to 1 at its end, or NO_PLACE */
+	double awaited_place;
 };
 
 
 Player *create_player(Session *session, MediaCache *media, void (*changed)(gpointer data), gpointer data) {
 	Player *player = g_new0(Player, 1);
 
-	*player = (Player){session, media, changed, data, NULL, NULL};
+	*player = (Player){session, media, changed, data, NULL, NULL, NO_PLACE};
 	return player;
 }
 
@@ -32,6 +36,7 @@ static void forget_sound(Player *player) {
 	}
 	g_clear_object(&player->stream);
 	g_clear_pointer(&player->request, g_free);
+	player->awaited_place = NO_PLACE;
 	if (playing == player)
 		playing = NULL;
 }
@@ -51,6 +56,16 @@ static void give_up(Player *player) {
 }
 
 
+static void reach_place(Player *player) {
+	double place = player->awaited_place;
+
+	if (place == NO_PLACE || !player->stream || !gtk_media_stream_is_seekable(player->stream))
+		return;
+	player->awaited_place = NO_PLACE;
+	gtk_media_stream_seek(player->stream, (gint64)(place * (double)gtk_media_stream_get_duration(player->stream)));
+}
+
+
 static void follow_stream(GtkMediaStream *stream, GParamSpec *spec, Player *player) {
 	const GError *error = gtk_media_stream_get_error(stream);
 
@@ -59,6 +74,7 @@ static void follow_stream(GtkMediaStream *stream, GParamSpec *spec, Player *play
 		give_up(player);
 		return;
 	}
+	reach_place(player);
 	player->changed(player->data);
 }
 
@@ -107,8 +123,10 @@ void toggle_playing(Player *player, const char *request) {
 
 
 void seek_playing(Player *player, const char *request, double place) {
-	if (player->stream && g_strcmp0(player->request, request) == 0)
-		gtk_media_stream_seek(player->stream, (gint64)(place * gtk_media_stream_get_duration(player->stream)));
+	if (g_strcmp0(player->request, request) != 0)
+		toggle_playing(player, request);
+	player->awaited_place = place;
+	reach_place(player);
 }
 
 
