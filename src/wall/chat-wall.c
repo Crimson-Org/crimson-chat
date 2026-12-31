@@ -4,8 +4,9 @@
 #include <adwaita.h>
 #include <glib/gstdio.h>
 
-#include "app/preferences.h"
+#include "app/chat-look.h"
 #include "common/storage/key-store.h"
+#include "common/themes/themes.h"
 #include "common/widgets/loading.h"
 #include "media/media-probe.h"
 #include "wall/chat-wall.h"
@@ -13,6 +14,9 @@
 #include "wall/patterns.h"
 #include "wall/tinted.h"
 #include "widgets/css-class.h"
+
+/* The picture of each theme lies in a file with this before the ID of the theme */
+#define PICTURE_START "background-"
 
 struct _CrimsonChatWall {
 	GtkWidget parent;
@@ -43,10 +47,10 @@ typedef struct {
 } WallPicture;
 
 typedef struct {
-	/* The file that the user picked now, or NULL to read the one kept before */
-	char *picked;
-	/* Where its copy waits until it takes the place of the one kept before */
-	char *copy;
+	/* The picture of a theme that is kept */
+	char *kept;
+	/* The file that the user picked now to take its place, or NULL to read the one kept, and where its copy waits */
+	char *picked, *copy;
 	WallPictureFunction finished;
 	gpointer data;
 } Reading;
@@ -57,19 +61,21 @@ static GPtrArray *walls;
 static CutPattern cut;
 /* The former one shows under the picture that fades in over it */
 static WallPicture picture, former_picture;
-/* The newest reading, which counts, since a slow one may end after it */
+/* The file of the picture that shows or is read to show, or NULL */
+static char *shown_path;
+/* The newest reading of a kept picture, which counts, since a slow one may end after it */
 static GTask *reading;
 
 
 static WallKind get_shown_kind(void) {
-	WallKind kind = get_preferences()->wall.kind;
+	WallKind kind = get_chat_look()->wall.kind;
 
 	return kind == WALL_PICTURE && !picture.whole ? WALL_GRAIN : kind;
 }
 
 
-static gboolean has_own_color(void) {
-	const WallChoice *choice = &get_preferences()->wall;
+static gboolean has_wall_color(void) {
+	const WallChoice *choice = &get_chat_look()->wall;
 	GdkRGBA color;
 
 	return choice->kind != WALL_PICTURE && gdk_rgba_parse(&color, choice->color);
@@ -82,19 +88,18 @@ static void style_wall(CrimsonChatWall *wall) {
 	/* The grain lies under a picture too while it fades in */
 	set_css_class(GTK_WIDGET(wall), "grain-wall", kind == WALL_GRAIN || kind == WALL_PICTURE);
 	set_css_class(GTK_WIDGET(wall), "pattern-wall", kind == WALL_PATTERN);
-	set_css_class(GTK_WIDGET(wall), "own-look", kind == WALL_PATTERN || kind == WALL_PICTURE || has_own_color());
-	set_css_class(GTK_WIDGET(wall), "blended-messages", get_preferences()->messages.are_blended);
+	set_css_class(GTK_WIDGET(wall), "with-pills", kind == WALL_PATTERN || kind == WALL_PICTURE || has_wall_color());
 	gtk_widget_queue_draw(GTK_WIDGET(wall));
 }
 
 
-/* Gives the style the user's own colors, where that of messages is halfway between both */
+/* Gives the style the colors of the look, where that of messages is halfway between both */
 static char *write_colors(void) {
-	g_autofree char *wall = has_own_color() ? g_strdup_printf("--own-wall: %s;", get_preferences()->wall.color)
+	g_autofree char *wall = has_wall_color() ? g_strdup_printf("--look-wall: %s;", get_chat_look()->wall.color)
 		: g_strdup("");
 	const MessageColors colors = read_message_colors();
-	g_autofree char *top = gdk_rgba_to_string(&colors.stops[0].color);
-	g_autofree char *bottom = gdk_rgba_to_string(&colors.stops[1].color);
+	g_autofree char *bottom = gdk_rgba_to_string(&colors.stops[0].color);
+	g_autofree char *top = gdk_rgba_to_string(&colors.stops[1].color);
 	g_autofree char *words = gdk_rgba_to_string(&colors.words);
 
 	return g_strdup_printf("wall { %s --message-color: color-mix(in srgb, %s, %s); --message-words: %s; }", wall, top,
@@ -148,21 +153,39 @@ static void end_fade(AdwAnimation *fade, gpointer data) {
 }
 
 
-static char *get_picture_path(void) {
-	return get_data_file_path("background");
+/* The user's picture for a theme */
+static char *get_picture_path(const char *theme) {
+	g_autofree char *id = g_uri_escape_string(theme, NULL, TRUE);
+	g_autofree char *name = g_strconcat(PICTURE_START, id, NULL);
+
+	return get_data_file_path(name);
 }
 
 
 gboolean has_wall_picture(void) {
-	g_autofree char *path = get_picture_path();
+	g_autofree char *path = get_picture_path(get_theme_id());
 
-	return reading || g_file_test(path, G_FILE_TEST_EXISTS);
+	return g_file_test(path, G_FILE_TEST_EXISTS);
+}
+
+
+void forget_wall_pictures(void) {
+	g_autofree char *folder = get_data_file_path(NULL);
+	g_autoptr(GDir) directory = g_dir_open(folder, 0, NULL);
+	const char *name;
+
+	while (directory && (name = g_dir_read_name(directory))) {
+		g_autofree char *path = g_build_filename(folder, name, NULL);
+		if (g_str_has_prefix(name, PICTURE_START) && g_remove(path) != 0)
+			g_warning("a picture for the wall was left behind: %s", g_strerror(errno));
+	}
 }
 
 
 static void free_reading(gpointer data) {
 	Reading *read = data;
 
+	g_free(read->kept);
 	g_free(read->picked);
 	g_free(read->copy);
 	g_free(read);
@@ -181,9 +204,8 @@ static void read_in_thread(GTask *task, gpointer source, gpointer data, GCancell
 	const int MOST_PIXELS = 3840;
 	Reading *read = data;
 	GError *error = NULL;
-	g_autofree char *kept = get_picture_path();
-	g_autoptr(GdkPixbuf) pixels = read_upright_picture(read->picked ? read->picked : kept, MOST_PIXELS, MOST_PIXELS,
-		&error);
+	g_autoptr(GdkPixbuf) pixels = read_upright_picture(read->picked ? read->picked : read->kept, MOST_PIXELS,
+		MOST_PIXELS, &error);
 
 	if (pixels && (!read->picked || copy_picture(read->picked, read->copy, &error)))
 		g_task_return_pointer(task, make_texture(pixels), g_object_unref);
@@ -204,60 +226,80 @@ static void show_picture(GdkTexture *texture) {
 }
 
 
-/* Only the copy of the picture that counts takes the place of the one kept before */
-static void keep_copy(const Reading *read, gboolean is_kept) {
-	g_autofree char *path = get_picture_path();
+/* The copy of a picked picture takes the place of the one kept before, unless it is no picture */
+static gboolean keep_copy(const Reading *read, gboolean is_picture) {
+	gboolean is_kept = is_picture && g_rename(read->copy, read->kept) == 0;
 
-	if (!read->copy)
-		return;
-	if (is_kept ? g_rename(read->copy, path) != 0 : g_remove(read->copy) != 0 && errno != ENOENT)
+	if (is_picture && !is_kept)
+		g_warning("a picture for the wall could not be kept: %s", g_strerror(errno));
+	if (!is_kept && g_remove(read->copy) != 0 && errno != ENOENT)
 		g_warning("the copy of a picture for the wall was left behind: %s", g_strerror(errno));
+	return is_kept;
+}
+
+
+/* What the theme in use shows, or NULL when that is no picture */
+static char *find_shown_picture(void) {
+	g_autofree char *path = get_picture_path(get_theme_id());
+
+	return get_chat_look()->wall.kind == WALL_PICTURE && g_file_test(path, G_FILE_TEST_EXISTS)
+		? g_steal_pointer(&path) : NULL;
 }
 
 
 static void finish_reading(GObject *source, GAsyncResult *result, gpointer data) {
 	Reading *read = g_task_get_task_data(G_TASK(result));
+	gboolean is_newest = G_TASK(result) == reading;
 	g_autoptr(GError) error = NULL;
 	g_autoptr(GdkTexture) texture = g_task_propagate_pointer(G_TASK(result), &error);
 
 	if (error)
 		g_message("the picture of the wall could not be read: %s", error->message);
-	keep_copy(read, texture && G_TASK(result) == reading);
-	if (G_TASK(result) == reading) {
+	/* A picked picture is newer than what is still read of the one before it */
+	gboolean is_good = read->picked ? keep_copy(read, texture != NULL) : texture && is_newest;
+	g_autofree char *path = find_shown_picture();
+	if (is_newest || (is_good && g_strcmp0(path, read->kept) == 0))
 		reading = NULL;
-		if (texture && get_preferences()->wall.kind == WALL_PICTURE)
-			show_picture(texture);
+	if (is_good && g_strcmp0(path, read->kept) == 0) {
+		g_set_str(&shown_path, path);
+		show_picture(texture);
 	}
 	if (read->finished)
-		read->finished(texture != NULL, read->data);
+		read->finished(is_good, read->data);
 }
 
 
-static void read_picture(const char *picked, WallPictureFunction finished, gpointer data) {
+static void read_picture(const char *kept, const char *picked, WallPictureFunction finished, gpointer data) {
 	static guint number;
-	g_autofree char *path = get_picture_path();
 	Reading *read = g_new(Reading, 1);
 	g_autoptr(GTask) task = g_task_new(NULL, NULL, finish_reading, NULL);
 
 	/* Two at once never write to one file */
-	*read = (Reading){g_strdup(picked), picked ? g_strdup_printf("%s-%u", path, ++number) : NULL, finished, data};
-	reading = task;
+	*read = (Reading){g_strdup(kept), g_strdup(picked), picked ? g_strdup_printf("%s-%u", kept, ++number) : NULL, finished,
+		data};
+	if (!picked)
+		reading = task;
 	g_task_set_task_data(task, read, free_reading);
 	g_task_run_in_thread(task, read_in_thread);
 }
 
 
-void use_wall_picture(const char *path, WallPictureFunction finished, gpointer data) {
-	read_picture(path, finished, data);
+void use_wall_picture(const char *theme, const char *path, WallPictureFunction finished, gpointer data) {
+	g_autofree char *kept = get_picture_path(theme);
+
+	read_picture(kept, path, finished, data);
 }
 
 
 void apply_wall_choice(void) {
-	if (get_preferences()->wall.kind != WALL_PICTURE) {
+	update_chat_look();
+	g_autofree char *path = find_shown_picture();
+	if (g_strcmp0(path, shown_path) != 0) {
 		clear_picture(&picture);
 		clear_picture(&former_picture);
-	} else if (!picture.whole && !reading && has_wall_picture()) {
-		read_picture(NULL, NULL, NULL);
+		g_set_str(&shown_path, path);
+		if (path)
+			read_picture(path, NULL, NULL, NULL);
 	}
 	style_walls();
 }
@@ -293,14 +335,14 @@ static GdkRGBA mix_into_wall(const GdkRGBA *wall, const GdkRGBA *color, float sh
 
 /* The colors run under a wall with the lines cut out of it, which costs a frame far less than a mask does */
 static void draw_pattern(GtkWidget *widget, GtkSnapshot *snapshot, const graphene_rect_t *area) {
-	const WallChoice *choice = &get_preferences()->wall;
+	const WallChoice *choice = &get_chat_look()->wall;
 	const Pattern *pattern = find_pattern(choice->pattern);
 	double scale = get_scale(widget), line_scale = scale * choice->pattern_size / 100;
 	GskColorStop stops[] = {{.offset = 0}, {.offset = 1}};
 	GdkRGBA color;
 
-	if (!pattern || !gdk_rgba_parse(&stops[0].color, choice->start_color)
-		|| !gdk_rgba_parse(&stops[1].color, choice->end_color))
+	if (!pattern || !gdk_rgba_parse(&stops[0].color, choice->lines.start)
+		|| !gdk_rgba_parse(&stops[1].color, choice->lines.end))
 		return;
 	gtk_widget_get_color(widget, &color);
 	for (guint index = 0; index < G_N_ELEMENTS(stops); index++)

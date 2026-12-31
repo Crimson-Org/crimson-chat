@@ -14,6 +14,8 @@ struct _PicturedLayout {
 	int ascent, descent;
 	/* The side of the room that each picture has, in pixels */
 	int side;
+	/* Where a picture narrower than its room lies in it, from 0 at the left to 1 at the right */
+	double align;
 };
 
 G_DEFINE_FINAL_TYPE(PicturedLayout, pictured_layout, GTK_TYPE_LAYOUT_MANAGER)
@@ -89,12 +91,12 @@ static void measure(GtkLayoutManager *manager, GtkWidget *frame, GtkOrientation 
 }
 
 
-static void place_picture(GtkWidget *picture, int x, int y, int side) {
+static void place_picture(PicturedLayout *layout, GtkWidget *picture, int x, int y) {
 	GtkRequisition size;
 
 	gtk_widget_get_preferred_size(picture, NULL, &size);
-	x += (side - size.width) / 2;
-	y += (side - size.height) / 2;
+	x += (int)((layout->side - size.width) * layout->align);
+	y += (layout->side - size.height) / 2;
 	graphene_point_t place = GRAPHENE_POINT_INIT((float)x, (float)y);
 	gtk_widget_allocate(picture, size.width, size.height, -1, gsk_transform_translate(NULL, &place));
 }
@@ -115,8 +117,7 @@ static void allocate(GtkLayoutManager *manager, GtkWidget *frame, int width, int
 		pango_layout_index_to_pos(text, (int)(mark - words), &room);
 		pango_extents_to_pixels(NULL, &room);
 		/* A gap in text from right to left has its width below zero */
-		place_picture(picture, left + MIN(room.x, room.x + room.width), top + room.y,
-			CRIMSON_PICTURED_LAYOUT(manager)->side);
+		place_picture(CRIMSON_PICTURED_LAYOUT(manager), picture, left + MIN(room.x, room.x + room.width), top + room.y);
 		picture = gtk_widget_get_next_sibling(picture);
 	}
 }
@@ -132,6 +133,7 @@ static void pictured_layout_class_init(PicturedLayoutClass *class) {
 
 
 static void pictured_layout_init(PicturedLayout *layout) {
+	layout->align = 0.5;
 }
 
 
@@ -140,6 +142,12 @@ GtkWidget *create_pictured_label(GtkWidget *label) {
 
 	gtk_widget_set_layout_manager(frame, g_object_new(pictured_layout_get_type(), NULL));
 	return frame;
+}
+
+
+void align_pictures(GtkWidget *frame, double align) {
+	CRIMSON_PICTURED_LAYOUT(gtk_widget_get_layout_manager(frame))->align = align;
+	gtk_widget_queue_allocate(frame);
 }
 
 
@@ -154,6 +162,13 @@ static int find_least_width(const char *words) {
 			return LEAST;
 	}
 	return -1;
+}
+
+
+const char *find_picture_at(GtkWidget *widget, double x, double y) {
+	GtkWidget *picked = gtk_widget_pick(widget, x, y, GTK_PICK_NON_TARGETABLE);
+
+	return picked ? g_object_get_data(G_OBJECT(picked), "request") : NULL;
 }
 
 
@@ -186,8 +201,10 @@ void show_pictured_markup(GtkWidget *frame, const char *markup, GVariant *pictur
 		/* A click goes to the words, so they can be selected across it */
 		gtk_widget_set_can_target(picture, FALSE);
 		follow_media_failure(picture, show_missing, NULL);
-		if (g_variant_get_string(request, NULL)[0])
+		if (g_variant_get_string(request, NULL)[0]) {
 			show_cached_media(media, picture, g_variant_get_string(request, NULL));
+			g_object_set_data_full(G_OBJECT(picture), "request", g_variant_dup_string(request, NULL), g_free);
+		}
 		g_signal_connect_object(picture, "notify::paintable", G_CALLBACK(follow_picture), layout, G_CONNECT_DEFAULT);
 		gtk_box_append(GTK_BOX(frame), picture);
 	}

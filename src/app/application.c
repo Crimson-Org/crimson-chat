@@ -10,6 +10,7 @@
 #include "common/app/autostart.h"
 #include "common/app/desktop-notices.h"
 #include "common/app/desktop-quiet.h"
+#include "common/themes/themes.h"
 #include "lang/en.h"
 #include "media/avatars.h"
 #include "session/session.h"
@@ -385,6 +386,16 @@ static void reset_font_size(GSimpleAction *action, GVariant *parameter, gpointer
 }
 
 
+static void follow_system_accent(AdwStyleManager *manager, GParamSpec *spec, gpointer data) {
+	apply_wall_choice();
+}
+
+
+static void follow_theme(gboolean has_read_files, gpointer data) {
+	apply_wall_choice();
+}
+
+
 static void start_up(GApplication *application) {
 	static const SessionEvents EVENTS = {
 		.changed = follow_session,
@@ -432,8 +443,9 @@ static void start_up(GApplication *application) {
 	gtk_source_init();
 	load_app_font();
 	apply_font_choice();
+	watch_themes(follow_theme, NULL);
+	g_signal_connect(adw_style_manager_get_default(), "notify::accent-color-rgba", G_CALLBACK(follow_system_accent), NULL);
 	apply_app_look(&get_preferences()->look);
-	apply_wall_choice();
 	show_hand_over_clickable();
 	/* The login entry follows the program wherever it runs from now */
 	apply_autostart(get_preferences()->starts_at_login);

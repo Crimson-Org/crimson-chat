@@ -106,5 +106,11 @@ void describe_live_place(CrimsonMessage *message);
 char *describe_upload(CrimsonMessage *message);
 /* Whether the message is a picture or video that waits until the user asks for it */
 gboolean has_hidden_media(CrimsonMessage *message);
+/* An emoji alone or a sticker sits on the wall without a bubble, unless a reply or a thread has to go with it */
+gboolean is_bare(CrimsonMessage *message);
+/* An emoji alone has its time over it */
+gboolean is_bare_emoji(CrimsonMessage *message);
+/* The request of the custom emoji that the text has, or NULL when it has none or several */
+char *find_only_emoji(CrimsonMessage *message);
 /* Whether something stands below the text, so the time shows under that instead of beside the words */
 gboolean has_line_below_text(CrimsonMessage *message);

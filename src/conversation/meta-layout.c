@@ -8,6 +8,7 @@ struct _MetaLayout {
 	GtkLayoutManager parent_instance;
 	/* Belongs to the widget that is laid out, which also owns this layout */
 	GtkLabel *last;
+	gboolean is_over;
 	/* What the label last measured, by width, since each measure shapes the whole text again. The label makes a new layout
 	 * when its text changes, and its context counts each change of the font */
 	PangoLayout *measured;
@@ -58,7 +59,7 @@ static void forget_old_reaches(MetaLayout *layout) {
 static int measure_last_line(MetaLayout *layout, GtkWidget *meta, int width) {
 	int reach = -1;
 
-	if (!gtk_widget_should_layout(meta))
+	if (layout->is_over || !gtk_widget_should_layout(meta))
 		return 0;
 	forget_old_reaches(layout);
 	for (guint index = 0; index < MIN(layout->kept, KEPT_REACHES); index++)
@@ -138,4 +139,14 @@ GtkLayoutManager *create_meta_layout(GtkLabel *last) {
 
 	layout->last = last;
 	return GTK_LAYOUT_MANAGER(layout);
+}
+
+
+void lay_meta_over(GtkWidget *widget, gboolean is_over) {
+	MetaLayout *layout = CRIMSON_META_LAYOUT(gtk_widget_get_layout_manager(widget));
+
+	if (layout->is_over == is_over)
+		return;
+	layout->is_over = is_over;
+	gtk_layout_manager_layout_changed(GTK_LAYOUT_MANAGER(layout));
 }

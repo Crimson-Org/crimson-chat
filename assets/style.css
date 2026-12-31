@@ -318,6 +318,16 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	filter: drop-shadow(var(--message-shadow));
 }
 
+/* The emoji of a font have this much empty room at their sides */
+.bare .message-text.emoji-only:not(.pictured) {
+	margin-left: -0.08em;
+}
+
+.bare.own .message-text.emoji-only:not(.pictured) {
+	margin-left: 0;
+	margin-right: -0.08em;
+}
+
 /* The app reads this color, which shows on no text, for the pill around the user's name */
 .names-user {
 	color: alpha(var(--accent-bg-color), 0.45);
@@ -331,15 +341,16 @@ popover.menu modelbutton:selected:not(:hover):not(:focus-visible) {
 	padding: 0;
 }
 
-/* What lies behind the chats, in the theme's color or in the user's own. The app reads the text color, which shows
+/* What lies behind the chats, in the color of the window or in one of its own. The app reads the text color, which shows
  * nowhere, to cut a pattern out of the same color */
 wall {
 	--theme-wall: var(--chat-wall);
-	--wall-color: var(--own-wall, var(--theme-wall));
+	--wall-color: var(--look-wall, var(--theme-wall));
 	/* Seen on a wall that is almost black too */
 	--pill-bg: rgba(60, 60, 60, 0.75);
 	--note-bg: transparent;
 	--note-fg: alpha(var(--window-fg-color), 0.55);
+	--bubble-own: var(--message-color);
 	background-color: var(--wall-color);
 	color: var(--wall-color);
 }
@@ -356,12 +367,10 @@ wall > * {
 	color: var(--window-fg-color);
 }
 
-wall.blended-messages {
-	--bubble-own: var(--message-color);
-}
-
 /* The colors of a theme may not show on the user's own, so everything on these takes the color of the words */
-wall.blended-messages .message-bubble.tinted {
+wall .message-bubble.tinted {
+	/* Any color under the tint shows around its soft edge */
+	background: none;
 	--window-fg-color: var(--message-words);
 	--view-fg-color: var(--message-words);
 	--accent-color: var(--message-words);
@@ -370,22 +379,22 @@ wall.blended-messages .message-bubble.tinted {
 	color: var(--message-words);
 }
 
-wall.blended-messages .tinted .message-meta {
+wall .tinted .message-meta {
 	opacity: 0.8;
 }
 
-wall.blended-messages .tinted .message-meta.error {
+wall .tinted .message-meta.error {
 	color: inherit;
 	opacity: 1;
 }
 
-wall.blended-messages .tinted .message-reaction.own {
+wall .tinted .message-reaction.own {
 	background: color-mix(in srgb, var(--message-words) 12%, transparent);
 }
 
-/* On a color, a pattern or a picture of the user's own, all that lies straight on the wall has a dark pill, which
+/* On a pattern, a picture or a color of its own, all that lies straight on the wall has a dark pill, which
  * reads well on any of them */
-wall.own-look {
+wall.with-pills {
 	--note-bg: var(--pill-bg);
 	--note-fg: #ffffff;
 }
@@ -409,7 +418,7 @@ wall.own-look {
 	font-size: 0.85em;
 }
 
-wall.own-look .seen-line label.wall-note {
+wall.with-pills .seen-line label.wall-note {
 	padding: 0 5px;
 }
 
@@ -421,29 +430,29 @@ label.wall-note {
 	padding: 2px 12px;
 }
 
-wall.own-look .wall-note {
+wall.with-pills .wall-note {
 	background: var(--note-bg);
 	color: var(--note-fg);
 }
 
 /* A spinner fills its own box, so its note reaches past it */
-wall.own-look .loading-spinner.wall-note {
+wall.with-pills .loading-spinner.wall-note {
 	box-shadow: 0 0 0 8px var(--note-bg);
 }
 
 /* What belongs to a message without a bubble, straight on the wall */
-wall.own-look .bare .message-sender,
-wall.own-look .bare .message-reaction {
+wall.with-pills .bare .message-sender,
+wall.with-pills .bare .message-reaction {
 	background: var(--note-bg);
 	color: var(--note-fg);
 }
 
-wall.own-look .bare .message-sender {
+wall.with-pills .bare .message-sender {
 	padding: 0 8px;
 	border-radius: 999px;
 }
 
-wall.own-look .bare .message-reaction.own {
+wall.with-pills .bare .message-reaction.own {
 	background: color-mix(in srgb, var(--accent-bg-color) 50%, var(--note-bg));
 }
 
@@ -496,7 +505,7 @@ wall.own-look .bare .message-reaction.own {
 }
 
 .bare > .message-bubble {
-	padding: 0 4px;
+	padding: 0;
 	background: none;
 	box-shadow: none;
 }
@@ -510,6 +519,26 @@ wall.own-look .bare .message-reaction.own {
 
 .bare .message-meta:not(.error) {
 	color: #ffffff;
+}
+
+/* The time over an emoji alone waits for the pointer, unless the message is not sent */
+.with-meta-over .message-meta {
+	opacity: 0;
+	transition: opacity 150ms;
+}
+
+@keyframes show-meta {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.with-meta-over .message-meta.sending {
+	animation: show-meta 150ms 500ms both;
+}
+
+.with-meta-over:hover .message-meta,
+.with-meta-over .message-meta.error {
+	opacity: 1;
 }
 
 .message-avatar {

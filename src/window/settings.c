@@ -6,6 +6,7 @@
 #include "common/app/autostart.h"
 #include "common/app/language.h"
 #include "common/app/startup.h"
+#include "common/themes/themes.h"
 #include "common/widgets/spacing.h"
 #include "lang/en.h"
 #include "media/avatars.h"
@@ -17,12 +18,13 @@
 #include "widgets/questions.h"
 #include "widgets/setting-rows.h"
 #include "window/change-password.h"
-#include "window/chats-group.h"
+#include "window/customize-row.h"
 #include "window/devices.h"
 #include "window/font-rows.h"
 #include "window/identity-editor.h"
 #include "window/settings.h"
 #include "window/spelling-page.h"
+#include "window/wall-sample.h"
 
 struct Settings {
 	Session *session;
@@ -34,7 +36,7 @@ struct Settings {
 	gboolean has_account;
 	/* What the page of the theme holds, to fill it anew after a reset */
 	AdwPreferencesPage *theme_page;
-	GtkWidget *theme_groups[3];
+	GtkWidget *theme_groups[3], *sample, *customize;
 	GtkWidget *account, *manage, *password, *old_messages, *unlock_button, *key_button;
 	GtkWidget *pictures_group, *previews, *invite_pictures, *invites_group, *takes_invites, *blocked_group;
 	/* What notifies on every device, which hides while signed out and follows the server */
@@ -151,19 +153,20 @@ static void follow_login(AdwSwitchRow *row, GParamSpec *spec, gpointer data) {
 }
 
 
-static void follow_skin_color(AdwComboRow *row, GParamSpec *spec, gpointer data) {
+static void follow_skin_color(AdwComboRow *row, GParamSpec *spec, Settings *settings) {
 	get_preferences()->skin_tone = (int)adw_combo_row_get_selected(row);
 	save_preferences();
+	show_sample_emoji(settings->sample);
 }
 
 
-static void add_skin_color(GtkWidget *group) {
+static void add_skin_color(GtkWidget *group, Settings *settings) {
 	/* In the order of the skin tones of every emoji */
 	static const char *const COLORS[] = {"👋", "👋🏻", "👋🏼", "👋🏽", "👋🏾", "👋🏿", NULL};
 	int chosen = get_preferences()->skin_tone;
 	GtkWidget *row = create_combo_row(TEXT_SKIN_COLOR, COLORS, chosen == NO_SKIN_TONE ? 0 : (guint)chosen);
 
-	g_signal_connect(row, "notify::selected", G_CALLBACK(follow_skin_color), NULL);
+	g_signal_connect(row, "notify::selected", G_CALLBACK(follow_skin_color), settings);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), row);
 }
 
@@ -175,9 +178,9 @@ static void use_first_theme(const char *text, gpointer data) {
 	Settings *settings = data;
 
 	reset_theme();
+	forget_wall_pictures();
 	apply_font_choice();
 	apply_app_look(&get_preferences()->look);
-	apply_wall_choice();
 	if (!settings->theme_page)
 		return;
 	for (guint index = 0; index < G_N_ELEMENTS(settings->theme_groups); index++)
@@ -205,20 +208,39 @@ static GtkWidget *create_reset_group(Settings *settings) {
 }
 
 
-static GtkWidget *create_look_group(void) {
+static GtkWidget *create_sample_group(Settings *settings) {
+	GtkWidget *group = adw_preferences_group_new();
+
+	settings->sample = create_wall_sample();
+	add_wall_sample(ADW_PREFERENCES_GROUP(group), settings->sample);
+	return group;
+}
+
+
+static GtkWidget *create_look_group(Settings *settings) {
 	const AppLookTexts TEXTS = {TEXT_STYLE, TEXT_FOLLOW_SYSTEM, TEXT_LIGHT, TEXT_DARK, TEXT_LIGHT_THEME,
 		TEXT_DARK_THEME};
 	GtkWidget *group = adw_preferences_group_new();
 
 	add_app_look_rows(group, &get_preferences()->look, &TEXTS, save_look, NULL);
+	settings->customize = create_customize_row();
+	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), settings->customize);
 	add_font_rows(ADW_PREFERENCES_GROUP(group));
-	add_skin_color(group);
+	add_skin_color(group, settings);
 	return group;
 }
 
 
+static void follow_theme(gboolean has_read_files, gpointer data) {
+	Settings *settings = data;
+
+	if (settings->theme_page)
+		update_customize_row(settings->customize);
+}
+
+
 static void fill_theme_page(Settings *settings, AdwPreferencesPage *page) {
-	GtkWidget *groups[] = {create_look_group(), create_chats_group(), create_reset_group(settings)};
+	GtkWidget *groups[] = {create_sample_group(settings), create_look_group(settings), create_reset_group(settings)};
 
 	settings->theme_page = page;
 	for (guint index = 0; index < G_N_ELEMENTS(groups); index++) {
@@ -231,11 +253,8 @@ static void fill_theme_page(Settings *settings, AdwPreferencesPage *page) {
 /* A row that opens something, as its icon shows */
 static GtkWidget *add_opening_row(AdwPreferencesGroup *group, const char *title, const char *icon, GCallback activated,
 	Settings *settings) {
-	GtkWidget *row = adw_action_row_new();
+	GtkWidget *row = create_opening_row(title, icon);
 
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
-	gtk_list_box_row_set_activatable(GTK_LIST_BOX_ROW(row), TRUE);
-	adw_action_row_add_suffix(ADW_ACTION_ROW(row), gtk_image_new_from_icon_name(icon));
 	g_signal_connect(row, "activated", activated, settings);
 	adw_preferences_group_add(group, row);
 	return row;
@@ -768,6 +787,7 @@ Settings *create_settings(Session *session, RecoveryPrompt *recovery) {
 	settings->recovery = recovery;
 	settings->keyword_rows = g_ptr_array_new();
 	settings->chat_rows = g_ptr_array_new();
+	watch_themes(follow_theme, settings);
 	return settings;
 }
 

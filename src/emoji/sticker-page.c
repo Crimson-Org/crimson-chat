@@ -90,29 +90,27 @@ static void follow_stickers(GListModel *stickers, guint position, guint removed,
 }
 
 
-static void click_remove(GtkButton *button, StickerPage *page) {
-	g_autoptr(CrimsonSticker) sticker = g_object_ref(g_object_get_data(G_OBJECT(button), "sticker"));
+static gboolean has_code(gconstpointer sticker, gconstpointer code) {
+	return g_str_equal(((const CrimsonSticker *)sticker)->code, code);
+}
 
-	gtk_popover_popdown(GTK_POPOVER(gtk_widget_get_ancestor(GTK_WIDGET(button), GTK_TYPE_POPOVER)));
-	remove_sticker(page->session, sticker);
+
+static void remove_own(const char *code, gpointer data) {
+	StickerPage *page = data;
+	guint index;
+
+	if (g_ptr_array_find_with_equal_func(page->own, code, has_code, &index))
+		remove_sticker(page->session, g_ptr_array_index(page->own, index));
 }
 
 
 static void ask_to_remove(GtkWidget *button, gpointer tile, gboolean is_click, gpointer data) {
 	StickerPage *page = data;
 	CrimsonSticker *sticker = tile;
-	GtkWidget *popover, *remove;
 
 	/* Only the user's own can go */
-	if (sticker->is_adding || !g_ptr_array_find(page->own, sticker, NULL))
-		return;
-	popover = gtk_popover_new();
-	remove = gtk_button_new_with_label(TEXT_REMOVE_STICKER);
-	gtk_widget_add_css_class(remove, "flat");
-	g_object_set_data_full(G_OBJECT(remove), "sticker", g_object_ref(sticker), g_object_unref);
-	g_signal_connect(remove, "clicked", G_CALLBACK(click_remove), page);
-	gtk_popover_set_child(GTK_POPOVER(popover), remove);
-	open_over_tile(page->grid, button, popover);
+	if (!sticker->is_adding && g_ptr_array_find(page->own, sticker, NULL))
+		offer_over_tile(page->grid, button, TEXT_REMOVE_STICKER, sticker->code, remove_own, page);
 }
 
 

@@ -58,5 +58,8 @@ void add_tiles(TileGrid *grid, int section, const GPtrArray *tiles);
 void list_tiles_again(TileGrid *grid);
 /* Opens a popover over a button of the grid, and then gives the keyboard back to what had it */
 void open_over_tile(TileGrid *grid, GtkWidget *button, GtkWidget *popover);
+/* Opens a button over a tile, which hands on the code of what the tile stands for */
+typedef void (*TileActed)(const char *code, gpointer data);
+void offer_over_tile(TileGrid *grid, GtkWidget *tile, const char *label, const char *code, TileActed acted, gpointer data);
 /* Moves the keyboard from the search to the widget */
 void leave_keyboard_to(TileGrid *grid, GtkWidget *widget);

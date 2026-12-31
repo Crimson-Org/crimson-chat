@@ -28,6 +28,16 @@ GtkWidget *create_icon_button(const char *icon, const char *tooltip, GCallback c
 }
 
 
+GtkWidget *create_opening_row(const char *title, const char *icon) {
+	GtkWidget *row = adw_action_row_new();
+
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
+	gtk_list_box_row_set_activatable(GTK_LIST_BOX_ROW(row), TRUE);
+	adw_action_row_add_suffix(ADW_ACTION_ROW(row), gtk_image_new_from_icon_name(icon));
+	return row;
+}
+
+
 GtkWidget *create_switch_row(const char *title, const char *subtitle, gboolean is_on) {
 	GtkWidget *row = adw_switch_row_new();
 

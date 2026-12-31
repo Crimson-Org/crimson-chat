@@ -19,7 +19,7 @@ use matrix_sdk::{
 	media::{MediaFormat, MediaRequestParameters, MediaThumbnailSettings},
 	room::reply::{EnforceThread, Reply},
 	ruma::{
-		EventId, MxcUri, OwnedEventId, OwnedTransactionId, TransactionId, UInt,
+		EventId, MxcUri, OwnedEventId, OwnedMxcUri, OwnedTransactionId, TransactionId, UInt,
 		events::{
 			room::{
 				ImageInfo, MediaSource,
@@ -270,6 +270,14 @@ pub fn describe_emoji(url: &str) -> String {
 	let url = <&MxcUri>::from(url);
 
 	if url.is_valid() { describe_thumbnail(&MediaSource::Plain(url.to_owned())) } else { String::new() }
+}
+
+/// The address of a custom emoji, for the request that describe_emoji made of it
+pub fn find_emoji_address(request: &str) -> Option<OwnedMxcUri> {
+	match serde_json::from_str::<MediaRequestParameters>(request).ok()?.source {
+		MediaSource::Plain(url) => Some(url),
+		MediaSource::Encrypted(_) => None,
+	}
 }
 
 /// A picture to pick, such as a sticker, by its code

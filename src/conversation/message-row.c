@@ -71,7 +71,7 @@ struct MessageRows {
 struct MessageRow {
 	GtkWidget *box, *day, *change_frame, *change, *marker, *locked, *thread_head, *line, *avatar_place, *avatar, *tail, *bubble;
 	GtkWidget *sender, *reply, *reply_sender, *reply_text, *reactions, *reactions_meta, *thread,
-		*check, *line_frame, *seen, *picture_frame, *picture, *picture_button, *picture_failure, *picture_wait, *cover, *cover_text, *play, *file, *file_play, *file_icon, *file_name, *file_size;
+		*check, *line_frame, *seen, *picture_frame, *picture_room, *picture, *picture_button, *picture_failure, *picture_wait, *cover, *cover_text, *play, *file, *file_play, *file_icon, *file_name, *file_size;
 	/* What lies over a picture while it is on its way: a veil with the size in its corner, and what stops it */
 	GtkWidget *veil, *veil_size, *picture_ring, *file_ring;
 	SoundRow *sound;
@@ -136,7 +136,7 @@ static void size_picture(MessageRow *row, CrimsonMessage *message) {
 		width = MAX(SMALLEST_SIDE, (int)(message->media_width * scale));
 		height = MAX(SMALLEST_SIDE, (int)(message->media_height * scale));
 	}
-	gtk_widget_set_size_request(row->picture, width, height);
+	gtk_widget_set_size_request(row->picture_room, width, height);
 	/* A small picture only has room for the sign */
 	gtk_widget_set_visible(row->cover_text, width >= COVER_WIDTH && height >= COVER_HEIGHT);
 }
@@ -232,10 +232,19 @@ static GtkWidget *create_picture(MessageRow *row) {
 }
 
 
+/* The room gives the size, since the picture alone asks for all of its own pixels */
+static GtkWidget *create_picture_room(MessageRow *row) {
+	GtkWidget *room = gtk_overlay_new();
+
+	gtk_overlay_add_overlay(GTK_OVERLAY(room), row->picture);
+	return room;
+}
+
+
 static GtkWidget *create_picture_button(MessageRow *row) {
 	GtkWidget *button = gtk_button_new();
 
-	gtk_button_set_child(GTK_BUTTON(button), row->picture);
+	gtk_button_set_child(GTK_BUTTON(button), row->picture_room);
 	gtk_widget_set_halign(button, GTK_ALIGN_CENTER);
 	gtk_widget_set_focus_on_click(button, FALSE);
 	gtk_widget_add_css_class(button, "message-picture-button");
@@ -471,6 +480,7 @@ static MessageRow *create_row(MessageRows *rows) {
 	gtk_widget_add_controller(row->reply, GTK_EVENT_CONTROLLER(reply_click));
 	gtk_widget_set_cursor_from_name(row->reply, "pointer");
 	row->picture = create_picture(row);
+	row->picture_room = create_picture_room(row);
 	row->picture_button = create_picture_button(row);
 	row->picture_failure = gtk_image_new_from_icon_name("image-missing-symbolic");
 	gtk_image_set_icon_size(GTK_IMAGE(row->picture_failure), GTK_ICON_SIZE_LARGE);
@@ -699,6 +709,7 @@ static void show_reactions(MessageRow *row, CrimsonMessage *message) {
 			gtk_widget_get_prev_sibling(row->reactions_meta));
 	}
 	show_message_meta(row->reactions_meta, row->rows->session, message);
+	gtk_widget_set_visible(row->reactions_meta, !is_bare_emoji(message));
 	gtk_widget_set_visible(row->reactions, has_line_below_text(message));
 }
 
@@ -861,12 +872,6 @@ static void show_sender_picture(MessageRow *row) {
 	gtk_widget_set_can_target(row->avatar_place, is_shown);
 	if (is_shown && gtk_widget_get_visible(row->avatar_place))
 		show_avatar(ADW_AVATAR(row->avatar), message->sender_id, message->sender, message->avatar);
-}
-
-
-/* An emoji alone or a sticker sits on the wall without a bubble, unless a reply or a thread has to go with it */
-static gboolean is_bare(CrimsonMessage *message) {
-	return (message->is_single_emoji || message->is_sticker || message->is_gif) && !*message->reply_text && message->thread_replies == 0;
 }
 
 
@@ -1098,7 +1103,12 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, Messa
 	show_link_card(row->link, message);
 	show_seen(row, message);
 	show_thread(row, message);
-	gtk_widget_set_direction(row->line, message->is_own ? GTK_TEXT_DIR_LTR : GTK_TEXT_DIR_RTL);
+	GtkTextDirection side = message->is_own ? GTK_TEXT_DIR_LTR : GTK_TEXT_DIR_RTL;
+	gtk_widget_set_direction(row->line, side);
+	/* An emoji alone and its reactions keep to the edge that the bubbles have, whichever of them is wider */
+	gtk_widget_set_direction(get_text_widget(row->text), side);
+	gtk_widget_set_halign(get_text_widget(row->text), is_bare_emoji(message) ? GTK_ALIGN_END : GTK_ALIGN_FILL);
+	adw_wrap_box_set_align(ADW_WRAP_BOX(row->reactions), is_bare_emoji(message) && message->is_own ? 1 : 0);
 	set_css_class(row->line, "own", message->is_own);
 	set_css_class(row->bubble, "own", message->is_own);
 }

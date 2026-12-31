@@ -32,38 +32,6 @@ typedef enum {
 	CHANGE_KINDS,
 } ChangeKind;
 
-/* What lies behind the chats, in the order that the settings list them */
-typedef enum {
-	WALL_GRAIN,
-	WALL_SOLID,
-	WALL_PATTERN,
-	WALL_PICTURE,
-	WALL_KINDS,
-} WallKind;
-
-/* Colors are as GDK writes them. The picture itself lies in a file of the app */
-typedef struct {
-	WallKind kind;
-	/* Empty for the color of the theme */
-	char *color;
-	/* The name of the pattern, whose lines go from one color in the bottom left to the other in the top right */
-	char *pattern, *start_color, *end_color;
-	/* In percent. At its full strength a line hides the wall under it */
-	int pattern_size, pattern_strength;
-} WallChoice;
-
-/* What the user's own messages look like */
-typedef struct {
-	/* They run from one color at the bottom of the chat to another at the top, in place of the color of the theme */
-	gboolean are_blended;
-	char *start_color, *end_color;
-} MessageLook;
-
-/* In percent */
-#define LEAST_PATTERN_SIZE 50
-#define MOST_PATTERN_SIZE 200
-#define LEAST_PATTERN_STRENGTH 10
-
 /* Until the user picks one */
 #define LANGUAGE_OF_COMPUTER ""
 
@@ -90,8 +58,6 @@ typedef struct {
 	/* The name of a font family, or FONT_OF_COMPUTER */
 	char *font;
 	int font_size;
-	WallChoice wall;
-	MessageLook messages;
 	gboolean closes_to_tray, starts_at_login;
 	TrayDot tray_dot;
 	/* Enter sends a message rather than starting a new line in it */
@@ -140,8 +106,5 @@ void save_preferences(void);
 gboolean is_space_folded(const char *space_id);
 /* Saves it too */
 void set_space_folded(const char *space_id, gboolean is_folded);
-/* What a text of the theme, such as a color, is until the user changes it, and whether they did */
-const char *get_first_theme_text(char *const *choice);
-gboolean is_own_theme_text(char *const *choice);
-/* Puts the look, the wall and the messages back to what they are until the user changes them, and saves that */
+/* Puts the themes and their looks and the font back to what they are until the user changes them, and saves that */
 void reset_theme(void);

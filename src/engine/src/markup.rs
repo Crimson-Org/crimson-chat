@@ -525,14 +525,14 @@ impl Writer {
 
 	/// Only a custom emoji shows among the words, and is its short name in plain text. Any other picture is named
 	fn write_picture(&mut self, image: ImageData, is_emoji: bool) {
-		if let Some(address) = image.src.filter(|_| is_emoji && self.is_markup() && !self.is_covered && !self.is_in_code) {
+		if let Some(address) = image.src.as_ref().filter(|_| is_emoji && self.is_markup() && !self.is_covered && !self.is_in_code) {
 			self.start_line();
 			self.follows_mark = false;
 			self.ends_in_space = false;
 			self.text.push(PICTURE_MARK);
 			self.pictures.push(address.to_string());
-		} else if let Some(code) = image.title.as_ref().or(image.alt.as_ref()).filter(|_| is_emoji) {
-			self.write_flowing(&format!(":{}:", code.trim_matches(':')));
+		} else if let Some(code) = read_emoji_code(&image).filter(|_| is_emoji) {
+			self.write_flowing(&format!(":{code}:"));
 		} else if let Some(name) = image.alt.or(image.title) {
 			self.write_flowing(&name);
 		}
@@ -619,6 +619,22 @@ impl Writer {
 
 fn read_element(node: &NodeRef) -> Option<MatrixElement> {
 	node.as_element().map(|element| element.to_matrix().element)
+}
+
+/// The short name of a custom emoji, which some apps write as its title and others as its alternative text. The other of
+/// the two may describe the picture, and only the short name has colons around it
+fn read_emoji_code(image: &ImageData) -> Option<&str> {
+	let mut texts = [&image.title, &image.alt].into_iter().flatten().map(|text| &**text);
+	let is_code = |text: &&str| text.len() > 2 && text.starts_with(':') && text.ends_with(':');
+
+	texts.clone().find(is_code).or_else(|| texts.next()).map(|text| text.trim_matches(':'))
+}
+
+fn find_code_in(nodes: Children, address: &str) -> Option<String> {
+	nodes.into_iter().find_map(|node| match read_element(&node) {
+		Some(MatrixElement::Img(image)) if image.src.as_deref().is_some_and(|source| source == address) => read_emoji_code(&image).map(str::to_owned),
+		_ => find_code_in(node.children(), address),
+	})
 }
 
 /// The code as it shows once nothing in it is covered
@@ -846,6 +862,11 @@ pub fn preview_plain(text: &str) -> String {
 /// The words of the HTML for such a line, with marks around the name of a spoiler
 pub fn preview_from_html(html: &str) -> String {
 	write_as(&parse(html), Style::Preview).text.trim_end().to_owned()
+}
+
+/// The short name that the HTML gives the custom emoji whose picture is at the address
+pub fn find_emoji_code(html: &str, address: &str) -> Option<String> {
+	find_code_in(parse(html).children(), address)
 }
 
 /// What the user would write to send the same again

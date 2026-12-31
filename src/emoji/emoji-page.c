@@ -166,12 +166,7 @@ static void click_tone(GtkButton *button, EmojiPage *page) {
 }
 
 
-static void ask_for_tone(GtkWidget *button, gpointer tile, gboolean is_click, gpointer data) {
-	EmojiPage *page = data;
-	const Emoji *emoji = tile;
-
-	if (!emoji->tones[0])
-		return;
+static void ask_for_tone(EmojiPage *page, GtkWidget *button, const Emoji *emoji, gboolean is_click) {
 	GtkWidget *popover = gtk_popover_new(), *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
 	for (int tone = 0; tone < SKIN_TONES; tone++) {
 		GtkWidget *choice = gtk_button_new_with_label(emoji->tones[tone]);
@@ -187,13 +182,55 @@ static void ask_for_tone(GtkWidget *button, gpointer tile, gboolean is_click, gp
 }
 
 
+static gboolean has_text(gconstpointer emoji, gconstpointer text) {
+	return g_str_equal(((const Emoji *)emoji)->text, text);
+}
+
+
+/* Where My Emoji have the one of this text, whose pack and index the caller gets */
+static gboolean find_own(EmojiPage *page, const char *text, guint *pack, guint *index) {
+	for (*pack = 0; *pack < page->custom->len; ++*pack)
+		if (((CrimsonPack *)g_ptr_array_index(page->packs.packs, *pack))->is_own
+			&& g_ptr_array_find_with_equal_func(g_ptr_array_index(page->custom, *pack), text, has_text, index))
+			return TRUE;
+	return FALSE;
+}
+
+
+/* The tiles show it until they are listed again */
+static void remove_own(const char *text, gpointer data) {
+	EmojiPage *page = data;
+	guint pack, index;
+
+	if (!find_own(page, text, &pack, &index))
+		return;
+	g_autoptr(CrimsonSticker) sticker = g_object_ref(g_ptr_array_index(get_pack_images(&page->packs, pack), index));
+	g_autofree Emoji *emoji = g_ptr_array_steal_index(g_ptr_array_index(page->custom, pack), index);
+	remove_emoji(page->session, g_ptr_array_index(page->packs.packs, pack), index);
+	list_tiles_again(page->grid);
+}
+
+
+/* A right click offers the skin tones of an emoji, and takes one of the user's own away */
+static void ask_about_emoji(GtkWidget *button, gpointer tile, gboolean is_click, gpointer data) {
+	EmojiPage *page = data;
+	const Emoji *emoji = tile;
+	guint pack, index;
+
+	if (emoji->tones[0])
+		ask_for_tone(page, button, emoji, is_click);
+	else if (find_own(page, emoji->text, &pack, &index))
+		offer_over_tile(page->grid, button, TEXT_REMOVE_EMOJI, emoji->text, remove_own, page);
+}
+
+
 /* The first emoji with skin tones asks which one to use from then on */
 static void pick_emoji(GtkWidget *button, gpointer tile, gboolean is_click, gpointer data) {
 	EmojiPage *page = data;
 	const Emoji *emoji = tile;
 
 	if (emoji->tones[0] && get_preferences()->skin_tone == NO_SKIN_TONE)
-		ask_for_tone(button, tile, is_click, data);
+		ask_for_tone(page, button, emoji, is_click);
 	else
 		page->picked(page->grid, emoji->text, is_click, page->data);
 }
@@ -216,7 +253,7 @@ static const char *describe_empty(gboolean is_search, gpointer data) {
 GtkWidget *create_emoji_page(Session *session, MediaCache *media, const char *room_id, PagePicked picked, gpointer data) {
 	const TileKind KIND = {.columns = COLUMNS, .css_class = "emoji", .search_hint = TEXT_SEARCH_EMOJI,
 		.describe_empty = describe_empty, .add_sections = add_sections, .list = list_emoji, .create = create_emoji,
-		.fill = fill_emoji, .pick = pick_emoji, .ask = ask_for_tone, .preview = preview_emoji,
+		.fill = fill_emoji, .pick = pick_emoji, .ask = ask_about_emoji, .preview = preview_emoji,
 		.switch_section = switch_section};
 	EmojiPage *page = g_new0(EmojiPage, 1);
 

@@ -241,6 +241,40 @@ void describe_live_place(CrimsonMessage *message) {
 }
 
 
+gboolean is_bare(CrimsonMessage *message) {
+	return (message->is_single_emoji || message->is_sticker || message->is_gif) && !*message->reply_text && message->thread_replies == 0;
+}
+
+
+gboolean is_bare_emoji(CrimsonMessage *message) {
+	return message->is_single_emoji && is_bare(message);
+}
+
+
+char *find_only_emoji(CrimsonMessage *message) {
+	g_autofree char *only = NULL;
+	gsize count = g_variant_n_children(message->blocks);
+
+	for (gsize index = 0; index < count; index++) {
+		g_autoptr(GVariant) boxed = g_variant_get_child_value(message->blocks, index);
+		g_autoptr(GVariant) block = g_variant_get_variant(boxed);
+		g_autoptr(GVariantIter) pictures = NULL;
+		GVariant *picture;
+		if (!g_variant_lookup(block, "pictures", "av", &pictures))
+			continue;
+		while (g_variant_iter_loop(pictures, "v", &picture)) {
+			const char *request = g_variant_get_string(picture, NULL);
+			if (only && !g_str_equal(only, request)) {
+				g_variant_unref(picture);
+				return NULL;
+			}
+			g_set_str(&only, request);
+		}
+	}
+	return only && only[0] ? g_steal_pointer(&only) : NULL;
+}
+
+
 gboolean has_line_below_text(CrimsonMessage *message) {
 	return message->link[0] || g_variant_n_children(message->reactions) > 0;
 }

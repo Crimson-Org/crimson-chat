@@ -88,16 +88,20 @@ static GtkWidget *create_text_label(MessageText *text, const char *css_class) {
 
 static void show_last_text(MessageText *text, CrimsonMessage *message, const char *markup, GVariant *pictures) {
 	/* A message without words has no line here when its time shows further down */
-	gboolean shows_meta = text->meta && !has_line_below_text(message);
+	gboolean is_emoji = is_bare_emoji(message), shows_meta = text->meta && (is_emoji || !has_line_below_text(message));
 
 	gtk_widget_set_visible(text->last_frame, shows_meta || *markup);
 	if (text->meta) {
 		gtk_widget_set_visible(text->meta, shows_meta);
 		show_message_meta(text->meta, text->session, message);
+		lay_meta_over(text->frame, is_emoji);
+		set_css_class(text->frame, "with-meta-over", is_emoji);
 	}
-	gtk_label_set_selectable(GTK_LABEL(text->last), !text->is_covered);
+	gtk_label_set_selectable(GTK_LABEL(text->last), !text->is_covered && !message->is_single_emoji);
 	show_pictured_markup(text->last_frame, markup, pictures, text->media);
+	align_pictures(text->last_frame, !is_emoji ? 0.5 : message->is_own ? 1 : 0);
 	set_css_class(text->last, "emoji-only", message->is_emoji_only);
+	set_css_class(text->last, "pictured", pictures && g_variant_n_children(pictures) > 0);
 }
 
 

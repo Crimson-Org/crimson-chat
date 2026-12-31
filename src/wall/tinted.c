@@ -1,4 +1,3 @@
-#include "app/preferences.h"
 #include "wall/chat-wall.h"
 #include "wall/message-colors.h"
 #include "wall/tinted.h"
@@ -25,9 +24,12 @@ static GtkSizeRequestMode crimson_tinted_get_request_mode(GtkWidget *widget) {
 }
 
 
+/* A wider text can be the higher one, such as when the time gets a line of its own, so GTK's search for the width that
+ * fits a height finds one that is too wide */
 static void crimson_tinted_measure(GtkWidget *widget, GtkOrientation orientation, int for_size, int *minimum,
 	int *natural, int *minimum_baseline, int *natural_baseline) {
-	gtk_widget_measure(CRIMSON_TINTED(widget)->child, orientation, for_size, minimum, natural, NULL, NULL);
+	gtk_widget_measure(CRIMSON_TINTED(widget)->child, orientation, orientation == GTK_ORIENTATION_HORIZONTAL ? -1 : for_size,
+		minimum, natural, NULL, NULL);
 }
 
 
@@ -53,12 +55,12 @@ static void draw_tint(GtkWidget *widget, GtkSnapshot *snapshot) {
 
 static void crimson_tinted_snapshot(GtkWidget *widget, GtkSnapshot *snapshot) {
 	CrimsonTinted *tinted = CRIMSON_TINTED(widget);
-	gboolean is_tinted = tinted->is_shown && get_preferences()->messages.are_blended;
 
-	if (is_tinted && tinted->place == TINT_BEHIND)
+	if (tinted->is_shown && tinted->place == TINT_BEHIND)
 		draw_tint(widget, snapshot);
-	gtk_widget_snapshot_child(widget, tinted->child, snapshot);
-	if (is_tinted && tinted->place == TINT_IN_SHAPE) {
+	if (!tinted->is_shown || tinted->place == TINT_BEHIND) {
+		gtk_widget_snapshot_child(widget, tinted->child, snapshot);
+	} else {
 		gtk_snapshot_push_mask(snapshot, GSK_MASK_MODE_ALPHA);
 		gtk_widget_snapshot_child(widget, tinted->child, snapshot);
 		gtk_snapshot_pop(snapshot);
@@ -69,7 +71,7 @@ static void crimson_tinted_snapshot(GtkWidget *widget, GtkSnapshot *snapshot) {
 
 
 static void follow_place(CrimsonTinted *tinted) {
-	if (tinted->is_shown && get_preferences()->messages.are_blended)
+	if (tinted->is_shown)
 		gtk_widget_queue_draw(GTK_WIDGET(tinted));
 }
 

@@ -1,5 +1,5 @@
-//! The packs of stickers and custom emoji to pick from in a chat: those the account turned on everywhere, those of the
-//! chat, and those of the spaces that hold it
+//! The packs of stickers and custom emoji to pick from in a chat: the user's own emoji, those the account turned on
+//! everywhere, those of the chat, and those of the spaces that hold it
 
 use std::collections::{BTreeMap, HashSet};
 
@@ -26,6 +26,7 @@ use crate::{
 	room_names::describe_name,
 	saved,
 	spaces::holds_room,
+	stickers::EMOJI_NAME,
 	texts::gettext,
 };
 
@@ -37,6 +38,8 @@ struct Pack {
 	key: String,
 	content: RoomImagePackEventContent,
 	is_everywhere: bool,
+	/// My Emoji, which the user fills one by one
+	is_own: bool,
 }
 
 /// A custom emoji of a pack, and the text that stands for it while the user writes
@@ -55,6 +58,11 @@ pub async fn read_room_packs(room: &Room) -> RoomPacks {
 		SyncOrStrippedState::Sync(SyncStateEvent::Original(event)) => Some((event.state_key, event.content)),
 		_ => None,
 	}).collect()
+}
+
+/// A pack that does not say what it is for is for everything
+pub fn is_for(pack: &RoomImagePackEventContent, usage: &PackUsage) -> bool {
+	pack.pack.usage.is_empty() || pack.pack.usage.contains(usage)
 }
 
 /// The chat, then every space of the user that holds it, the nearest first
@@ -76,7 +84,8 @@ async fn find_holders(room: &Room) -> Vec<Room> {
 	holders
 }
 
-/// In the order that the Matrix specification gives them. My Stickers have a place of their own in the app
+/// My Emoji, and then the others in the order that the Matrix specification gives them. My Stickers are not among them,
+/// since they have a place of their own in the app
 async fn find_packs(room: &Room) -> Vec<Pack> {
 	let client = room.client();
 	let saved = saved::find(&client).await.map(|room| room.room_id().to_owned());
@@ -86,26 +95,26 @@ async fn find_packs(room: &Room) -> Vec<Pack> {
 	let mut packs = Vec::new();
 
 	for (rooms, is_everywhere) in [(turned_on.collect(), true), (find_holders(room).await, false)] {
-		for room in rooms.into_iter().filter(|room: &Room| saved.as_deref() != Some(room.room_id())) {
+		let rooms: Vec<Room> = rooms;
+		for room in rooms {
+			let is_own = saved.as_deref() == Some(room.room_id());
 			for (key, content) in read_room_packs(&room).await {
 				let is_turned_on = everywhere.get(room.room_id()).is_some_and(|keys| keys.contains_key(&key));
-				if !content.images.is_empty() && is_turned_on == is_everywhere {
-					packs.push(Pack { room: room.clone(), key, content, is_everywhere });
+				let is_offered = !content.images.is_empty() && (!is_own || is_for(&content, &PackUsage::Emoticon));
+				if is_offered && is_turned_on == is_everywhere {
+					packs.push(Pack { room: room.clone(), key, content, is_everywhere, is_own });
 				}
 			}
 		}
 	}
+	packs.sort_by_key(|pack| !pack.is_own);
 	packs
 }
 
 impl Pack {
-	/// A pack that does not say what it is for is for everything
-	fn is_for(&self, usage: PackUsage) -> bool {
-		self.content.pack.usage.is_empty() || self.content.pack.usage.contains(&usage)
-	}
-
 	async fn find_name(&self) -> String {
 		match &self.content.pack.display_name {
+			_ if self.is_own => gettext(EMOJI_NAME),
 			Some(name) => name.clone(),
 			None => self.room.display_name().await.map(describe_name).unwrap_or_default(),
 		}
@@ -126,7 +135,7 @@ impl Pack {
 	}
 
 	fn describe_stickers(&self) -> Vec<Value> {
-		if !self.is_for(PackUsage::Sticker) {
+		if self.is_own || !is_for(&self.content, &PackUsage::Sticker) {
 			return Vec::new();
 		}
 		self.content.images.iter().map(|(code, image)| self.describe_sticker(code, image)).collect()
@@ -140,7 +149,7 @@ fn name_emoji(packs: &[Pack]) -> Vec<Vec<CustomEmoji>> {
 
 	for pack in packs {
 		let mut emoji = Vec::new();
-		for (code, image) in pack.content.images.iter().filter(|_| pack.is_for(PackUsage::Emoticon)) {
+		for (code, image) in pack.content.images.iter().filter(|_| is_for(&pack.content, &PackUsage::Emoticon)) {
 			let mut text = format!(":{code}:");
 			let mut number = 1;
 			while !taken.insert(text.clone()) {
@@ -160,7 +169,8 @@ pub async fn find_emoji(room: &Room) -> Vec<CustomEmoji> {
 	name_emoji(&find_packs(room).await).into_iter().flatten().collect()
 }
 
-async fn describe_packs(room: &Room, open: i64) -> Value {
+/// The "packs" event of the open chat
+pub async fn describe_packs(room: &Room, open: i64) -> Value {
 	let packs = find_packs(room).await;
 	let mut described = Vec::with_capacity(packs.len());
 
@@ -169,7 +179,7 @@ async fn describe_packs(room: &Room, open: i64) -> Value {
 			describe_tile(&emoji.text, &emoji.name, &describe_emoji(emoji.url.as_str()), false)
 		}).collect();
 		described.push(json!({"room": pack.room.room_id(), "key": pack.key, "name": pack.find_name().await,
-			"icon": pack.find_icon(), "is-everywhere": pack.is_everywhere, "emoji": emoji,
+			"icon": pack.find_icon(), "is-everywhere": pack.is_everywhere, "is-own": pack.is_own, "emoji": emoji,
 			"stickers": pack.describe_stickers()}));
 	}
 	json!({"event": "packs", "open": open, "packs": described})

@@ -24,6 +24,8 @@ void add_pack_sections(PackSections *sections, GArray *added) {
 			continue;
 		TileSection section = {.title = pack->name, .picture = pack->icon, .switch_text = TEXT_USE_EVERYWHERE,
 			.is_on = pack->is_everywhere};
+		if (pack->is_own)
+			section = (TileSection){.title = pack->name, .icon = "starred-symbolic"};
 		g_ptr_array_add(sections->packs, g_object_ref(pack));
 		g_array_append_val(added, section);
 	}

@@ -360,8 +360,9 @@ msgstr ""
 msgid "You are the last member, so its messages will be gone for good."
 msgstr "Du är den sista medlemmen, så meddelandena försvinner för gott."
 
-msgid "Your saved messages and stickers will be gone for good."
-msgstr "Dina sparade meddelanden och klistermärken försvinner för gott."
+msgid "Your saved messages, stickers and emoji will be gone for good."
+msgstr ""
+"Dina sparade meddelanden, klistermärken och emojier försvinner för gott."
 
 msgid "Today"
 msgstr "I dag"
@@ -632,11 +633,25 @@ msgid "Reset the Theme?"
 msgstr "Återställ temat?"
 
 msgid ""
-"The style, themes, font and look of your chats go back to how they were when "
-"you first opened the app."
+"The style, themes and font go back to how they were when you first opened "
+"the app.\n"
+"Every theme gets its own look back."
 msgstr ""
-"Stilen, temana, typsnittet och chattarnas utseende blir som när du öppnade "
-"appen första gången."
+"Stilen, temana och typsnittet blir som när du öppnade appen första gången.\n"
+"Varje tema får tillbaka sitt eget utseende."
+
+#, c-format
+msgid "Customize %s"
+msgstr "Anpassa %s"
+
+msgid "Everything that is off follows the theme."
+msgstr "Allt som är avstängt följer temat."
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Type"
+msgstr "Typ"
 
 msgid "Background"
 msgstr "Bakgrund"
@@ -656,20 +671,14 @@ msgstr "Bild"
 msgid "Background Color"
 msgstr "Bakgrundsfärg"
 
-msgid "Use the Theme's Color"
-msgstr "Använd temats färg"
+msgid "Size"
+msgstr "Storlek"
 
-msgid "Pattern Size"
-msgstr "Mönstrets storlek"
+msgid "Strength"
+msgstr "Styrka"
 
-msgid "Pattern Strength"
-msgstr "Mönstrets styrka"
-
-msgid "Line Colors"
-msgstr "Linjernas färger"
-
-msgid "From the bottom left to the top right"
-msgstr "Från nedre vänstra till övre högra hörnet"
+msgid "Pattern Colors"
+msgstr "Mönstrets färger"
 
 msgid "Bottom Left"
 msgstr "Nere till vänster"
@@ -689,17 +698,11 @@ msgstr "Vad tycker du?"
 msgid "Love it!"
 msgstr "Jättefin!"
 
-msgid "Use the First Colors"
-msgstr "Använd originalfärgerna"
-
-msgid "Color Gradient on Your Messages"
-msgstr "Färgtoning på dina meddelanden"
+msgid "Color Gradient"
+msgstr "Färgtoning"
 
 msgid "Message Colors"
 msgstr "Meddelandenas färger"
-
-msgid "From the bottom to the top"
-msgstr "Nerifrån och upp"
 
 msgid "Bottom"
 msgstr "Nere"
@@ -1682,6 +1685,12 @@ msgstr "Lägg till i Mina klistermärken"
 
 msgid "Remove from My Stickers"
 msgstr "Ta bort från Mina klistermärken"
+
+msgid "Add to My Emoji"
+msgstr "Lägg till i Mina emojier"
+
+msgid "Remove from My Emoji"
+msgstr "Ta bort från Mina emojier"
 
 msgid "No emoji found"
 msgstr "Inga emojier hittades"
@@ -3168,6 +3177,11 @@ msgid "The space could not be moved."
 msgstr "Utrymmet kunde inte flyttas."
 
 #: src/engine/src/stickers.rs
+#, rust-format
+msgid "My Emoji"
+msgstr "Mina emojier"
+
+#: src/engine/src/stickers.rs
 msgid "The sticker could not be added."
 msgstr "Klistermärket kunde inte läggas till."
 
@@ -3184,8 +3198,24 @@ msgid "Added to My Stickers"
 msgstr "Tillagt i Mina klistermärken"
 
 #: src/engine/src/stickers.rs
+msgid "This emoji is already in My Emoji."
+msgstr "Emojin finns redan i Mina emojier."
+
+#: src/engine/src/stickers.rs
+msgid "Added to My Emoji"
+msgstr "Tillagd i Mina emojier"
+
+#: src/engine/src/stickers.rs
+msgid "The emoji could not be added."
+msgstr "Emojin kunde inte läggas till."
+
+#: src/engine/src/stickers.rs
 msgid "The sticker could not be removed."
 msgstr "Klistermärket kunde inte tas bort."
+
+#: src/engine/src/stickers.rs
+msgid "The emoji could not be removed."
+msgstr "Emojin kunde inte tas bort."
 
 #: src/engine/src/timeline.rs
 #, rust-format

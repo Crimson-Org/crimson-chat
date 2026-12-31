@@ -5,6 +5,7 @@
 #include "conversation/message-menu.h"
 #include "conversation/message-meta.h"
 #include "conversation/message-people.h"
+#include "conversation/pictured-label.h"
 #include "emoji/emoji-panel.h"
 #include "lang/en.h"
 #include "media/viewer.h"
@@ -19,6 +20,8 @@ typedef struct {
 	gpointer data;
 	/* What the popover holds, with the line at its end that says why most of it waits */
 	GtkWidget *box, *hint;
+	/* The request of the custom emoji that the menu opened on, or of the only one in the message, or NULL */
+	char *emoji;
 } MessageMenu;
 
 typedef struct MenuItem MenuItem;
@@ -34,6 +37,7 @@ struct MenuItem {
 static void free_menu(gpointer data) {
 	MessageMenu *menu = data;
 	g_object_unref(menu->message);
+	g_free(menu->emoji);
 	g_free(menu);
 }
 
@@ -115,6 +119,11 @@ static void keep_sticker(MessageMenu *menu, const MenuItem *item) {
 }
 
 
+static void keep_emoji(MessageMenu *menu, const MenuItem *item) {
+	add_sent_emoji(menu->session, menu->message->event_id, menu->emoji);
+}
+
+
 static void show_pictures(MessageMenu *menu, const MenuItem *item) {
 	choose_picture(menu->session, menu->message->event_id, TRUE);
 }
@@ -156,6 +165,11 @@ static gboolean has_shown_picture(MessageMenu *menu) {
 
 static gboolean has_sticker(MessageMenu *menu) {
 	return menu->message->is_sticker && !has_hidden_media(menu->message);
+}
+
+
+static gboolean has_emoji(MessageMenu *menu) {
+	return menu->emoji != NULL;
 }
 
 
@@ -357,6 +371,7 @@ static void click_more_emoji(GtkButton *button, MessageMenu *menu) {
 
 	*kept = *menu;
 	g_object_ref(kept->message);
+	kept->emoji = NULL;
 	GtkWidget *panel = create_emoji_panel(menu->session, NULL, NULL, NULL, &EVENTS, kept);
 	g_object_set_data_full(G_OBJECT(panel), "menu", kept, free_menu);
 	gtk_popover_get_pointing_to(GTK_POPOVER(menu->popover), &place);
@@ -397,6 +412,7 @@ void show_message_menu(GtkWidget *row, double x, double y, CrimsonMessage *messa
 		{TEXT_COPY_TEXT, copy_text, has_text},
 		{TEXT_COPY_LINK, copy_link, NULL},
 		{TEXT_KEEP_STICKER, keep_sticker, has_sticker},
+		{TEXT_KEEP_EMOJI, keep_emoji, has_emoji},
 		{TEXT_SAVE, save_file, has_file},
 		{TEXT_SHOW_PICTURE, show_pictures, has_hidden_picture},
 		{TEXT_SHOW_VIDEO, show_pictures, has_hidden_video},
@@ -413,7 +429,9 @@ void show_message_menu(GtkWidget *row, double x, double y, CrimsonMessage *messa
 	MessageMenu *menu = g_new(MessageMenu, 1);
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, SPACING_HAIRLINE);
 
-	*menu = (MessageMenu){gtk_popover_new(), g_object_ref(message), session, compose, data, box, NULL};
+	*menu = (MessageMenu){gtk_popover_new(), g_object_ref(message), session, compose, data, box, NULL, NULL};
+	const char *under_pointer = find_picture_at(row, x, y);
+	menu->emoji = under_pointer ? g_strdup(under_pointer) : find_only_emoji(message);
 	g_object_set_data_full(G_OBJECT(menu->popover), "menu", menu, free_menu);
 	if (message->failed) {
 		add_menu_buttons(box, menu, UNSENT_ACTIONS, G_N_ELEMENTS(UNSENT_ACTIONS), "message-menu-item");

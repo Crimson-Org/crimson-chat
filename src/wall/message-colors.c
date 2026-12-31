@@ -1,6 +1,6 @@
 #include <math.h>
 
-#include "app/preferences.h"
+#include "app/chat-look.h"
 #include "wall/message-colors.h"
 
 
@@ -36,8 +36,8 @@ MessageColors read_message_colors(void) {
 	 * most so dark, that the words on it are easy to read */
 	const double LIGHT = 0.25, LEAST_UNDER_DARK = 0.25, MOST_UNDER_WHITE = 0.18;
 	const GdkRGBA WHITE = {1, 1, 1, 1}, DARK = {0, 0, 0, 0.87f};
-	const MessageLook *look = &get_preferences()->messages;
-	const char *const texts[MESSAGE_COLORS] = {look->start_color, look->end_color};
+	const LookColors *look = &get_chat_look()->messages;
+	const char *const texts[MESSAGE_COLORS] = {look->start, look->end};
 	double luminances[MESSAGE_COLORS], together = 0;
 	MessageColors colors;
 

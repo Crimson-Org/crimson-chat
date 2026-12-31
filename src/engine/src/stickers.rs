@@ -1,5 +1,5 @@
-//! My Stickers: packs of the user's own in Saved Messages, so every device has them, and other apps too, since the
-//! account turns them on everywhere
+//! My Stickers and My Emoji: packs of the user's own in Saved Messages, so every device has them, and other apps too,
+//! since the account turns them on everywhere
 
 use std::{
 	collections::BTreeMap,
@@ -32,20 +32,27 @@ use tokio::sync::Mutex;
 use crate::{
 	animation::Animation,
 	events::EventSink,
-	media::{describe_emoji, describe_thumbnail, describe_tile},
-	packs::{RoomPacks, find_sticker, make_sticker, read_room_packs, set_everywhere},
+	markup::find_emoji_code,
+	media::{describe_emoji, describe_thumbnail, describe_tile, find_emoji_address},
+	packs::{RoomPacks, describe_packs, find_sticker, is_for, make_sticker, read_room_packs, set_everywhere},
 	saved,
 	shrink::{Drawing, draw},
-	texts::gettext,
+	texts::{gettext, marked},
+	timeline::find_words,
 };
 
 const NAME: &str = "My Stickers";
+pub const EMOJI_NAME: &str = marked("My Emoji");
 
-async fn read_packs(client: &Client) -> RoomPacks {
-	match saved::find(client).await {
+/// The user's own packs of one kind
+async fn read_packs(client: &Client, usage: PackUsage) -> RoomPacks {
+	let mut packs = match saved::find(client).await {
 		Some(room) => read_room_packs(&room).await,
 		None => RoomPacks::new(),
-	}
+	};
+
+	packs.retain(|_, pack| is_for(pack, &usage));
+	packs
 }
 
 /// The packs as the server has them, which a change starts from, since the sync may still bring the last one
@@ -68,7 +75,7 @@ fn adding() -> MutexGuard<'static, BTreeMap<String, Value>> {
 /// Sends every sticker in a "stickers" event, the newest first
 async fn send_stickers(client: &Client, events: &EventSink) {
 	let mut stickers: BTreeMap<String, Value> = BTreeMap::new();
-	for (code, image) in read_packs(client).await.into_values().flat_map(|pack| pack.images) {
+	for (code, image) in read_packs(client, PackUsage::Sticker).await.into_values().flat_map(|pack| pack.images) {
 		let sticker = describe_tile(&code, image.body.as_ref().unwrap_or(&code), &describe_emoji(image.url.as_str()), false);
 		stickers.insert(code, sticker);
 	}
@@ -101,11 +108,12 @@ fn has_room(pack: &RoomImagePackEventContent) -> bool {
 	serde_json::to_string(pack).is_ok_and(|text| text.len() < LARGEST)
 }
 
-fn new_pack() -> RoomImagePackEventContent {
+fn new_pack(usage: &PackUsage) -> RoomImagePackEventContent {
+	let name = if *usage == PackUsage::Emoticon { EMOJI_NAME } else { NAME };
 	let mut pack = RoomImagePackEventContent::default();
 
-	pack.pack.display_name = Some(NAME.to_owned());
-	pack.pack.usage.insert(PackUsage::Sticker);
+	pack.pack.display_name = Some(name.to_owned());
+	pack.pack.usage.insert(usage.clone());
 	pack
 }
 
@@ -116,24 +124,38 @@ fn has_picture<'a>(packs: impl IntoIterator<Item = &'a RoomImagePackEventContent
 	packs.into_iter().flat_map(|pack| pack.images.values()).any(|image| image.url == url)
 }
 
-/// Puts the sticker in the first pack with room for it, unless one has it already
-async fn save(client: &Client, code: &str, image: ImagePackImage) -> matrix_sdk::Result<()> {
+/// Emoji from different packs may share a short name, so a later one gets a number too
+fn find_free_code(packs: &RoomPacks, code: &str) -> String {
+	let is_taken = |code: &str| packs.values().any(|pack| pack.images.contains_key(code));
+	let mut free = code.to_owned();
+	let mut number = 1;
+
+	while is_taken(&free) {
+		number += 1;
+		free = format!("{code}_{number}");
+	}
+	free
+}
+
+/// Puts the picture in the first pack of its kind with room for it, unless one has it already
+async fn save(client: &Client, usage: PackUsage, code: &str, image: ImagePackImage) -> matrix_sdk::Result<()> {
 	let _changing = CHANGING.lock().await;
 	let room = saved::find_or_create(client).await?;
 	let mut packs = fetch_packs(&room).await?;
-	if has_picture(packs.values(), &image.url) {
+	if has_picture(packs.values().filter(|pack| is_for(pack, &usage)), &image.url) {
 		adding().remove(code);
 		return Ok(());
 	}
 	let mut number = 0;
 	let mut key = String::new();
-	while packs.get(&key).is_some_and(|pack| !has_room(pack)) {
+	while packs.get(&key).is_some_and(|pack| !is_for(pack, &usage) || !has_room(pack)) {
 		number += 1;
 		key = number.to_string();
 	}
-	let mut pack = packs.remove(&key).unwrap_or_else(new_pack);
+	let code = find_free_code(&packs, code);
+	let mut pack = packs.remove(&key).unwrap_or_else(|| new_pack(&usage));
 
-	pack.images.insert(code.to_owned(), image);
+	pack.images.insert(code, image);
 	room.send_state_event_for_key(&key, pack).await?;
 	// Other apps only offer a pack outside its room once the account says so
 	set_everywhere(client, room.room_id().to_owned(), &key, true).await
@@ -228,7 +250,7 @@ async fn add_drawing(client: &Client, code: &str, name: &str, drawing: Drawing, 
 	let mut image = ImagePackImage::new(uploaded?);
 	image.body = Some(name.to_owned());
 	image.info = Some(info);
-	save(client, code, image).await
+	save(client, PackUsage::Sticker, code, image).await
 }
 
 /// Makes a sticker of a picture on this computer, which its file name names
@@ -267,7 +289,7 @@ async fn add_open(client: &Client, code: &str, sticker: &StickerEventContent) ->
 	info.thumbnail_source = None;
 	image.body = Some(sticker.body.clone());
 	image.info = Some(info);
-	save(client, code, image).await
+	save(client, PackUsage::Sticker, code, image).await
 }
 
 /// Adds the sticker of a message in the chat, and tells so at once, since it already shows among the others
@@ -279,7 +301,7 @@ pub async fn add_sent(timeline: Arc<Timeline>, event_id: String, events: EventSi
 	};
 	let client = timeline.room().client();
 	if let StickerMediaSource::Plain(url) = &sticker.source
-		&& has_picture(read_packs(&client).await.values(), url)
+		&& has_picture(read_packs(&client, PackUsage::Sticker).await.values(), url)
 	{
 		return events.notice(gettext("This sticker is already in My Stickers."));
 	}
@@ -290,6 +312,35 @@ pub async fn add_sent(timeline: Arc<Timeline>, event_id: String, events: EventSi
 	events.notice(gettext("Added to My Stickers"));
 	let added = add_open(&client, &code, sticker).await;
 	finish(&client, &code, added, &events).await;
+}
+
+/// Matrix takes only these letters in a short name
+fn make_emoji_code(written: &str) -> String {
+	const LONGEST: usize = 90;
+
+	written.chars().take(LONGEST).map(|letter| match letter {
+		'a'..='z' | 'A'..='Z' | '0'..='9' | '-' | '_' => letter,
+		_ => '_',
+	}).collect()
+}
+
+/// Adds the custom emoji of a message in the chat that shows the picture, under the short name that it has there
+pub async fn add_sent_emoji(timeline: Arc<Timeline>, event_id: String, picture: String, events: EventSink) {
+	let Some((event_id, url)) = EventId::parse(&event_id).ok().zip(find_emoji_address(&picture)) else { return };
+	let item = timeline.item_by_event_id(&event_id).await;
+	let html = item.as_ref().and_then(|item| item.content().as_message()).and_then(|message| find_words(message.msgtype()).1);
+	let Some(code) = html.and_then(|html| find_emoji_code(html, url.as_str())) else {
+		return events.log("an emoji to add is no longer loaded");
+	};
+	let client = timeline.room().client();
+	if has_picture(read_packs(&client, PackUsage::Emoticon).await.values(), &url) {
+		return events.notice(gettext("This emoji is already in My Emoji."));
+	}
+
+	events.notice(gettext("Added to My Emoji"));
+	if let Err(error) = save(&client, PackUsage::Emoticon, &make_emoji_code(&code), ImagePackImage::new(url)).await {
+		events.notice_failure(gettext("The emoji could not be added."), error);
+	}
 }
 
 async fn take_out(client: &Client, code: &str) -> matrix_sdk::Result<()> {
@@ -313,12 +364,21 @@ pub async fn remove(client: Client, code: String, events: EventSink) {
 	}
 }
 
+/// Takes the emoji that this text stands for out of My Emoji. The app does so at once, so it gets the packs of the chat
+/// again when that failed
+pub async fn remove_emoji(chat: Room, text: String, open: i64, events: EventSink) {
+	if let Err(error) = take_out(&chat.client(), text.trim_matches(':')).await {
+		events.notice_failure(gettext("The emoji could not be removed."), error);
+		events.send(describe_packs(&chat, open).await);
+	}
+}
+
 /// The message that sends the sticker, which can also be of a pack of the chat
 pub async fn find(client: &Client, code: &str) -> Option<StickerEventContent> {
 	if let Some(sticker) = find_sticker(client, code).await {
 		return Some(sticker);
 	}
-	let image = read_packs(client).await.into_values().find_map(|mut pack| pack.images.remove(code))?;
+	let image = read_packs(client, PackUsage::Sticker).await.into_values().find_map(|mut pack| pack.images.remove(code))?;
 
 	Some(make_sticker(code, image))
 }

@@ -10,9 +10,10 @@ use matrix_sdk::{
 	room::{MessagesOptions, edit::EditedContent, reply::{EnforceThread, Reply as Answered}},
 	ruma::{
 		EventId, MilliSecondsSinceUnixEpoch, MxcUri, OwnedEventId, OwnedMxcUri, OwnedUserId, RoomId, UserId,
-		api::client::receipt::create_receipt::v3::ReceiptType,
+		api::client::{config::get_room_account_data, receipt::create_receipt::v3::ReceiptType},
 		events::{
-			AnyMessageLikeEventContent, AnySyncTimelineEvent, StateEventContentChange,
+			AnyMessageLikeEventContent, AnySyncTimelineEvent, RoomAccountDataEventType, StateEventContentChange,
+			fully_read::FullyReadEventContent,
 			location::AssetType,
 			receipt::{ReceiptThread, ReceiptType as KeptReceipt},
 			relation::{Reply, Thread},
@@ -834,13 +835,26 @@ async fn has_line(timeline: &Timeline, read: &[OwnedEventId]) -> bool {
 	!items.iter().take(last + 1).skip(line).any(|item| item.as_event().is_some_and(|event| !event.is_own()))
 }
 
-/// Puts the line under this event, and waits until the server says so
+/// The event that the server keeps the line above the new messages under
+async fn fetch_line(room: &Room) -> Result<OwnedEventId, Failure> {
+	let request = get_room_account_data::v3::Request::new(
+		room.own_user_id().to_owned(), room.room_id().to_owned(), RoomAccountDataEventType::FullyRead);
+	let line = room.client().send(request).await?.account_data.deserialize_as_unchecked::<FullyReadEventContent>()?;
+
+	Ok(line.event_id)
+}
+
+/// Puts the line under this event, and waits until the server says so. The server never moves it back, so it stays where
+/// it is when the user has read further than this
 async fn put_line(timeline: &Timeline, read: &EventId) -> Result<(), Failure> {
 	let mut line = timeline.subscribe_fully_read_event_id();
 	if timeline.fully_read_event_id().as_deref() == Some(read) {
 		return Ok(());
 	}
 	timeline.room().send_single_receipt(ReceiptType::FullyRead, ReceiptThread::Unthreaded, read.to_owned()).await?;
+	if fetch_line(timeline.room()).await? != read {
+		return Ok(());
+	}
 	while line.next().await.ok_or("the chat closed")?.as_deref() != Some(read) {}
 	Ok(())
 }
@@ -884,6 +898,9 @@ async fn reach(chat: &Timeline, read: &EventId) -> Result<Option<Arc<Timeline>>,
 	let open = async {
 		let part = open_around(chat.room().clone(), shown.clone()).await?;
 		put_line(&part, &shown).await?;
+		if !shows_new_line(&part).await {
+			return Err("the line is further on than the part".into());
+		}
 		Ok(Some(part))
 	};
 	let (reached, _) = select_ok([load.boxed(), open.boxed()]).await?;

@@ -351,7 +351,7 @@ msgstr ""
 msgid "You are the last member, so its messages will be gone for good."
 msgstr ""
 
-msgid "Your saved messages and stickers will be gone for good."
+msgid "Your saved messages, stickers and emoji will be gone for good."
 msgstr ""
 
 msgid "Today"
@@ -613,8 +613,22 @@ msgid "Reset the Theme?"
 msgstr ""
 
 msgid ""
-"The style, themes, font and look of your chats go back to how they were when "
-"you first opened the app."
+"The style, themes and font go back to how they were when you first opened "
+"the app.\n"
+"Every theme gets its own look back."
+msgstr ""
+
+#, c-format
+msgid "Customize %s"
+msgstr ""
+
+msgid "Everything that is off follows the theme."
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Type"
 msgstr ""
 
 msgid "Background"
@@ -635,19 +649,13 @@ msgstr ""
 msgid "Background Color"
 msgstr ""
 
-msgid "Use the Theme's Color"
+msgid "Size"
 msgstr ""
 
-msgid "Pattern Size"
+msgid "Strength"
 msgstr ""
 
-msgid "Pattern Strength"
-msgstr ""
-
-msgid "Line Colors"
-msgstr ""
-
-msgid "From the bottom left to the top right"
+msgid "Pattern Colors"
 msgstr ""
 
 msgid "Bottom Left"
@@ -668,16 +676,10 @@ msgstr ""
 msgid "Love it!"
 msgstr ""
 
-msgid "Use the First Colors"
-msgstr ""
-
-msgid "Color Gradient on Your Messages"
+msgid "Color Gradient"
 msgstr ""
 
 msgid "Message Colors"
-msgstr ""
-
-msgid "From the bottom to the top"
 msgstr ""
 
 msgid "Bottom"
@@ -1626,6 +1628,12 @@ msgid "Add to My Stickers"
 msgstr ""
 
 msgid "Remove from My Stickers"
+msgstr ""
+
+msgid "Add to My Emoji"
+msgstr ""
+
+msgid "Remove from My Emoji"
 msgstr ""
 
 msgid "No emoji found"
@@ -2994,6 +3002,11 @@ msgid "The space could not be moved."
 msgstr ""
 
 #: src/engine/src/stickers.rs
+#, rust-format
+msgid "My Emoji"
+msgstr ""
+
+#: src/engine/src/stickers.rs
 msgid "The sticker could not be added."
 msgstr ""
 
@@ -3010,7 +3023,23 @@ msgid "Added to My Stickers"
 msgstr ""
 
 #: src/engine/src/stickers.rs
+msgid "This emoji is already in My Emoji."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "Added to My Emoji"
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "The emoji could not be added."
+msgstr ""
+
+#: src/engine/src/stickers.rs
 msgid "The sticker could not be removed."
+msgstr ""
+
+#: src/engine/src/stickers.rs
+msgid "The emoji could not be removed."
 msgstr ""
 
 #: src/engine/src/timeline.rs

@@ -46,6 +46,7 @@ CrimsonPack *crimson_pack_new(GVariant *fields) {
 	g_variant_lookup(fields, "name", "s", &pack->name);
 	g_variant_lookup(fields, "icon", "s", &pack->icon);
 	g_variant_lookup(fields, "is-everywhere", "b", &pack->is_everywhere);
+	g_variant_lookup(fields, "is-own", "b", &pack->is_own);
 	read_images(fields, "stickers", pack->stickers);
 	read_images(fields, "emoji", pack->emoji);
 	return pack;

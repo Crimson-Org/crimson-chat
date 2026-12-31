@@ -33,6 +33,7 @@ void show_message_meta(GtkWidget *meta, Session *session, CrimsonMessage *messag
 	else
 		show_send_trouble(state, message->is_sending, message->failed);
 	set_css_class(meta, "error", message->failed);
+	set_css_class(meta, "sending", message->is_sending);
 	gtk_widget_set_cursor_from_name(moment, message->failed ? "pointer" : NULL);
 }
 

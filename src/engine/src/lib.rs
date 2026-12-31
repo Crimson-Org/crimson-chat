@@ -258,6 +258,10 @@ enum Command {
 	/// Makes the sticker of a message in the open chat one of the user's own
 	AddSentSticker { event_id: String },
 	RemoveSticker { code: String },
+	/// Makes a custom emoji of a message in the open chat, by the request of its picture, one of the user's own
+	AddSentEmoji { event_id: String, picture: String },
+	/// Takes away the user's own emoji that the text stands for
+	RemoveEmoji { text: String, open: i64 },
 	/// Offers the pack of stickers and emoji in every chat, or only where it belongs
 	SetPackEverywhere { room: String, key: String, is_everywhere: bool, open: i64 },
 	/// Sends a poll to the chat it names
@@ -919,6 +923,12 @@ impl Worker {
 				Command::RemoveSticker { code } => {
 					self.act_on_account(|client, events| stickers::remove(client, code, events))
 				}
+				Command::AddSentEmoji { event_id, picture } => {
+					self.act_on_chat("stickers", |open, events| stickers::add_sent_emoji(open, event_id, picture, events))
+				}
+				Command::RemoveEmoji { text, open } => self.act_on_chat("stickers", |chat, events| async move {
+					stickers::remove_emoji(chat.room().clone(), text, open, events).await
+				}),
 				Command::SetPackEverywhere { room, key, is_everywhere, open } => self.act_on_chat("packs", |chat, events| async move {
 					packs::choose_everywhere(chat.room().clone(), (room, key), is_everywhere, open, events).await
 				}),

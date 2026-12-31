@@ -2658,6 +2658,21 @@ void remove_sticker(Session *session, CrimsonSticker *sticker) {
 }
 
 
+void add_sent_emoji(Session *session, const char *event_id, const char *picture) {
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'add-sent-emoji'>, 'event-id': <%s>, 'picture': <%s>}",
+		event_id, picture));
+}
+
+
+void remove_emoji(Session *session, CrimsonPack *pack, guint index) {
+	const CrimsonSticker *emoji = g_ptr_array_index(pack->emoji, index);
+
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'remove-emoji'>, 'text': <%s>, 'open': <%x>}",
+		emoji->code, session->open_count));
+	g_ptr_array_remove_index(pack->emoji, index);
+}
+
+
 void set_picture_previews(Session *session, PicturePreviews previews) {
 	session->picture_previews = previews;
 	engine_send(session->engine, g_variant_new_parsed("{'command': <'set-picture-previews'>, 'previews': <%s>}",

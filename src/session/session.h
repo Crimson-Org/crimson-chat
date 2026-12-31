@@ -593,6 +593,10 @@ void add_sticker_file(Session *session, const char *path);
 /* Makes the sticker of a message one of the user's own */
 void add_sent_sticker(Session *session, const char *event_id);
 void remove_sticker(Session *session, CrimsonSticker *sticker);
+/* Makes the custom emoji of a message, by the request of its picture, one of the user's own */
+void add_sent_emoji(Session *session, const char *event_id, const char *picture);
+/* Takes the emoji at the index out of a pack of the user's own */
+void remove_emoji(Session *session, CrimsonPack *pack, guint index);
 /* Offers the pack in every chat, or only where it belongs */
 void set_pack_everywhere(Session *session, CrimsonPack *pack, gboolean is_everywhere);
 void set_takes_invites(Session *session, gboolean takes_invites);

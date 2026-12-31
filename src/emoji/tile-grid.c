@@ -367,6 +367,44 @@ void open_over_tile(TileGrid *grid, GtkWidget *button, GtkWidget *popover) {
 }
 
 
+typedef struct {
+	char *code;
+	TileActed acted;
+	gpointer data;
+} TileOffer;
+
+
+static void free_offer(gpointer data, GClosure *closure) {
+	TileOffer *offer = data;
+
+	g_free(offer->code);
+	g_free(offer);
+}
+
+
+/* The tile may go with what the button does, so that comes last */
+static void click_offer(GtkButton *button, TileOffer *offer) {
+	g_autofree char *code = g_strdup(offer->code);
+	TileActed acted = offer->acted;
+	gpointer data = offer->data;
+
+	gtk_popover_popdown(GTK_POPOVER(gtk_widget_get_ancestor(GTK_WIDGET(button), GTK_TYPE_POPOVER)));
+	acted(code, data);
+}
+
+
+void offer_over_tile(TileGrid *grid, GtkWidget *tile, const char *label, const char *code, TileActed acted, gpointer data) {
+	GtkWidget *popover = gtk_popover_new(), *button = gtk_button_new_with_label(label);
+	TileOffer *offer = g_new(TileOffer, 1);
+
+	*offer = (TileOffer){g_strdup(code), acted, data};
+	gtk_widget_add_css_class(button, "flat");
+	g_signal_connect_data(button, "clicked", G_CALLBACK(click_offer), offer, free_offer, 0);
+	gtk_popover_set_child(GTK_POPOVER(popover), button);
+	open_over_tile(grid, tile, popover);
+}
+
+
 void leave_keyboard_to(TileGrid *grid, GtkWidget *widget) {
 	grid->keyboard = widget;
 	gtk_widget_grab_focus(widget);
