@@ -37,6 +37,7 @@ use crate::{
 	splice::{Splice, splices_for},
 	texts::gettext,
 	timeline::describe_change,
+	voice::presence::list_people,
 };
 
 pub fn describe_profile_name(profile: &TimelineDetails<matrix_sdk_ui::timeline::Profile>, fallback: &str) -> String {
@@ -263,6 +264,15 @@ pub async fn list_anew(room: &Room) {
 	room.update_room_info(|info| (info, Default::default())).await;
 }
 
+/// Whether it is a chat with one person, which not every app marks it as. Anything else with a name of its own is a room,
+/// also while hardly anyone is in it
+pub async fn is_with_person(room: &Room) -> bool {
+	const BOTH: u64 = 2;
+	let has_name = room.name().is_some_and(|name| !name.is_empty());
+
+	room.active_members_count() == BOTH && (!has_name || room.is_direct().await.unwrap_or(false))
+}
+
 pub async fn describe_room(room: &Room) -> Value {
 	let is_direct = room.is_direct().await.unwrap_or(false);
 	let is_saved = saved::is_saved(room).await;
@@ -330,6 +340,7 @@ pub async fn describe_room(room: &Room) -> Value {
 		"is-invite": room.state() == RoomState::Invited,
 		"is-asked": room.state() == RoomState::Knocked,
 		"is-space": room.is_space(),
+		"talkers": list_people(room).await,
 		"is-open": room.is_public().unwrap_or(false),
 		"takes-links": access::takes_links(room),
 		"address": room.canonical_alias().map(|alias| alias.to_string()).unwrap_or_default(),

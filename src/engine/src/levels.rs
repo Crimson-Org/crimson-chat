@@ -15,7 +15,7 @@ use matrix_sdk::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::texts::gettext;
+use crate::{texts::gettext, voice::presence::membership_type};
 
 /// What a person is in a chat, as the app names the levels
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
@@ -66,6 +66,8 @@ impl Role {
 pub enum Right {
 	Write,
 	ShareLive,
+	/// In the voice chat
+	Talk,
 	MentionEveryone,
 	Pin,
 	Invite,
@@ -84,8 +86,8 @@ impl Right {
 		if is_space {
 			&[Self::Arrange, Self::Invite, Self::Describe, Self::Remove, Self::Ban]
 		} else {
-			&[Self::Write, Self::ShareLive, Self::MentionEveryone, Self::Pin, Self::Invite, Self::Describe, Self::Delete,
-				Self::Remove, Self::Ban]
+			&[Self::Write, Self::ShareLive, Self::Talk, Self::MentionEveryone, Self::Pin, Self::Invite, Self::Describe,
+				Self::Delete, Self::Remove, Self::Ban]
 		}
 	}
 
@@ -93,6 +95,7 @@ impl Right {
 		let level = match self {
 			Self::Write => levels.for_message(MessageLikeEventType::RoomMessage),
 			Self::ShareLive => levels.for_state(StateEventType::BeaconInfo),
+			Self::Talk => levels.for_state(membership_type()),
 			Self::MentionEveryone => levels.notifications.room,
 			Self::Pin => levels.for_state(StateEventType::RoomPinnedEvents),
 			Self::Invite => levels.invite,
@@ -118,6 +121,7 @@ impl Right {
 				levels.events.insert(StateEventType::BeaconInfo.into(), level);
 				levels.events.insert(MessageLikeEventType::Beacon.into(), level);
 			}
+			Self::Talk => drop(levels.events.insert(membership_type().into(), level)),
 			Self::MentionEveryone => levels.notifications.room = level,
 			Self::Pin => drop(levels.events.insert(StateEventType::RoomPinnedEvents.into(), level)),
 			Self::Invite => levels.invite = level,

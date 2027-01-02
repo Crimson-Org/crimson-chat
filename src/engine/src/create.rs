@@ -19,7 +19,7 @@ use matrix_sdk::{
 };
 use serde_json::json;
 
-use crate::{events::EventSink, texts::gettext};
+use crate::{events::EventSink, levels::{self, Right, Role}, texts::gettext};
 
 /// Answers with a "room-created" event that names the new room, or an empty room and the reason
 pub async fn create_room(client: Client, name: String, is_space: bool, space: String, events: EventSink) {
@@ -47,6 +47,10 @@ pub async fn create_room(client: Client, name: String, is_space: bool, space: St
 			return events.send(json!({"event": "room-created", "room": "", "message": message}));
 		}
 	};
+	// Without this only its admins could join a voice chat
+	if !is_space && let Err(error) = levels::change(&room, |levels| Right::Talk.give(levels, Role::Member)).await {
+		events.log(&format!("voice chat in the new room is only for its admins: {error}"));
+	}
 	let room_id: OwnedRoomId = room.room_id().to_owned();
 	let parent = space.as_ref().map(|space| space.to_string()).unwrap_or_default();
 	if let Some(space) = space.and_then(|space| client.get_room(&space)) {

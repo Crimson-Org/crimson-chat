@@ -47,6 +47,11 @@ Supports both expanded and compact modes.
 One search finds your chats, people and public rooms.\
 Your spaces are always one click away, along with the rooms in them that you can still join.
 
+### Voice chats
+
+Talk in any room or direct chat, show your camera or share your screen, also with friends who use another Matrix app.\
+Background noise is taken out of your voice, and a small overlay shows who is talking while you play.
+
 ### Private without the hassle
 
 Your private chats are encrypted from the start, and you never have to think about it!
@@ -61,7 +66,8 @@ Close the window and the app stays in the tray, so you still get your messages.
 
 ## Building
 
-You need a [C compiler](https://gcc.gnu.org/), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/), [Rust](https://rustup.rs) and the development files for [GTK4](https://gtk.org), [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/), [GtkSourceView](https://gitlab.gnome.org/GNOME/gtksourceview), [GStreamer](https://gstreamer.freedesktop.org), [SQLite](https://sqlite.org) and [Enchant](https://rrthomas.github.io/enchant/), and [gettext](https://www.gnu.org/software/gettext/) for the languages.
+You need a [C compiler](https://gcc.gnu.org/), [Clang](https://clang.llvm.org), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/), [Rust](https://rustup.rs) and the development files for [GTK4](https://gtk.org), [GTK4 Layer Shell](https://github.com/wmww/gtk4-layer-shell), [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/), [GtkSourceView](https://gitlab.gnome.org/GNOME/gtksourceview), [GStreamer](https://gstreamer.freedesktop.org), [SQLite](https://sqlite.org) and [Enchant](https://rrthomas.github.io/enchant/), and [gettext](https://www.gnu.org/software/gettext/) for the languages.\
+Cameras and shared screens also need GStreamer's good plugins and the [PipeWire](https://pipewire.org) plugin for it.
 
 Steps:
  1. Clone using `git clone --recursive https://github.com/Crimson-Org/crimson-chat`

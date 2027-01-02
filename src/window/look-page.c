@@ -86,8 +86,8 @@ static void fill_colors(LookPage *page, LookPart part, LookColors *colors, const
 	GtkWidget *blend = create_switch_row(TEXT_COLOR_BLEND, NULL, colors->are_blended);
 	ColorRows *rows = g_new(ColorRows, 1);
 
-	*rows = (ColorRows){colors, create_color_row(start_name, &colors->start), create_color_row(end_name, &colors->end),
-		start_name};
+	*rows = (ColorRows){colors, create_color_row(start_name, &colors->start, apply_wall_choice),
+		create_color_row(end_name, &colors->end, apply_wall_choice), start_name};
 	g_object_set_data_full(G_OBJECT(blend), "rows", rows, g_free);
 	g_signal_connect(blend, "notify::active", G_CALLBACK(follow_blend), rows);
 	add_part_row(page, part, blend);
@@ -261,7 +261,7 @@ AdwNavigationPage *create_look_page(void) {
 	page->content = adw_preferences_page_new();
 	/* The file dialog and the reading of a picture keep the content, and with it this, until they end */
 	g_object_set_data_full(G_OBJECT(page->content), "page", page, free_look_page);
-	page->color = create_color_row(TEXT_COLOR, &own->wall.color);
+	page->color = create_color_row(TEXT_COLOR, &own->wall.color, apply_wall_choice);
 	g_signal_connect_object(sample, "notify::color", G_CALLBACK(show_color), page->color, G_CONNECT_DEFAULT);
 	add_part_row(page, LOOK_WALL_COLOR, page->color);
 	fill_colors(page, LOOK_MESSAGES, &own->messages, TEXT_MESSAGE_COLORS_START, TEXT_MESSAGE_COLORS_END);

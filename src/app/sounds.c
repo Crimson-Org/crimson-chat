@@ -7,6 +7,9 @@
 
 /* Plays each sound in turn. GTK has a player too, which first makes a screen for the picture that no sound has */
 static GstElement *player;
+/* The sound that plays over and over, or NULL, and the timer of the pause before it plays again, or 0 */
+static char *ringing;
+static guint ring_timer;
 
 
 static gpointer load_plugins(gpointer data) {
@@ -34,8 +37,17 @@ static char *find_sound(const char *sound) {
 }
 
 
+static gboolean ring_again(gpointer data) {
+	ring_timer = 0;
+	play_sound(ringing);
+	return G_SOURCE_REMOVE;
+}
+
+
 /* The speakers are free again once the sound ended */
 static gboolean follow_player(GstBus *bus, GstMessage *message, gpointer data) {
+	const guint PAUSE = 1000;
+
 	if (GST_MESSAGE_TYPE(message) == GST_MESSAGE_ERROR) {
 		g_autoptr(GError) error = NULL;
 		gst_message_parse_error(message, &error, NULL);
@@ -43,6 +55,8 @@ static gboolean follow_player(GstBus *bus, GstMessage *message, gpointer data) {
 	}
 	if (GST_MESSAGE_TYPE(message) == GST_MESSAGE_ERROR || GST_MESSAGE_TYPE(message) == GST_MESSAGE_EOS)
 		gst_element_set_state(player, GST_STATE_NULL);
+	if (GST_MESSAGE_TYPE(message) == GST_MESSAGE_EOS && ringing && !ring_timer)
+		ring_timer = g_timeout_add(PAUSE, ring_again, NULL);
 	return G_SOURCE_CONTINUE;
 }
 
@@ -67,4 +81,19 @@ void play_sound(const char *sound) {
 	gst_element_set_state(player, GST_STATE_NULL);
 	g_object_set(player, "uri", address, "volume", get_preferences()->volume / 100.0, NULL);
 	gst_element_set_state(player, GST_STATE_PLAYING);
+}
+
+
+void start_ringing(const char *sound) {
+	stop_ringing();
+	g_set_str(&ringing, sound);
+	play_sound(sound);
+}
+
+
+void stop_ringing(void) {
+	g_clear_handle_id(&ring_timer, g_source_remove);
+	if (ringing && player)
+		gst_element_set_state(player, GST_STATE_NULL);
+	g_clear_pointer(&ringing, g_free);
 }

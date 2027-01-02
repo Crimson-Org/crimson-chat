@@ -3,22 +3,26 @@
 	<gresource prefix="/io/github/CrimsonOrg/CrimsonChat">
 		<file>style.css</file>
 		<file compressed="true">dictionaries.ini</file>
+		<file compressed="true">overlay-sample.svg</file>
 		<file>icons/scalable/apps/io.github.CrimsonOrg.CrimsonChat.svg</file>
 		<file>icons/symbolic/apps/io.github.CrimsonOrg.CrimsonChat-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-archive-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-aside-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-bold-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-calendar-symbolic.svg</file>
+		<file>icons/scalable/actions/crimson-camera-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-code-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-encrypted-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-failed-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-italic-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-link-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-mention-symbolic.svg</file>
+		<file>icons/scalable/actions/crimson-muted-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-place.svg</file>
 		<file>icons/scalable/actions/crimson-plain-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-quote-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-read-symbolic.svg</file>
+		<file>icons/scalable/actions/crimson-screen-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-sent-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-strikethrough-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-table-symbolic.svg</file>
@@ -36,6 +40,7 @@
 		<file>sounds/drop.ogg</file>
 		<file>sounds/glass.ogg</file>
 		<file>sounds/knock.ogg</file>
+		<file>sounds/melody.ogg</file>
 		<file>sounds/pluck.ogg</file>
 	</gresource>
 </gresources>

@@ -15,6 +15,36 @@ void engine_send(Engine *engine, GVariant *command);
 /* Returns once every engine thread has stopped, after which the callback is never called */
 void engine_free(Engine *engine);
 
+/* The sound of voice chats comes and goes in blocks of 10 ms with one channel, each in a call of its own. All of these may
+ * be called on any thread, and wait for nothing but the work on a block */
+#define VOICE_RATE 48000
+#define VOICE_BLOCK 480
+
+/* Cleans what the microphone heard and sends it to the voice chat, if there is one */
+void voice_take_microphone(Engine *engine, gint16 *samples);
+/* What the speakers play next */
+void voice_fill_speakers(Engine *engine, gint16 *samples);
+/* Cleans a part of a recording, and always the next part of the same one */
+void voice_clean_recording(Engine *engine, gint16 *samples);
+/* Cleans one voice message while it is recorded, which comes in parts of any size at VOICE_RATE, by what the user chose for
+ * voice chats. The sound leaves it VOICE_BLOCK samples later */
+typedef struct MessageCleaner MessageCleaner;
+MessageCleaner *message_cleaner_new(gboolean removes_noise, gboolean evens_voice);
+void message_cleaner_clean(MessageCleaner *cleaner, gint16 *samples, gsize count);
+void message_cleaner_free(MessageCleaner *cleaner);
+/* The key that opens or closes the microphone */
+void voice_set_key(Engine *engine, gboolean is_down);
+/* How loud the cleaned microphone is now, from -100 for silence to 0 for the loudest sound there is */
+float voice_get_loudness(Engine *engine);
+
+/* A picture of the user's camera or screen with its planes for light, blue and red in BT.601, where the last two are half as large.
+ * It goes to the others while the user shows it. May be called on any thread */
+void voice_send_picture(Engine *engine, gboolean is_screen, const guint8 *const *planes, const int *strides, guint width,
+	guint height);
+/* The newest picture of a camera after a "picture" event with its name, in red, green, blue and a byte without meaning, and
+ * how many quarter turns to the right it still needs. NULL when it is no longer there */
+GBytes *voice_take_picture(Engine *engine, const char *name, guint *width, guint *height, guint *turns);
+
 /* Whether this build can search for GIFs */
 gboolean gifs_are_offered(void);
 

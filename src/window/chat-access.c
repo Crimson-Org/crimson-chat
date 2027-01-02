@@ -274,6 +274,7 @@ static void add_rights(AccessEditor *editor) {
 	} RIGHTS[] = {
 		{"write", TEXT_RIGHT_WRITE},
 		{"share-live", TEXT_RIGHT_SHARE_LIVE},
+		{"talk", TEXT_RIGHT_TALK},
 		{"mention-everyone", TEXT_RIGHT_MENTION_EVERYONE},
 		{"pin", TEXT_RIGHT_PIN},
 		{"arrange", TEXT_RIGHT_ARRANGE},

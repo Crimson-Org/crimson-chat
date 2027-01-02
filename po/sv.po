@@ -17,6 +17,12 @@ msgstr "Visa Crimson Chat"
 msgid "Quit"
 msgstr "Avsluta"
 
+msgid "Quit Crimson Chat?"
+msgstr "Avsluta Crimson Chat?"
+
+msgid "You will leave the voice chat."
+msgstr "Du lämnar röstchatten."
+
 msgid "Sign In"
 msgstr "Logga in"
 
@@ -827,6 +833,406 @@ msgstr "Meddelanden till mig"
 msgid "All Messages"
 msgstr "Alla meddelanden"
 
+#. Translators: in the lists of microphones and speakers, the one that the computer uses
+msgid "System Default"
+msgstr "Systemets val"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Speakers"
+msgstr "Högtalare"
+
+msgid "No speakers were found."
+msgstr "Inga högtalare hittades."
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "No camera was found."
+msgstr "Ingen kamera hittades."
+
+msgid ""
+"Could not start your camera.\n"
+"Close other apps that use it."
+msgstr ""
+"Det gick inte att starta kameran.\n"
+"Stäng andra appar som använder den."
+
+msgid "See Yourself"
+msgstr "Se dig själv"
+
+msgid "Your Camera"
+msgstr "Din kamera"
+
+#. Translators: a button that lets the others in the voice chat see the user
+msgid "Turn On Camera"
+msgstr "Slå på kameran"
+
+msgid "Hear Yourself"
+msgstr "Hör dig själv"
+
+msgid "Record a few words, then listen to them."
+msgstr "Spela in några ord och lyssna sedan på dem."
+
+#. Translators: a button that starts to record the microphone
+msgid "Record"
+msgstr "Spela in"
+
+#. Translators: beside a slider with a bar in it that shows how loud the user is now
+msgid "Your Voice"
+msgstr "Din röst"
+
+msgid "Microphone Is On"
+msgstr "Mikrofonen är på"
+
+#. Translators: the choices of "Microphone Is On"
+msgid "When I Talk"
+msgstr "När jag pratar"
+
+msgid "While I Hold a Key"
+msgstr "Medan jag håller ned en tangent"
+
+msgid "Unless I Hold a Key"
+msgstr "Utom när jag håller ned en tangent"
+
+msgid "After I Press a Key"
+msgstr "När jag har tryckt på en tangent"
+
+#. Translators: a key of the keyboard
+msgid "Key"
+msgstr "Tangent"
+
+msgid "Choose Key"
+msgstr "Välj tangent"
+
+msgid "Also works in games and other apps."
+msgstr "Fungerar också i spel och andra appar."
+
+msgid ""
+"Press it again to turn the microphone off.\n"
+"Also works in games and other apps."
+msgstr ""
+"Tryck på den igen för att stänga av mikrofonen.\n"
+"Fungerar också i spel och andra appar."
+
+#. Translators: what the desktop calls the key in its own settings
+msgid "Microphone in voice chat"
+msgstr "Mikrofonen i röstchatten"
+
+msgid "You have no key yet."
+msgstr "Du har ingen tangent än."
+
+msgid "Your desktop does not support keys for voice chat."
+msgstr "Ditt skrivbord har inte stöd för tangenter till röstchatten."
+
+msgid "Install Crimson Chat to use a key."
+msgstr "Installera Crimson Chat för att använda en tangent."
+
+msgid "Choose the key in the shortcut settings of your system."
+msgstr "Välj tangenten i systemets inställningar för kortkommandon."
+
+#. Translators: %s is a key, such as F9
+#, c-format
+msgid "Hold %s to talk"
+msgstr "Håll ned %s för att prata"
+
+#, c-format
+msgid "Hold %s to mute"
+msgstr "Håll ned %s för att stänga av mikrofonen"
+
+#, c-format
+msgid "Press %s to talk"
+msgstr "Tryck på %s för att prata"
+
+#, c-format
+msgid "Press %s to mute"
+msgstr "Tryck på %s för att stänga av mikrofonen"
+
+#. Translators: what shows who talks over games and other windows
+msgid "Overlay"
+msgstr "Överlägg"
+
+msgid "Shows who is talking, on top of games and other windows."
+msgstr "Visar vem som pratar, ovanpå spel och andra fönster."
+
+msgid "Your desktop does not support this."
+msgstr "Ditt skrivbord har inte stöd för detta."
+
+msgid "Customize Overlay"
+msgstr "Anpassa överlägget"
+
+msgid "Reset Overlay"
+msgstr "Återställ överlägget"
+
+#. Translators: where on the screen the overlay is
+msgid "Position"
+msgstr "Plats"
+
+msgid "Top Left"
+msgstr "Uppe till vänster"
+
+msgid "Left"
+msgstr "Till vänster"
+
+msgid "Middle"
+msgstr "I mitten"
+
+msgid "Right"
+msgstr "Till höger"
+
+msgid "Bottom Right"
+msgstr "Nere till höger"
+
+msgid "Distance From the Edge"
+msgstr "Avstånd från kanten"
+
+#. Translators: the monitor that the overlay is on, and the choice that leaves it to the system
+#. Translators: a button that lets the others in the voice chat see the user's screen
+msgid "Screen"
+msgstr "Skärm"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+#. Translators: which people the overlay shows
+msgid "Show Myself"
+msgstr "Visa mig själv"
+
+msgid "Most People at Once"
+msgstr "Flest personer samtidigt"
+
+msgid "Seconds Shown After Talking"
+msgstr "Sekunder kvar efter prat"
+
+#. Translators: how the overlay shows people who do not talk now
+msgid "Quiet People"
+msgstr "Tysta personer"
+
+msgid "Gray and Dimmed"
+msgstr "Grå och nedtonade"
+
+msgid "Gray"
+msgstr "Grå"
+
+msgid "Dimmed"
+msgstr "Nedtonade"
+
+msgid "Normal"
+msgstr "Som vanligt"
+
+msgid "Hidden"
+msgstr "Dolda"
+
+#. Translators: when the overlay shows the names of people
+msgid "Names"
+msgstr "Namn"
+
+msgid "Always"
+msgstr "Alltid"
+
+msgid "While Talking"
+msgstr "Medan de pratar"
+
+#. Translators: where the name of a person is, next to their picture
+msgid "Name Position"
+msgstr "Namnets plats"
+
+msgid "Beside the Picture"
+msgstr "Bredvid bilden"
+
+msgid "Below the Picture"
+msgstr "Under bilden"
+
+#. Translators: the direction that the list of people runs in
+msgid "Direction"
+msgstr "Riktning"
+
+msgid "Vertical"
+msgstr "Lodrätt"
+
+msgid "Horizontal"
+msgstr "Vågrätt"
+
+#. Translators: the order of the people in the overlay
+msgid "Order"
+msgstr "Ordning"
+
+msgid "As They Joined"
+msgstr "Som de gick med"
+
+msgid "Last to Talk First"
+msgstr "Senast pratade först"
+
+msgid "Name Background"
+msgstr "Namnens bakgrund"
+
+msgid "Name Background Opacity"
+msgstr "Namnbakgrundens opacitet"
+
+msgid "Overlay Opacity"
+msgstr "Överläggets opacitet"
+
+msgid "Own Colors"
+msgstr "Egna färger"
+
+#. Translators: the color of the ring around the picture of a person who talks
+msgid "Ring"
+msgstr "Ring"
+
+msgid ""
+"Move the slider until the bar is green when you talk, and gray when you are "
+"quiet."
+msgstr ""
+"Dra i reglaget tills stapeln är grön när du pratar, och grå när du är tyst."
+
+msgid "For voice chats and voice messages."
+msgstr "För röstchattar och röstmeddelanden."
+
+msgid "Remove Noise"
+msgstr "Ta bort brus"
+
+msgid "Takes out sounds such as fans and keyboards."
+msgstr "Tar bort ljud som fläktar och tangentbord."
+
+msgid "Keep My Voice Even"
+msgstr "Håll min röst jämn"
+
+msgid "Makes you louder when you speak quietly."
+msgstr "Gör dig högre när du pratar tyst."
+
+msgid "Voice"
+msgstr "Röst"
+
+msgid "Voice Chat"
+msgstr "Röstchatt"
+
+msgid "Start Voice Chat"
+msgstr "Starta röstchatt"
+
+msgid "Join Voice Chat"
+msgstr "Gå med i röstchatten"
+
+msgid "Leave Voice Chat?"
+msgstr "Lämna röstchatten?"
+
+#, c-format
+msgid "You are in a voice chat with %s."
+msgstr "Du är i en röstchatt med %s."
+
+msgid "More Settings"
+msgstr "Fler inställningar"
+
+msgid "Show Voice Chat"
+msgstr "Visa röstchatten"
+
+#, c-format
+msgid "%s is in voice chat"
+msgstr "%s är i röstchatten"
+
+#, c-format
+msgid "%s and %s are in voice chat"
+msgstr "%s och %s är i röstchatten"
+
+#, c-format
+msgid "%s and %u other are in voice chat"
+msgid_plural "%s and %u others are in voice chat"
+msgstr[0] "%s och %u till är i röstchatten"
+msgstr[1] "%s och %u till är i röstchatten"
+
+#: src/engine/src/voice/call.rs
+msgid "Your server has no voice chat."
+msgstr "Din server har ingen röstchatt."
+
+msgid "Only admins and moderators can join this voice chat."
+msgstr "Bara administratörer och moderatorer kan gå med i den här röstchatten."
+
+msgid "Confirm this device to join the voice chat."
+msgstr "Bekräfta den här enheten för att gå med i röstchatten."
+
+msgid "Let Everyone Join"
+msgstr "Låt alla gå med"
+
+msgid "Join Voice Chats"
+msgstr "Gå med i röstchattar"
+
+msgid "Your Sound"
+msgstr "Ditt ljud"
+
+msgid "How You Talk"
+msgstr "Så pratar du"
+
+msgid "Joining..."
+msgstr "Går med..."
+
+msgid "Calling..."
+msgstr "Ringer..."
+
+msgid "Calling you"
+msgstr "Ringer dig"
+
+msgid "Answer"
+msgstr "Svara"
+
+msgid "Open Chat"
+msgstr "Öppna chatten"
+
+msgid "Missed call"
+msgstr "Missat samtal"
+
+#, c-format
+msgid "%u person in voice chat"
+msgid_plural "%u people in voice chat"
+msgstr[0] "%u person i röstchatten"
+msgstr[1] "%u personer i röstchatten"
+
+msgid "Connecting..."
+msgstr "Ansluter..."
+
+msgid "Reconnecting..."
+msgstr "Ansluter igen..."
+
+msgid "You cannot hear this person."
+msgstr "Du kan inte höra den här personen."
+
+msgid "Nobody else is here yet."
+msgstr "Ingen annan är här än."
+
+msgid "Mute"
+msgstr "Tysta mig"
+
+msgid "Unmute"
+msgstr "Slå på mikrofonen"
+
+msgid "Muted"
+msgstr "Mikrofonen är av"
+
+msgid "Share Your Screen"
+msgstr "Dela din skärm"
+
+msgid "You are sharing your screen."
+msgstr "Du delar din skärm."
+
+#. Translators: these three are in the place where the number of people in the voice chat stands otherwise
+msgid "Sharing your screen"
+msgstr "Du delar din skärm"
+
+msgid "Showing your camera"
+msgstr "Du visar din kamera"
+
+msgid "Showing your camera and screen"
+msgstr "Du visar din kamera och skärm"
+
+msgid "Stop Sharing"
+msgstr "Sluta dela"
+
+#: src/engine/src/voice/call.rs
+msgid "Could not share your screen."
+msgstr "Skärmen gick inte att dela."
+
+msgid "You no longer share your screen."
+msgstr "Du delar inte längre din skärm."
+
 msgid "This Computer"
 msgstr "Den här datorn"
 
@@ -863,6 +1269,9 @@ msgstr "Ljud för meddelanden"
 msgid "Mention Sound"
 msgstr "Ljud för omnämnanden"
 
+msgid "Call Sound"
+msgstr "Ljud för samtal"
+
 msgid "Sound in the Open Chat"
 msgstr "Ljud i den öppna chatten"
 
@@ -893,6 +1302,9 @@ msgstr "Knackning"
 
 msgid "Glass"
 msgstr "Glas"
+
+msgid "Melody"
+msgstr "Melodi"
 
 msgid "Choose a File..."
 msgstr "Välj en fil..."
@@ -989,9 +1401,6 @@ msgstr "Bilder och videor från andra"
 
 msgid "Show Them"
 msgstr "Visa bilder och videor"
-
-msgid "Always"
-msgstr "Alltid"
 
 msgid "Not in Public Rooms"
 msgstr "Inte i offentliga rum"
@@ -1191,9 +1600,6 @@ msgstr "Huvudmeny"
 
 msgid "Back"
 msgstr "Tillbaka"
-
-msgid "Connecting..."
-msgstr "Ansluter..."
 
 msgid "Offline, retrying"
 msgstr "Offline, försöker igen"
@@ -2630,6 +3036,10 @@ msgstr ""
 msgid "The sign in could not be saved."
 msgstr "Inloggningen kunde inte sparas."
 
+#: src/engine/src/lib.rs src/engine/src/voice/call.rs
+msgid "Could not join the voice chat."
+msgstr "Det gick inte att gå med i röstchatten."
+
 #: src/engine/src/lib.rs
 msgid ""
 "The sign in could not be saved.\n"
@@ -3470,6 +3880,7 @@ msgstr "{name} ändrade vilket utrymme chatten är i"
 msgid "{name} changed a setting of the chat"
 msgstr "{name} ändrade en inställning i chatten"
 
+#. A call of an older kind, which this app cannot answer
 #: src/engine/src/timeline.rs
 #, rust-format
 msgid "{name} called"
@@ -3479,6 +3890,26 @@ msgstr "{name} ringde"
 #, rust-format
 msgid "You called"
 msgstr "Du ringde"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} started a voice chat"
+msgstr "{name} startade en röstchatt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You started a voice chat"
+msgstr "Du startade en röstchatt"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "{name} started a voice chat that was declined"
+msgstr "{name} startade en röstchatt som avböjdes"
+
+#: src/engine/src/timeline.rs
+#, rust-format
+msgid "You started a voice chat that was declined"
+msgstr "Du startade en röstchatt som avböjdes"
 
 #: src/engine/src/timeline.rs
 #, rust-format
@@ -3565,6 +3996,32 @@ msgid "{count} person could not be invited to the new room of {name}."
 msgid_plural "{count} people could not be invited to the new room of {name}."
 msgstr[0] "{count} person kunde inte bjudas in till det nya rummet {name}."
 msgstr[1] "{count} personer kunde inte bjudas in till det nya rummet {name}."
+
+#: src/engine/src/voice/call.rs
+#, rust-format
+msgid "{name} declined."
+msgstr "{name} tackade nej."
+
+#: src/engine/src/voice/call.rs
+#, rust-format
+msgid "{name} did not answer."
+msgstr "{name} svarade inte."
+
+#: src/engine/src/voice/call.rs
+msgid "You may not join voice chats in this room."
+msgstr "Du får inte gå med i röstchattar i det här rummet."
+
+#: src/engine/src/voice/call.rs
+msgid ""
+"The voice server is full.\n"
+"Try again later."
+msgstr ""
+"Röstservern är full.\n"
+"Försök igen senare."
+
+#: src/engine/src/voice/call.rs
+msgid "Could not show your camera."
+msgstr "Det gick inte att visa kameran."
 
 #: assets/io.github.CrimsonOrg.CrimsonChat.desktop.in
 #: assets/io.github.CrimsonOrg.CrimsonChat.metainfo.xml

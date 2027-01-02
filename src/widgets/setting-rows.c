@@ -1,11 +1,13 @@
 #include "app/preferences.h"
 #include "lang/en.h"
 #include "widgets/setting-rows.h"
+#include "widgets/whole-names.h"
 
+/* What a row changes in the preferences */
 typedef struct {
 	int *choice;
 	void (*apply)(void);
-} PercentRow;
+} Kept;
 
 
 GtkWidget *create_suffix_button(const char *label, GCallback clicked, gpointer data) {
@@ -60,11 +62,77 @@ GtkWidget *create_combo_row(const char *title, const char *const *choices, guint
 }
 
 
-static void follow_percent(GtkRange *scale, PercentRow *percent) {
-	*percent->choice = (int)gtk_range_get_value(scale);
-	if (percent->apply)
-		percent->apply();
+GtkWidget *create_long_combo_row(const char *title, const char *const *choices, guint selected) {
+	GtkWidget *row = create_combo_row(title, choices, selected);
+	g_autoptr(GtkExpression) name = gtk_property_expression_new(GTK_TYPE_STRING_OBJECT, NULL, "string");
+
+	adw_combo_row_set_use_subtitle(ADW_COMBO_ROW(row), TRUE);
+	adw_combo_row_set_expression(ADW_COMBO_ROW(row), name);
+	show_whole_names(ADW_COMBO_ROW(row));
+	return row;
+}
+
+
+static void keep(const Kept *kept, int value) {
+	*kept->choice = value;
+	if (kept->apply)
+		kept->apply();
 	save_preferences();
+}
+
+
+static Kept *keep_with(GtkWidget *widget, int *choice, void (*apply)(void)) {
+	Kept *kept = g_new(Kept, 1);
+
+	*kept = (Kept){choice, apply};
+	g_object_set_data_full(G_OBJECT(widget), "kept", kept, g_free);
+	return kept;
+}
+
+
+static void follow_switch(AdwSwitchRow *row, GParamSpec *spec, const Kept *kept) {
+	keep(kept, adw_switch_row_get_active(row));
+}
+
+
+GtkWidget *create_kept_switch_row(const char *title, const char *subtitle, gboolean *choice, void (*apply)(void)) {
+	GtkWidget *row = create_switch_row(title, subtitle, *choice);
+
+	g_signal_connect(row, "notify::active", G_CALLBACK(follow_switch), keep_with(row, choice, apply));
+	return row;
+}
+
+
+static void follow_combo(AdwComboRow *row, GParamSpec *spec, const Kept *kept) {
+	keep(kept, (int)adw_combo_row_get_selected(row));
+}
+
+
+GtkWidget *create_kept_combo_row(const char *title, const char *const *choices, int *choice, void (*apply)(void)) {
+	GtkWidget *row = create_combo_row(title, choices, (guint)*choice);
+
+	g_signal_connect(row, "notify::selected", G_CALLBACK(follow_combo), keep_with(row, choice, apply));
+	return row;
+}
+
+
+static void follow_number(AdwSpinRow *row, GParamSpec *spec, const Kept *kept) {
+	keep(kept, (int)adw_spin_row_get_value(row));
+}
+
+
+GtkWidget *create_kept_number_row(const char *title, int least, int most, int *choice, void (*apply)(void)) {
+	GtkWidget *row = adw_spin_row_new_with_range(least, most, 1);
+
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
+	adw_spin_row_set_value(ADW_SPIN_ROW(row), *choice);
+	g_signal_connect(row, "notify::value", G_CALLBACK(follow_number), keep_with(row, choice, apply));
+	return row;
+}
+
+
+static void follow_slider(GtkRange *scale, const Kept *kept) {
+	keep(kept, (int)gtk_range_get_value(scale));
 }
 
 
@@ -86,24 +154,41 @@ static void leave_wheel_to_page(GtkWidget *scale) {
 }
 
 
-GtkWidget *create_percent_row(const char *title, int least, int most, int *choice, void (*apply)(void)) {
-	const int SCALE_WIDTH = 240, STEP = 5;
-	GtkWidget *row = adw_action_row_new();
+GtkWidget *create_slider(const char *title, int least, int most, int value) {
+	const int STEP = 5;
 	GtkWidget *scale = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, least, most, STEP);
-	PercentRow *percent = g_new(PercentRow, 1);
 
-	*percent = (PercentRow){choice, apply};
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
-	gtk_range_set_value(GTK_RANGE(scale), *choice);
+	gtk_range_set_value(GTK_RANGE(scale), value);
 	leave_wheel_to_page(scale);
+	gtk_widget_set_valign(scale, GTK_ALIGN_CENTER);
+	gtk_accessible_update_property(GTK_ACCESSIBLE(scale), GTK_ACCESSIBLE_PROPERTY_LABEL, title, -1);
+	return scale;
+}
+
+
+void show_percent(GtkWidget *scale) {
 	gtk_scale_set_draw_value(GTK_SCALE(scale), TRUE);
 	gtk_scale_set_value_pos(GTK_SCALE(scale), GTK_POS_LEFT);
 	gtk_scale_set_format_value_func(GTK_SCALE(scale), describe_percent, NULL, NULL);
-	gtk_widget_set_size_request(scale, SCALE_WIDTH, -1);
-	gtk_widget_set_valign(scale, GTK_ALIGN_CENTER);
-	gtk_accessible_update_property(GTK_ACCESSIBLE(scale), GTK_ACCESSIBLE_PROPERTY_LABEL, title, -1);
-	g_object_set_data_full(G_OBJECT(scale), "percent", percent, g_free);
-	g_signal_connect(scale, "value-changed", G_CALLBACK(follow_percent), percent);
+}
+
+
+GtkWidget *create_slider_row(const char *title, int least, int most, int *choice, void (*apply)(void), GtkWidget **made) {
+	GtkWidget *row = adw_action_row_new();
+	GtkWidget *scale = *made = create_slider(title, least, most, *choice);
+
+	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
+	gtk_widget_set_size_request(scale, SLIDER_WIDTH, -1);
+	g_signal_connect(scale, "value-changed", G_CALLBACK(follow_slider), keep_with(scale, choice, apply));
 	adw_action_row_add_suffix(ADW_ACTION_ROW(row), scale);
+	return row;
+}
+
+
+GtkWidget *create_percent_row(const char *title, int least, int most, int *choice, void (*apply)(void)) {
+	GtkWidget *scale;
+	GtkWidget *row = create_slider_row(title, least, most, choice, apply, &scale);
+
+	show_percent(scale);
 	return row;
 }

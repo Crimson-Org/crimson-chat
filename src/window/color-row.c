@@ -1,9 +1,9 @@
 #include "app/preferences.h"
-#include "wall/chat-wall.h"
 #include "window/color-row.h"
 
 typedef struct {
 	char **color;
+	void (*apply)(void);
 	GtkColorDialog *dialog;
 	GtkWidget *button;
 	gulong handler;
@@ -13,7 +13,7 @@ typedef struct {
 static void follow_color(GtkColorDialogButton *button, GParamSpec *spec, ColorRow *picked) {
 	g_free(*picked->color);
 	*picked->color = gdk_rgba_to_string(gtk_color_dialog_button_get_rgba(button));
-	apply_wall_choice();
+	picked->apply();
 	save_preferences();
 }
 
@@ -36,14 +36,14 @@ void name_color_row(GtkWidget *row, const char *title) {
 }
 
 
-GtkWidget *create_color_row(const char *title, char **color) {
+GtkWidget *create_color_row(const char *title, char **color, void (*apply)(void)) {
 	GtkWidget *row = adw_action_row_new();
 	GtkColorDialog *dialog = gtk_color_dialog_new();
 	ColorRow *picked = g_new(ColorRow, 1);
 	GdkRGBA first;
 
 	gtk_color_dialog_set_with_alpha(dialog, FALSE);
-	*picked = (ColorRow){.color = color, .dialog = dialog, .button = gtk_color_dialog_button_new(dialog)};
+	*picked = (ColorRow){.color = color, .apply = apply, .dialog = dialog, .button = gtk_color_dialog_button_new(dialog)};
 	picked->handler = g_signal_connect(picked->button, "notify::rgba", G_CALLBACK(follow_color), picked);
 	gtk_widget_set_valign(picked->button, GTK_ALIGN_CENTER);
 	adw_action_row_add_suffix(ADW_ACTION_ROW(row), picked->button);

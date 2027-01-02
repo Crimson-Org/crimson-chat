@@ -95,3 +95,20 @@ GtkWidget *create_side_scroller(GtkWidget *child, GtkAdjustment *place) {
 	gtk_widget_set_layout_manager(widget, g_object_new(side_layout_get_type(), NULL));
 	return widget;
 }
+
+
+static gboolean scroll_along(GtkEventControllerScroll *wheel, double across, double down, GtkAdjustment *place) {
+	const double STEP = 48;
+
+	gtk_adjustment_set_value(place, gtk_adjustment_get_value(place) + (across + down) * STEP);
+	return GDK_EVENT_STOP;
+}
+
+
+void turn_wheel_sideways(GtkWidget *widget, GtkAdjustment *place) {
+	GtkEventController *wheel = gtk_event_controller_scroll_new(GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES);
+
+	gtk_event_controller_set_propagation_phase(wheel, GTK_PHASE_CAPTURE);
+	g_signal_connect_object(wheel, "scroll", G_CALLBACK(scroll_along), place, G_CONNECT_DEFAULT);
+	gtk_widget_add_controller(widget, wheel);
+}

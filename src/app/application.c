@@ -15,6 +15,8 @@
 #include "media/avatars.h"
 #include "session/session.h"
 #include "spelling/languages.h"
+#include "voice/ring.h"
+#include "voice/media-devices.h"
 #include "wall/chat-wall.h"
 #include "widgets/hand-cursor.h"
 #include "window/window.h"
@@ -267,6 +269,19 @@ static void follow_rights(Session *changed, gpointer data) {
 }
 
 
+static void follow_call(Session *changed, gpointer data) {
+	Window *window = get_main_window();
+
+	if (window)
+		show_call_of_user(window);
+}
+
+
+static void follow_missed_call(Session *changed, CrimsonRoom *caller, gpointer data) {
+	tell_missed_call(caller);
+}
+
+
 static void follow_created_room(Session *changed, const char *room_id, const char *space_id, gboolean is_space,
 	const char *reason, gpointer data) {
 	Window *window = get_main_window();
@@ -360,6 +375,19 @@ static void mark_read_in_background(GSimpleAction *action, GVariant *parameter, 
 }
 
 
+static void answer_call(GSimpleAction *action, GVariant *parameter, gpointer application) {
+	Window *window = get_main_window();
+
+	if (window)
+		answer_ring(window);
+}
+
+
+static void decline_call(GSimpleAction *action, GVariant *parameter, gpointer application) {
+	decline_ring(session);
+}
+
+
 /* The field of a notification. KDE also sends one that was left empty */
 static void reply_in_background(GSimpleAction *action, GVariant *parameter, gpointer application) {
 	Window *window = get_main_window();
@@ -435,6 +463,8 @@ static void start_up(GApplication *application) {
 		.file_left = follow_sent_file,
 		.words_returned = follow_returned_words,
 		.rights_changed = follow_rights,
+		.call_changed = follow_call,
+		.call_missed = follow_missed_call,
 		.access_changed = follow_access,
 		.room_created = follow_created_room,
 		.chat_found = follow_found_chat,
@@ -445,6 +475,8 @@ static void start_up(GApplication *application) {
 		{"show", show_window, NULL, NULL, NULL, {0}},
 		{"open-chat", open_chat, "s", NULL, NULL, {0}},
 		{"mark-chat-read", mark_read_in_background, "s", NULL, NULL, {0}},
+		{"answer-call", answer_call, "s", NULL, NULL, {0}},
+		{"decline-call", decline_call, "s", NULL, NULL, {0}},
 		{"reply-in-chat", reply_in_background, "(vs)", NULL, NULL, {0}},
 		{"step-font-size", step_font_size, "i", NULL, NULL, {0}},
 		{"reset-font-size", reset_font_size, NULL, NULL, NULL, {0}},
@@ -464,6 +496,7 @@ static void start_up(GApplication *application) {
 	start_avatars(session);
 	start_spelling(session);
 	prepare_sounds();
+	prepare_media_devices();
 	prepare_desktop_notices();
 	watch_desktop_quiet();
 	/* A menu that closes gives the focus back to the message, whose text would all be marked */

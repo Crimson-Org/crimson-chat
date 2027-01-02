@@ -27,6 +27,10 @@
 #include "rooms/room-card.h"
 #include "rooms/space-rail.h"
 #include "spelling/languages.h"
+#include "voice/call-bar.h"
+#include "voice/ring.h"
+#include "voice/voice-strip.h"
+#include "voice/voice-window.h"
 #include "wall/chat-wall.h"
 #include "widgets/css-class.h"
 #include "widgets/dialog-toasts.h"
@@ -110,6 +114,11 @@ struct Window {
 	ChatInfo *chat_info;
 	/* The chat's name and picture over the chat, which open its info */
 	GtkWidget *content_title_button, *message_search;
+	VoiceWindow *voice;
+	Ring *ring;
+	/* The way to the voice chat of the open chat, who is in it, and the bars of the one that the user is in, one over the
+	 * chat and one over the list, which a narrow window shows alone */
+	GtkWidget *voice_button, *voice_strip, *chat_call, *list_call;
 	Settings *settings;
 	GtkWidget *content_title, *content_pages, *back_button, *conversation;
 	/* One over the chat, and one over the list, which a narrow window shows alone */
@@ -488,6 +497,64 @@ static void watch_other(Window *window, CrimsonRoom *room) {
 }
 
 
+static void show_call_bars(Window *window) {
+	gboolean is_narrow = crimson_panes_get_collapsed(CRIMSON_PANES(window->panes));
+
+	show_call_bar(window->list_call, TRUE);
+	show_call_bar(window->chat_call, is_narrow);
+}
+
+
+/* Saved Messages has nobody to talk with, and neither has a direct chat that the other one left, a thread or a chat that
+ * the user is not in */
+static void show_voice_entry(Window *window) {
+	const Session *session = window->session;
+	CrimsonRoom *room = window->shown_room;
+	gboolean is_talkable = room && !window->shows_invite && !session->previewed_room && !session->open_thread_id
+		&& !room->is_saved && !room->is_space && !room->is_person && !room->is_public && !session->new_chat
+		&& !(room->is_direct && is_only_user(room));
+	gboolean is_inside = is_in_call(window->session, room);
+	const char *hurdle = find_talk_hurdle(session);
+
+	show_voice_strip(window->voice_strip, is_talkable ? room : NULL);
+	gtk_widget_set_visible(window->voice_button, is_talkable && (session->call.is_offered || is_inside));
+	gtk_widget_set_sensitive(window->voice_button, !hurdle || is_inside);
+	set_css_class(window->voice_button, "success", is_inside);
+	gtk_widget_set_tooltip_text(window->voice_button, is_inside ? TEXT_SHOW_VOICE_CHAT
+		: hurdle ? hurdle : room && room->talkers ? TEXT_JOIN_VOICE_CHAT : TEXT_START_VOICE_CHAT);
+}
+
+
+void show_call_of_user(Window *window) {
+	Call *call = &window->session->call;
+
+	if (call->problem && !is_voice_window_shown(window->voice)) {
+		show_toast(window, call->problem);
+		g_clear_pointer(&call->problem, g_free);
+	}
+	show_call(window->voice);
+	show_ring(window->ring);
+	show_call_bars(window);
+	show_voice_entry(window);
+}
+
+
+void answer_ring(Window *window) {
+	g_autoptr(CrimsonRoom) caller = take_ring(window->session);
+
+	if (caller)
+		open_voice_chat(window->voice, caller);
+}
+
+
+static void voice_chat_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+	Window *window = data;
+
+	if (window->shown_room)
+		open_voice_chat(window->voice, window->shown_room);
+}
+
+
 /* The header of a chat names it and says what kind it is, so the user knows where they are */
 static void show_chat_header(Window *window, CrimsonRoom *room) {
 	Session *session = window->session;
@@ -526,6 +593,7 @@ static void show_chat_header(Window *window, CrimsonRoom *room) {
 	gtk_widget_set_can_target(window->content_title_button, room && !window->shows_invite);
 	gtk_widget_set_focusable(window->content_title_button, room && !window->shows_invite);
 	gtk_widget_set_visible(window->message_search, room && !window->shows_invite);
+	show_voice_entry(window);
 }
 
 
@@ -1059,8 +1127,7 @@ void show_notice(Window *window, const Notice *notice) {
 		.open_action = "app.open-chat",
 	};
 	if (!notice->is_invite) {
-		shown.button = TEXT_MARK_READ;
-		shown.button_action = "app.mark-chat-read";
+		shown.buttons[0] = (NoticeButton){TEXT_MARK_READ, "app.mark-chat-read"};
 	}
 	if (notice->can_reply) {
 		shown.reply = TEXT_REPLY;
@@ -1596,6 +1663,7 @@ void show_readers_in_chat(Window *window, gboolean is_first) {
 
 void show_rights_in_chat(Window *window) {
 	show_rights(window->conversation);
+	show_voice_entry(window);
 }
 
 
@@ -2430,11 +2498,12 @@ static AdwBanner *create_suspended_banner(Window *window) {
 }
 
 
-static GtkWidget *put_below(AdwBanner *banner, GtkWidget *content) {
+static GtkWidget *put_below(GtkWidget *const *bars, guint count, GtkWidget *content) {
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 
 	gtk_widget_set_vexpand(content, TRUE);
-	gtk_box_append(GTK_BOX(box), GTK_WIDGET(banner));
+	for (guint index = 0; index < count; index++)
+		gtk_box_append(GTK_BOX(box), bars[index]);
 	gtk_box_append(GTK_BOX(box), content);
 	return box;
 }
@@ -2529,7 +2598,9 @@ static GtkWidget *create_sidebar(Window *window) {
 	gtk_box_append(GTK_BOX(beside), window->space_rail);
 	gtk_box_append(GTK_BOX(beside), column);
 	window->list_suspended = create_suspended_banner(window);
-	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(view), put_below(window->list_suspended, beside));
+	window->list_call = create_call_bar(window->session, window->voice);
+	GtkWidget *const bars[] = {GTK_WIDGET(window->list_suspended), window->list_call};
+	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(view), put_below(bars, G_N_ELEMENTS(bars), beside));
 	g_signal_connect(window->session->rooms, "items-changed", G_CALLBACK(follow_rooms), window);
 	g_signal_connect(window->session->open_rooms, "items-changed", G_CALLBACK(follow_open_room), window);
 	return view;
@@ -2600,6 +2671,8 @@ static GtkWidget *create_content(Window *window) {
 	window->message_search = gtk_button_new_from_icon_name("edit-find-symbolic");
 	gtk_actionable_set_action_name(GTK_ACTIONABLE(window->message_search), "win.search-messages");
 	gtk_widget_set_tooltip_text(window->message_search, TEXT_SEARCH_MESSAGES);
+	window->voice_button = gtk_button_new_from_icon_name("audio-headset-symbolic");
+	gtk_actionable_set_action_name(GTK_ACTIONABLE(window->voice_button), "win.voice-chat");
 	gtk_widget_add_css_class(window->content_title_button, "flat");
 	gtk_widget_add_css_class(window->content_title_button, "chat-title");
 	gtk_widget_set_focusable(window->content_title_button, FALSE);
@@ -2623,9 +2696,13 @@ static GtkWidget *create_content(Window *window) {
 		create_chat_wall(window->content_pages), window->starts_with_members);
 	pack_title_button(header, GTK_PACK_END, create_members_button(window->members));
 	pack_title_button(header, GTK_PACK_END, window->message_search);
+	pack_title_button(header, GTK_PACK_END, window->voice_button);
 	window->chat_suspended = create_suspended_banner(window);
+	window->chat_call = create_call_bar(window->session, window->voice);
+	window->voice_strip = create_voice_strip(window->session);
+	GtkWidget *const bars[] = {GTK_WIDGET(window->chat_suspended), window->chat_call, window->voice_strip};
 	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(view),
-		put_below(window->chat_suspended, get_members_split(window->members)));
+		put_below(bars, G_N_ELEMENTS(bars), get_members_split(window->members)));
 	return fit_members(window, view);
 }
 
@@ -2638,6 +2715,7 @@ static void follow_collapse(CrimsonPanes *panes, GParamSpec *spec, Window *windo
 	adw_header_bar_set_show_end_title_buttons(ADW_HEADER_BAR(sidebar_header), is_narrow);
 	show_chat_list_state(window);
 	show_suspension(window);
+	show_call_bars(window);
 	if (window->shown_room)
 		show_chat_header(window, window->shown_room);
 }
@@ -2664,15 +2742,24 @@ static void add_breakpoint(Window *window) {
 }
 
 
+static void quit_app(const char *text, gpointer data) {
+	g_action_group_activate_action(G_ACTION_GROUP(g_application_get_default()), "quit", NULL);
+}
+
+
 /* Closing keeps the chats syncing in the tray, unless no panel took the icon */
 static gboolean close_window(GtkWindow *gtk_window, Window *window) {
+	const Question question = {.title = TEXT_QUIT_TITLE, .description = TEXT_QUIT_LEAVES_CALL, .accept = TEXT_QUIT_APPLICATION};
+
 	if (window->is_quitting)
 		return TRUE;
 	save_window_state(window);
 	if (get_preferences()->closes_to_tray && window->tray && is_tray_shown(window->tray))
 		gtk_widget_set_visible(GTK_WIDGET(gtk_window), FALSE);
+	else if (window->session->call.state != CALL_NONE)
+		ask_question(GTK_WIDGET(gtk_window), &question, quit_app, NULL, NULL);
 	else
-		g_action_group_activate_action(G_ACTION_GROUP(g_application_get_default()), "quit", NULL);
+		quit_app(NULL, NULL);
 	return TRUE;
 }
 
@@ -2721,6 +2808,7 @@ void withdraw_window(Window *window) {
 	save_window_state(window);
 	hide_closing_window(GTK_WINDOW(window->window));
 	withdraw_long_editors();
+	withdraw_voice_window(window->voice);
 	if (window->tray)
 		remove_tray(window->tray);
 }
@@ -2844,6 +2932,7 @@ static void add_window_actions(Window *window) {
 		{"copy-link", copy_link_action, "(sas)", NULL, NULL, {0}},
 		{"copy-own-link", copy_own_link_action, NULL, NULL, NULL, {0}},
 		{"chat-info", chat_info_action, NULL, NULL, NULL, {0}},
+		{"voice-chat", voice_chat_action, NULL, NULL, NULL, {0}},
 		{"show-toast", show_toast_action, "s", NULL, NULL, {0}},
 		{"show-pictures", show_pictures_action, NULL, NULL, NULL, {0}},
 		{"go-to-message", go_to_message_action, "(ss)", NULL, NULL, {0}},
@@ -2893,6 +2982,8 @@ Window *create_window(GtkApplication *application, Session *session) {
 	gtk_widget_set_size_request(GTK_WIDGET(window->window), MINIMUM_WIDTH, MINIMUM_HEIGHT);
 	add_window_actions(window);
 
+	window->voice = create_voice_window(session, application);
+	window->ring = create_ring(session);
 	window->sidebar = create_sidebar(window);
 	window->panes = crimson_panes_new(window->sidebar, create_content(window));
 	g_signal_connect(window->panes, "notify::collapsed", G_CALLBACK(follow_collapse), window);

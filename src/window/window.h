@@ -33,6 +33,9 @@ void let_sent_file_of_chat_go(Window *window, gint64 number, gboolean is_done);
 gboolean has_sent_files_left(Window *window);
 void return_words_to_chat(Window *window, const Draft *returned);
 void show_rights_in_chat(Window *window);
+void show_call_of_user(Window *window);
+/* Joins the call that rings */
+void answer_ring(Window *window);
 void show_chat_access(Window *window);
 /* Keeps a new window in the tray, or shows it minimized when no panel takes the icon within the seconds */
 void wait_for_window_tray(Window *window, guint seconds);

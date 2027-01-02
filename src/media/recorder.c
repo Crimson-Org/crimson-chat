@@ -1,10 +1,16 @@
 #include <math.h>
 
 #include <gst/controller/controller.h>
+#include <gst/audio/audio.h>
 #include <gst/gst.h>
 
+#include "app/preferences.h"
 #include "media/recorder.h"
+#include "session/engine.h"
+#include "voice/media-devices.h"
 
+/* What the cleaner takes */
+#define CLEANABLE "audio/x-raw,format=" GST_AUDIO_NE(S16) ",layout=interleaved,channels=1,rate=" G_STRINGIFY(VOICE_RATE)
 /* How much of the newest sound waits before it is written, since a mouse button clicks before the app hears of it */
 #define HELD_BACK (150 * GST_MSECOND)
 
@@ -88,6 +94,31 @@ static GstTimedValueControlSource *control_volume(GstElement *pipeline) {
 }
 
 
+/* Runs on the thread of the microphone */
+static GstPadProbeReturn clean_voice(GstPad *pad, GstPadProbeInfo *info, gpointer cleaner) {
+	GstBuffer *buffer = gst_buffer_make_writable(GST_PAD_PROBE_INFO_BUFFER(info));
+	GstMapInfo sound;
+
+	GST_PAD_PROBE_INFO_DATA(info) = buffer;
+	if (gst_buffer_map(buffer, &sound, GST_MAP_READWRITE)) {
+		message_cleaner_clean(cleaner, (gint16 *)sound.data, sound.size / sizeof(gint16));
+		gst_buffer_unmap(buffer, &sound);
+	}
+	return GST_PAD_PROBE_OK;
+}
+
+
+/* Before the user hears of how loud it is, and with the same choices as in a voice chat */
+static void add_cleaner(GstElement *held) {
+	const Preferences *preferences = get_preferences();
+	g_autoptr(GstPad) entry = gst_element_get_static_pad(held, "sink");
+
+	if (preferences->removes_noise || preferences->evens_voice)
+		gst_pad_add_probe(entry, GST_PAD_PROBE_TYPE_BUFFER, clean_voice,
+			message_cleaner_new(preferences->removes_noise, preferences->evens_voice), (GDestroyNotify)message_cleaner_free);
+}
+
+
 Recorder *start_recording(const char *path, const RecorderEvents *events, gpointer data) {
 	g_autoptr(GError) error = NULL;
 
@@ -95,7 +126,7 @@ Recorder *start_recording(const char *path, const RecorderEvents *events, gpoint
 		g_warning("recording is not available: %s", error->message);
 		return NULL;
 	}
-	GstElement *pipeline = gst_parse_launch("autoaudiosrc ! audioconvert ! audioresample ! audio/x-raw,channels=1 "
+	GstElement *pipeline = gst_parse_launch("pulsesrc name=microphone ! audioconvert ! audioresample ! " CLEANABLE " "
 		"! queue name=held max-size-buffers=0 max-size-bytes=0 ! volume name=volume ! level name=level "
 		"! opusenc audio-type=voice bitrate=32000 ! oggmux ! filesink name=file", &error);
 	if (error) {
@@ -103,15 +134,18 @@ Recorder *start_recording(const char *path, const RecorderEvents *events, gpoint
 		g_clear_pointer(&pipeline, gst_object_unref);
 		return NULL;
 	}
+	g_autoptr(GstElement) microphone = gst_bin_get_by_name(GST_BIN(pipeline), "microphone");
 	g_autoptr(GstElement) file = gst_bin_get_by_name(GST_BIN(pipeline), "file");
 	g_autoptr(GstElement) held = gst_bin_get_by_name(GST_BIN(pipeline), "held");
 	g_autoptr(GstElement) level = gst_bin_get_by_name(GST_BIN(pipeline), "level");
 	g_autoptr(GstBus) bus = gst_element_get_bus(pipeline);
 	Recorder *recorder = g_new0(Recorder, 1);
 
+	g_object_set(microphone, "device", find_media_device(MEDIA_MICROPHONE), NULL);
 	g_object_set(file, "location", path, NULL);
 	g_object_set(held, "min-threshold-time", HELD_BACK, NULL);
 	g_object_set(level, "interval", RECORDER_INTERVAL * GST_MSECOND, NULL);
+	add_cleaner(held);
 	*recorder = (Recorder){pipeline, control_volume(pipeline), gst_bus_add_watch(bus, follow_pipeline, recorder), FALSE,
 		events, data};
 	/* A failure to start also arrives as an error on the bus */

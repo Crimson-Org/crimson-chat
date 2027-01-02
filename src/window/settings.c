@@ -12,6 +12,7 @@
 #include "media/avatars.h"
 #include "rooms/room-row.h"
 #include "spelling/languages.h"
+#include "voice/voice-setup.h"
 #include "wall/chat-wall.h"
 #include "widgets/copied-text.h"
 #include "widgets/listed-group.h"
@@ -22,6 +23,7 @@
 #include "window/devices.h"
 #include "window/font-rows.h"
 #include "window/identity-editor.h"
+#include "window/overlay-page.h"
 #include "window/settings.h"
 #include "window/spelling-page.h"
 #include "window/wall-sample.h"
@@ -99,12 +101,6 @@ static GtkWidget *add_group(AdwPreferencesPage *page, const char *title, const c
 }
 
 
-static void follow_choice(AdwSwitchRow *row, GParamSpec *spec, gboolean *choice) {
-	*choice = adw_switch_row_get_active(row);
-	save_preferences();
-}
-
-
 static GtkWidget *add_switch(GtkWidget *group, const char *title, const char *subtitle, gboolean is_on) {
 	GtkWidget *row = create_switch_row(title, subtitle, is_on);
 
@@ -115,9 +111,9 @@ static GtkWidget *add_switch(GtkWidget *group, const char *title, const char *su
 
 /* A switch for a choice of this computer, which is kept at once */
 static GtkWidget *add_choice(GtkWidget *group, const char *title, const char *subtitle, gboolean *choice) {
-	GtkWidget *row = add_switch(group, title, subtitle, *choice);
+	GtkWidget *row = create_kept_switch_row(title, subtitle, choice, NULL);
 
-	g_signal_connect(row, "notify::active", G_CALLBACK(follow_choice), choice);
+	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), row);
 	return row;
 }
 
@@ -477,6 +473,7 @@ static GtkWidget *add_sound_row(GtkWidget *group, const char *title, char **choi
 		{"pluck", TEXT_SOUND_PLUCK},
 		{"knock", TEXT_SOUND_KNOCK},
 		{"glass", TEXT_SOUND_GLASS},
+		{"melody", TEXT_SOUND_MELODY},
 	};
 	g_autoptr(GStrvBuilder) builder = g_strv_builder_new();
 	SoundRow *listed = g_new0(SoundRow, 1);
@@ -613,6 +610,7 @@ static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page
 	GtkWidget *rows[] = {
 		add_sound_row(sounds, TEXT_MESSAGE_SOUND, &preferences->message_sound),
 		add_sound_row(sounds, TEXT_MENTION_SOUND, &preferences->mention_sound),
+		add_sound_row(sounds, TEXT_CALL_SOUND, &preferences->call_sound),
 		add_choice(sounds, TEXT_PLAY_IN_OPEN_CHAT, NULL, &preferences->plays_in_open_chat),
 		volume,
 	};
@@ -636,6 +634,12 @@ static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page
 	g_signal_connect(keyword, "apply", G_CALLBACK(add_typed_keyword), settings);
 	adw_preferences_group_add(ADW_PREFERENCES_GROUP(settings->keywords_group), keyword);
 	settings->chats_group = add_group(page, TEXT_NOTIFY_CHATS, NULL);
+}
+
+
+static void fill_voice_page(Settings *settings, AdwPreferencesPage *page) {
+	add_voice_groups(page, settings->session);
+	adw_preferences_page_add(page, ADW_PREFERENCES_GROUP(create_overlay_group(settings->session)));
 }
 
 
@@ -806,6 +810,7 @@ void present_settings(Settings *settings, GtkWidget *parent) {
 		{TEXT_GENERAL, "preferences-system-symbolic", fill_general_page, FALSE},
 		{TEXT_THEME_PAGE, "applications-graphics-symbolic", fill_theme_page, FALSE},
 		{TEXT_ALERTS_PAGE, "preferences-system-notifications-symbolic", fill_notifications_page, FALSE},
+		{TEXT_VOICE, "audio-input-microphone-symbolic", fill_voice_page, TRUE},
 		{TEXT_PRIVACY, "security-high-symbolic", fill_privacy_page, TRUE},
 		{TEXT_ACCOUNT, "avatar-default-symbolic", fill_account_page, TRUE},
 	};

@@ -3,6 +3,7 @@
 #include "lang/en.h"
 #include "rooms/room.h"
 #include "session/fields.h"
+#include "session/listed.h"
 
 G_DEFINE_FINAL_TYPE(CrimsonRoom, crimson_room, G_TYPE_OBJECT)
 
@@ -22,6 +23,7 @@ static void finalize_room(GObject *object) {
 	g_free(room->found_event);
 	g_free(room->found_thread);
 	g_strfreev(room->via);
+	g_clear_pointer(&room->talkers, g_ptr_array_unref);
 	g_free(room->address);
 	G_OBJECT_CLASS(crimson_room_parent_class)->finalize(object);
 }
@@ -33,6 +35,15 @@ static void crimson_room_class_init(CrimsonRoomClass *class) {
 
 
 static void crimson_room_init(CrimsonRoom *room) {
+}
+
+
+static GPtrArray *read_talkers(GVariantDict *fields) {
+	GPtrArray *talkers = g_variant_dict_contains(fields, "talkers") ? read_listed(fields, "talkers") : NULL;
+
+	if (talkers && talkers->len == 0)
+		g_clear_pointer(&talkers, g_ptr_array_unref);
+	return talkers;
 }
 
 
@@ -80,6 +91,7 @@ CrimsonRoom *crimson_room_new(GVariant *variant) {
 	room->is_asked = read_flag(&fields, "is-asked");
 	room->can_preview = read_flag(&fields, "can-preview");
 	room->via = read_texts(&fields, "via");
+	room->talkers = read_talkers(&fields);
 	room->address = read_text(&fields, "address");
 	room->is_person = read_flag(&fields, "is-person");
 	room->is_in_space = read_flag(&fields, "is-in-space");

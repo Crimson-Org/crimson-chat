@@ -9,6 +9,7 @@
 #include "session/sticker.h"
 #include "rooms/room.h"
 #include "rooms/status.h"
+#include "voice/call.h"
 
 /* The signed in account as the window sees it, kept in step with the engine on the main loop */
 typedef enum {
@@ -279,6 +280,10 @@ typedef struct {
 	/* No file of a message for the open chat could go out, so its words come back, with the message that they answer or
 	 * NULL */
 	void (*words_returned)(Session *session, const Draft *returned, gpointer data);
+	/* session->call changed */
+	void (*call_changed)(Session *session, gpointer data);
+	/* Nobody answered the call of the chat, on any device of the user */
+	void (*call_missed)(Session *session, CrimsonRoom *caller, gpointer data);
 	/* What the user may do in the open chat changed */
 	void (*rights_changed)(Session *session, gpointer data);
 	/* The access of the chat whose info shows arrived or changed */
@@ -291,6 +296,7 @@ struct Session {
 	SessionState state;
 	/* The window is open, rather than the app only being in the tray */
 	gboolean is_here;
+	Call call;
 	/* The signed in user, such as @alice:matrix.org, or empty, and the name they go by, or empty until known */
 	char *user_id, *display_name;
 	/* The request of their picture for show_avatar, or empty */
@@ -401,6 +407,8 @@ struct Session {
 	/* What the user may do in the open chat, where may_write tells about writing, and the link to the chat it moved to, or
 	 * NULL */
 	gboolean can_write, can_pin, can_delete;
+	/* The same for voice chats: the user may join, all of its members may, and the user may change that */
+	gboolean can_talk, can_all_talk, can_let_talk;
 	char *new_chat;
 	/* Nothing goes out to an encrypted chat from a device that the user has to confirm first, or while a person whom the
 	 * user confirmed has other keys. These are the ID and name of that person, or empty */
@@ -614,6 +622,8 @@ void show_chosen_changes(Session *session);
 void show_readers_by_name(Session *session, gboolean names_readers);
 /* Previews links in the chats that the preferences name */
 void preview_chosen_links(Session *session);
+/* Cleans the voice and opens the microphone as the preferences say now */
+void apply_voice_choices(Session *session);
 /* Asks what a web page says about itself, unless it is known or asked for, which link_loaded tells */
 void load_link_preview(Session *session, const char *link);
 /* NULL for a link nobody asked for */

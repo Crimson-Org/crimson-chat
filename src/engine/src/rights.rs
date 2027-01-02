@@ -15,10 +15,11 @@ use serde_json::{Map, Value, json};
 
 use crate::{
 	events::EventSink,
-	levels::Role,
+	levels::{Right, Role},
 	patience::Patience,
 	people::name_person,
 	sending::{find_doubted, follow_doubts},
+	voice::presence::membership_type,
 };
 
 /// The link to the chat that this one moved to, or empty. The servers of this chat most likely know the new one
@@ -119,6 +120,9 @@ async fn describe_rights(room: &Room, changed: Option<OwnedUserId>, open: i64, e
 		// Everyone may write in a chat that sets no levels, or whose levels are still on their way
 		"can-write": levels.as_ref().is_none_or(may_write),
 		"can-pin": can(&|levels| levels.user_can_send_state(own, StateEventType::RoomPinnedEvents)),
+		"can-talk": can(&|levels| levels.user_can_send_state(own, membership_type())),
+		"can-all-talk": can(&|levels| Right::Talk.holder(levels) == Role::Member),
+		"can-change-levels": can(&|levels| levels.user_can_send_state(own, StateEventType::RoomPowerLevels)),
 		"can-delete": can(&|levels| levels.user_can_redact_event_of_other(own)),
 		"roles": levels.as_ref().map(list_roles).unwrap_or_default(),
 		"new-chat": find_new_chat(room, events).await,

@@ -1,4 +1,5 @@
 #include "session/session.h"
+#include "voice/camera-view.h"
 
 #include "app/preferences.h"
 #include "common/storage/key-store.h"
@@ -66,6 +67,7 @@ static void forget_account(Session *session) {
 	g_clear_handle_id(&session->draft_timer, g_source_remove);
 	g_strfreev(rules->keywords);
 	*rules = (NotificationRules){.keywords = g_new0(char *, 1), .chats = rules->chats};
+	forget_call(&session->call);
 	session->person_rights = (PersonRights){0};
 	session->has_loaded_rooms = session->needs_recovery = session->is_unlocked = FALSE;
 	session->has_confirmer = session->sign_out_loses_history = FALSE;
@@ -740,6 +742,9 @@ static void apply_rights(Session *session, GVariantDict *event) {
 	g_variant_dict_lookup(event, "can-write", "b", &session->can_write);
 	g_variant_dict_lookup(event, "can-pin", "b", &session->can_pin);
 	g_variant_dict_lookup(event, "can-delete", "b", &session->can_delete);
+	session->can_talk = read_flag(event, "can-talk");
+	session->can_all_talk = read_flag(event, "can-all-talk");
+	session->can_let_talk = read_flag(event, "can-change-levels") && !session->can_all_talk;
 	g_variant_dict_lookup(event, "new-chat", "&s", &new_chat);
 	g_variant_dict_lookup(event, "is-encrypted", "b", &session->is_open_encrypted);
 	g_variant_dict_lookup(event, "changed-id", "&s", &changed_id);
@@ -1440,6 +1445,14 @@ static const EventHandler HANDLERS[] = {
 	{"blocked", apply_blocked},
 	{"pinned", apply_pinned},
 	{"rights", apply_rights},
+	{"voice-offer", apply_voice_offer},
+	{"call-state", apply_call_state},
+	{"call-people", apply_call_people},
+	{"call-talking", apply_call_talking},
+	{"call-show-failed", apply_show_failure},
+	{"picture", apply_picture},
+	{"call-ring", apply_call_ring},
+	{"call-ring-over", apply_call_ring_over},
 	{"targets", apply_targets},
 	{"found-messages", apply_found_messages},
 	{"message-link", apply_message_link},
@@ -1578,6 +1591,7 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 	session->statuses = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_object_unref);
 	session->notifications.chats = g_hash_table_new_full(g_str_hash, g_str_equal, NULL, free_chat_notifications);
 	session->notifications.keywords = g_new0(char *, 1);
+	set_up_call(&session->call);
 	session->events = events;
 	session->data = data;
 	make_private_folder(folder);
@@ -1586,6 +1600,7 @@ Session *create_session(const SessionEvents *events, gpointer data) {
 		g_error("the Matrix engine could not start");
 	show_chosen_changes(session);
 	preview_chosen_links(session);
+	apply_voice_choices(session);
 	return session;
 }
 
@@ -1733,6 +1748,7 @@ static void replace_open_chat(Session *session, const char *room_id, const char 
 	session->open_count = ++session->last_open;
 	g_list_store_remove_all(session->pinned);
 	session->can_pin = session->can_delete = FALSE;
+	session->can_talk = session->can_all_talk = session->can_let_talk = FALSE;
 	g_hash_table_remove_all(session->roles);
 	/* Most chats let everyone write, and the engine tells at once where this one does not */
 	session->can_write = !previewed;
@@ -2517,6 +2533,21 @@ void preview_chosen_links(Session *session) {
 		"'shows-gifs': <%b>, 'shows-maps': <%b>}", preferences->previews_links,
 		preferences->previews_links && preferences->previews_encrypted_links, preferences->shows_gifs,
 		preferences->shows_maps));
+}
+
+
+void apply_voice_choices(Session *session) {
+	static const char *const WAYS[] = {
+		[TALK_WITH_VOICE] = "voice",
+		[TALK_WHILE_HELD] = "hold-to-talk",
+		[TALK_WHEN_SWITCHED] = "always",
+		[TALK_UNLESS_HELD] = "hold-to-mute",
+	};
+	const Preferences *preferences = get_preferences();
+
+	engine_send(session->engine, g_variant_new_parsed("{'command': <'choose-voice'>, 'removes-noise': <%b>, "
+		"'evens-level': <%b>, 'way': <%s>, 'limit': <%d>}", preferences->removes_noise, preferences->evens_voice,
+		WAYS[preferences->talk_way], (double)preferences->talk_limit));
 }
 
 

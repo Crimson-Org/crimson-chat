@@ -67,6 +67,8 @@ struct _CrimsonRoom {
 	char *found_event, *found_thread;
 	/* A person the user has no direct chat with, found by a search, with the user ID as its id */
 	gboolean is_person;
+	/* Who is in its voice chat, of CrimsonRoom, whoever has been there longest first, or NULL for nobody */
+	GPtrArray *talkers;
 	/* Where a person in a list of members stands */
 	MemberGroup group;
 };

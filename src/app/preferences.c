@@ -49,6 +49,9 @@ static const SwitchChoice SWITCHES[] = {
 	{"show-message-text", G_STRUCT_OFFSET(Preferences, shows_message_text), TRUE},
 	{"play-sounds", G_STRUCT_OFFSET(Preferences, plays_sounds), TRUE},
 	{"play-in-open-chat", G_STRUCT_OFFSET(Preferences, plays_in_open_chat), TRUE},
+	{"remove-noise", G_STRUCT_OFFSET(Preferences, removes_noise), TRUE},
+	{"even-voice", G_STRUCT_OFFSET(Preferences, evens_voice), TRUE},
+	{"show-overlay", G_STRUCT_OFFSET(Preferences, shows_overlay), TRUE},
 	{"show-online", G_STRUCT_OFFSET(Preferences, shows_online), TRUE},
 	{"send-receipts", G_STRUCT_OFFSET(Preferences, sends_receipts), TRUE},
 	{"send-typing", G_STRUCT_OFFSET(Preferences, sends_typing), TRUE},
@@ -64,12 +67,19 @@ static const TextChoice TEXTS[] = {
 	{"folded-spaces", G_STRUCT_OFFSET(Preferences, folded_spaces), ""},
 	{"message-sound", G_STRUCT_OFFSET(Preferences, message_sound), SOUND_DEFAULT_MESSAGE},
 	{"mention-sound", G_STRUCT_OFFSET(Preferences, mention_sound), SOUND_DEFAULT_MENTION},
+	{"call-sound", G_STRUCT_OFFSET(Preferences, call_sound), SOUND_DEFAULT_CALL},
+	{"camera", G_STRUCT_OFFSET(Preferences, media_devices[MEDIA_CAMERA]), MEDIA_NOT_PICKED},
+	{"microphone", G_STRUCT_OFFSET(Preferences, media_devices[MEDIA_MICROPHONE]), MEDIA_NOT_PICKED},
+	{"person-volumes", G_STRUCT_OFFSET(Preferences, person_volumes), ""},
+	{"speakers", G_STRUCT_OFFSET(Preferences, media_devices[MEDIA_SPEAKERS]), MEDIA_OF_COMPUTER},
 };
 static const NumberChoice NUMBERS[] = {
 	{"tray-dot", G_STRUCT_OFFSET(Preferences, tray_dot), TRAY_DOT_WANTED, TRAY_DOT_NOTHING, TRAY_DOT_ANY},
 	{"seen-sign", G_STRUCT_OFFSET(Preferences, seen_sign), SEEN_PICTURES_IN_ROOMS, SEEN_CHECKS,
 		SEEN_PICTURES_IN_ROOMS},
 	{"volume", G_STRUCT_OFFSET(Preferences, volume), 50, 0, 100},
+	{"talk-way", G_STRUCT_OFFSET(Preferences, talk_way), TALK_WITH_VOICE, TALK_WITH_VOICE, TALK_UNLESS_HELD},
+	{"talk-limit", G_STRUCT_OFFSET(Preferences, talk_limit), FIRST_TALK_LIMIT, LEAST_TALK_LIMIT, MOST_TALK_LIMIT},
 	{"skin-tone", G_STRUCT_OFFSET(Preferences, skin_tone), NO_SKIN_TONE, NO_SKIN_TONE, SKIN_TONES - 1},
 	{"chats-place", G_STRUCT_OFFSET(Preferences, chats_place), 0, 0, G_MAXINT},
 	{"low-priority-place", G_STRUCT_OFFSET(Preferences, low_priority_place), 1, 0, G_MAXINT},
@@ -80,6 +90,32 @@ static const NumberChoice THEME_NUMBERS[] = {
 };
 static const TextChoice THEME_TEXTS[] = {
 	{"font", G_STRUCT_OFFSET(Preferences, font), FONT_OF_APP},
+};
+static const SwitchChoice OVERLAY_SWITCHES[] = {
+	{"overlay-own", G_STRUCT_OFFSET(Preferences, overlay.shows_own), TRUE},
+	{"overlay-across", G_STRUCT_OFFSET(Preferences, overlay.runs_across), FALSE},
+	{"overlay-names-below", G_STRUCT_OFFSET(Preferences, overlay.has_names_below), FALSE},
+	{"overlay-last-first", G_STRUCT_OFFSET(Preferences, overlay.shows_last_first), FALSE},
+	{"overlay-own-colors", G_STRUCT_OFFSET(Preferences, overlay.has_own_colors), FALSE},
+};
+static const NumberChoice OVERLAY_NUMBERS[] = {
+	{"overlay-place", G_STRUCT_OFFSET(Preferences, overlay.place), OVERLAY_MIDDLE_LEFT, 0, OVERLAY_PLACES - 1},
+	{"overlay-distance", G_STRUCT_OFFSET(Preferences, overlay.distance), 10, 0, 100},
+	{"overlay-people", G_STRUCT_OFFSET(Preferences, overlay.most_people), 8, 1, MOST_OVERLAY_PEOPLE},
+	{"overlay-stay", G_STRUCT_OFFSET(Preferences, overlay.stay), 1, 0, MOST_OVERLAY_STAY},
+	{"overlay-names", G_STRUCT_OFFSET(Preferences, overlay.names), OVERLAY_NAMES_ALWAYS, OVERLAY_NAMES_ALWAYS,
+		OVERLAY_NAMES_NEVER},
+	{"overlay-quiet", G_STRUCT_OFFSET(Preferences, overlay.quiet), OVERLAY_QUIET_DIMMED, OVERLAY_QUIET_BOTH,
+		OVERLAY_QUIET_HIDDEN},
+	{"overlay-size", G_STRUCT_OFFSET(Preferences, overlay.size), 100, LEAST_OVERLAY_SIZE, MOST_OVERLAY_SIZE},
+	{"overlay-background-strength", G_STRUCT_OFFSET(Preferences, overlay.background_strength), 85, 0, 100},
+	{"overlay-strength", G_STRUCT_OFFSET(Preferences, overlay.strength), 100, LEAST_OVERLAY_STRENGTH, 100},
+};
+static const TextChoice OVERLAY_TEXTS[] = {
+	{"overlay-screen", G_STRUCT_OFFSET(Preferences, overlay.screen), OVERLAY_ANY_SCREEN},
+	{"overlay-ring", G_STRUCT_OFFSET(Preferences, overlay.ring), "rgb(46,194,126)"},
+	{"overlay-background", G_STRUCT_OFFSET(Preferences, overlay.background), "rgb(0,0,0)"},
+	{"overlay-text", G_STRUCT_OFFSET(Preferences, overlay.text), "rgb(255,255,255)"},
 };
 static Preferences preferences;
 static char *started_language;
@@ -152,11 +188,19 @@ static void read_theme(GKeyFile *file) {
 }
 
 
+static void read_overlay(GKeyFile *file) {
+	read_switches(file, OVERLAY_SWITCHES, G_N_ELEMENTS(OVERLAY_SWITCHES));
+	read_numbers(file, OVERLAY_NUMBERS, G_N_ELEMENTS(OVERLAY_NUMBERS));
+	read_texts(file, OVERLAY_TEXTS, G_N_ELEMENTS(OVERLAY_TEXTS));
+}
+
+
 void load_preferences(void) {
 	g_autofree char *path = get_config_file_path(PREFERENCES_FILE);
 	g_autoptr(GKeyFile) file = load_key_file(path, G_KEY_FILE_NONE);
 
 	read_theme(file);
+	read_overlay(file);
 	read_switches(file, SWITCHES, G_N_ELEMENTS(SWITCHES));
 	read_numbers(file, NUMBERS, G_N_ELEMENTS(NUMBERS));
 	read_texts(file, TEXTS, G_N_ELEMENTS(TEXTS));
@@ -180,6 +224,9 @@ void save_preferences(void) {
 	write_switches(file, SWITCHES, G_N_ELEMENTS(SWITCHES));
 	write_numbers(file, NUMBERS, G_N_ELEMENTS(NUMBERS));
 	write_texts(file, TEXTS, G_N_ELEMENTS(TEXTS));
+	write_switches(file, OVERLAY_SWITCHES, G_N_ELEMENTS(OVERLAY_SWITCHES));
+	write_numbers(file, OVERLAY_NUMBERS, G_N_ELEMENTS(OVERLAY_NUMBERS));
+	write_texts(file, OVERLAY_TEXTS, G_N_ELEMENTS(OVERLAY_TEXTS));
 	save_key_file(file, path);
 }
 
@@ -212,5 +259,13 @@ void reset_theme(void) {
 	g_autoptr(GKeyFile) nothing = g_key_file_new();
 
 	read_theme(nothing);
+	save_preferences();
+}
+
+
+void reset_overlay(void) {
+	g_autoptr(GKeyFile) nothing = g_key_file_new();
+
+	read_overlay(nothing);
 	save_preferences();
 }

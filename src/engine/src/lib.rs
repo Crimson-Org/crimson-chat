@@ -89,6 +89,7 @@ mod typing;
 mod unsent;
 mod upgrade;
 mod variant;
+mod voice;
 mod web;
 
 use std::{
@@ -141,12 +142,14 @@ use crate::{
 	session::{KeptKeys, SavedTokens, SessionFiles},
 	texts::gettext,
 	timeline::OpenTimeline,
+	voice::{Scene, Views, call::{Media, VoiceChat, Volumes}, desk::{Choices, Desk, LazyDesk}, pictures::Gallery},
 };
 
 pub struct Engine {
 	runtime: Runtime,
 	commands: UnboundedSender<Command>,
 	events: EventSink,
+	media: Media,
 }
 
 /// What the app asks of the engine, read from an `a{sv}` whose "command" names the kind, with the other fields as
@@ -328,6 +331,21 @@ enum Command {
 	SetPicturePreviews { previews: Previews },
 	/// Whether others see the user as online, idle or neither. Until the app tells, they see neither
 	SetPresence { presence: PresenceState },
+	/// How the sound of voice chats is cleaned, and what opens the microphone
+	ChooseVoice(Choices),
+	/// Joins the voice chat of the room, and leaves the one before. "call-state" events tell how it goes, "call-people" who
+	/// is there and "call-talking" who talks. The others hear of a new one
+	JoinCall { room: String, call: i64, is_muted: bool, volumes: Volumes },
+	/// Turns down the call of a "call-ring" event
+	DeclineCall { room: String, ring: OwnedEventId },
+	LeaveCall,
+	SetMuted { is_muted: bool },
+	/// Shows the others what voice_send_picture gets, or not any more
+	Show { scene: Scene, is_on: bool },
+	/// How large each camera and screen shows now, by the names of "call-people", and the others not at all
+	SetViews { views: Views },
+	/// How loud the person is in every voice chat from now on, where 1 leaves them as they are
+	SetPersonVolume { user: String, volume: f32 },
 	/// Whether an invite shows the picture of its chat
 	SetInvitePictures { are_shown: bool },
 	/// Shows or hides the pictures of one message
@@ -488,6 +506,9 @@ enum Command {
 /// Everything the command task owns, so no lock is needed
 struct Worker {
 	events: EventSink,
+	media: Media,
+	call: Option<VoiceChat>,
+	forgotten_calls: LatestTask,
 	files: SessionFiles,
 	commands: UnboundedSender<Command>,
 	/// What others see, or None until the app says
@@ -1120,6 +1141,37 @@ impl Worker {
 						self.share_presence(client);
 					}
 				}
+				Command::ChooseVoice(choices) => self.media.desk.choose(choices),
+				Command::JoinCall { room, call, is_muted, volumes } => if let Some(room) = self.find_room(&room) {
+					// It would take the user out of this one too
+					self.forgotten_calls.end().await;
+					let (before, media, events) = (self.call.take(), self.media.clone(), self.events.clone());
+					self.call = Some(VoiceChat::join(room, call, before, media, is_muted, volumes, events));
+				} else {
+					let message = gettext("Could not join the voice chat.");
+					self.events.send(json!({"event": "call-state", "call": call, "state": "failed", "message": message}));
+				}
+				Command::DeclineCall { room, ring } => if let Some(room) = self.find_room(&room) {
+					tokio::spawn(voice::ringing::decline(room, ring, self.events.clone()));
+				}
+				Command::LeaveCall => if let Some(call) = &self.call {
+					call.start_leaving();
+				}
+				Command::SetMuted { is_muted } => if let Some(call) = &self.call {
+					call.set_muted(is_muted);
+				}
+				Command::Show { scene, is_on } => if let Some(call) = &self.call {
+					call.show(scene, is_on);
+				}
+				Command::SetViews { views } => {
+					self.media.gallery.set_views(views.clone());
+					if let Some(call) = &self.call {
+						call.set_views(views);
+					}
+				}
+				Command::SetPersonVolume { user, volume } => if let Some(call) = &self.call {
+					call.set_volume(user, volume);
+				}
 				Command::SetInvitePictures { are_shown } => {
 					let choice = PictureConfig { invite_avatars: Some(are_shown), ..Default::default() };
 					self.act_on_account(|client, events| hiding::change_account(client, choice, events))
@@ -1302,8 +1354,11 @@ impl Worker {
 			tokio::spawn(notifications::mark_start(client.clone(), sync.room_list_service(), notified.clone())),
 			tokio::spawn(membership::follow_membership(client.clone(), self.events.clone())),
 			tokio::spawn(upgrade::follow_upgrades(client.clone(), self.events.clone())),
+			tokio::spawn(voice::presence::tell_offer(client.clone(), self.events.clone())),
 		];
+		self.forgotten_calls.replace(voice::presence::leave_forgotten(client.clone(), self.events.clone()));
 		notifications::follow_notifications(&client, notified, self.events.clone()).await;
+		voice::ringing::follow_rings(&client, self.events.clone());
 		typing::follow_typing(&client, self.events.clone());
 		deletions::follow_deletions(&client);
 		saved::follow_account(&client);
@@ -1938,6 +1993,7 @@ impl Worker {
 		const LAST_REQUEST: Duration = Duration::from_secs(1);
 		/// Large files take a while until the store has them, from where they go out the next time
 		const LAST_SEND: Duration = Duration::from_secs(10);
+		const LAST_WORDS: Duration = Duration::from_secs(3);
 		// Files that are not read yet now never come
 		self.reading.clear();
 		let (sends, others): (Vec<_>, Vec<_>) = self.turns.drain().partition(|(turn, _)| turn.ends_with(Self::SENDS));
@@ -1949,7 +2005,18 @@ impl Worker {
 			join_all(others.into_iter().map(|(_, turn)| turn)).await;
 		};
 		let last_sends = join_all(sends.into_iter().map(|(_, turn)| turn));
-		let _ = tokio::join!(tokio::time::timeout(LAST_REQUEST, last_requests), tokio::time::timeout(LAST_SEND, last_sends));
+		self.forgotten_calls.end().await;
+		let call = self.call.take();
+		let last_words = async {
+			if let Some(call) = call {
+				call.leave().await;
+			}
+		};
+		let _ = tokio::join!(
+			tokio::time::timeout(LAST_REQUEST, last_requests),
+			tokio::time::timeout(LAST_SEND, last_sends),
+			tokio::time::timeout(LAST_WORDS, last_words),
+		);
 		self.actions.shutdown().await;
 		self.directory_search.abort();
 		self.invitee_search.abort();
@@ -2053,12 +2120,18 @@ pub unsafe extern "C" fn engine_new(folder: *const c_char, callback: EventCallba
 	let runtime =
 		tokio::runtime::Builder::new_multi_thread().enable_all().thread_name("engine").thread_stack_size(STACK).build();
 	let Ok(runtime) = runtime else { return std::ptr::null_mut() };
+	// The libraries bring two of these, and the ones that do not pick one need the app to. A second engine finds it chosen
+	let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 	// SAFETY: passed on from the caller
 	let folder = unsafe { read_text(folder) };
 	let (commands, receiver) = unbounded_channel();
 	let events = EventSink::new(callback, data);
+	let media = Media { desk: Arc::new(LazyDesk::new(Desk::new)), gallery: Arc::new(Gallery::new(events.clone())) };
 	let worker = Worker {
 		events: events.clone(),
+		media: media.clone(),
+		call: None,
+		forgotten_calls: LatestTask::default(),
 		files: SessionFiles::new(Path::new(&folder)),
 		commands: commands.clone(),
 		presence: None,
@@ -2094,7 +2167,7 @@ pub unsafe extern "C" fn engine_new(folder: *const c_char, callback: EventCallba
 		reading: HashMap::new(),
 	};
 	runtime.spawn(worker.run(receiver));
-	Box::into_raw(Box::new(Engine { runtime, commands, events }))
+	Box::into_raw(Box::new(Engine { runtime, commands, events, media }))
 }
 
 /// Queues a command, which takes effect after every command sent before it

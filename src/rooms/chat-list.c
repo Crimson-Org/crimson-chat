@@ -67,6 +67,8 @@ typedef struct {
 	AdwAvatar *avatar;
 	GtkLabel *name, *time, *preview, *badge;
 	GtkWidget *pin;
+	/* Somebody is in its voice chat */
+	GtkWidget *voice;
 	/* How far the user's own latest message has come, and the box with it and the time */
 	GtkWidget *state, *moment;
 	/* Only in a compact row */
@@ -176,6 +178,9 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	row->preview = create_label("chat-preview", TRUE);
 	row->pin = gtk_image_new_from_icon_name("view-pin-symbolic");
 	gtk_widget_add_css_class(row->pin, "dim-label");
+	row->voice = gtk_image_new_from_icon_name("audio-headset-symbolic");
+	gtk_widget_set_tooltip_text(row->voice, TEXT_VOICE_CHAT);
+	gtk_widget_add_css_class(row->voice, "success");
 	row->badge = GTK_LABEL(gtk_label_new(NULL));
 	gtk_widget_add_css_class(GTK_WIDGET(row->badge), "chat-badge");
 	gtk_widget_set_valign(GTK_WIDGET(row->badge), GTK_ALIGN_CENTER);
@@ -184,6 +189,7 @@ static void set_up_row(GtkSignalListItemFactory *factory, GtkListItem *item, Cha
 	gtk_box_append(GTK_BOX(top), GTK_WIDGET(row->name));
 	gtk_box_append(GTK_BOX(top), row->moment);
 	gtk_box_append(GTK_BOX(bottom), create_marked_label(GTK_WIDGET(row->preview)));
+	gtk_box_append(GTK_BOX(bottom), row->voice);
 	gtk_box_append(GTK_BOX(bottom), row->pin);
 	gtk_box_append(GTK_BOX(bottom), GTK_WIDGET(row->badge));
 	gtk_box_append(GTK_BOX(lines), top);
@@ -323,6 +329,7 @@ static void bind_row(GtkSignalListItemFactory *factory, GtkListItem *item, ChatL
 	set_css_class(GTK_WIDGET(row->name), "accent", is_you);
 	show_row_state(list, row);
 	gtk_widget_set_visible(row->pin, room->is_favourite);
+	gtk_widget_set_visible(row->voice, room->talkers != NULL);
 	gtk_label_set_text(row->badge, badge ? badge : "");
 	gtk_widget_set_visible(GTK_WIDGET(row->badge), badge != NULL);
 	/* An invite's time is when the app learned of it, which says nothing, and nobody writes in a space */

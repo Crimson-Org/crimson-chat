@@ -3,10 +3,20 @@
 #include "widgets/hand-cursor.h"
 
 
+/* Close, minimize and maximize, in a window and in a dialog */
+static gboolean is_window_button(GtkWidget *widget) {
+	GtkWidget *parent = gtk_widget_get_parent(widget);
+
+	return parent && g_str_equal(gtk_widget_get_css_name(parent), "windowcontrols");
+}
+
+
 /* GTK tells a screen reader what each widget is, and marks clickable rows and the days of a calendar by style classes */
 static gboolean is_clickable(GtkWidget *widget) {
 	/* A button that has nothing to do just now, such as the title over the chats of no space */
 	if (gtk_widget_has_css_class(widget, "inert"))
+		return FALSE;
+	if (is_window_button(widget))
 		return FALSE;
 	switch (gtk_accessible_get_accessible_role(GTK_ACCESSIBLE(widget))) {
 	case GTK_ACCESSIBLE_ROLE_BUTTON:

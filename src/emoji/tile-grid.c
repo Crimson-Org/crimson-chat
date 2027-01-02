@@ -4,6 +4,7 @@
 #include "emoji/tile-grid.h"
 #include "widgets/css-class.h"
 #include "widgets/menu-popover.h"
+#include "widgets/side-scroller.h"
 
 #define GRID_HEIGHT 308
 #define TITLE_HEIGHT 44
@@ -582,28 +583,14 @@ static void replace_sections(TileGrid *grid) {
 }
 
 
-/* The wheel goes along the buttons, which have no other way to scroll */
-static gboolean scroll_bar(GtkEventControllerScroll *wheel, double across, double down, TileGrid *grid) {
-	const double STEP = 48;
-	GtkAdjustment *scroll = get_bar_scroll(grid);
-
-	gtk_adjustment_set_value(scroll, gtk_adjustment_get_value(scroll) + (across + down) * STEP);
-	return GDK_EVENT_STOP;
-}
-
-
 static GtkWidget *create_bar(TileGrid *grid) {
-	GtkEventController *wheel = gtk_event_controller_scroll_new(GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES);
-
 	grid->bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
 	/* As high as the bar of the tab beside it, which may hold more */
 	gtk_widget_set_vexpand(grid->bar, TRUE);
 	grid->bar_scroller = gtk_scrolled_window_new();
 	gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(grid->bar_scroller), GTK_POLICY_EXTERNAL, GTK_POLICY_NEVER);
 	gtk_widget_set_hexpand(grid->bar_scroller, TRUE);
-	gtk_event_controller_set_propagation_phase(wheel, GTK_PHASE_CAPTURE);
-	g_signal_connect(wheel, "scroll", G_CALLBACK(scroll_bar), grid);
-	gtk_widget_add_controller(grid->bar_scroller, wheel);
+	turn_wheel_sideways(grid->bar_scroller, get_bar_scroll(grid));
 	gtk_box_append(GTK_BOX(grid->bar), grid->bar_scroller);
 	return grid->bar;
 }

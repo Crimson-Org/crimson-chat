@@ -1533,7 +1533,8 @@ button.flat.accent {
 	padding: 4px 10px;
 }
 
-.hover-card button > box {
+.hover-card button > box,
+.voice-strip button > box {
 	font-weight: normal;
 }
 
@@ -1548,6 +1549,199 @@ button.flat.accent {
 	font-weight: normal;
 	background: var(--view-bg-color);
 	border-bottom: 1px solid var(--border-color);
+}
+
+.voice-strip {
+	padding: 6px 12px;
+	background: var(--view-bg-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* Its sign is amber on its own */
+.hang-up {
+	-gtk-icon-palette: warning currentColor;
+}
+
+/* The suggested color may be red, as that of the button to decline beside it */
+.answer {
+	background-color: var(--success-bg-color);
+	color: var(--success-fg-color);
+}
+
+/* Someone who talks in the voice chat */
+.talking > avatar,
+.voice-face.talking avatar {
+	outline: 3px solid var(--success-bg-color);
+	outline-offset: 1px;
+}
+
+.call-button {
+	min-width: 64px;
+	padding: 8px 6px;
+	border-radius: 12px;
+}
+
+/* On, as with the microphone muted or the camera shown, is clear at a glance */
+.call-button:checked {
+	background: var(--window-fg-color);
+	color: var(--window-bg-color);
+}
+
+.voice-faces {
+	padding: 6px 12px 0;
+}
+
+.voice-face,
+.voice-face > button {
+	padding: 6px 2px;
+}
+
+.voice-face > button {
+	font-weight: normal;
+}
+
+menubutton.voice-face {
+	padding: 0;
+}
+
+.voice-face .sign {
+	-gtk-icon-size: 12px;
+	padding: 3px;
+	margin: 0 -4px -4px 0;
+	border-radius: 50%;
+	background: var(--window-bg-color);
+}
+
+.camera-stage {
+	padding: 12px 12px 0;
+}
+
+/* A camera is a picture in a dark frame, whatever the theme is */
+.camera-tile,
+.camera-picture {
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	border-radius: 12px;
+	background: #1c1c1f;
+	color: white;
+}
+
+.camera-tile camera-view {
+	border-radius: 12px;
+}
+
+/* The ring comes together with the one of the face */
+.camera-tile {
+	transition: none;
+}
+
+.camera-tile.lit {
+	outline: 3px solid var(--success-bg-color);
+	outline-offset: -3px;
+}
+
+.camera-tile .name,
+.full-picture .name {
+	margin: 8px;
+	padding: 2px 8px;
+	border-radius: 8px;
+	background: rgb(0 0 0 / 60%);
+}
+
+/* The edge of the screen around a picture of another shape is black */
+.full-picture .viewer-button {
+	background: rgb(60 60 60 / 85%);
+}
+
+.full-picture {
+	background: black;
+	color: white;
+}
+
+/* The window over games and other windows, where only the people are seen. Sizes follow the letters, whose size the user
+ * picks. The edge of each part keeps it apart from a picture of the same color */
+.overlay-window {
+	background: none;
+}
+
+.voice-overlay .person {
+	/* The ring and its shadow are outside the picture */
+	padding: 0.4em 0.5em;
+	transition: opacity 200ms;
+}
+
+.voice-overlay .picture > avatar {
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 25%), 0 0 0.25em rgb(0 0 0 / 60%);
+	outline: 0.2em solid transparent;
+	outline-offset: 0;
+	/* The ring shows at once and fades away, so a pause between two words does not blink */
+	transition: outline-color 400ms, box-shadow 400ms;
+}
+
+.voice-overlay .picture.talking > avatar {
+	box-shadow: 0 0 0 0.3em rgb(0 0 0 / 50%), 0 0 0.25em rgb(0 0 0 / 60%);
+	transition: none;
+}
+
+.voice-overlay .name {
+	margin: 0 0.6em;
+	/* Most names are low letters, which look too low in the middle of the line */
+	padding: 0.05em 0.7em 0.2em;
+	/* Also with only the muted sign in it */
+	min-height: 1.4em;
+	border-radius: 1em;
+	border-spacing: 0.4em;
+	transition: opacity 200ms;
+}
+
+/* Below the picture, clear of its ring */
+.voice-overlay .below .name {
+	margin: 0.35em 0.2em 0;
+}
+
+.voice-overlay .unseen {
+	opacity: 0;
+}
+
+.voice-overlay .name image {
+	-gtk-icon-size: 1em;
+	opacity: 0.75;
+}
+
+.voice-overlay .picture {
+	transition: filter 200ms;
+}
+
+.voice-overlay .gray .picture {
+	filter: grayscale(100%);
+}
+
+.voice-overlay .faint {
+	opacity: 0.4;
+}
+
+.voice-overlay .leaving {
+	opacity: 0;
+}
+
+/* A small screen, where each place is a part of it */
+.screen-places {
+	border: 2px solid var(--border-color);
+	border-radius: 8px;
+	padding: 3px;
+	border-spacing: 3px;
+}
+
+.screen-places button {
+	min-width: 34px;
+	min-height: 18px;
+	padding: 0;
+	border-radius: 4px;
+}
+
+.screen-places button:checked {
+	background: var(--accent-bg-color);
 }
 
 /* A highlight fades in and stays until the user had the time to see it, such as the line over the new messages, and the
@@ -1724,4 +1918,13 @@ label.active-status,
 
 .busy:disabled image.spinner {
 	opacity: 1;
+}
+
+/* The user's voice, which turns green as the ring of those who talk does, once the others hear it */
+.loudness > trough > fill {
+	background: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.loudness.heard > trough > fill {
+	background: var(--success-bg-color);
 }

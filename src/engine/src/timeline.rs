@@ -211,7 +211,8 @@ pub const MESSAGE_TYPES: [&str; 4] = ["m.room.message", "m.room.encrypted", "m.s
 /// Whether events of this type only carry a comparison of emoji or a call along, which says nothing to whoever reads the
 /// chat
 fn is_step(kind: &str) -> bool {
-	kind.starts_with("m.key.verification.") || (kind.contains(".call.") && kind != "m.call.invite")
+	kind.starts_with("m.key.verification.") || kind.ends_with("rtc.decline")
+		|| (kind.contains(".call.") && kind != "m.call.invite")
 }
 
 /// The room that the chat was before it moved, which the first event of the new one names
@@ -268,9 +269,13 @@ pub fn describe_change(content: &TimelineItemContent) -> Option<Change> {
 			"m.space.parent" | "m.space.child" => change(Settings, marked("{name} changed which space the chat is in")),
 			_ => change(Settings, marked("{name} changed a setting of the chat")),
 		},
-		TimelineItemContent::CallInvite | TimelineItemContent::RtcNotification { .. } => {
-			news(Notable, marked("{name} called"), marked("You called"))
+		// A call of an older kind, which this app cannot answer
+		TimelineItemContent::CallInvite => news(Notable, marked("{name} called"), marked("You called")),
+		TimelineItemContent::RtcNotification { declined_by, .. } if declined_by.is_empty() => {
+			news(Notable, marked("{name} started a voice chat"), marked("You started a voice chat"))
 		}
+		TimelineItemContent::RtcNotification { .. } => news(Notable, marked("{name} started a voice chat that was declined"),
+			marked("You started a voice chat that was declined")),
 		TimelineItemContent::MsgLike(message) => match &message.kind {
 			MsgLikeKind::Redacted => change(Deleted, marked("{name} wrote a message that was deleted")),
 			MsgLikeKind::Message(message) if matches!(message.msgtype(), MessageType::VerificationRequest(_)) => {

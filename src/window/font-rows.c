@@ -1,8 +1,8 @@
 #include "app/fonts.h"
 #include "app/preferences.h"
 #include "common/app/language.h"
-#include "common/widgets/spacing.h"
 #include "lang/en.h"
+#include "widgets/whole-names.h"
 #include "window/font-rows.h"
 
 /* The family of each title in the list */
@@ -87,49 +87,16 @@ static void follow_font(AdwComboRow *row, GParamSpec *spec, gpointer data) {
 }
 
 
-static void set_up_font(GtkSignalListItemFactory *factory, GtkListItem *item, gpointer data) {
-	const int LONGEST_NAME = 40;
-	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
-	GtkWidget *label = gtk_label_new(NULL);
-	GtkWidget *mark = g_object_new(GTK_TYPE_IMAGE, "accessible-role", GTK_ACCESSIBLE_ROLE_PRESENTATION, "icon-name",
-		"object-select-symbolic", NULL);
-
-	gtk_label_set_xalign(GTK_LABEL(label), 0);
-	gtk_label_set_ellipsize(GTK_LABEL(label), PANGO_ELLIPSIZE_END);
-	gtk_label_set_max_width_chars(GTK_LABEL(label), LONGEST_NAME);
-	gtk_widget_set_hexpand(label, TRUE);
-	gtk_widget_add_css_class(label, "font-name");
-	gtk_box_append(GTK_BOX(box), label);
-	gtk_box_append(GTK_BOX(box), mark);
-	gtk_list_item_set_child(item, box);
-}
-
-
-static void show_mark(AdwComboRow *row, GParamSpec *spec, GtkListItem *item) {
-	GtkWidget *mark = gtk_widget_get_last_child(gtk_list_item_get_child(item));
-
-	gtk_widget_set_opacity(mark, adw_combo_row_get_selected_item(row) == gtk_list_item_get_item(item));
-}
-
-
 /* Each font shows its name in its own letters */
-static void bind_font(GtkSignalListItemFactory *factory, GtkListItem *item, AdwComboRow *row) {
-	GtkWidget *label = gtk_widget_get_first_child(gtk_list_item_get_child(item));
-	GtkStringObject *title = gtk_list_item_get_item(item);
-	const char *family = find_family(row, title);
+static void style_font(GtkSignalListItemFactory *factory, GtkListItem *item, AdwComboRow *row) {
+	GtkWidget *name = gtk_widget_get_first_child(gtk_list_item_get_child(item));
+	const char *family = find_family(row, gtk_list_item_get_item(item));
 	g_autofree char *computer_font = g_str_equal(family, FONT_OF_COMPUTER) ? read_computer_font() : NULL;
 	g_autoptr(PangoAttrList) letters = pango_attr_list_new();
 
 	pango_attr_list_insert(letters, pango_attr_family_new(computer_font ? computer_font : family));
-	gtk_label_set_attributes(GTK_LABEL(label), letters);
-	gtk_label_set_text(GTK_LABEL(label), gtk_string_object_get_string(title));
-	g_signal_connect(row, "notify::selected-item", G_CALLBACK(show_mark), item);
-	show_mark(row, NULL, item);
-}
-
-
-static void unbind_font(GtkSignalListItemFactory *factory, GtkListItem *item, AdwComboRow *row) {
-	g_signal_handlers_disconnect_by_data(row, item);
+	gtk_label_set_attributes(GTK_LABEL(name), letters);
+	gtk_widget_add_css_class(name, "font-name");
 }
 
 
@@ -140,20 +107,16 @@ static GtkWidget *create_font_row(void) {
 	GHashTable *families = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 	g_autoptr(GPtrArray) names = list_families(gtk_widget_get_pango_context(row));
 	g_autoptr(GtkExpression) title = gtk_property_expression_new(GTK_TYPE_STRING_OBJECT, NULL, "string");
-	g_autoptr(GtkListItemFactory) factory = gtk_signal_list_item_factory_new();
 
 	add_font(titles, families, TEXT_APP_FONT, FONT_OF_APP);
 	add_font(titles, families, TEXT_SYSTEM_FONT, FONT_OF_COMPUTER);
 	for (guint index = 0; index < names->len; index++)
 		add_font(titles, families, names->pdata[index], names->pdata[index]);
 	g_object_set_data_full(G_OBJECT(row), FAMILIES, families, (GDestroyNotify)g_hash_table_unref);
-	g_signal_connect(factory, "setup", G_CALLBACK(set_up_font), NULL);
-	g_signal_connect_object(factory, "bind", G_CALLBACK(bind_font), row, 0);
-	g_signal_connect_object(factory, "unbind", G_CALLBACK(unbind_font), row, 0);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), TEXT_FONT);
 	adw_combo_row_set_model(combo, G_LIST_MODEL(titles));
-	adw_combo_row_set_list_factory(combo, factory);
 	adw_combo_row_set_expression(combo, title);
+	g_signal_connect_object(show_whole_names(combo), "bind", G_CALLBACK(style_font), row, 0);
 	adw_combo_row_set_search_match_mode(combo, GTK_STRING_FILTER_MATCH_MODE_SUBSTRING);
 	adw_combo_row_set_enable_search(combo, TRUE);
 	adw_combo_row_set_selected(combo, find_chosen(combo));
