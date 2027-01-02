@@ -15,8 +15,9 @@ struct _CrimsonCameraStage {
 	/* The tiles by the name of their camera or screen, and the same in the order of the people */
 	GHashTable *tiles;
 	GPtrArray *order;
-	/* NULL while all are as large. A screen stays so until it is gone or the user picks another tile */
+	/* NULL while all are as large. The screen of someone else is large until it is gone or the user picks another tile */
 	GtkWidget *large;
+	gboolean is_picked;
 };
 
 G_DEFINE_FINAL_TYPE(CrimsonCameraStage, crimson_camera_stage, GTK_TYPE_WIDGET)
@@ -65,7 +66,7 @@ static void place_tiles(GPtrArray *tiles, int top, int width, int height) {
 
 static GtkWidget *find_screen(const CrimsonCameraStage *stage) {
 	for (guint index = 0; index < stage->order->len; index++) {
-		if (is_screen_tile(stage->order->pdata[index]))
+		if (is_others_screen(stage->order->pdata[index]))
 			return stage->order->pdata[index];
 	}
 	return NULL;
@@ -103,17 +104,32 @@ static void crimson_camera_stage_measure(GtkWidget *widget, GtkOrientation orien
 }
 
 
-static void make_large(CrimsonCameraStage *stage, GtkWidget *tile) {
+/* Nothing covers the picture that the user clicked to see it larger, and the small ones below a large one only have room
+ * for the name */
+static void label_tiles(CrimsonCameraStage *stage) {
+	for (guint index = 0; index < stage->order->len; index++) {
+		GtkWidget *tile = stage->order->pdata[index];
+		gboolean is_clear = tile == stage->large && stage->is_picked;
+		set_tile_labels(tile, !is_clear, !is_clear && (!stage->large || tile == stage->large));
+	}
+}
+
+
+static void make_large(CrimsonCameraStage *stage, GtkWidget *tile, gboolean is_picked) {
 	stage->large = tile;
+	stage->is_picked = is_picked;
 	gtk_widget_queue_resize(GTK_WIDGET(stage));
 }
 
 
 static void click_tile(GtkWidget *tile, CrimsonCameraStage *stage) {
-	if (is_screen_tile(tile) && tile == stage->large)
-		open_full_picture(tile, stage->session, g_object_get_data(G_OBJECT(tile), "name"), get_tile_person(tile));
+	if (is_others_screen(tile) && tile == stage->large)
+		open_full_picture(tile, stage->session, g_object_get_data(G_OBJECT(tile), "name"));
+	else if (tile == stage->large)
+		make_large(stage, find_screen(stage), FALSE);
 	else
-		make_large(stage, stage->large == tile ? find_screen(stage) : tile);
+		make_large(stage, tile, TRUE);
+	label_tiles(stage);
 }
 
 
@@ -121,7 +137,7 @@ static void remove_tile(gpointer tile) {
 	CrimsonCameraStage *stage = CRIMSON_CAMERA_STAGE(gtk_widget_get_parent(tile));
 
 	if (stage->large == tile)
-		make_large(stage, NULL);
+		make_large(stage, NULL, FALSE);
 	gtk_widget_unparent(tile);
 }
 
@@ -168,7 +184,8 @@ void show_cameras(CrimsonCameraStage *stage) {
 	}
 	g_hash_table_foreach_remove(stage->tiles, is_off, stage);
 	if (!stage->large)
-		make_large(stage, find_screen(stage));
+		make_large(stage, find_screen(stage), FALSE);
+	label_tiles(stage);
 	gtk_widget_set_visible(GTK_WIDGET(stage), stage->order->len > 0);
 	gtk_widget_queue_resize(GTK_WIDGET(stage));
 }

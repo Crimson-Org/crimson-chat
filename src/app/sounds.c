@@ -26,20 +26,29 @@ void prepare_sounds(void) {
 }
 
 
-/* The user's own file may be gone by now, and a message must still be heard. The caller frees the address */
-static char *find_sound(const char *sound) {
+/* The user's own file may be gone by now, and then the app's own sound plays. The caller frees the address */
+static char *find_sound(const char *sound, const char *own) {
 	if (g_path_is_absolute(sound))
-		return g_file_test(sound, G_FILE_TEST_IS_REGULAR) ? g_filename_to_uri(sound, NULL, NULL)
-			: find_sound(SOUND_DEFAULT_MESSAGE);
+		return g_file_test(sound, G_FILE_TEST_IS_REGULAR) ? g_filename_to_uri(sound, NULL, NULL) : find_sound(own, own);
 	g_autofree char *name = g_strdup_printf("sounds/%s.ogg", sound);
 	g_autofree char *path = get_resource_path(name);
 	return g_strconcat("resource://", path, NULL);
 }
 
 
+static void play(const char *sound, const char *own) {
+	g_autofree char *address = find_sound(sound, own);
+
+	/* A sound that still plays gives way to the new one */
+	gst_element_set_state(player, GST_STATE_NULL);
+	g_object_set(player, "uri", address, "volume", get_preferences()->volume / 100.0, NULL);
+	gst_element_set_state(player, GST_STATE_PLAYING);
+}
+
+
 static gboolean ring_again(gpointer data) {
 	ring_timer = 0;
-	play_sound(ringing);
+	play(ringing, SOUND_DEFAULT_CALL);
 	return G_SOURCE_REMOVE;
 }
 
@@ -74,20 +83,17 @@ static gboolean open_player(void) {
 
 
 void play_sound(const char *sound) {
-	if (!sound[0] || !open_player())
-		return;
-	g_autofree char *address = find_sound(sound);
-	/* A sound that still plays gives way to the new one */
-	gst_element_set_state(player, GST_STATE_NULL);
-	g_object_set(player, "uri", address, "volume", get_preferences()->volume / 100.0, NULL);
-	gst_element_set_state(player, GST_STATE_PLAYING);
+	if (sound[0] && open_player())
+		play(sound, SOUND_DEFAULT_MESSAGE);
 }
 
 
 void start_ringing(const char *sound) {
 	stop_ringing();
+	if (!sound[0] || !open_player())
+		return;
 	g_set_str(&ringing, sound);
-	play_sound(sound);
+	play(ringing, SOUND_DEFAULT_CALL);
 }
 
 

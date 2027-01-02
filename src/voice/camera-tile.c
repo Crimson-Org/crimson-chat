@@ -10,8 +10,8 @@
 #include "widgets/css-class.h"
 
 typedef struct {
-	GtkWidget *wait, *avatar, *name, *muted;
-	gboolean is_screen;
+	GtkWidget *wait, *avatar, *name_box, *name, *muted, *rate;
+	gboolean is_screen, is_own, shows_rate;
 } CameraTile;
 
 
@@ -20,13 +20,33 @@ static CameraTile *read_tile(GtkWidget *tile) {
 }
 
 
-gboolean is_screen_tile(GtkWidget *tile) {
-	return read_tile(tile)->is_screen;
+gboolean is_others_screen(GtkWidget *tile) {
+	const CameraTile *shown = read_tile(tile);
+
+	return shown->is_screen && !shown->is_own;
 }
 
 
-const char *get_tile_person(GtkWidget *tile) {
-	return gtk_label_get_text(GTK_LABEL(read_tile(tile)->name));
+/* Nothing is measured in the first second */
+static void show_rate(CameraTile *shown) {
+	gtk_widget_set_visible(shown->rate, shown->shows_rate && gtk_label_get_text(GTK_LABEL(shown->rate))[0]);
+}
+
+
+static void follow_rate(GtkWidget *view, guint rate, CameraTile *shown) {
+	g_autofree char *text = g_strdup_printf(TEXT_PICTURES_PER_SECOND, rate);
+
+	gtk_label_set_text(GTK_LABEL(shown->rate), text);
+	show_rate(shown);
+}
+
+
+void set_tile_labels(GtkWidget *tile, gboolean shows_name, gboolean shows_rate) {
+	CameraTile *shown = read_tile(tile);
+
+	gtk_widget_set_visible(shown->name_box, shows_name);
+	shown->shows_rate = shows_rate;
+	show_rate(shown);
 }
 
 
@@ -34,15 +54,16 @@ void show_camera_tile(GtkWidget *tile, const Talker *talker) {
 	CameraTile *shown = read_tile(tile);
 
 	show_room_avatar(ADW_AVATAR(shown->avatar), talker->person);
-	gtk_label_set_text(GTK_LABEL(shown->name), talker->person->name);
+	gtk_label_set_text(GTK_LABEL(shown->name), talker->is_own ? TEXT_YOU : talker->person->name);
 	gtk_widget_set_visible(shown->muted, talker->is_muted && !shown->is_screen);
 	set_css_class(tile, "lit", talker->is_talking && !talker->is_muted && !shown->is_screen);
 }
 
 
-static GtkWidget *create_labels(CameraTile *shown) {
+static GtkWidget *create_name(CameraTile *shown) {
 	GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
 
+	shown->name_box = box;
 	shown->name = create_label("caption-heading");
 	gtk_label_set_wrap(GTK_LABEL(shown->name), FALSE);
 	gtk_label_set_ellipsize(GTK_LABEL(shown->name), PANGO_ELLIPSIZE_END);
@@ -56,6 +77,17 @@ static GtkWidget *create_labels(CameraTile *shown) {
 	gtk_box_append(GTK_BOX(box), shown->name);
 	gtk_box_append(GTK_BOX(box), shown->muted);
 	return box;
+}
+
+
+static GtkWidget *create_rate(CameraTile *shown) {
+	shown->rate = create_label("caption");
+	gtk_widget_add_css_class(shown->rate, "numeric");
+	gtk_widget_add_css_class(shown->rate, "rate");
+	gtk_widget_set_halign(shown->rate, GTK_ALIGN_START);
+	gtk_widget_set_valign(shown->rate, GTK_ALIGN_START);
+	gtk_widget_set_visible(shown->rate, FALSE);
+	return shown->rate;
 }
 
 
@@ -91,11 +123,14 @@ GtkWidget *create_camera_tile(Session *session, const Talker *talker, gboolean i
 	CameraTile *shown = g_new0(CameraTile, 1);
 
 	shown->is_screen = is_screen;
+	shown->is_own = talker->is_own;
 	g_signal_connect(view, "started", G_CALLBACK(follow_first_picture), shown);
+	g_signal_connect(view, "measured", G_CALLBACK(follow_rate), shown);
 	/* The others never make the tile larger, since only the first one is measured */
 	gtk_overlay_set_child(GTK_OVERLAY(overlay), view);
 	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_wait(shown));
-	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_labels(shown));
+	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_name(shown));
+	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_rate(shown));
 	gtk_button_set_child(GTK_BUTTON(tile), overlay);
 	gtk_widget_add_css_class(tile, "camera-tile");
 	g_object_set_data_full(G_OBJECT(tile), "tile", shown, g_free);

@@ -925,7 +925,7 @@ msgstr ""
 msgid "Overlay"
 msgstr ""
 
-msgid "Shows who is talking, on top of games and other windows."
+msgid "Shows who is talking while a game or another window fills your screen."
 msgstr ""
 
 msgid "Your desktop does not support this."
@@ -957,13 +957,6 @@ msgid "Bottom Right"
 msgstr ""
 
 msgid "Distance From the Edge"
-msgstr ""
-
-#. Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's
-msgid "Screen"
-msgstr ""
-
-msgid "Automatic"
 msgstr ""
 
 #. Translators: which people the overlay shows
@@ -1213,6 +1206,11 @@ msgstr ""
 msgid "%d x %d, %.0f FPS, %s"
 msgstr ""
 
+#. Translators: how many pictures of a camera or a screen come in a second
+#, c-format
+msgid "%u FPS"
+msgstr ""
+
 msgid "Nobody is watching now"
 msgstr ""
 
@@ -1232,6 +1230,10 @@ msgid "Unmute"
 msgstr ""
 
 msgid "Muted"
+msgstr ""
+
+#. Translators: the button that lets the others in a voice chat see the user's monitor
+msgid "Screen"
 msgstr ""
 
 msgid "Share Your Screen"
@@ -1328,7 +1330,16 @@ msgstr ""
 msgid "Glass"
 msgstr ""
 
-msgid "Melody"
+msgid "Kalimba"
+msgstr ""
+
+msgid "Telephone"
+msgstr ""
+
+msgid "Guitar"
+msgstr ""
+
+msgid "Chimes"
 msgstr ""
 
 msgid "Choose a File..."

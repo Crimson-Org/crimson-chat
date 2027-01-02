@@ -81,8 +81,6 @@ typedef enum {
 #define OVERLAY_SIDES 3
 #define OVERLAY_PLACES (OVERLAY_SIDES * OVERLAY_SIDES)
 #define OVERLAY_MIDDLE_LEFT OVERLAY_SIDES
-/* The one that the desktop picks */
-#define OVERLAY_ANY_SCREEN ""
 #define MOST_OVERLAY_PEOPLE 20
 #define MOST_OVERLAY_STAY 10
 #define LEAST_OVERLAY_SIZE 50
@@ -109,8 +107,6 @@ typedef struct {
 	int place;
 	/* To the edges of the screen, in percent of the longest one */
 	int distance;
-	/* The name of its connector, such as "DP-1", or OVERLAY_ANY_SCREEN */
-	char *screen;
 	gboolean shows_own, runs_across, has_names_below, shows_last_first;
 	int most_people;
 	/* How long a person stays after they stopped talking, in seconds */

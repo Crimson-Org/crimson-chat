@@ -4,7 +4,7 @@
 
 #define SOUND_DEFAULT_MESSAGE "knock"
 #define SOUND_DEFAULT_MENTION "pluck"
-#define SOUND_DEFAULT_CALL "melody"
+#define SOUND_DEFAULT_CALL "telephone"
 
 /* Loads what plays them beside the window. On a new system that looks through every plugin, which takes seconds */
 void prepare_sounds(void);

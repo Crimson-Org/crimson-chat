@@ -101,8 +101,15 @@ pub enum Scene {
 	Screen,
 }
 
-/// The camera of the user, whose pictures never come back from the voice server
-pub const OWN_CAMERA: &str = "own-camera";
+impl Scene {
+	/// What the user sees of their own, whose pictures never come back from the voice server
+	pub const fn get_own_name(self) -> &'static str {
+		match self {
+			Self::Camera => "own-camera",
+			Self::Screen => "own-screen",
+		}
+	}
+}
 
 /// How large the pictures show on the screen, by the names of those that show at all. The voice server sends the others
 /// not at all, and each of these no larger than it needs to be
@@ -555,9 +562,11 @@ impl Worker<'_> {
 	/// A muted camera keeps its place, so it comes back at once. Others show a screen until it is gone
 	fn show(&mut self, scene: Scene, source: Option<NativeVideoSource>) {
 		let is_shown = source.is_some();
-		if scene == Scene::Camera {
-			self.own.camera = is_shown.then(|| OWN_CAMERA.to_owned());
-		}
+		let own = match scene {
+			Scene::Camera => &mut self.own.camera,
+			Scene::Screen => &mut self.own.screen,
+		};
+		*own = is_shown.then(|| scene.get_own_name().to_owned());
 		let film = self.films.entry(scene).or_default();
 		film.source = source;
 		match &film.track {

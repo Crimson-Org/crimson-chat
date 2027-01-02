@@ -12,7 +12,7 @@ use livekit::webrtc::{
 };
 use serde_json::json;
 
-use super::{desk::lock, line::{OWN_CAMERA, Scene, Views}};
+use super::{desk::lock, line::{Scene, Views}};
 use crate::events::EventSink;
 
 pub struct Picture {
@@ -94,15 +94,25 @@ impl Gallery {
 		lock(&self.newest).remove(name)
 	}
 
-	/// Shows the others a picture from the user while they share it, and the user their own camera
-	pub fn send(&self, scene: Scene, picture: I420Buffer) {
-		const ROTATION: VideoRotation = VideoRotation::VideoRotation0;
-		if scene == Scene::Camera {
-			self.show(OWN_CAMERA, &picture, ROTATION);
+	/// Shows the user what they send, no larger than it needs to be
+	fn show_own(&self, name: &str, picture: &mut I420Buffer) {
+		let Some((width, height)) = lock(&self.views).get(name).copied() else { return };
+		let (across, down) = (f64::from(picture.width()), f64::from(picture.height()));
+		let scale = (f64::from(width) / across).max(f64::from(height) / down);
+		if scale < 1.0 {
+			let small = picture.scale((across * scale).ceil() as i32, (down * scale).ceil() as i32);
+			self.show(name, &small, VideoRotation::VideoRotation0);
+		} else {
+			self.show(name, picture, VideoRotation::VideoRotation0);
 		}
+	}
+
+	/// Shows a picture from the user to themselves, and to the others while they share it
+	pub fn send(&self, scene: Scene, mut picture: I420Buffer) {
+		self.show_own(scene.get_own_name(), &mut picture);
 		let source = lock(&self.outlets).get(&scene).filter(|outlet| outlet.is_open).map(|outlet| outlet.source.clone());
 		if let Some(source) = source {
-			source.capture_frame(&VideoFrame::new(ROTATION, picture));
+			source.capture_frame(&VideoFrame::new(VideoRotation::VideoRotation0, picture));
 		}
 	}
 }

@@ -302,7 +302,7 @@
 #define TEXT_PRESS_TO_MUTE _("Press %s to mute")
 /* Translators: what shows who talks over games and other windows */
 #define TEXT_OVERLAY _("Overlay")
-#define TEXT_OVERLAY_DETAIL _("Shows who is talking, on top of games and other windows.")
+#define TEXT_OVERLAY_DETAIL _("Shows who is talking while a game or another window fills your screen.")
 #define TEXT_OVERLAY_NOT_OFFERED _("Your desktop does not support this.")
 #define TEXT_CUSTOMIZE_OVERLAY _("Customize Overlay")
 #define TEXT_RESET_OVERLAY _("Reset Overlay")
@@ -318,9 +318,6 @@
 #define TEXT_BOTTOM _("Bottom")
 #define TEXT_BOTTOM_RIGHT _("Bottom Right")
 #define TEXT_EDGE_DISTANCE _("Distance From the Edge")
-/* Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's */
-#define TEXT_SCREEN _("Screen")
-#define TEXT_ANY_SCREEN _("Automatic")
 /* Translators: which people the overlay shows */
 #define TEXT_SHOW_MYSELF _("Show Myself")
 #define TEXT_MOST_PEOPLE _("Most People at Once")
@@ -409,6 +406,8 @@
 #define TEXT_SPEED_AND_GAPS _("%s, %.1f%% gaps")
 /* Translators: the size of the pictures, how many come in a second, and how much data they take */
 #define TEXT_PICTURES_AND_SPEED _("%d x %d, %.0f FPS, %s")
+/* Translators: how many pictures of a camera or a screen come in a second */
+#define TEXT_PICTURES_PER_SECOND _("%u FPS")
 #define TEXT_NOBODY_WATCHES _("Nobody is watching now")
 #define TEXT_LIMITED_BY_COMPUTER _("Held back by your computer")
 #define TEXT_LIMITED_BY_INTERNET _("Held back by your internet connection")
@@ -416,6 +415,8 @@
 #define TEXT_MUTE _("Mute")
 #define TEXT_UNMUTE _("Unmute")
 #define TEXT_MUTED _("Muted")
+/* Translators: the button that lets the others in a voice chat see the user's monitor */
+#define TEXT_SCREEN _("Screen")
 #define TEXT_SHARE_SCREEN _("Share Your Screen")
 #define TEXT_SHARING_SCREEN _("You are sharing your screen.")
 /* Translators: these three are in the place where the number of people in the voice chat stands otherwise */
@@ -446,7 +447,10 @@
 #define TEXT_SOUND_PLUCK _("Pluck")
 #define TEXT_SOUND_KNOCK _("Knock")
 #define TEXT_SOUND_GLASS _("Glass")
-#define TEXT_SOUND_MELODY _("Melody")
+#define TEXT_SOUND_KALIMBA _("Kalimba")
+#define TEXT_SOUND_TELEPHONE _("Telephone")
+#define TEXT_SOUND_GUITAR _("Guitar")
+#define TEXT_SOUND_CHIMES _("Chimes")
 #define TEXT_SOUND_CHOOSE _("Choose a File...")
 #define TEXT_SOUND_CHOOSE_TITLE _("Choose a Sound")
 #define TEXT_SOUND_PLAY _("Play")

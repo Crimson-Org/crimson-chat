@@ -496,7 +496,7 @@ VoiceWindow *create_voice_window(Session *session, GtkApplication *application) 
 	gtk_window_set_default_size(GTK_WINDOW(voice->window), WIDTH, HEIGHT);
 	gtk_widget_set_size_request(GTK_WIDGET(voice->window), LEAST_WIDTH, LEAST_HEIGHT);
 	adw_window_set_content(voice->window, GTK_WIDGET(voice->view));
-	voice->overlay = create_overlay(session, GTK_WINDOW(voice->window));
+	voice->overlay = create_overlay(session);
 	g_signal_connect(voice->window, "close-request", G_CALLBACK(close_voice_window), voice);
 	return voice;
 }

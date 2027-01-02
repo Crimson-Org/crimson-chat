@@ -40,11 +40,14 @@
 		<file compressed="true">patterns/sea.svg</file>
 		<file compressed="true">patterns/space.svg</file>
 		<file>sounds/bell.ogg</file>
+		<file>sounds/chimes.ogg</file>
 		<file>sounds/chirp.ogg</file>
 		<file>sounds/drop.ogg</file>
 		<file>sounds/glass.ogg</file>
+		<file>sounds/guitar.ogg</file>
+		<file>sounds/kalimba.ogg</file>
 		<file>sounds/knock.ogg</file>
-		<file>sounds/melody.ogg</file>
 		<file>sounds/pluck.ogg</file>
+		<file>sounds/telephone.ogg</file>
 	</gresource>
 </gresources>

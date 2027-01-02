@@ -1671,7 +1671,7 @@ menubutton.voice-face.large .sign {
 }
 
 .camera-tile .name,
-.full-picture .name {
+.camera-tile .rate {
 	margin: 8px;
 	padding: 2px 8px;
 	border-radius: 8px;

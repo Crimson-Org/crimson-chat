@@ -129,47 +129,11 @@ static GtkWidget *create_place_row(void) {
 }
 
 
-static void follow_screen(AdwComboRow *row, GParamSpec *spec, gpointer data) {
-	guint chosen = adw_combo_row_get_selected(row);
-	g_autoptr(GdkMonitor) screen = chosen ? g_list_model_get_item(gdk_display_get_monitors(gtk_widget_get_display(
-		GTK_WIDGET(row))), chosen - 1) : NULL;
-
-	g_set_str(&get_preferences()->overlay.screen, screen ? gdk_monitor_get_connector(screen) : OVERLAY_ANY_SCREEN);
-	apply_overlay_look();
-	save_preferences();
-}
-
-
-/* NULL with a single screen */
-static GtkWidget *create_screen_row(void) {
-	GListModel *screens = gdk_display_get_monitors(gdk_display_get_default());
-	g_autoptr(GStrvBuilder) titles = g_strv_builder_new();
-	guint count = g_list_model_get_n_items(screens), chosen = 0;
-
-	if (count < 2)
-		return NULL;
-	g_strv_builder_add(titles, TEXT_ANY_SCREEN);
-	for (guint index = 0; index < count; index++) {
-		g_autoptr(GdkMonitor) screen = g_list_model_get_item(screens, index);
-		const char *model = gdk_monitor_get_model(screen), *connector = gdk_monitor_get_connector(screen);
-		g_strv_builder_add(titles, model ? model : connector ? connector : TEXT_SCREEN);
-		if (g_strcmp0(connector, get_preferences()->overlay.screen) == 0)
-			chosen = index + 1;
-	}
-	g_auto(GStrv) listed = g_strv_builder_end(titles);
-	GtkWidget *row = create_long_combo_row(TEXT_SCREEN, (const char *const *)listed, chosen);
-	g_signal_connect(row, "notify::selected", G_CALLBACK(follow_screen), NULL);
-	return row;
-}
-
-
 static void add_group(AdwPreferencesPage *page, GtkWidget *const *rows, guint count) {
 	GtkWidget *group = adw_preferences_group_new();
 
-	for (guint index = 0; index < count; index++) {
-		if (rows[index])
-			adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), rows[index]);
-	}
+	for (guint index = 0; index < count; index++)
+		adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), rows[index]);
 	adw_preferences_page_add(page, ADW_PREFERENCES_GROUP(group));
 }
 
@@ -227,7 +191,6 @@ static void fill_page(AdwToolbarView *view) {
 	GtkWidget *place[] = {
 		create_place_row(),
 		create_percent_row(TEXT_EDGE_DISTANCE, 0, 100, &look->distance, apply_overlay_look),
-		create_screen_row(),
 	};
 	GtkWidget *people[] = {
 		create_kept_combo_row(TEXT_QUIET_PEOPLE, QUIET, (int *)&look->quiet, apply_overlay_look),

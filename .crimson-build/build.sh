@@ -143,21 +143,22 @@ export OPT="-O2 -g"
 export GTK_MINOR="16"
 export ADWAITA_MINOR="7"
 export SOURCE_VIEW_MINOR="16"
-export PKGS="gtk4-layer-shell-0 gtk4-wayland gtk4 >= 4.${GTK_MINOR} libadwaita-1 >= 1.${ADWAITA_MINOR} gtksourceview-5 >= 5.${SOURCE_VIEW_MINOR} gstreamer-1.0 gstreamer-app-1.0 gstreamer-video-1.0 gstreamer-controller-1.0 sqlite3 enchant-2"
+export PKGS="wayland-client gtk4-layer-shell-0 gtk4-wayland gtk4 >= 4.${GTK_MINOR} libadwaita-1 >= 1.${ADWAITA_MINOR} gtksourceview-5 >= 5.${SOURCE_VIEW_MINOR} gstreamer-1.0 gstreamer-app-1.0 gstreamer-video-1.0 gstreamer-controller-1.0 sqlite3 enchant-2"
 export DEFINES="-D_GNU_SOURCE"
 export VERSION_CHECKS="-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_${GTK_MINOR} -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_${GTK_MINOR} -DADW_VERSION_MIN_REQUIRED=ADW_VERSION_1_${ADWAITA_MINOR} -DADW_VERSION_MAX_ALLOWED=ADW_VERSION_1_${ADWAITA_MINOR} -DGTK_SOURCE_VERSION_MIN_REQUIRED=GTK_SOURCE_VERSION_5_${SOURCE_VIEW_MINOR} -DGTK_SOURCE_VERSION_MAX_ALLOWED=GTK_SOURCE_VERSION_5_${SOURCE_VIEW_MINOR}"
-export INCLUDES="-Isrc -Isubprojects/crimson-core/src"
+export INCLUDES="-Isrc -Ibuild -Isubprojects/crimson-core/src"
 export HEADERS="src/*/*.h subprojects/crimson-core/src/*/*.h subprojects/crimson-core/src/*/*/*.h"
 export ENGINE="build/engine/release/libengine.a"
 export EXTRA_LIBRARIES="/usr/lib/enchant-2/enchant_hunspell.so"
-export EXTRA_LICENSES="crates=build/bundled-licenses.txt emoji=po/emoji/LICENSE compared-emoji=po/emoji/LICENSE-COMPARED open-sans=data/fonts/OFL.txt"
+export EXTRA_LICENSES="crates=build/bundled-licenses.txt emoji=po/emoji/LICENSE compared-emoji=po/emoji/LICENSE-COMPARED open-sans=data/fonts/OFL.txt wlr-protocols=src/voice/wlr-foreign-toplevel-management.xml"
 export LIBS="-lm -lgcc_s -lutil -lrt -lpthread -ldl"
-printf '==> %s\n' 'needs cc, pkg-config, glib-compile-resources, msgcat, msgfmt'
+printf '==> %s\n' 'needs cc, pkg-config, glib-compile-resources, msgcat, msgfmt, wayland-scanner'
 crimson_needs "cc"
 crimson_needs "pkg-config"
 crimson_needs "glib-compile-resources"
 crimson_needs "msgcat"
 crimson_needs "msgfmt"
+crimson_needs "wayland-scanner"
 printf '==> %s\n' 'pkg ${PKGS}'
 crimson_pkg "${PKGS}"
 printf '==> %s\n' 'mkdir build/obj'
@@ -166,12 +167,16 @@ printf '==> %s\n' 'glib-compile-resources --sourcedir assets --target build/reso
 glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-chat.gresource.xml
 printf '==> %s\n' 'sh subprojects/crimson-core/scripts/version.sh'
 sh subprojects/crimson-core/scripts/version.sh
+printf '==> %s\n' 'wayland-scanner client-header src/voice/wlr-foreign-toplevel-management.xml build/wlr-foreign-toplevel-management.h'
+wayland-scanner client-header src/voice/wlr-foreign-toplevel-management.xml build/wlr-foreign-toplevel-management.h
+printf '==> %s\n' 'wayland-scanner private-code src/voice/wlr-foreign-toplevel-management.xml build/wlr-foreign-toplevel-management.c'
+wayland-scanner private-code src/voice/wlr-foreign-toplevel-management.xml build/wlr-foreign-toplevel-management.c
 printf '==> %s\n' 'glib-compile-resources --sourcedir subprojects/crimson-core/assets --target build/core-resources.c --generate-source subprojects/crimson-core/assets/crimson-core.gresource.xml'
 glib-compile-resources --sourcedir subprojects/crimson-core/assets --target build/core-resources.c --generate-source subprojects/crimson-core/assets/crimson-core.gresource.xml
 printf '==> %s\n' 'each src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c'
-crimson_each "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c" "build/obj/{id}.o" 'cc -std=${STD} $WARN $OPT $DEFINES $VERSION_CHECKS $INCLUDES $(pkg-config --cflags "$PKGS" | sed "s/-I/-isystem /g") -c {from} -o {to}' "${HEADERS}" "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c build/version.c build/resources.c build/core-resources.c"
-printf '==> %s\n' 'each build/version.c build/resources.c build/core-resources.c'
-crimson_each "build/version.c build/resources.c build/core-resources.c" "build/obj/{id}.o" 'cc -std=gnu11 $OPT $(pkg-config --cflags gio-2.0) -c {from} -o {to}' "" "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c build/version.c build/resources.c build/core-resources.c"
+crimson_each "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c" "build/obj/{id}.o" 'cc -std=${STD} $WARN $OPT $DEFINES $VERSION_CHECKS $INCLUDES $(pkg-config --cflags "$PKGS" | sed "s/-I/-isystem /g") -c {from} -o {to}' "${HEADERS}" "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c build/version.c build/resources.c build/core-resources.c build/wlr-foreign-toplevel-management.c"
+printf '==> %s\n' 'each build/version.c build/resources.c build/core-resources.c build/wlr-foreign-toplevel-management.c'
+crimson_each "build/version.c build/resources.c build/core-resources.c build/wlr-foreign-toplevel-management.c" "build/obj/{id}.o" 'cc -std=gnu11 $OPT $(pkg-config --cflags gio-2.0 wayland-client) -c {from} -o {to}' "" "src/*.c src/app/*.c src/conversation/*.c src/emoji/*.c src/media/*.c src/rooms/*.c src/session/*.c src/spelling/*.c src/voice/*.c src/wall/*.c src/widgets/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c subprojects/crimson-core/src/source/*.c build/version.c build/resources.c build/core-resources.c build/wlr-foreign-toplevel-management.c"
 printf '==> %s\n' 'cc -o build/${PROGRAM} build/obj/*.o ${ENGINE} $(pkg-config --libs "$PKGS") $LIBS -Wl,--gc-sections'
 cc -o build/${PROGRAM} build/obj/*.o ${ENGINE} $(pkg-config --libs "$PKGS") $LIBS -Wl,--gc-sections
 printf '==> %s\n' 'sh subprojects/crimson-core/scripts/translations.sh'

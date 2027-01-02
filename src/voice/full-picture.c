@@ -8,7 +8,7 @@
 
 typedef struct {
 	GtkWindow *window;
-	GtkWidget *frame, *controls;
+	GtkWidget *frame, *close;
 	guint hiding;
 	double x, y;
 } FullPicture;
@@ -35,23 +35,23 @@ static gboolean press_key(GtkEventControllerKey *keys, guint key, guint code, Gd
 }
 
 
-static void hide_controls(gpointer data) {
+static void hide_way_out(gpointer data) {
 	FullPicture *full = data;
 
 	full->hiding = 0;
 	gtk_widget_set_cursor_from_name(full->frame, "none");
-	gtk_widget_set_visible(full->controls, FALSE);
+	gtk_widget_set_visible(full->close, FALSE);
 }
 
 
-/* The pointer and the controls only cover the picture while the pointer moves */
-static void show_controls(FullPicture *full) {
+/* The pointer and the button only cover the picture while the pointer moves */
+static void show_way_out(FullPicture *full) {
 	const guint STILL_MILLISECONDS = 2000;
 
 	g_clear_handle_id(&full->hiding, g_source_remove);
-	full->hiding = g_timeout_add_once(STILL_MILLISECONDS, hide_controls, full);
+	full->hiding = g_timeout_add_once(STILL_MILLISECONDS, hide_way_out, full);
 	gtk_widget_set_cursor(full->frame, NULL);
-	gtk_widget_set_visible(full->controls, TRUE);
+	gtk_widget_set_visible(full->close, TRUE);
 }
 
 
@@ -68,7 +68,7 @@ static void follow_pointer(GtkEventControllerMotion *motion, double x, double y,
 		return;
 	full->x = x;
 	full->y = y;
-	show_controls(full);
+	show_way_out(full);
 }
 
 
@@ -86,36 +86,20 @@ static void add_input(FullPicture *full) {
 }
 
 
-/* Whose screen it is, and the way out */
-static GtkWidget *create_controls(FullPicture *full, const char *person) {
-	GtkWidget *controls = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0), *name = gtk_label_new(person);
-	GtkWidget *close = create_icon_button("window-close-symbolic", TEXT_CLOSE, G_CALLBACK(click_close), full);
-
-	gtk_label_set_ellipsize(GTK_LABEL(name), PANGO_ELLIPSIZE_END);
-	gtk_widget_add_css_class(name, "name");
-	gtk_widget_add_css_class(name, "heading");
-	gtk_widget_set_valign(name, GTK_ALIGN_CENTER);
-	gtk_widget_set_halign(name, GTK_ALIGN_START);
-	gtk_widget_set_hexpand(name, TRUE);
-	gtk_widget_add_css_class(close, "viewer-button");
-	gtk_box_append(GTK_BOX(controls), name);
-	gtk_box_append(GTK_BOX(controls), close);
-	gtk_widget_set_valign(controls, GTK_ALIGN_START);
-	return controls;
-}
-
-
-void open_full_picture(GtkWidget *tile, Session *session, const char *name, const char *person) {
+void open_full_picture(GtkWidget *tile, Session *session, const char *name) {
 	FullPicture *full = g_new0(FullPicture, 1);
 
 	full->window = GTK_WINDOW(adw_window_new());
 	full->frame = gtk_overlay_new();
-	full->controls = create_controls(full, person);
+	full->close = create_icon_button("window-close-symbolic", TEXT_CLOSE, G_CALLBACK(click_close), full);
+	gtk_widget_add_css_class(full->close, "viewer-button");
+	gtk_widget_set_halign(full->close, GTK_ALIGN_END);
+	gtk_widget_set_valign(full->close, GTK_ALIGN_START);
 	gtk_overlay_set_child(GTK_OVERLAY(full->frame), create_camera_view(session, name, TRUE));
-	gtk_overlay_add_overlay(GTK_OVERLAY(full->frame), full->controls);
+	gtk_overlay_add_overlay(GTK_OVERLAY(full->frame), full->close);
 	gtk_widget_add_css_class(full->frame, "full-picture");
 	add_input(full);
-	show_controls(full);
+	show_way_out(full);
 	g_object_set_data_full(G_OBJECT(full->window), "full-picture", full, free_full_picture);
 	g_signal_connect_object(tile, "destroy", G_CALLBACK(gtk_window_destroy), full->window, G_CONNECT_SWAPPED);
 	adw_window_set_content(ADW_WINDOW(full->window), full->frame);

@@ -382,6 +382,12 @@ typedef struct {
 } SoundRow;
 
 
+/* A sound in the app's resources, by the name of its file */
+typedef struct {
+	const char *name, *title;
+} AppSound;
+
+
 static void free_sound_row(gpointer data) {
 	SoundRow *listed = data;
 
@@ -462,19 +468,8 @@ static void click_play(GtkButton *button, SoundRow *listed) {
 }
 
 
-static GtkWidget *add_sound_row(GtkWidget *group, const char *title, char **choice) {
-	/* The sounds in the app's resources, by the names of their files */
-	const struct {
-		const char *name, *title;
-	} SOUNDS[] = {
-		{"drop", TEXT_SOUND_DROP},
-		{"bell", TEXT_SOUND_BELL},
-		{"chirp", TEXT_SOUND_CHIRP},
-		{"pluck", TEXT_SOUND_PLUCK},
-		{"knock", TEXT_SOUND_KNOCK},
-		{"glass", TEXT_SOUND_GLASS},
-		{"melody", TEXT_SOUND_MELODY},
-	};
+/* The app's sounds end with one that has no name */
+static GtkWidget *add_sound_row(GtkWidget *group, const char *title, char **choice, const AppSound *sounds) {
 	g_autoptr(GStrvBuilder) builder = g_strv_builder_new();
 	SoundRow *listed = g_new0(SoundRow, 1);
 
@@ -482,9 +477,9 @@ static GtkWidget *add_sound_row(GtkWidget *group, const char *title, char **choi
 	listed->sounds = g_ptr_array_new_with_free_func(g_free);
 	g_ptr_array_add(listed->sounds, g_strdup(""));
 	g_strv_builder_add(builder, TEXT_SOUND_NONE);
-	for (guint index = 0; index < G_N_ELEMENTS(SOUNDS); index++) {
-		g_ptr_array_add(listed->sounds, g_strdup(SOUNDS[index].name));
-		g_strv_builder_add(builder, SOUNDS[index].title);
+	for (; sounds->name; sounds++) {
+		g_ptr_array_add(listed->sounds, g_strdup(sounds->name));
+		g_strv_builder_add(builder, sounds->title);
 	}
 	g_strv_builder_add(builder, TEXT_SOUND_CHOOSE);
 	g_auto(GStrv) titles = g_strv_builder_end(builder);
@@ -598,6 +593,11 @@ static void show_chats(Settings *settings) {
 
 
 static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page) {
+	const AppSound NOTICES[] = {{"drop", TEXT_SOUND_DROP}, {"bell", TEXT_SOUND_BELL}, {"chirp", TEXT_SOUND_CHIRP},
+		{"pluck", TEXT_SOUND_PLUCK}, {"knock", TEXT_SOUND_KNOCK}, {"glass", TEXT_SOUND_GLASS}, {NULL, NULL}};
+	/* They last for seconds, so nobody takes a call for a message */
+	const AppSound CALLS[] = {{"telephone", TEXT_SOUND_TELEPHONE}, {"kalimba", TEXT_SOUND_KALIMBA},
+		{"guitar", TEXT_SOUND_GUITAR}, {"chimes", TEXT_SOUND_CHIMES}, {NULL, NULL}};
 	Preferences *preferences = get_preferences();
 	GtkWidget *here = add_group(page, TEXT_THIS_COMPUTER, NULL);
 	GtkWidget *shows = add_choice(here, TEXT_SHOW_NOTIFICATIONS, NULL, &preferences->shows_notifications);
@@ -608,9 +608,9 @@ static void fill_notifications_page(Settings *settings, AdwPreferencesPage *page
 	GtkWidget *plays = add_choice(sounds, TEXT_PLAY_SOUNDS, NULL, &preferences->plays_sounds);
 	GtkWidget *volume = create_percent_row(TEXT_VOLUME, 0, 100, &preferences->volume, NULL);
 	GtkWidget *rows[] = {
-		add_sound_row(sounds, TEXT_MESSAGE_SOUND, &preferences->message_sound),
-		add_sound_row(sounds, TEXT_MENTION_SOUND, &preferences->mention_sound),
-		add_sound_row(sounds, TEXT_CALL_SOUND, &preferences->call_sound),
+		add_sound_row(sounds, TEXT_MESSAGE_SOUND, &preferences->message_sound, NOTICES),
+		add_sound_row(sounds, TEXT_MENTION_SOUND, &preferences->mention_sound, NOTICES),
+		add_sound_row(sounds, TEXT_CALL_SOUND, &preferences->call_sound, CALLS),
 		add_choice(sounds, TEXT_PLAY_IN_OPEN_CHAT, NULL, &preferences->plays_in_open_chat),
 		volume,
 	};

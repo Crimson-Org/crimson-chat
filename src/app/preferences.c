@@ -112,7 +112,6 @@ static const NumberChoice OVERLAY_NUMBERS[] = {
 	{"overlay-strength", G_STRUCT_OFFSET(Preferences, overlay.strength), 100, LEAST_OVERLAY_STRENGTH, 100},
 };
 static const TextChoice OVERLAY_TEXTS[] = {
-	{"overlay-screen", G_STRUCT_OFFSET(Preferences, overlay.screen), OVERLAY_ANY_SCREEN},
 	{"overlay-ring", G_STRUCT_OFFSET(Preferences, overlay.ring), "rgb(46,194,126)"},
 	{"overlay-background", G_STRUCT_OFFSET(Preferences, overlay.background), "rgb(0,0,0)"},
 	{"overlay-text", G_STRUCT_OFFSET(Preferences, overlay.text), "rgb(255,255,255)"},

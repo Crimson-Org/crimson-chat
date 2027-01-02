@@ -953,8 +953,9 @@ msgstr "Tryck på %s för att stänga av mikrofonen"
 msgid "Overlay"
 msgstr "Överlägg"
 
-msgid "Shows who is talking, on top of games and other windows."
-msgstr "Visar vem som pratar, ovanpå spel och andra fönster."
+msgid "Shows who is talking while a game or another window fills your screen."
+msgstr ""
+"Visar vem som pratar medan ett spel eller ett annat fönster fyller skärmen."
 
 msgid "Your desktop does not support this."
 msgstr "Ditt skrivbord har inte stöd för detta."
@@ -986,13 +987,6 @@ msgstr "Nere till höger"
 
 msgid "Distance From the Edge"
 msgstr "Avstånd från kanten"
-
-#. Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's
-msgid "Screen"
-msgstr "Skärm"
-
-msgid "Automatic"
-msgstr "Automatiskt"
 
 #. Translators: which people the overlay shows
 msgid "Show Myself"
@@ -1242,6 +1236,11 @@ msgstr "%s, %.1f %% avbrott"
 msgid "%d x %d, %.0f FPS, %s"
 msgstr "%d x %d, %.0f FPS, %s"
 
+#. Translators: how many pictures of a camera or a screen come in a second
+#, c-format
+msgid "%u FPS"
+msgstr "%u FPS"
+
 msgid "Nobody is watching now"
 msgstr "Ingen tittar just nu"
 
@@ -1262,6 +1261,10 @@ msgstr "Slå på mikrofonen"
 
 msgid "Muted"
 msgstr "Mikrofonen är av"
+
+#. Translators: the button that lets the others in a voice chat see the user's monitor
+msgid "Screen"
+msgstr "Skärm"
 
 msgid "Share Your Screen"
 msgstr "Dela din skärm"
@@ -1359,8 +1362,17 @@ msgstr "Knackning"
 msgid "Glass"
 msgstr "Glas"
 
-msgid "Melody"
-msgstr "Melodi"
+msgid "Kalimba"
+msgstr "Kalimba"
+
+msgid "Telephone"
+msgstr "Telefon"
+
+msgid "Guitar"
+msgstr "Gitarr"
+
+msgid "Chimes"
+msgstr "Rörklockor"
 
 msgid "Choose a File..."
 msgstr "Välj en fil..."

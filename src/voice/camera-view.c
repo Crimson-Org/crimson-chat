@@ -1,3 +1,5 @@
+#include <math.h>
+
 #include "session/engine.h"
 #include "session/fields.h"
 #include "voice/camera.h"
@@ -9,13 +11,19 @@ struct _CrimsonCameraView {
 	char *name;
 	gboolean is_screen;
 	GdkTexture *picture;
+	/* What the picture is made of */
+	GBytes *pixels;
 	/* How many quarter turns to the right the picture still needs */
 	guint turns;
+	/* The pictures that came after the one at `since`, up to the one at `latest`, by g_get_monotonic_time */
+	guint count;
+	gint64 since, latest;
+	guint timer;
 };
 
 G_DEFINE_FINAL_TYPE(CrimsonCameraView, crimson_camera_view, GTK_TYPE_WIDGET)
 
-static guint started;
+static guint started, measured;
 
 /* Those that are on the screen, of CrimsonCameraView */
 static GList *shown;
@@ -68,7 +76,34 @@ static void note_change(CrimsonCameraView *view) {
 }
 
 
+static void count_picture(CrimsonCameraView *view) {
+	view->latest = g_get_monotonic_time();
+	if (view->since)
+		view->count++;
+	else
+		view->since = view->latest;
+}
+
+
+static gboolean tell_rate(gpointer data) {
+	CrimsonCameraView *view = data;
+	gint64 now = g_get_monotonic_time();
+
+	if (view->count) {
+		double seconds = (double)(view->latest - view->since) / G_TIME_SPAN_SECOND;
+		g_signal_emit(view, measured, 0, (guint)round(view->count / seconds));
+		view->since = view->latest;
+		view->count = 0;
+	} else if (view->picture && now - view->latest > G_TIME_SPAN_SECOND) {
+		g_signal_emit(view, measured, 0, 0);
+		view->since = 0;
+	}
+	return G_SOURCE_CONTINUE;
+}
+
+
 static void crimson_camera_view_map(GtkWidget *widget) {
+	CRIMSON_CAMERA_VIEW(widget)->timer = g_timeout_add_seconds(1, tell_rate, widget);
 	shown = g_list_prepend(shown, widget);
 	g_signal_connect_object(gtk_widget_get_root(widget), "notify::suspended", G_CALLBACK(note_change), widget,
 		G_CONNECT_SWAPPED);
@@ -78,6 +113,11 @@ static void crimson_camera_view_map(GtkWidget *widget) {
 
 
 static void crimson_camera_view_unmap(GtkWidget *widget) {
+	CrimsonCameraView *view = CRIMSON_CAMERA_VIEW(widget);
+
+	g_clear_handle_id(&view->timer, g_source_remove);
+	view->count = 0;
+	view->since = 0;
 	shown = g_list_remove(shown, widget);
 	g_signal_handlers_disconnect_by_data(gtk_widget_get_root(widget), widget);
 	note_change(CRIMSON_CAMERA_VIEW(widget));
@@ -127,6 +167,7 @@ static void crimson_camera_view_finalize(GObject *object) {
 
 	g_free(view->name);
 	g_clear_object(&view->picture);
+	g_clear_pointer(&view->pixels, g_bytes_unref);
 	G_OBJECT_CLASS(crimson_camera_view_parent_class)->finalize(object);
 }
 
@@ -141,6 +182,8 @@ static void crimson_camera_view_class_init(CrimsonCameraViewClass *class) {
 	G_OBJECT_CLASS(class)->finalize = crimson_camera_view_finalize;
 	gtk_widget_class_set_css_name(widget_class, "camera-view");
 	started = g_signal_new("started", CRIMSON_TYPE_CAMERA_VIEW, G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+	measured = g_signal_new("measured", CRIMSON_TYPE_CAMERA_VIEW, G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 1,
+		G_TYPE_UINT);
 }
 
 
@@ -159,6 +202,13 @@ GtkWidget *create_camera_view(Session *session, const char *name, gboolean is_sc
 }
 
 
+/* A shared screen with this window on it is filmed anew each time the window draws, and would never come to rest */
+static gboolean shows_already(const CrimsonCameraView *view, GdkTexture *picture, GBytes *pixels, guint turns) {
+	return view->picture && view->turns == turns && gdk_texture_get_width(view->picture) == gdk_texture_get_width(picture)
+		&& g_bytes_equal(view->pixels, pixels);
+}
+
+
 void apply_picture(Session *session, GVariantDict *event) {
 	const gsize PIXEL = 4;
 	g_autofree char *name = read_text(event, "name");
@@ -173,8 +223,13 @@ void apply_picture(Session *session, GVariantDict *event) {
 		CrimsonCameraView *view = link->data;
 		if (!g_str_equal(view->name, name))
 			continue;
+		count_picture(view);
+		if (shows_already(view, picture, pixels, turns))
+			continue;
 		gboolean is_first = !view->picture;
 		g_set_object(&view->picture, picture);
+		g_clear_pointer(&view->pixels, g_bytes_unref);
+		view->pixels = g_bytes_ref(pixels);
 		view->turns = turns;
 		gtk_widget_queue_draw(GTK_WIDGET(view));
 		if (is_first)
