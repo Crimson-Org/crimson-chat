@@ -1084,6 +1084,20 @@ link {
 	line-height: 1.4;
 }
 
+/* A picture one can see through looks here as it does in the app, and all that the frame leaves out lies in the dark */
+.crop-view {
+	background: var(--dialog-bg-color);
+}
+
+.crop-frame {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px white, 0 0 0 1000px rgb(0 0 0 / 60%);
+}
+
+.crop-frame.space {
+	border-radius: 25%;
+}
+
 /* A space's page and info show its picture in the rail's rounded square */
 .space-page avatar, .space avatar {
 	border-radius: 28px;

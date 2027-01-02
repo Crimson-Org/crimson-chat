@@ -16,6 +16,8 @@ void show_room_avatar(AdwAvatar *avatar, CrimsonRoom *room);
 /* A large avatar, the child of the button, which shows the whole picture and opens it on a click while there is one */
 GtkWidget *create_avatar_button(int size);
 void show_avatar_button(GtkWidget *button, const char *id, const char *name, const char *request);
+/* Shows a picture that the app has itself, or the initials for NULL, until the one that the button waits for has loaded */
+void show_avatar_over(GtkWidget *button, GdkPaintable *picture);
 /* The bytes of a request arrived, or NULL when it could not load */
 void receive_avatar(const char *request, GBytes *bytes);
 /* Asks again for the pictures that could not load */

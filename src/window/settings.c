@@ -748,7 +748,7 @@ static void open_password(AdwActionRow *row, Settings *settings) {
 static void fill_account_page(Settings *settings, AdwPreferencesPage *page) {
 	static const IdentityEvents EVENTS = {rename_account, NULL, change_own_picture};
 	AdwPreferencesGroup *account_group;
-	settings->editor = add_identity_editor(page, &EVENTS, settings, &account_group);
+	settings->editor = add_identity_editor(page, FALSE, &EVENTS, settings, &account_group);
 	GtkWidget *messages_group = add_group(page, NULL, NULL);
 	GtkWidget *sign_out = adw_button_row_new();
 	GtkWidget *copy_id = create_icon_button("edit-copy-symbolic", TEXT_COPY, G_CALLBACK(click_copy_id), settings);
@@ -872,6 +872,8 @@ static void show_account(Settings *settings) {
 	/* A hyphen where a long ID breaks would look like a part of it */
 	g_autofree char *id = g_markup_printf_escaped("<span insert_hyphens=\"false\">%s</span>", session->user_id);
 
+	if (session->is_profile_refused)
+		refuse_picture(settings->editor);
 	show_identity(settings->editor, session->user_id, name, "", session->avatar);
 	adw_action_row_set_subtitle(ADW_ACTION_ROW(settings->account), id);
 	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(settings->old_messages),

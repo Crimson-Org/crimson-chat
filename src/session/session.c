@@ -1201,6 +1201,13 @@ static void apply_profile(Session *session, GVariantDict *event) {
 }
 
 
+static void apply_profile_refused(Session *session, GVariantDict *event) {
+	session->is_profile_refused = TRUE;
+	report_change(session);
+	session->is_profile_refused = FALSE;
+}
+
+
 static void apply_rooms_loaded(Session *session, GVariantDict *event) {
 	session->has_loaded_rooms = TRUE;
 	report_change(session);
@@ -1423,6 +1430,7 @@ static const EventHandler HANDLERS[] = {
 	{"open-room", apply_open_room},
 	{"rooms-loaded", apply_rooms_loaded},
 	{"profile", apply_profile},
+	{"profile-refused", apply_profile_refused},
 	{"membership-failed", apply_membership_failure},
 	{"chat-started", apply_chat_started},
 	{"chat-lost", apply_chat_lost},

@@ -354,12 +354,12 @@ static void change_chat_picture(const char *path, gpointer data) {
 }
 
 
-static AdwNavigationPage *create_edit_page(ChatInfo *info) {
+static AdwNavigationPage *create_edit_page(ChatInfo *info, gboolean is_space) {
 	static const IdentityEvents EVENTS = {rename_chat, describe_chat, change_chat_picture};
 	GtkWidget *view = adw_toolbar_view_new();
 	GtkWidget *page = adw_preferences_page_new();
 
-	info->editor = add_identity_editor(ADW_PREFERENCES_PAGE(page), &EVENTS, info, NULL);
+	info->editor = add_identity_editor(ADW_PREFERENCES_PAGE(page), is_space, &EVENTS, info, NULL);
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(view), adw_header_bar_new());
 	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(view), page);
 	return adw_navigation_page_new_with_tag(view, TEXT_EDIT, "edit");
@@ -391,9 +391,11 @@ void update_chat_access(ChatInfo *info) {
 	gtk_widget_set_visible(info->link, is_open_to_anyone(access) || access->can_change_entry);
 	gtk_widget_set_visible(info->chats, access->can_change_chats);
 	show_access(info->access_editor, access);
-	/* A name that the server refused goes back too */
-	if (access->is_refused)
+	/* A name or a picture that the server refused goes back too */
+	if (access->is_refused) {
+		refuse_picture(info->editor);
 		show_room_identity(info);
+	}
 }
 
 
@@ -593,7 +595,7 @@ void open_chat_info(ChatInfo *info, GtkWidget *parent, CrimsonRoom *room, const 
 	adw_dialog_set_content_height(info->dialog, DIALOG_HEIGHT);
 	info->pages = ADW_NAVIGATION_VIEW(adw_navigation_view_new());
 	AdwNavigationPage *pages[] = {create_info_page(info), create_invite_page(info), create_members_page(info->member_list, open_member, info),
-		create_edit_page(info), create_access_page(info->session, room->id, room->is_space, &info->access_editor),
+		create_edit_page(info, room->is_space), create_access_page(info->session, room->id, room->is_space, &info->access_editor),
 		create_more_rooms_page(info), create_space_chats_page(info->session, room->id),
 		create_files_page(info->session, info->media, room->id, go_to_picked, info),
 		create_threads_page(info->session, room->id, go_to_picked, info)};

@@ -15,3 +15,10 @@ void crimson_zoom_view_trust_child(CrimsonZoomView *view);
 void crimson_zoom_view_zoom(CrimsonZoomView *view, double steps);
 /* Turns the child a quarter to the left */
 void crimson_zoom_view_turn(CrimsonZoomView *view);
+/* Puts a square frame, which has a size of its own, over the middle of the view. The child starts by just covering it, and
+ * zooms out until its corners are in the circle that the frame holds. The keys move and zoom it too, and the property
+ * zoom-level tells how far it is zoomed in, from 0 to 100 */
+void crimson_zoom_view_set_frame(CrimsonZoomView *view, GtkWidget *frame);
+/* What lies in the frame, in pixels of a child that was never turned. It is larger than the child where the child does not
+ * cover the frame */
+void crimson_zoom_view_read_framed(CrimsonZoomView *view, graphene_rect_t *part);

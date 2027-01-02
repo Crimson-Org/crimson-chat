@@ -1,3 +1,4 @@
+#include "common/widgets/avatar-picture.h"
 #include "lang/en.h"
 #include "media/avatars.h"
 #include "media/media-cache.h"
@@ -170,6 +171,11 @@ void show_avatar_button(GtkWidget *button, const char *id, const char *name, con
 	name_avatar(ADW_AVATAR(avatar), name);
 	color_by_id(avatar, id);
 	show_media_over(cache, avatar, whole, request);
+}
+
+
+void show_avatar_over(GtkWidget *button, GdkPaintable *picture) {
+	show_avatar_picture(ADW_AVATAR(gtk_button_get_child(GTK_BUTTON(button))), picture);
 }
 
 

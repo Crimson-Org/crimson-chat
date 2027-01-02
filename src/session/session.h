@@ -301,6 +301,8 @@ struct Session {
 	char *user_id, *display_name;
 	/* The request of their picture for show_avatar, or empty */
 	char *avatar;
+	/* Only while the session tells that the server refused a new name or picture */
+	gboolean is_profile_refused;
 	/* This device lacks the keys of older messages, and only the user's recovery key can open them */
 	gboolean needs_recovery;
 	/* This device has every key that the recovery key opens */

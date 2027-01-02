@@ -821,24 +821,6 @@ async fn restore_kept_keys(client: Client, files: SessionFiles, events: EventSin
 	}
 }
 
-/// The name the user goes by and their picture, so the app never has to show the Matrix ID
-async fn send_profile(client: Client, events: EventSink) {
-	let fallback = || client.user_id().map(|id| id.localpart().to_owned()).unwrap_or_default();
-	let name = match client.account().get_display_name().await {
-		Ok(Some(name)) => name,
-		Ok(None) => fallback(),
-		Err(error) => {
-			events.log(&format!("the display name did not load: {error}"));
-			fallback()
-		}
-	};
-	let avatar = client.account().get_avatar_url().await.unwrap_or_else(|error| {
-		events.log(&format!("the user's own picture is not known: {error}"));
-		None
-	});
-	events.send(json!({"event": "profile", "name": name, "avatar": media::describe_avatar(avatar.as_deref())}));
-}
-
 async fn follow_session_changes(client: Client, events: EventSink, commands: UnboundedSender<Command>) {
 	let mut changes = client.subscribe_to_session_changes();
 	while let Ok(change) = changes.recv().await {
@@ -1103,10 +1085,10 @@ impl Worker {
 					self.act_on_room(&room, "picture", |room, events| identity::set_room_picture(room, path, events))
 				}
 				Command::SetOwnName { name } => {
-					self.act_on_account(|client, events| identity::set_own_name(client, name, events))
+					self.change_profile(|client, events| identity::set_own_name(client, name, events))
 				}
 				Command::SetOwnPicture { path } => {
-					self.act_on_account(|client, events| identity::set_own_picture(client, path, events))
+					self.change_profile(|client, events| identity::set_own_picture(client, path, events))
 				}
 				Command::FollowDevices => {
 					if let Some(client) = self.client() {
@@ -1328,7 +1310,7 @@ impl Worker {
 		let tasks = vec![
 			tokio::spawn(status_work),
 			tokio::spawn(follow_sync_state(sync.clone(), client.clone(), statuses.clone(), self.events.clone(), self.commands.clone())),
-			tokio::spawn(send_profile(client.clone(), self.events.clone())),
+			tokio::spawn(identity::show_profile(client.clone(), self.events.clone())),
 			tokio::spawn(confirmation::describe(client.clone(), self.events.clone())),
 			tokio::spawn(sending::follow_sending(client.clone(), sync.clone(), joined, self.events.clone())),
 			tokio::spawn(media::find_upload_limit(client.clone(), self.events.clone())),
@@ -1798,6 +1780,12 @@ impl Worker {
 	fn act_on_account<T: Future<Output = ()> + Send + 'static>(&mut self, action: impl FnOnce(Client, EventSink) -> T) {
 		if let Some(client) = self.client() {
 			self.spawn_action(action(client, self.events.clone()));
+		}
+	}
+
+	fn change_profile<T: Future<Output = ()> + Send + 'static>(&mut self, change: impl FnOnce(Client, EventSink) -> T) {
+		if let Some(client) = self.client() {
+			self.spawn_in_turn("profile".to_owned(), change(client, self.events.clone()));
 		}
 	}
 

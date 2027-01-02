@@ -15,7 +15,9 @@ typedef struct IdentityEditor IdentityEditor;
 
 /* Goes on the page as its next groups, the picture and then the rows, and lives as long as they do. The rows' group is
  * returned in rows, for a row the page adds itself, or left out with NULL */
-IdentityEditor *add_identity_editor(AdwPreferencesPage *page, const IdentityEvents *events, gpointer data,
-	AdwPreferencesGroup **rows);
+IdentityEditor *add_identity_editor(AdwPreferencesPage *page, gboolean is_space, const IdentityEvents *events,
+	gpointer data, AdwPreferencesGroup **rows);
 /* Shows how it is now, and leaves alone what the user is typing */
 void show_identity(IdentityEditor *editor, const char *id, const char *name, const char *description, const char *avatar);
+/* The server refused the last change of the picture, so the next show_identity shows the one from before */
+void refuse_picture(IdentityEditor *editor);

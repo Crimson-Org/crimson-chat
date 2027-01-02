@@ -2379,6 +2379,12 @@ msgstr "Välj bild"
 msgid "Remove Picture"
 msgstr "Ta bort bilden"
 
+msgid "Crop Picture"
+msgstr "Beskär bild"
+
+msgid "Zoom"
+msgstr "Zoom"
+
 msgid "Your User ID"
 msgstr "Ditt användar-ID"
 

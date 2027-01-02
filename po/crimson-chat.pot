@@ -2311,6 +2311,12 @@ msgstr ""
 msgid "Remove Picture"
 msgstr ""
 
+msgid "Crop Picture"
+msgstr ""
+
+msgid "Zoom"
+msgstr ""
+
 msgid "Your User ID"
 msgstr ""
 

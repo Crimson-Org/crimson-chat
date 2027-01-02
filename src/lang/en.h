@@ -770,6 +770,8 @@
 #define TEXT_DESCRIPTION _("Description")
 #define TEXT_CHOOSE_PICTURE _("Choose Picture")
 #define TEXT_REMOVE_PICTURE _("Remove Picture")
+#define TEXT_CROP_PICTURE _("Crop Picture")
+#define TEXT_ZOOM _("Zoom")
 #define TEXT_USER_ID _("Your User ID")
 #define TEXT_ROLE _("Role")
 #define TEXT_ROLE_MEMBER _("Member")

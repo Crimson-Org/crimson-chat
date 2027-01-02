@@ -289,6 +289,11 @@ static void pinch_map(GtkWidget *widget, double growth, double x, double y) {
 }
 
 
+static void zoom_map(GtkWidget *widget, double steps) {
+	crimson_map_view_zoom(CRIMSON_MAP_VIEW(widget), steps);
+}
+
+
 /* GTK wants each child measured before it gets its size */
 static void allocate_child(GtkWidget *child, int x, int y, int width, int height) {
 	gtk_widget_measure(child, GTK_ORIENTATION_HORIZONTAL, -1, NULL, NULL, NULL, NULL);
@@ -510,32 +515,19 @@ static void click_map(GtkGestureClick *gesture, int presses, double x, double y,
 }
 
 
-/* The arrows move the map, plus and minus or the Page keys zoom it, and Enter picks a place */
 static gboolean press_key(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, CrimsonMapView *view) {
-	const double STEP = 80;
-	double right = (key == GDK_KEY_Left) - (key == GDK_KEY_Right), down = (key == GDK_KEY_Up) - (key == GDK_KEY_Down);
-	gboolean is_closer = key == GDK_KEY_plus || key == GDK_KEY_equal || key == GDK_KEY_KP_Add || key == GDK_KEY_Page_Up;
-	gboolean is_farther = key == GDK_KEY_minus || key == GDK_KEY_KP_Subtract || key == GDK_KEY_Page_Down;
-
-	if (is_closer || is_farther)
-		crimson_map_view_zoom(view, is_closer ? 1 : -1);
-	else if (right || down)
-		drag_map(GTK_WIDGET(view), right * STEP, down * STEP);
-	else if (view->picked && (key == GDK_KEY_Return || key == GDK_KEY_KP_Enter))
-		pick_place(view, 0, 0);
-	else
+	if (key != GDK_KEY_Return && key != GDK_KEY_KP_Enter)
 		return GDK_EVENT_PROPAGATE;
+	pick_place(view, 0, 0);
 	return GDK_EVENT_STOP;
 }
 
 
 void crimson_map_view_let_move(CrimsonMapView *view) {
-	static const HandMoves MOVES = {drag_map, scroll_map, pinch_map};
-	GtkEventController *keys = gtk_event_controller_key_new();
+	static const HandMoves MOVES = {drag_map, scroll_map, pinch_map, zoom_map};
 
 	follow_hand_moves(GTK_WIDGET(view), &MOVES);
-	g_signal_connect(keys, "key-pressed", G_CALLBACK(press_key), view);
-	gtk_widget_add_controller(GTK_WIDGET(view), keys);
+	follow_move_keys(GTK_WIDGET(view), &MOVES);
 	gtk_widget_set_focusable(GTK_WIDGET(view), TRUE);
 	g_autofree char *credit =
 		g_strdup_printf(TEXT_MAP_CREDIT_LINK, "<a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>");
@@ -546,6 +538,7 @@ void crimson_map_view_let_move(CrimsonMapView *view) {
 void crimson_map_view_let_pick(CrimsonMapView *view, void (*picked)(double latitude, double longitude, gpointer data),
 	gpointer data) {
 	GtkGesture *click = gtk_gesture_click_new();
+	GtkEventController *keys = gtk_event_controller_key_new();
 
 	view->picked = picked;
 	view->picked_data = data;
@@ -553,4 +546,6 @@ void crimson_map_view_let_pick(CrimsonMapView *view, void (*picked)(double latit
 	show_note(view);
 	g_signal_connect(click, "released", G_CALLBACK(click_map), view);
 	gtk_widget_add_controller(GTK_WIDGET(view), GTK_EVENT_CONTROLLER(click));
+	g_signal_connect(keys, "key-pressed", G_CALLBACK(press_key), view);
+	gtk_widget_add_controller(GTK_WIDGET(view), keys);
 }
