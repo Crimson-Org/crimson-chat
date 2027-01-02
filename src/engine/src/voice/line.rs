@@ -16,7 +16,7 @@ use livekit::{
 		key_provider::{KeyDerivationAlgorithm, KeyProvider, KeyProviderOptions},
 	},
 	id::{ParticipantIdentity, TrackSid},
-	options::{AudioEncoding, TrackPublishOptions, VideoEncoding, VideoPreset},
+	options::{AudioEncoding, TrackPublishOptions, VideoEncoding, VideoPreset, audio::MUSIC_HIGH_QUALITY_STEREO},
 	participant::ConnectionQuality,
 	publication::RemoteTrackPublication,
 	rtc_engine::{EngineError, SessionStats},
@@ -99,14 +99,39 @@ pub struct Person {
 pub enum Scene {
 	Camera,
 	Screen,
+	/// What the computer plays, beside the screen
+	ScreenSound,
 }
 
 impl Scene {
 	/// What the user sees of their own, whose pictures never come back from the voice server
-	pub const fn get_own_name(self) -> &'static str {
+	pub const fn get_own_name(self) -> Option<&'static str> {
 		match self {
-			Self::Camera => "own-camera",
-			Self::Screen => "own-screen",
+			Self::Camera => Some("own-camera"),
+			Self::Screen => Some("own-screen"),
+			Self::ScreenSound => None,
+		}
+	}
+
+	const fn is_sound(self) -> bool {
+		matches!(self, Self::ScreenSound)
+	}
+}
+
+/// Where what the user shows comes from
+#[derive(Clone)]
+pub enum Source {
+	Pictures(NativeVideoSource),
+	Sound(NativeAudioSource),
+}
+
+impl Source {
+	fn create_track(&self, name: &str) -> LocalTrack {
+		match self {
+			Self::Pictures(source) =>
+				LocalTrack::Video(LocalVideoTrack::create_video_track(name, RtcVideoSource::Native(source.clone()))),
+			Self::Sound(source) =>
+				LocalTrack::Audio(LocalAudioTrack::create_audio_track(name, RtcAudioSource::Native(source.clone()))),
 		}
 	}
 }
@@ -162,7 +187,7 @@ pub enum LineEvent {
 
 enum Order {
 	SetMuted(bool),
-	Show { scene: Scene, source: Option<NativeVideoSource> },
+	Show { scene: Scene, source: Option<Source> },
 	SetViews(Views),
 	Leave,
 }
@@ -193,7 +218,7 @@ impl Line {
 	}
 
 	/// Shows the others what goes into the source, or nothing any more
-	pub fn show(&self, scene: Scene, source: Option<NativeVideoSource>) {
+	pub fn show(&self, scene: Scene, source: Option<Source>) {
 		let _ = self.orders.send(Order::Show { scene, source });
 	}
 
@@ -259,6 +284,17 @@ fn get_screen_options() -> TrackPublishOptions {
 		source: TrackSource::Screenshare,
 		video_encoding: Some(VideoEncoding { max_bitrate: MOST_BITS, max_framerate: PICTURES_PER_SECOND }),
 		simulcast_layers: Some(vec![HALF_SIZE]),
+		..TrackPublishOptions::default()
+	}
+}
+
+/// Good enough for music, which has no pauses to leave out
+fn get_screen_sound_options() -> TrackPublishOptions {
+	TrackPublishOptions {
+		source: TrackSource::ScreenshareAudio,
+		audio_encoding: Some(MUSIC_HIGH_QUALITY_STEREO.encoding),
+		dtx: false,
+		red: false,
 		..TrackPublishOptions::default()
 	}
 }
@@ -338,9 +374,9 @@ enum News {
 #[derive(Default)]
 struct Film {
 	/// None while the others are not to see it
-	source: Option<NativeVideoSource>,
+	source: Option<Source>,
 	/// On the connection that it goes to now
-	track: Option<LocalVideoTrack>,
+	track: Option<LocalTrack>,
 }
 
 enum End {
@@ -560,20 +596,21 @@ impl Worker<'_> {
 	}
 
 	/// A muted camera keeps its place, so it comes back at once. Others show a screen until it is gone
-	fn show(&mut self, scene: Scene, source: Option<NativeVideoSource>) {
+	fn show(&mut self, scene: Scene, source: Option<Source>) {
 		let is_shown = source.is_some();
-		let own = match scene {
-			Scene::Camera => &mut self.own.camera,
-			Scene::Screen => &mut self.own.screen,
-		};
-		*own = is_shown.then(|| scene.get_own_name().to_owned());
+		let own_name = scene.get_own_name().filter(|_| is_shown).map(ToOwned::to_owned);
+		match scene {
+			Scene::Camera => self.own.camera = own_name,
+			Scene::Screen => self.own.screen = own_name,
+			Scene::ScreenSound => {}
+		}
 		let film = self.films.entry(scene).or_default();
 		film.source = source;
 		match &film.track {
 			Some(track) if is_shown => track.unmute(),
 			Some(track) => {
 				track.mute();
-				if scene == Scene::Screen {
+				if scene != Scene::Camera {
 					film.track = None;
 				}
 			}
@@ -691,25 +728,27 @@ impl Worker<'_> {
 				// The library picks the sizes and how much each may send by that of the source, and those are the ones of Element
 				Scene::Camera => ("camera", TrackPublishOptions { source: TrackSource::Camera, ..TrackPublishOptions::default() }),
 				Scene::Screen => ("screen", get_screen_options()),
+				Scene::ScreenSound => ("screen-sound", get_screen_sound_options()),
 			};
-			let track = LocalVideoTrack::create_video_track(name, RtcVideoSource::Native(source.clone()));
+			let track = source.create_track(name);
 			let (participant, news, address) = (participant.clone(), news.clone(), address.clone());
 			film.track = Some(track.clone());
 			self.tasks.spawn(async move {
-				if let Err(error) = participant.publish_track(LocalTrack::Video(track), options).await {
+				if let Err(error) = participant.publish_track(track, options).await {
 					let _ = news.send(News::NotShown { address, scene, error: error.to_string() });
 				}
 			});
 		}
 	}
 
-	/// Takes back each screen that the user does not show any more, also one that was still on its way then
+	/// Takes back each screen and its sound that the user does not show any more, also one that was still on its way then
 	fn withdraw_screens(&mut self) {
+		const OF_SCREEN: [TrackSource; 2] = [TrackSource::Screenshare, TrackSource::ScreenshareAudio];
 		let Some(Connection { media, .. }) = self.find_own_connection() else { return };
-		let shown = self.films.get(&Scene::Screen).and_then(|film| film.track.as_ref()).map(LocalVideoTrack::sid);
+		let shown: Vec<TrackSid> = self.films.values().filter_map(|film| film.track.as_ref()).map(LocalTrack::sid).collect();
 		let participant = media.local_participant();
 		let old: Vec<TrackSid> = participant.track_publications().into_iter()
-			.filter(|(sid, sent)| sent.source() == TrackSource::Screenshare && shown.as_ref() != Some(sid))
+			.filter(|(sid, sent)| OF_SCREEN.contains(&sent.source()) && !shown.contains(sid))
 			.map(|(sid, _)| sid).collect();
 		for sid in old {
 			let participant = participant.clone();
@@ -818,14 +857,14 @@ impl Worker<'_> {
 			details.received += reading.received;
 			for received in tracks.iter().filter(|(sid, _)| self.streams.contains(*sid)).map(|(_, received)| received) {
 				let scene = match received.publication.source() {
-					TrackSource::ScreenshareAudio => continue,
+					TrackSource::ScreenshareAudio => Some(Scene::ScreenSound),
 					TrackSource::Screenshare => Some(Scene::Screen),
 					TrackSource::Camera => Some(Scene::Camera),
 					_ => None,
 				};
 				let (user, passage) = (users.get(&received.owner.0), reading.passages.get(&received.track.rtc_track().id()));
 				// Pictures that have not come yet say nothing
-				if let (Some(user), Some(passage)) = (user, passage) && (scene.is_none() || passage.width > 0) {
+				if let (Some(user), Some(passage)) = (user, passage) && (scene.is_none_or(Scene::is_sound) || passage.width > 0) {
 					details.passages.push(((*user).clone(), scene, passage.clone()));
 				}
 			}

@@ -61,10 +61,8 @@ impl Gallery {
 			return None;
 		}
 		let outlet = outlets.entry(scene).or_insert_with(|| {
-			let (size, is_screen) = match scene {
-				Scene::Camera => (VideoResolution::default(), false),
-				Scene::Screen => (SCREEN, true),
-			};
+			let is_screen = scene == Scene::Screen;
+			let size = if is_screen { SCREEN } else { VideoResolution::default() };
 			Outlet { source: NativeVideoSource::new(size, is_screen), is_open: true }
 		});
 		outlet.is_open = true;
@@ -109,7 +107,9 @@ impl Gallery {
 
 	/// Shows a picture from the user to themselves, and to the others while they share it
 	pub fn send(&self, scene: Scene, mut picture: I420Buffer) {
-		self.show_own(scene.get_own_name(), &mut picture);
+		if let Some(name) = scene.get_own_name() {
+			self.show_own(name, &mut picture);
+		}
 		let source = lock(&self.outlets).get(&scene).filter(|outlet| outlet.is_open).map(|outlet| outlet.source.clone());
 		if let Some(source) = source {
 			source.capture_frame(&VideoFrame::new(VideoRotation::VideoRotation0, picture));

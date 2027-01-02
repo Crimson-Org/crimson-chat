@@ -1067,6 +1067,9 @@ msgstr ""
 msgid "Voice"
 msgstr ""
 
+msgid "Screen Sound"
+msgstr ""
+
 msgid "Voice Chat"
 msgstr ""
 
@@ -1253,6 +1256,16 @@ msgid "Showing your camera and screen"
 msgstr ""
 
 msgid "Stop Sharing"
+msgstr ""
+
+msgid "Share Computer Sound"
+msgstr ""
+
+msgid "Everyone hears what your other apps play."
+msgstr ""
+
+#: src/engine/src/voice/call.rs
+msgid "Could not share the sound of your computer."
 msgstr ""
 
 #: src/engine/src/voice/call.rs

@@ -34,6 +34,8 @@ struct VoiceWindow {
 	GtkWidget *connection, *contents, *stage, *faces, *pair, *list, *people, *alone, *problem;
 	GtkWidget *buttons, *mute, *camera, *screen, *leave, *cancel;
 	AdwBanner *rights, *sharing;
+	/* The switch for the sound of the screen, and what slides it in */
+	GtkWidget *sound, *sound_place;
 	/* The rows of `people` by user ID */
 	GHashTable *rows;
 	gboolean is_sounding, is_filming;
@@ -169,6 +171,14 @@ static void click_stop_sharing(AdwBanner *banner, VoiceWindow *voice) {
 }
 
 
+static void follow_sound_switch(AdwSwitchRow *row, GParamSpec *spec, VoiceWindow *voice) {
+	gboolean is_on = adw_switch_row_get_active(row);
+
+	if (is_on != is_screen_heard())
+		share_screen_sound(is_on);
+}
+
+
 static void click_leave(GtkButton *button, VoiceWindow *voice) {
 	leave_call(voice->session);
 }
@@ -229,6 +239,25 @@ static GtkWidget *create_stage(VoiceWindow *voice) {
 }
 
 
+static GtkWidget *create_sound_switch(VoiceWindow *voice) {
+	GtkWidget *list = gtk_list_box_new(), *clamp = adw_clamp_new();
+
+	voice->sound = create_switch_row(TEXT_SHARE_SOUND, TEXT_SHARE_SOUND_DETAIL, FALSE);
+	g_signal_connect(voice->sound, "notify::active", G_CALLBACK(follow_sound_switch), voice);
+	gtk_list_box_set_selection_mode(GTK_LIST_BOX(list), GTK_SELECTION_NONE);
+	gtk_widget_add_css_class(list, "boxed-list");
+	gtk_list_box_append(GTK_LIST_BOX(list), voice->sound);
+	gtk_widget_set_margin_top(list, SPACING_NORMAL);
+	gtk_widget_set_margin_bottom(list, SPACING_NORMAL);
+	gtk_widget_set_margin_start(list, SPACING_NORMAL);
+	gtk_widget_set_margin_end(list, SPACING_NORMAL);
+	adw_clamp_set_child(ADW_CLAMP(clamp), list);
+	voice->sound_place = gtk_revealer_new();
+	gtk_revealer_set_child(GTK_REVEALER(voice->sound_place), clamp);
+	return voice->sound_place;
+}
+
+
 /* The people are a list, the two of a direct chat large in the middle, or a line of faces that leaves the place to what there
  * is to see */
 static GtkWidget *create_people(VoiceWindow *voice) {
@@ -243,6 +272,7 @@ static GtkWidget *create_people(VoiceWindow *voice) {
 	voice->list = create_list(voice);
 	voice->pair = create_voice_pair(voice->session);
 	gtk_box_append(GTK_BOX(page), GTK_WIDGET(voice->sharing));
+	gtk_box_append(GTK_BOX(page), create_sound_switch(voice));
 	gtk_box_append(GTK_BOX(page), GTK_WIDGET(voice->rights));
 	gtk_box_append(GTK_BOX(page), create_stage(voice));
 	gtk_box_append(GTK_BOX(page), voice->pair);
@@ -378,6 +408,8 @@ void show_call(VoiceWindow *voice) {
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(voice->camera), call->is_on_camera);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(voice->screen), is_sharing_screen());
 	adw_banner_set_revealed(voice->sharing, is_screen_seen());
+	gtk_revealer_set_reveal_child(GTK_REVEALER(voice->sound_place), is_screen_seen());
+	adw_switch_row_set_active(ADW_SWITCH_ROW(voice->sound), is_screen_heard());
 	/* Its name stays, so the buttons beside it do not move */
 	gtk_image_set_from_icon_name(GTK_IMAGE(gtk_widget_get_first_child(gtk_button_get_child(GTK_BUTTON(voice->mute)))),
 		call->is_muted ? "crimson-muted-symbolic" : "audio-input-microphone-symbolic");

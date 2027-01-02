@@ -1,8 +1,10 @@
 #include <gdk/wayland/gdkwayland.h>
 #include <glib/gstdio.h>
 
+#include "app/preferences.h"
 #include "lang/en.h"
 #include "session/engine.h"
+#include "voice/computer-sound.h"
 #include "voice/film.h"
 #include "voice/portal.h"
 #include "voice/screen.h"
@@ -25,6 +27,8 @@ static struct {
 	GVariant *picked;
 	Film *film;
 	gboolean is_seen;
+	/* NULL while the others do not hear it */
+	ComputerSound *sound;
 } screen;
 
 
@@ -41,10 +45,55 @@ static void release_window(void) {
 }
 
 
-static void tell_engine(gboolean is_seen) {
+static void tell_user(const char *notice) {
+	const Session *session = screen.session;
+
+	if (session->events->notice)
+		session->events->notice(screen.session, notice, NULL, session->data);
+}
+
+
+static void tell_engine(const char *scene, gboolean is_on) {
+	engine_send(screen.session->engine, g_variant_new_parsed("{'command': <'show'>, 'scene': <%s>, 'is-on': <%b>}", scene,
+		is_on));
+}
+
+
+static void set_heard(gboolean is_heard) {
+	if (is_heard == is_screen_heard())
+		return;
+	if (is_heard && !(screen.sound = open_computer_sound(screen.session->engine))) {
+		tell_user(TEXT_SOUND_NOT_SHARED);
+		return;
+	}
+	if (!is_heard)
+		g_clear_pointer(&screen.sound, close_computer_sound);
+	tell_engine("screen-sound", is_heard);
+}
+
+
+static void set_seen(gboolean is_seen) {
 	screen.is_seen = is_seen;
-	engine_send(screen.session->engine, g_variant_new_parsed("{'command': <'show'>, 'scene': <'screen'>, 'is-on': <%b>}",
-		is_seen));
+	tell_engine("screen", is_seen);
+	set_heard(is_seen && get_preferences()->shares_sound);
+}
+
+
+void share_screen_sound(gboolean is_shared) {
+	get_preferences()->shares_sound = is_shared;
+	save_preferences();
+	set_heard(is_shared && screen.is_seen);
+	report_call(screen.session);
+}
+
+
+void stop_screen_sound(void) {
+	set_heard(FALSE);
+}
+
+
+gboolean is_screen_heard(void) {
+	return screen.sound != NULL;
 }
 
 
@@ -54,7 +103,7 @@ void stop_screen(void) {
 	screen.number++;
 	screen.is_asking = FALSE;
 	if (screen.is_seen)
-		tell_engine(FALSE);
+		set_seen(FALSE);
 	g_clear_pointer(&screen.film, close_film);
 	g_clear_pointer(&screen.picked, g_variant_unref);
 	if (screen.path)
@@ -66,16 +115,13 @@ void stop_screen(void) {
 
 
 static void follow_first_picture(gpointer data) {
-	tell_engine(TRUE);
+	set_seen(TRUE);
 	report_call(screen.session);
 }
 
 
 static void stop_with(const char *notice) {
-	const Session *session = screen.session;
-
-	if (session->events->notice)
-		session->events->notice(screen.session, notice, NULL, session->data);
+	tell_user(notice);
 	stop_screen();
 }
 

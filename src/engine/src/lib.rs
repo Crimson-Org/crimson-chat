@@ -340,7 +340,7 @@ enum Command {
 	DeclineCall { room: String, ring: OwnedEventId },
 	LeaveCall,
 	SetMuted { is_muted: bool },
-	/// Shows the others what voice_send_picture gets, or not any more
+	/// Lets the others see or hear what voice_send_picture and voice_take_computer get, or not any more
 	Show { scene: Scene, is_on: bool },
 	/// How large each camera and screen shows now, by the names of "call-people", and the others not at all
 	SetViews { views: Views },

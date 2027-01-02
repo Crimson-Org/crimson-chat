@@ -66,8 +66,8 @@ Close the window and the app stays in the tray, so you still get your messages.
 
 ## Building
 
-You need a [C and C++ compiler](https://gcc.gnu.org/), [Clang](https://clang.llvm.org), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/), [Rust](https://rustup.rs) and the development files for [GTK4](https://gtk.org), [GTK4 Layer Shell](https://github.com/wmww/gtk4-layer-shell), [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/), [GtkSourceView](https://gitlab.gnome.org/GNOME/gtksourceview), [GStreamer](https://gstreamer.freedesktop.org), [SQLite](https://sqlite.org) and [Enchant](https://rrthomas.github.io/enchant/), and [gettext](https://www.gnu.org/software/gettext/) for the languages.\
-Cameras and shared screens also need GStreamer's good plugins and the [PipeWire](https://pipewire.org) plugin for it.
+You need a [C and C++ compiler](https://gcc.gnu.org/), [Clang](https://clang.llvm.org), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/), [Rust](https://rustup.rs) and the development files for [GTK4](https://gtk.org), [GTK4 Layer Shell](https://github.com/wmww/gtk4-layer-shell), [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/), [GtkSourceView](https://gitlab.gnome.org/GNOME/gtksourceview), [GStreamer](https://gstreamer.freedesktop.org), [PipeWire](https://pipewire.org), [SQLite](https://sqlite.org) and [Enchant](https://rrthomas.github.io/enchant/), and [gettext](https://www.gnu.org/software/gettext/) for the languages.\
+Cameras and shared screens also need GStreamer's good plugins and its PipeWire plugin.
 
 Steps:
  1. Clone using `git clone --recursive https://github.com/Crimson-Org/crimson-chat`

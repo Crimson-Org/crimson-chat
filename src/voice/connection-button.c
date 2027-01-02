@@ -71,13 +71,13 @@ static void add_flow(ConnectionButton *connection, GVariantDict *details, const 
 }
 
 
-static void add_voice(ConnectionButton *connection, GVariantDict *passage) {
+static void add_sound(ConnectionButton *connection, GVariantDict *passage, const char *name) {
 	g_autofree char *speed = describe_speed(read_real(passage, "bits"));
 	double gaps = 0;
 	gboolean has_gaps = g_variant_dict_lookup(passage, "gaps", "d", &gaps);
 	g_autofree char *value = has_gaps ? g_strdup_printf(TEXT_SPEED_AND_GAPS, speed, gaps * 100) : g_strdup(speed);
 
-	add_line(connection, TEXT_VOICE, value);
+	add_line(connection, name, value);
 }
 
 
@@ -97,7 +97,9 @@ static void add_passage(ConnectionButton *connection, GVariantDict *passage) {
 	g_autofree char *scene = read_text(passage, "scene");
 
 	if (g_str_equal(scene, "voice"))
-		add_voice(connection, passage);
+		add_sound(connection, passage, TEXT_VOICE);
+	else if (g_str_equal(scene, "screen-sound"))
+		add_sound(connection, passage, TEXT_SCREEN_SOUND);
 	else
 		add_pictures(connection, passage, g_str_equal(scene, "camera") ? TEXT_CAMERA : TEXT_SCREEN);
 }

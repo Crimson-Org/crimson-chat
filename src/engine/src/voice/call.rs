@@ -23,7 +23,7 @@ use vermiculatum::notification::Kind;
 
 use super::{
 	desk::{LazyDesk, lock},
-	line::{Details, Failure, Line, LineEvent, Person, Quality, Reach, Scene, Stream, Views, get_config},
+	line::{Details, Failure, Line, LineEvent, Person, Quality, Reach, Scene, Source, Stream, Views, get_config},
 	meter::{Flow, Limit},
 	pictures::Gallery,
 	ringing::{LONGEST_RING, wait_for_decline},
@@ -219,6 +219,7 @@ impl Teller {
 				None => "voice",
 				Some(Scene::Camera) => "camera",
 				Some(Scene::Screen) => "screen",
+				Some(Scene::ScreenSound) => "screen-sound",
 			},
 			"bits": passage.bits,
 			"gaps": passage.gaps,
@@ -241,6 +242,7 @@ impl Teller {
 		let (name, text) = match scene {
 			Scene::Camera => ("camera", gettext("Could not show your camera.")),
 			Scene::Screen => ("screen", gettext("Could not share your screen.")),
+			Scene::ScreenSound => ("screen-sound", gettext("Could not share the sound of your computer.")),
 		};
 		self.events.send(json!({"event": "call-show-failed", "call": self.number, "scene": name}));
 		self.events.notice(self.events.explain(text, error));
@@ -393,7 +395,9 @@ async fn take_part(
 					is_muted = now;
 					line.set_muted(now);
 				}
-				Some(Request::Show { scene, is_on }) => line.show(scene, gallery.share(scene, is_on)),
+				Some(Request::Show { scene: Scene::ScreenSound, is_on }) =>
+					line.show(Scene::ScreenSound, is_on.then(|| Source::Sound(desk.computer()))),
+				Some(Request::Show { scene, is_on }) => line.show(scene, gallery.share(scene, is_on).map(Source::Pictures)),
 				Some(Request::SetViews(views)) => line.set_views(views),
 				Some(Request::SetVolume { user, volume }) => sounds.set_volume(user, volume),
 				Some(Request::Leave) | None => break Ok(()),

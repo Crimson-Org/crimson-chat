@@ -22,6 +22,9 @@ void engine_free(Engine *engine);
 
 /* Cleans what the microphone heard and sends it to the voice chat, if there is one */
 void voice_take_microphone(Engine *engine, gint16 *samples);
+/* Sends what the computer plays to those who see the screen, as it is. Each sample of the left is before one of the right,
+ * with VOICE_BLOCK of each */
+void voice_take_computer(Engine *engine, const gint16 *samples);
 /* What the speakers play next */
 void voice_fill_speakers(Engine *engine, gint16 *samples);
 /* Cleans a part of a recording, and always the next part of the same one */

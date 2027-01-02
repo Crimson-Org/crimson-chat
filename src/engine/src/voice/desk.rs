@@ -18,7 +18,7 @@ use super::{
 	cleaner::{Cleaner, make_processing, process},
 	gate::{Gate, Way},
 	mixer::Mixer,
-	sound::{BLOCK, Block, RATE, SILENCE},
+	sound::{BLOCK, Block, RATE, SIDES, SILENCE, WideBlock},
 };
 
 #[derive(Clone, Copy, Default, Deserialize)]
@@ -40,8 +40,9 @@ pub struct Desk {
 	microphone: Mutex<(Cleaner, Gate)>,
 	recording: Mutex<Cleaner>,
 	pub mixer: Mutex<Mixer>,
-	/// What the others hear
+	/// What the others hear of the user, and of what the computer plays
 	source: NativeAudioSource,
+	computer: NativeAudioSource,
 	loudness: AtomicU32,
 	is_heard: watch::Sender<bool>,
 }
@@ -52,6 +53,13 @@ pub type LazyDesk = LazyLock<Desk>;
 /// Everything here stays whole when a thread ends in the middle
 pub fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 	mutex.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+fn send(source: &NativeAudioSource, samples: &[i16], channels: usize) {
+	let (num_channels, samples_per_channel) = (channels as u32, BLOCK as u32);
+	let frame = AudioFrame { data: samples.into(), sample_rate: RATE, num_channels, samples_per_channel };
+	// Without a queue it is done at once, and it only fails for a block of another size
+	let _ = source.capture_frame(&frame).now_or_never();
 }
 
 impl Desk {
@@ -69,6 +77,7 @@ impl Desk {
 			mixer: Mutex::new(Mixer::new()),
 			// Without a queue, so each block goes out at once
 			source: NativeAudioSource::new(AudioSourceOptions::default(), RATE, 1, 0),
+			computer: NativeAudioSource::new(AudioSourceOptions::default(), RATE, SIDES as u32, 0),
 			loudness: AtomicU32::new(SILENCE.to_bits()),
 			is_heard: watch::Sender::new(false),
 		}
@@ -84,6 +93,10 @@ impl Desk {
 
 	pub fn source(&self) -> NativeAudioSource {
 		self.source.clone()
+	}
+
+	pub fn computer(&self) -> NativeAudioSource {
+		self.computer.clone()
 	}
 
 	/// How loud the microphone is now, as the limit counts it
@@ -105,10 +118,12 @@ impl Desk {
 		let is_heard = gate.pass(block, loudness, way, limit, self.is_key_down.load(Ordering::Relaxed));
 		self.loudness.store(loudness.to_bits(), Ordering::Relaxed);
 		self.is_heard.send_if_modified(|was_heard| std::mem::replace(was_heard, is_heard) != is_heard);
-		let frame =
-			AudioFrame { data: (&block[..]).into(), sample_rate: RATE, num_channels: 1, samples_per_channel: BLOCK as u32 };
-		// Without a queue it is done at once, and it only fails for a block of another size
-		let _ = self.source.capture_frame(&frame).now_or_never();
+		send(&self.source, &block[..], 1);
+	}
+
+	/// Sends a block of what the computer plays to the voice chat, as it is
+	pub fn take_computer(&self, block: &WideBlock) {
+		send(&self.computer, block, SIDES);
 	}
 
 	/// What the speakers play next, which the microphone then leaves out

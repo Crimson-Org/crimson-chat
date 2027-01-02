@@ -355,6 +355,8 @@ void apply_show_failure(Session *session, GVariantDict *event) {
 		return;
 	if (g_str_equal(scene, "camera"))
 		session->call.is_on_camera = FALSE;
+	else if (g_str_equal(scene, "screen-sound"))
+		stop_screen_sound();
 	else
 		stop_screen();
 	report_call(session);

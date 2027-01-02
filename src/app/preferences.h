@@ -160,6 +160,8 @@ typedef struct {
 	char *person_volumes;
 	/* The noise goes out of the user's voice, and a quiet one gets louder */
 	gboolean removes_noise, evens_voice;
+	/* The others hear what the computer plays while they see the user's screen */
+	gboolean shares_sound;
 	gboolean shows_overlay;
 	OverlayLook overlay;
 	gboolean shows_online, sends_receipts, sends_typing;

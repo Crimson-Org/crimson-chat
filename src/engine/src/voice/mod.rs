@@ -24,7 +24,7 @@ use cleaner::MessageCleaner;
 use desk::lock;
 pub use line::{Scene, Views};
 use pictures::{Picture, copy_rows};
-use sound::Block;
+use sound::{Block, WideBlock};
 
 /// # Safety
 /// The engine must come from engine_new, and the samples must be VOICE_BLOCK ones that nothing else uses meanwhile
@@ -40,6 +40,15 @@ pub unsafe extern "C" fn voice_take_microphone(engine: *const Engine, samples: *
 	// SAFETY: passed on from the caller
 	let (engine, block) = unsafe { borrow(engine, samples) };
 	engine.media.desk.take_microphone(block);
+}
+
+/// # Safety
+/// The engine must come from engine_new, and the samples must be VOICE_BLOCK ones of each side
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn voice_take_computer(engine: *const Engine, samples: *const i16) {
+	// SAFETY: promised by the caller
+	let (engine, block) = unsafe { (&*engine, &*samples.cast::<WideBlock>()) };
+	engine.media.desk.take_computer(block);
 }
 
 /// # Safety

@@ -1097,6 +1097,9 @@ msgstr "Gör dig högre när du pratar tyst."
 msgid "Voice"
 msgstr "Röst"
 
+msgid "Screen Sound"
+msgstr "Skärmljud"
+
 msgid "Voice Chat"
 msgstr "Röstchatt"
 
@@ -1284,6 +1287,16 @@ msgstr "Du visar din kamera och skärm"
 
 msgid "Stop Sharing"
 msgstr "Sluta dela"
+
+msgid "Share Computer Sound"
+msgstr "Dela datorljud"
+
+msgid "Everyone hears what your other apps play."
+msgstr "Alla hör det som dina andra appar spelar."
+
+#: src/engine/src/voice/call.rs
+msgid "Could not share the sound of your computer."
+msgstr "Datorns ljud gick inte att dela."
 
 #: src/engine/src/voice/call.rs
 msgid "Could not share your screen."

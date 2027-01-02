@@ -51,6 +51,7 @@ static const SwitchChoice SWITCHES[] = {
 	{"play-in-open-chat", G_STRUCT_OFFSET(Preferences, plays_in_open_chat), TRUE},
 	{"remove-noise", G_STRUCT_OFFSET(Preferences, removes_noise), TRUE},
 	{"even-voice", G_STRUCT_OFFSET(Preferences, evens_voice), TRUE},
+	{"share-sound", G_STRUCT_OFFSET(Preferences, shares_sound), TRUE},
 	{"show-overlay", G_STRUCT_OFFSET(Preferences, shows_overlay), TRUE},
 	{"show-online", G_STRUCT_OFFSET(Preferences, shows_online), TRUE},
 	{"send-receipts", G_STRUCT_OFFSET(Preferences, sends_receipts), TRUE},

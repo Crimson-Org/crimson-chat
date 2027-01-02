@@ -14,3 +14,9 @@ void stop_screen(void);
 gboolean is_sharing_screen(void);
 /* The others see it */
 gboolean is_screen_seen(void);
+/* Whether the others hear what the computer plays while they see the screen, which the user chooses for the next time too */
+void share_screen_sound(gboolean is_shared);
+/* Only for now */
+void stop_screen_sound(void);
+/* They hear it */
+gboolean is_screen_heard(void);
