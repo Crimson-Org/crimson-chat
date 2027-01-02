@@ -4,6 +4,7 @@
 
 use std::{
 	collections::{HashMap, HashSet},
+	sync::Arc,
 	time::{Duration, Instant},
 };
 
@@ -16,8 +17,9 @@ use livekit::{
 	},
 	id::{ParticipantIdentity, TrackSid},
 	options::{AudioEncoding, TrackPublishOptions, VideoEncoding, VideoPreset},
-	rtc_engine::EngineError,
+	participant::ConnectionQuality,
 	publication::RemoteTrackPublication,
+	rtc_engine::{EngineError, SessionStats},
 	track::{LocalAudioTrack, LocalTrack, LocalVideoTrack, RemoteTrack, TrackDimension, TrackKind, TrackSource},
 	webrtc::{
 		audio_source::{RtcAudioSource, native::NativeAudioSource},
@@ -32,7 +34,7 @@ use serde::Deserialize;
 use tokio::{
 	sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel},
 	task::{JoinHandle, JoinSet},
-	time::{interval, sleep, timeout},
+	time::{MissedTickBehavior, interval, sleep, timeout},
 };
 use vermiculatum::{
 	ClientError, ErrorKind, Member, Slot,
@@ -44,7 +46,10 @@ use vermiculatum_matrix_sdk::{
 	Call, CallError, CollectStrategy, Error, KeyTrust, SfuAccess, Sfus, Trust, default_config, join_with,
 };
 
-use super::sound::RATE;
+use super::{
+	meter::{Flow, Meter, Passage, Reading},
+	sound::RATE,
+};
 
 /// Whether the sound of a person comes through
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -55,12 +60,33 @@ pub enum Reach {
 	Heard,
 }
 
+/// How good the voice server finds the connection of a person
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Quality {
+	Lost,
+	Poor,
+	Good,
+	Excellent,
+}
+
+impl From<ConnectionQuality> for Quality {
+	fn from(quality: ConnectionQuality) -> Self {
+		match quality {
+			ConnectionQuality::Lost => Self::Lost,
+			ConnectionQuality::Poor => Self::Poor,
+			ConnectionQuality::Good => Self::Good,
+			ConnectionQuality::Excellent => Self::Excellent,
+		}
+	}
+}
+
 /// Someone in the voice chat with one of their devices
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Person {
 	pub user: String,
 	pub device: String,
 	pub reach: Reach,
+	pub quality: Quality,
 	pub is_muted: bool,
 	/// What their camera and their screen are called while they show them
 	pub camera: Option<String>,
@@ -89,6 +115,19 @@ pub enum Stream {
 	Pictures(NativeVideoStream),
 }
 
+/// What the connections measured in the last second
+#[derive(Clone, Debug)]
+pub struct Details {
+	/// The voice server that the user sends through
+	pub server: String,
+	/// The time to it and back in milliseconds
+	pub delay: Option<f64>,
+	pub sent: Flow,
+	pub received: Flow,
+	/// What each user sends, where no scene is their voice
+	pub passages: Vec<(String, Option<Scene>, Passage)>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Failure {
 	/// The user's homeserver has no voice server
@@ -107,6 +146,7 @@ pub enum LineEvent {
 	People(Vec<Person>),
 	Started { user: String, track: TrackSid, stream: Stream },
 	Ended { track: TrackSid },
+	Measured(Details),
 	/// The others do not see this of the user any more, since it could not be sent
 	ShowFailed { scene: Scene, error: String },
 	/// The voice chat ended by itself
@@ -263,7 +303,8 @@ impl Received {
 }
 
 struct Connection {
-	media: Media,
+	media: Arc<Media>,
+	reading: Reading,
 	tracks: HashMap<TrackSid, Received>,
 	up_since: Instant,
 	/// Since when the library tries to connect again by itself
@@ -281,6 +322,7 @@ enum News {
 	WayIn { server: u32, access: Result<Option<SfuAccess>, Failure> },
 	Connected { address: String, media: Result<(Media, UnboundedReceiver<RoomEvent>), Failure> },
 	Media { address: String, event: RoomEvent },
+	Measured { address: String, reading: Reading },
 	NotPublished { address: String },
 	NotShown { address: String, scene: Scene, error: String },
 }
@@ -362,6 +404,22 @@ async fn join(room: &Room, config: &Config) -> Result<Call, Error> {
 	}
 }
 
+/// Tells every second how the connection does, until it is over
+async fn measure(address: String, media: Arc<Media>, news: UnboundedSender<News>) {
+	let mut meter = Meter::new(Instant::now());
+	let mut tick = interval(Duration::from_secs(1));
+	tick.set_missed_tick_behavior(MissedTickBehavior::Delay);
+	// The first comes at once
+	tick.tick().await;
+	while media.connection_state() != ConnectionState::Disconnected {
+		tick.tick().await;
+		// While the library connects again there is nothing to read
+		let Ok(SessionStats { publisher_stats, subscriber_stats }) = media.get_stats().await else { continue };
+		let reading = meter.read(&[publisher_stats, subscriber_stats], Instant::now());
+		let _ = news.send(News::Measured { address: address.clone(), reading });
+	}
+}
+
 /// Nobody sees the user before they are in, so the app lets them show something then
 async fn wait_for_leave(orders: &mut UnboundedReceiver<Order>, is_muted: &mut bool) {
 	loop {
@@ -382,7 +440,8 @@ async fn run(
 		return Err(explain(&Error::NotLoggedIn));
 	};
 	let (user, device) = (user.to_string(), device.to_string());
-	let mut own = Person { user, device, reach: Reach::Connecting, is_muted, camera: None, screen: None };
+	let (reach, quality) = (Reach::Connecting, Quality::Excellent);
+	let mut own = Person { user, device, reach, quality, is_muted, camera: None, screen: None };
 	let keys = config.keys.is_some().then(|| {
 		KeyProvider::new(KeyProviderOptions {
 			key_ring_size: 256,
@@ -666,6 +725,7 @@ impl Worker<'_> {
 				}
 			}
 			News::Media { address, event } => self.follow_media(&address, event),
+			News::Measured { address, reading } => self.take_reading(&address, reading),
 			News::NotPublished { address } => self.lose_connection(&address),
 			// Of a lost connection it says nothing, since the next one tries again
 			News::NotShown { address, scene, error }
@@ -712,8 +772,57 @@ impl Worker<'_> {
 				let _ = news.send(News::Media { address: name.clone(), event });
 			}
 		});
-		self.connections.insert(address, Connection { media, tracks: HashMap::new(), up_since: Instant::now(), cut_since: None });
+		let media = Arc::new(media);
+		self.tasks.spawn(measure(address.clone(), media.clone(), self.news.clone()));
+		self.connections.insert(address, Connection {
+			media, reading: Reading::default(), tracks: HashMap::new(), up_since: Instant::now(), cut_since: None,
+		});
 		self.publish();
+	}
+
+	/// The one that the user sends through sets the pace
+	fn take_reading(&mut self, address: &str, reading: Reading) {
+		let Some(connection) = self.connections.get_mut(address) else { return };
+		connection.reading = reading;
+		if self.servers[&Self::OWN_SERVER].address.as_deref() == Some(address) {
+			let _ = self.events.send(LineEvent::Measured(self.describe_connections(address)));
+		}
+	}
+
+	fn describe_connections(&self, own_address: &str) -> Details {
+		let host = own_address.split_once("://").map_or(own_address, |(_, rest)| rest).split('/').next().unwrap_or_default();
+		let own = &self.connections[own_address].reading;
+		let sounds = self.microphone.iter().map(|track| (None, track.rtc_track().id()));
+		let films = self.films.iter().filter_map(|(scene, film)| Some((Some(*scene), film.track.as_ref()?.rtc_track().id())));
+		let mut details = Details {
+			server: host.to_owned(),
+			delay: own.delay,
+			sent: Flow::default(),
+			received: Flow::default(),
+			passages: sounds.chain(films)
+				.filter_map(|(scene, track)| Some((self.own.user.clone(), scene, own.passages.get(&track)?.clone()))).collect(),
+		};
+		let users: HashMap<String, &String> = self.members.iter()
+			.flat_map(|(member, _)| member.livekit_identities().into_iter().map(|identity| (identity, &member.user_id))).collect();
+		for Connection { reading, tracks, .. } in self.connections.values() {
+			details.sent += reading.sent;
+			details.received += reading.received;
+			for received in tracks.iter().filter(|(sid, _)| self.streams.contains(*sid)).map(|(_, received)| received) {
+				let scene = match received.publication.source() {
+					TrackSource::ScreenshareAudio => continue,
+					TrackSource::Screenshare => Some(Scene::Screen),
+					TrackSource::Camera => Some(Scene::Camera),
+					_ => None,
+				};
+				let (user, passage) = (users.get(&received.owner.0), reading.passages.get(&received.track.rtc_track().id()));
+				// Pictures that have not come yet say nothing
+				if let (Some(user), Some(passage)) = (user, passage) && (scene.is_none() || passage.width > 0) {
+					details.passages.push(((*user).clone(), scene, passage.clone()));
+				}
+			}
+		}
+		details.passages.sort_by_key(|(_, scene, _)| scene.map(|scene| scene as u8));
+		details
 	}
 
 	fn follow_media(&mut self, address: &str, event: RoomEvent) {
@@ -775,7 +884,7 @@ impl Worker<'_> {
 		const LONGEST_CONNECTING: Duration = Duration::from_secs(15);
 		let person = |reach, is_muted| {
 			let (user, device) = (member.user_id.clone(), member.device_id.clone());
-			Person { user, device, reach, is_muted, camera: None, screen: None }
+			Person { user, device, reach, quality: Quality::Excellent, is_muted, camera: None, screen: None }
 		};
 		let server = self.servers.values().find(|server| server.is_for(member))?;
 		let Some(connection) = server.address.as_ref().and_then(|address| self.connections.get(address)) else {
@@ -811,7 +920,8 @@ impl Worker<'_> {
 		let (camera, screen) = (name_sent(TrackSource::Camera), name_sent(TrackSource::Screenshare));
 		let tracks = sent.into_iter()
 			.map(|(sid, received)| (sid.clone(), received.publication.source(), received.track.clone())).collect();
-		Some((Person { camera, screen, ..person(Reach::Heard, is_muted) }, tracks))
+		let quality = participant.connection_quality().into();
+		Some((Person { quality, camera, screen, ..person(Reach::Heard, is_muted) }, tracks))
 	}
 
 	/// Each time the library publishes what the user sends, also when it connects again by itself, it encrypts with the first
@@ -842,6 +952,9 @@ impl Worker<'_> {
 			connection.is_up() && !connection.media.local_participant().track_publications().is_empty()
 		});
 		self.own.reach = if is_connected { Reach::Heard } else { Reach::Connecting };
+		if let Some(connection) = self.find_own_connection() {
+			self.own.quality = connection.media.local_participant().connection_quality().into();
+		}
 		let (mut people, mut streams) = (Vec::new(), HashMap::new());
 		for (member, since) in &self.members {
 			if self.is_own(member) {

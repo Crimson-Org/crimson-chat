@@ -34,8 +34,9 @@ void message_cleaner_clean(MessageCleaner *cleaner, gint16 *samples, gsize count
 void message_cleaner_free(MessageCleaner *cleaner);
 /* The key that opens or closes the microphone */
 void voice_set_key(Engine *engine, gboolean is_down);
-/* How loud the cleaned microphone is now, from -100 for silence to 0 for the loudest sound there is */
-float voice_get_loudness(Engine *engine);
+/* How loud this person in the voice chat is now, or the cleaned microphone for NULL, from -100 for silence to 0 for the
+ * loudest sound there is */
+float voice_get_loudness(Engine *engine, const char *user);
 
 /* A picture of the user's camera or screen with its planes for light, blue and red in BT.601, where the last two are half as large.
  * It goes to the others while the user shows it. May be called on any thread */

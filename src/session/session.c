@@ -1449,6 +1449,7 @@ static const EventHandler HANDLERS[] = {
 	{"call-state", apply_call_state},
 	{"call-people", apply_call_people},
 	{"call-talking", apply_call_talking},
+	{"call-details", apply_call_details},
 	{"call-show-failed", apply_show_failure},
 	{"picture", apply_picture},
 	{"call-ring", apply_call_ring},

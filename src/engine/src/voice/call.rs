@@ -23,7 +23,8 @@ use vermiculatum::notification::Kind;
 
 use super::{
 	desk::{LazyDesk, lock},
-	line::{Failure, Line, LineEvent, Person, Reach, Scene, Stream, Views, get_config},
+	line::{Details, Failure, Line, LineEvent, Person, Quality, Reach, Scene, Stream, Views, get_config},
+	meter::{Flow, Limit},
 	pictures::Gallery,
 	ringing::{LONGEST_RING, wait_for_decline},
 	sound::{Block, measure_loudness},
@@ -189,6 +190,12 @@ impl Teller {
 			Reach::Heard => "heard",
 			Reach::Lost => "lost",
 		});
+		described["quality"] = json!(match person.quality {
+			Quality::Lost => "lost",
+			Quality::Poor => "poor",
+			Quality::Good => "good",
+			Quality::Excellent => "excellent",
+		});
 		described["is-muted"] = json!(person.is_muted);
 		described["camera"] = json!(person.camera);
 		described["screen"] = json!(person.screen);
@@ -202,6 +209,32 @@ impl Teller {
 			described.push(self.describe(person).await);
 		}
 		self.events.send(json!({"event": "call-people", "call": self.number, "people": described}));
+	}
+
+	fn tell_details(&self, Details { server, delay, sent, received, passages }: Details) {
+		let describe = |flow: Flow| json!({"bits": flow.bits, "lost": flow.lost_share()});
+		let passages: Vec<Value> = passages.into_iter().map(|(user, scene, passage)| json!({
+			"user": user,
+			"scene": match scene {
+				None => "voice",
+				Some(Scene::Camera) => "camera",
+				Some(Scene::Screen) => "screen",
+			},
+			"bits": passage.bits,
+			"gaps": passage.gaps,
+			"width": passage.width,
+			"height": passage.height,
+			"pictures": passage.pictures_per_second,
+			"limit": match passage.limit {
+				Limit::Cpu => "computer",
+				Limit::Bandwidth => "connection",
+				Limit::None | Limit::Other => "",
+			},
+		})).collect();
+		self.events.send(json!({
+			"event": "call-details", "call": self.number, "server": server, "delay": delay, "sent": describe(sent),
+			"received": describe(received), "passages": passages,
+		}));
 	}
 
 	fn tell_show_failure(&self, scene: Scene, error: String) {
@@ -225,6 +258,7 @@ fn join_devices(devices: Vec<Person>) -> Vec<Person> {
 		match people.iter_mut().find(|person| person.user == device.user) {
 			Some(person) => {
 				person.reach = person.reach.max(device.reach);
+				person.quality = person.quality.max(device.quality);
 				person.is_muted &= device.is_muted;
 				person.camera = person.camera.take().or(device.camera);
 				person.screen = person.screen.take().or(device.screen);
@@ -270,7 +304,7 @@ struct Sounds {
 
 impl Sounds {
 	fn start(&mut self, user: String, track: TrackSid, sound: NativeAudioStream, is_voice: bool) {
-		let voice = lock(&self.desk.mixer).add(self.volumes.get(&user).copied().unwrap_or(1.0));
+		let voice = lock(&self.desk.mixer).add(user.clone(), self.volumes.get(&user).copied().unwrap_or(1.0));
 		let talking = self.talking.clone();
 		let task = tokio::spawn(bring_sound(self.desk.clone(), voice, sound, is_voice, track.clone(), talking));
 		self.tracks.insert(track, Track { user, voice, is_talking: false, task });
@@ -380,6 +414,7 @@ async fn take_part(
 					sounds.end(&track);
 					films.end(&track);
 				}
+				Some(LineEvent::Measured(details)) => teller.tell_details(details),
 				Some(LineEvent::ShowFailed { scene, error }) => {
 					gallery.share(scene, false);
 					teller.tell_show_failure(scene, error);

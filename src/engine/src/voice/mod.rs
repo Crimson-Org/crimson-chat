@@ -6,6 +6,7 @@ pub mod desk;
 mod gate;
 mod limiter;
 mod line;
+mod meter;
 mod mixer;
 pub mod pictures;
 pub mod presence;
@@ -20,6 +21,7 @@ use livekit::webrtc::video_frame::I420Buffer;
 
 use crate::{Engine, read_text};
 use cleaner::MessageCleaner;
+use desk::lock;
 pub use line::{Scene, Views};
 use pictures::{Picture, copy_rows};
 use sound::Block;
@@ -91,11 +93,16 @@ pub unsafe extern "C" fn voice_set_key(engine: *const Engine, is_down: glib::ffi
 }
 
 /// # Safety
-/// The engine must come from engine_new
+/// The engine must come from engine_new, and the user must be null or end in a zero byte
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn voice_get_loudness(engine: *const Engine) -> f32 {
+pub unsafe extern "C" fn voice_get_loudness(engine: *const Engine, user: *const c_char) -> f32 {
 	// SAFETY: passed on from the caller
-	unsafe { (*engine).media.desk.loudness() }
+	let desk = unsafe { &(*engine).media.desk };
+	if user.is_null() {
+		return desk.loudness();
+	}
+	// SAFETY: passed on from the caller
+	lock(&desk.mixer).loudness(&unsafe { read_text(user) })
 }
 
 /// # Safety

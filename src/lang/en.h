@@ -318,7 +318,7 @@
 #define TEXT_BOTTOM _("Bottom")
 #define TEXT_BOTTOM_RIGHT _("Bottom Right")
 #define TEXT_EDGE_DISTANCE _("Distance From the Edge")
-/* Translators: the monitor that the overlay is on, and the choice that leaves it to the system */
+/* Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's */
 #define TEXT_SCREEN _("Screen")
 #define TEXT_ANY_SCREEN _("Automatic")
 /* Translators: which people the overlay shows */
@@ -391,12 +391,31 @@
 #define TEXT_CONNECTING _("Connecting...")
 #define TEXT_RECONNECTING _("Reconnecting...")
 #define TEXT_CANNOT_BE_HEARD _("You cannot hear this person.")
+#define TEXT_GOOD_CONNECTION _("Your connection is good")
+#define TEXT_POOR_CONNECTION _("Your connection is poor")
+/* Translators: stands below the name of the person */
+#define TEXT_THEIR_POOR_CONNECTION _("Has a poor connection")
+/* Translators: the time that the sound takes to the server of the voice chat and back */
+#define TEXT_DELAY _("Delay")
+#define TEXT_MILLISECONDS _("%.0f ms")
+#define TEXT_SENT_NOW _("Sending")
+#define TEXT_RECEIVED_NOW _("Receiving")
+#define TEXT_KILOBITS _("%.0f kbit/s")
+#define TEXT_MEGABITS _("%.1f Mbit/s")
+/* Translators: the first is how much data goes out or comes in, such as "1.2 Mbit/s", and the second how much of it never
+ * arrives */
+#define TEXT_SPEED_AND_LOST _("%s, %.1f%% lost")
+/* Translators: the second is how much of someone's voice did not arrive, so the app had to fill it in */
+#define TEXT_SPEED_AND_GAPS _("%s, %.1f%% gaps")
+/* Translators: the size of the pictures, how many come in a second, and how much data they take */
+#define TEXT_PICTURES_AND_SPEED _("%d x %d, %.0f FPS, %s")
+#define TEXT_NOBODY_WATCHES _("Nobody is watching now")
+#define TEXT_LIMITED_BY_COMPUTER _("Held back by your computer")
+#define TEXT_LIMITED_BY_INTERNET _("Held back by your internet connection")
 #define TEXT_NOBODY_ELSE _("Nobody else is here yet.")
 #define TEXT_MUTE _("Mute")
 #define TEXT_UNMUTE _("Unmute")
 #define TEXT_MUTED _("Muted")
-/* Translators: a button that lets the others in the voice chat see the user's screen */
-#define TEXT_SCREEN _("Screen")
 #define TEXT_SHARE_SCREEN _("Share Your Screen")
 #define TEXT_SHARING_SCREEN _("You are sharing your screen.")
 /* Translators: these three are in the place where the number of people in the voice chat stands otherwise */

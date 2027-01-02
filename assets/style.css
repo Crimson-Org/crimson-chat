@@ -1569,10 +1569,22 @@ button.flat.accent {
 }
 
 /* Someone who talks in the voice chat */
-.talking > avatar,
-.voice-face.talking avatar {
+.talking avatar {
 	outline: 3px solid var(--success-bg-color);
 	outline-offset: 1px;
+}
+
+/* The ring that grows with the voice */
+talking-avatar {
+	color: var(--success-bg-color);
+}
+
+.voice-person talking-avatar {
+	margin: 6px 0;
+}
+
+.voice-face.away talking-avatar {
+	opacity: 0.5;
 }
 
 .call-button {
@@ -1610,6 +1622,23 @@ menubutton.voice-face {
 	margin: 0 -4px -4px 0;
 	border-radius: 50%;
 	background: var(--window-bg-color);
+}
+
+/* On the edge of the large circle */
+menubutton.voice-face.large .sign {
+	-gtk-icon-size: 16px;
+	padding: 5px;
+	margin: 0 6px 6px 0;
+}
+
+.voice-face.large > button {
+	padding: 18px 24px 12px;
+	border-radius: 24px;
+}
+
+.connection-details .person {
+	margin-top: 8px;
+	font-weight: bold;
 }
 
 .camera-stage {

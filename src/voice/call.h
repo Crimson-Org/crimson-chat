@@ -19,14 +19,27 @@ typedef enum {
 
 /* How well the sound of a person arrives */
 typedef enum {
+	/* Not in the voice chat */
+	REACH_ABSENT,
+	/* Nor have they answered yet */
+	REACH_CALLED,
 	REACH_CONNECTING,
 	REACH_HEARD,
 	REACH_LOST,
 } Reach;
 
+/* How good the connection of a person is, from the worst to the best */
+typedef enum {
+	QUALITY_LOST,
+	QUALITY_POOR,
+	QUALITY_GOOD,
+	QUALITY_EXCELLENT,
+} Quality;
+
 typedef struct {
 	CrimsonRoom *person;
 	Reach reach;
+	Quality quality;
 	gboolean is_muted, is_own, is_talking;
 	/* What their camera and their screen are called while they show them, or NULL */
 	char *camera, *screen;
@@ -43,6 +56,10 @@ typedef struct {
 	char *problem;
 	/* Everyone in it, of Talker */
 	GPtrArray *talkers;
+	/* When it was first connected, by g_get_monotonic_time, or 0 */
+	gint64 connected_at;
+	/* What the engine measured in the last second, as its event "call-details", or NULL */
+	GVariant *details;
 	gboolean is_muted;
 	/* The others see the user, or will once the camera has started */
 	gboolean is_on_camera;
@@ -68,8 +85,11 @@ void decline_ring(Session *session);
 gboolean is_in_call(Session *session, CrimsonRoom *room);
 /* Shows what changed about the voice chat or the key */
 void report_call(Session *session);
-/* How it goes, such as "5 people in voice chat" */
+/* How it goes, such as "5 people in voice chat", or how long the one with a person lasts */
 char *describe_call(const Call *call);
+Quality find_own_quality(const Call *call);
+/* Why someone else is not heard, or not well, or NULL when all is well */
+const char *describe_reach(const Talker *talker);
 /* In percent, and the same in every voice chat */
 int get_person_volume(const char *user);
 void set_person_volume(Session *session, const char *user, int volume);
@@ -78,6 +98,7 @@ void set_person_volume(Session *session, const char *user, int volume);
 void apply_voice_offer(Session *session, GVariantDict *event);
 void apply_call_state(Session *session, GVariantDict *event);
 void apply_call_people(Session *session, GVariantDict *event);
+void apply_call_details(Session *session, GVariantDict *event);
 void apply_show_failure(Session *session, GVariantDict *event);
 void apply_call_talking(Session *session, GVariantDict *event);
 void apply_call_ring(Session *session, GVariantDict *event);

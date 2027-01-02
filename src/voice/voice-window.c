@@ -4,12 +4,14 @@
 #include "voice/camera.h"
 #include "voice/camera-setup.h"
 #include "voice/camera-stage.h"
+#include "voice/connection-button.h"
 #include "voice/overlay.h"
 #include "voice/screen.h"
 #include "voice/sound-desk.h"
 #include "voice/talk-key.h"
 #include "voice/voice-guide.h"
 #include "voice/voice-page.h"
+#include "voice/voice-pair.h"
 #include "voice/voice-person.h"
 #include "voice/voice-setup.h"
 #include "voice/voice-window.h"
@@ -29,7 +31,8 @@ struct VoiceWindow {
 	CrimsonRoom *awaited;
 	/* The page of the voice chat while it shows, or NULL, with what is on it */
 	AdwNavigationPage *page;
-	GtkWidget *contents, *stage, *faces, *list, *people, *alone, *problem, *buttons, *mute, *camera, *screen, *leave, *cancel;
+	GtkWidget *connection, *contents, *stage, *faces, *pair, *list, *people, *alone, *problem;
+	GtkWidget *buttons, *mute, *camera, *screen, *leave, *cancel;
 	AdwBanner *rights, *sharing;
 	/* The rows of `people` by user ID */
 	GHashTable *rows;
@@ -72,6 +75,11 @@ static Talker *find_talker(const Call *call, const char *user) {
 }
 
 
+static gboolean is_with_person(const Call *call) {
+	return call->room && !is_among_many(call->room);
+}
+
+
 /* Each row stays as long as its person, since it may be unfolded */
 static void show_people(VoiceWindow *voice) {
 	const Call *call = &voice->session->call;
@@ -99,7 +107,10 @@ static void show_people(VoiceWindow *voice) {
 		gtk_box_append(GTK_BOX(voice->faces), find_voice_face(added));
 	}
 	show_cameras(CRIMSON_CAMERA_STAGE(voice->stage));
-	gtk_widget_set_visible(voice->list, !gtk_widget_get_visible(voice->stage));
+	gtk_widget_set_visible(voice->pair, is_with_person(call) && !gtk_widget_get_visible(voice->stage));
+	if (gtk_widget_get_visible(voice->pair))
+		show_voice_pair(voice->pair);
+	gtk_widget_set_visible(voice->list, !is_with_person(call) && !gtk_widget_get_visible(voice->stage));
 	gtk_widget_set_visible(voice->people, call->talkers->len > 0);
 	gtk_widget_set_visible(voice->alone, call->state == CALL_CONNECTED && call->talkers->len <= 1);
 }
@@ -218,7 +229,8 @@ static GtkWidget *create_stage(VoiceWindow *voice) {
 }
 
 
-/* The people are a list, or a line of faces that leaves the place to what there is to see */
+/* The people are a list, the two of a direct chat large in the middle, or a line of faces that leaves the place to what there
+ * is to see */
 static GtkWidget *create_people(VoiceWindow *voice) {
 	GtkWidget *page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 
@@ -229,9 +241,11 @@ static GtkWidget *create_people(VoiceWindow *voice) {
 	adw_banner_set_button_label(voice->sharing, TEXT_STOP_SHARING);
 	g_signal_connect(voice->sharing, "button-clicked", G_CALLBACK(click_stop_sharing), voice);
 	voice->list = create_list(voice);
+	voice->pair = create_voice_pair(voice->session);
 	gtk_box_append(GTK_BOX(page), GTK_WIDGET(voice->sharing));
 	gtk_box_append(GTK_BOX(page), GTK_WIDGET(voice->rights));
 	gtk_box_append(GTK_BOX(page), create_stage(voice));
+	gtk_box_append(GTK_BOX(page), voice->pair);
 	gtk_box_append(GTK_BOX(page), voice->list);
 	return page;
 }
@@ -301,14 +315,19 @@ static void click_settings(GtkButton *button, VoiceWindow *voice) {
 
 
 static void create_call_page(VoiceWindow *voice) {
+	GtkWidget *corner = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, SPACING_SMALL);
+
+	voice->connection = create_connection_button(voice->session);
+	gtk_box_append(GTK_BOX(corner), create_icon_button("preferences-system-symbolic", TEXT_SETTINGS,
+		G_CALLBACK(click_settings), voice));
+	gtk_box_append(GTK_BOX(corner), voice->connection);
 	g_hash_table_remove_all(voice->rows);
 	voice->contents = gtk_stack_new();
 	gtk_stack_add_named(GTK_STACK(voice->contents), create_loading_spinner(), "joining");
 	gtk_stack_add_named(GTK_STACK(voice->contents), create_people(voice), "people");
 	gtk_stack_add_named(GTK_STACK(voice->contents), create_problem(voice), "problem");
 	voice->buttons = create_buttons(voice);
-	voice->page = create_voice_page(TEXT_VOICE_CHAT, create_icon_button("preferences-system-symbolic", TEXT_SETTINGS,
-		G_CALLBACK(click_settings), voice), voice->contents, voice->buttons);
+	voice->page = create_voice_page(TEXT_VOICE_CHAT, corner, voice->contents, voice->buttons);
 	/* The guide before it has done its work */
 	adw_navigation_page_set_can_pop(voice->page, FALSE);
 	adw_navigation_view_push(voice->view, voice->page);
@@ -345,6 +364,7 @@ void show_call(VoiceWindow *voice) {
 	adw_window_title_set_title(title, call->room->name);
 	adw_window_title_set_subtitle(title, state);
 	gtk_window_set_title(GTK_WINDOW(voice->window), call->room->name);
+	show_connection(voice->connection);
 	gtk_stack_set_visible_child_name(GTK_STACK(voice->contents),
 		call->problem ? "problem" : call->state == CALL_JOINING ? "joining" : "people");
 	gtk_label_set_text(GTK_LABEL(voice->problem), call->problem ? call->problem : "");
@@ -441,9 +461,8 @@ static void enter_next_chat(const char *text, gpointer data) {
 void open_voice_chat(VoiceWindow *voice, CrimsonRoom *room) {
 	const Call *call = &voice->session->call;
 	GtkWindow *active = gtk_application_get_active_window(gtk_window_get_application(GTK_WINDOW(voice->window)));
-	gboolean is_with_person = call->state != CALL_NONE && call->room->is_direct && !is_among_many(call->room);
 
-	if (!is_with_person || is_in_call(voice->session, room)) {
+	if (call->state == CALL_NONE || !is_with_person(call) || is_in_call(voice->session, room)) {
 		enter_voice_chat(voice, room);
 		return;
 	}

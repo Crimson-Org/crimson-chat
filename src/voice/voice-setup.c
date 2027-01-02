@@ -146,7 +146,7 @@ static gboolean show_loudness(GtkWidget *slider, GdkFrameClock *clock, gpointer 
 	gint64 now = gdk_frame_clock_get_frame_time(clock);
 	double faded = meter->shown - FADE_PER_SECOND * (double)(now - meter->time) / G_USEC_PER_SEC;
 
-	meter->shown = CLAMP(voice_get_loudness(meter->session->engine), MAX(faded, LEAST_TALK_LIMIT), MOST_TALK_LIMIT);
+	meter->shown = CLAMP(voice_get_loudness(meter->session->engine, NULL), MAX(faded, LEAST_TALK_LIMIT), MOST_TALK_LIMIT);
 	meter->time = now;
 	gtk_range_set_fill_level(GTK_RANGE(slider), meter->shown);
 	/* GTK 4.24 draws the new level only once the handle moves too */

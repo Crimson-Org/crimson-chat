@@ -959,8 +959,7 @@ msgstr ""
 msgid "Distance From the Edge"
 msgstr ""
 
-#. Translators: the monitor that the overlay is on, and the choice that leaves it to the system
-#. Translators: a button that lets the others in the voice chat see the user's screen
+#. Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's
 msgid "Screen"
 msgstr ""
 
@@ -1164,6 +1163,63 @@ msgid "Reconnecting..."
 msgstr ""
 
 msgid "You cannot hear this person."
+msgstr ""
+
+msgid "Your connection is good"
+msgstr ""
+
+msgid "Your connection is poor"
+msgstr ""
+
+#. Translators: stands below the name of the person
+msgid "Has a poor connection"
+msgstr ""
+
+#. Translators: the time that the sound takes to the server of the voice chat and back
+msgid "Delay"
+msgstr ""
+
+#, c-format
+msgid "%.0f ms"
+msgstr ""
+
+msgid "Sending"
+msgstr ""
+
+msgid "Receiving"
+msgstr ""
+
+#, c-format
+msgid "%.0f kbit/s"
+msgstr ""
+
+#, c-format
+msgid "%.1f Mbit/s"
+msgstr ""
+
+#. Translators: the first is how much data goes out or comes in, such as "1.2 Mbit/s", and the second how much of it never
+#. * arrives
+#, c-format
+msgid "%s, %.1f%% lost"
+msgstr ""
+
+#. Translators: the second is how much of someone's voice did not arrive, so the app had to fill it in
+#, c-format
+msgid "%s, %.1f%% gaps"
+msgstr ""
+
+#. Translators: the size of the pictures, how many come in a second, and how much data they take
+#, c-format
+msgid "%d x %d, %.0f FPS, %s"
+msgstr ""
+
+msgid "Nobody is watching now"
+msgstr ""
+
+msgid "Held back by your computer"
+msgstr ""
+
+msgid "Held back by your internet connection"
 msgstr ""
 
 msgid "Nobody else is here yet."

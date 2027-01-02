@@ -1,4 +1,5 @@
 #include "app/preferences.h"
+#include "conversation/labels.h"
 #include "lang/en.h"
 #include "session/engine.h"
 #include "session/fields.h"
@@ -29,6 +30,8 @@ void report_call(Session *session) {
 static void end_call(Call *call) {
 	call->state = CALL_NONE;
 	call->is_on_camera = FALSE;
+	call->connected_at = 0;
+	g_clear_pointer(&call->details, g_variant_unref);
 	g_ptr_array_set_size(call->talkers, 0);
 }
 
@@ -60,6 +63,30 @@ gboolean is_in_call(Session *session, CrimsonRoom *room) {
 }
 
 
+Quality find_own_quality(const Call *call) {
+	if (call->state == CALL_RECONNECTING)
+		return QUALITY_LOST;
+	for (guint index = 0; index < call->talkers->len; index++) {
+		const Talker *talker = call->talkers->pdata[index];
+		if (talker->is_own)
+			return talker->quality;
+	}
+	return QUALITY_EXCELLENT;
+}
+
+
+const char *describe_reach(const Talker *talker) {
+	if (talker->is_own)
+		return NULL;
+	if (talker->reach == REACH_CONNECTING)
+		return TEXT_CONNECTING;
+	if (talker->reach == REACH_LOST)
+		return TEXT_CANNOT_BE_HEARD;
+	/* Whoever is muted sends nothing that could suffer */
+	return !talker->is_muted && talker->quality <= QUALITY_POOR ? TEXT_THEIR_POOR_CONNECTION : NULL;
+}
+
+
 char *describe_call(const Call *call) {
 	/* The others can come before the user does */
 	guint count = MAX(call->talkers->len, 1);
@@ -70,6 +97,10 @@ char *describe_call(const Call *call) {
 	case CALL_CALLING:
 		return g_strdup(TEXT_CALLING);
 	case CALL_CONNECTED:
+		if (find_own_quality(call) <= QUALITY_POOR)
+			return g_strdup(TEXT_POOR_CONNECTION);
+		if (!is_among_many(call->room))
+			return describe_length((g_get_monotonic_time() - call->connected_at) / G_TIME_SPAN_MILLISECOND);
 		return g_strdup_printf(TEXT_IN_VOICE_CHAT(count), count);
 	case CALL_RECONNECTING:
 		return g_strdup(TEXT_RECONNECTING);
@@ -232,6 +263,7 @@ void apply_call_state(Session *session, GVariantDict *event) {
 		call->state = CALL_CALLING;
 	} else if (g_str_equal(state, "connected")) {
 		call->state = CALL_CONNECTED;
+		call->connected_at = call->connected_at ? call->connected_at : g_get_monotonic_time();
 	} else if (g_str_equal(state, "reconnecting")) {
 		call->state = CALL_RECONNECTING;
 	} else if (g_str_equal(state, "left")) {
@@ -244,6 +276,20 @@ void apply_call_state(Session *session, GVariantDict *event) {
 }
 
 
+static Quality read_quality(GVariantDict *fields) {
+	static const char *const NAMES[] = {
+		[QUALITY_LOST] = "lost", [QUALITY_POOR] = "poor", [QUALITY_GOOD] = "good", [QUALITY_EXCELLENT] = "excellent",
+	};
+	g_autofree char *name = read_text(fields, "quality");
+
+	for (guint quality = 0; quality < G_N_ELEMENTS(NAMES); quality++) {
+		if (g_str_equal(name, NAMES[quality]))
+			return quality;
+	}
+	return QUALITY_EXCELLENT;
+}
+
+
 static Talker *read_talker(GVariant *fields) {
 	g_auto(GVariantDict) described = G_VARIANT_DICT_INIT(fields);
 	g_autofree char *reach = read_text(&described, "reach");
@@ -251,6 +297,7 @@ static Talker *read_talker(GVariant *fields) {
 
 	talker->person = crimson_room_new(fields);
 	talker->reach = g_str_equal(reach, "heard") ? REACH_HEARD : g_str_equal(reach, "lost") ? REACH_LOST : REACH_CONNECTING;
+	talker->quality = read_quality(&described);
 	talker->is_muted = read_flag(&described, "is-muted");
 	talker->is_own = read_flag(&described, "is-own");
 	g_variant_dict_lookup(&described, "camera", "s", &talker->camera);
@@ -285,6 +332,17 @@ void apply_call_people(Session *session, GVariantDict *event) {
 		talker->is_talking = was_talking(before, talker->person->id);
 		g_ptr_array_add(call->talkers, talker);
 	}
+	report_call(session);
+}
+
+
+void apply_call_details(Session *session, GVariantDict *event) {
+	Call *call = &session->call;
+
+	if (!is_of_call(call, event))
+		return;
+	g_clear_pointer(&call->details, g_variant_unref);
+	call->details = g_variant_ref_sink(g_variant_dict_end(event));
 	report_call(session);
 }
 

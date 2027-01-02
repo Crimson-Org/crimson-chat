@@ -987,8 +987,7 @@ msgstr "Nere till höger"
 msgid "Distance From the Edge"
 msgstr "Avstånd från kanten"
 
-#. Translators: the monitor that the overlay is on, and the choice that leaves it to the system
-#. Translators: a button that lets the others in the voice chat see the user's screen
+#. Translators: the monitor that the overlay is on, and the button that lets the others in a voice chat see the user's
 msgid "Screen"
 msgstr "Skärm"
 
@@ -1194,6 +1193,63 @@ msgstr "Ansluter igen..."
 
 msgid "You cannot hear this person."
 msgstr "Du kan inte höra den här personen."
+
+msgid "Your connection is good"
+msgstr "Din anslutning är bra"
+
+msgid "Your connection is poor"
+msgstr "Din anslutning är dålig"
+
+#. Translators: stands below the name of the person
+msgid "Has a poor connection"
+msgstr "Har dålig anslutning"
+
+#. Translators: the time that the sound takes to the server of the voice chat and back
+msgid "Delay"
+msgstr "Fördröjning"
+
+#, c-format
+msgid "%.0f ms"
+msgstr "%.0f ms"
+
+msgid "Sending"
+msgstr "Skickar"
+
+msgid "Receiving"
+msgstr "Tar emot"
+
+#, c-format
+msgid "%.0f kbit/s"
+msgstr "%.0f kbit/s"
+
+#, c-format
+msgid "%.1f Mbit/s"
+msgstr "%.1f Mbit/s"
+
+#. Translators: the first is how much data goes out or comes in, such as "1.2 Mbit/s", and the second how much of it never
+#. * arrives
+#, c-format
+msgid "%s, %.1f%% lost"
+msgstr "%s, %.1f %% tappat"
+
+#. Translators: the second is how much of someone's voice did not arrive, so the app had to fill it in
+#, c-format
+msgid "%s, %.1f%% gaps"
+msgstr "%s, %.1f %% avbrott"
+
+#. Translators: the size of the pictures, how many come in a second, and how much data they take
+#, c-format
+msgid "%d x %d, %.0f FPS, %s"
+msgstr "%d x %d, %.0f FPS, %s"
+
+msgid "Nobody is watching now"
+msgstr "Ingen tittar just nu"
+
+msgid "Held back by your computer"
+msgstr "Begränsas av din dator"
+
+msgid "Held back by your internet connection"
+msgstr "Begränsas av din internetanslutning"
 
 msgid "Nobody else is here yet."
 msgstr "Ingen annan är här än."

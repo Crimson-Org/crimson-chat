@@ -16,6 +16,14 @@ gint64 read_number(GVariantDict *fields, const char *key) {
 }
 
 
+double read_real(GVariantDict *fields, const char *key) {
+	double number = 0;
+
+	g_variant_dict_lookup(fields, key, "d", &number);
+	return number;
+}
+
+
 gboolean read_flag(GVariantDict *fields, const char *key) {
 	gboolean flag = FALSE;
 

@@ -4,13 +4,16 @@ use std::collections::VecDeque;
 
 use super::{
 	limiter::Limiter,
-	sound::{BLOCK, Block, measure_loudness, to_sample},
+	sound::{BLOCK, Block, SILENCE, measure_loudness, to_sample},
 };
 
 /// The sound of one device of a person
 struct Voice {
 	id: u64,
+	user: String,
 	waiting: VecDeque<Block>,
+	/// Of what plays now, before the volume
+	loudness: f32,
 	/// Whether enough waited to begin, so the next late block does not leave a gap
 	is_flowing: bool,
 	/// What the last block ended with
@@ -54,11 +57,13 @@ impl Mixer {
 		Self { voices: Vec::new(), last_id: 0, limiter: Limiter::new() }
 	}
 
-	pub fn add(&mut self, volume: f32) -> u64 {
+	pub fn add(&mut self, user: String, volume: f32) -> u64 {
 		self.last_id += 1;
 		self.voices.push(Voice {
 			id: self.last_id,
+			user,
 			waiting: VecDeque::with_capacity(Voice::MOST),
+			loudness: SILENCE,
 			is_flowing: false,
 			volume,
 			wanted_volume: volume,
@@ -73,6 +78,11 @@ impl Mixer {
 
 	fn find(&mut self, id: u64) -> Option<&mut Voice> {
 		self.voices.iter_mut().find(|voice| voice.id == id)
+	}
+
+	/// How loud a person is now, in decibels below the loudest sound there is
+	pub fn loudness(&self, user: &str) -> f32 {
+		self.voices.iter().filter(|voice| voice.user == user).map(|voice| voice.loudness).fold(SILENCE, f32::max)
 	}
 
 	/// 1 leaves the sound as it is
@@ -97,6 +107,7 @@ impl Mixer {
 		let mut sum = [0.0; BLOCK];
 		for voice in &mut self.voices {
 			let block = voice.take().unwrap_or([0; BLOCK]);
+			voice.loudness = measure_loudness(&block);
 			let (start, change) = (voice.volume, voice.wanted_volume - voice.volume);
 			let mut sound: [f32; BLOCK] = std::array::from_fn(|place| {
 				f32::from(block[place]) * (start + change * (place + 1) as f32 / BLOCK as f32)
