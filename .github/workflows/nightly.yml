@@ -14,7 +14,7 @@ jobs:
     uses: Crimson-Org/crimson-core/.github/workflows/nightly.yml@main
     with:
       title: Crimson Chat
-      packages: gtk4-devel gtk4-layer-shell-devel libadwaita-devel gtksourceview5-devel gstreamer-devel gstreamer-plugins-base-devel sqlite3-devel enchant-devel gettext-tools cargo clang
+      packages: gcc-c++ gtk4-devel gtk4-layer-shell-devel libadwaita-devel gtksourceview5-devel gstreamer-devel gstreamer-plugins-base-devel sqlite3-devel enchant-devel gettext-tools cargo clang
       arch-packages: gtk4 gtk4-layer-shell libadwaita gtksourceview5 gstreamer gst-plugins-base gst-plugins-good gst-plugin-pipewire gst-libav sqlite enchant hunspell gettext rust clang
     secrets:
       BUILD_ENV: ${{ secrets.BUILD_ENV }}
